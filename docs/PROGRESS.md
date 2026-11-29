@@ -1,6 +1,15 @@
 # UQRoute-TC: Uncertainty-Gated Routing and Recovery for Reliable Tool Calling
 
-## Progress update — 2026-11-11
+## Progress update — 2026-11-28
+
+- **RQ1.** Qwen 1.5B had the best reference-panel AUROC, 0.714.
+- **RQ2.** The Qwen 1.5B gate gained +8.49 pp over standalone [+1.73, +14.97]. All static gate comparisons with matched random routing included zero in their intervals.
+- **RQ3.** The Qwen 7B recovery gate gained +2.91 pp over matched random [+1.08, +5.04] and used 55 fewer fallback calls than always-cascade.
+- The frozen Llama 3B recovery rule sent every episode to fallback. See the [verified held-out results](research_track_v1/HELD_OUT_RESULTS_V1.md).
+
+## Historical progress snapshot — 2026-11-11
+
+The following snapshot records the status available on that date.
 
 Task 1 and Task 2 remain complete within their recorded scope. Task 3 now has
 completed corrected primary-development generation/scoring for all three small
@@ -560,6 +569,8 @@ routing benefit or Task 3 completion is asserted.
 
 ## Corrected development-generation implementation
 
+This section records the status at the corrected development-generation checkpoint.
+
 The [corrected development workflow](research_track_v1/CORRECTED_DEVELOPMENT_GENERATION_V1.md)
 prepares hash-bound requests from the preserved development audit, supports
 explicit local-server dispatch with write-once intent and response records,
@@ -574,6 +585,8 @@ Held-out access and main readiness remain disabled; official labels and existing
 
 ## Development-only preparation implementation
 
+This section records the development-audit checkpoint.
+
 A [trusted development exporter and separate full-population auditor](research_track_v1/DEVELOPMENT_PIPELINE_V1.md)
 have been implemented from commit `05a95bf` and tested on synthetic partitions.
 The original local primary-development audit retained 1,754 rows / 140 groups,
@@ -584,6 +597,8 @@ by the auditor; the exporter necessarily reads mixed source bytes to filter
 partitions. Official references and the existing split remain unchanged.
 
 ## Corrected research-track planning
+
+This section records the planning checkpoint before protocol approval.
 
 A [main-experiment proposal](research_track_v1/MAIN_EXPERIMENT_PROTOCOL_V1.md)
 and [full-development audit design](research_track_v1/DEVELOPMENT_POPULATION_AUDIT_PLAN_V1.md)
@@ -598,40 +613,21 @@ needed for the supplied plan/configuration checks.
 
 ## Current position
 
-Task 1 and Task 2 are complete within their recorded scope. The benchmark,
-split, model settings, parser, and uncertainty definitions are frozen.
-Task 2 was approved and published in
-[`b03ddf4`](https://github.com/RavindraSSK/uqroute-tc/commit/b03ddf49eacfebeff69ca65014e5b0a36e708c40),
-with 53 tests passing in the local Windows verification.
+As of November 28, the frozen held-out evaluation is complete. CPU replay
+verified the archived responses, scores, and routing decisions. The
+[results report](research_track_v1/HELD_OUT_RESULTS_V1.md) and
+[summary metrics](evidence/held_out_summary_metrics_v1.json) record the findings.
 
 | Stage | Status |
 |---|---|
-| Task 1 — Benchmark and experiment engine | Complete; settings frozen |
-| Task 2 — Parser and uncertainty engine | Complete; methods frozen with scoped format exclusions |
-| Task 3 — Robustness study | Development studies complete for three small models: primary static, corrected repeated and sensitivity; diagnostics/reporting supplied. Final protocol decisions, held-out evaluation and final result freeze remain pending |
-| Task 4 — Routing and recovery | Offline gate/frontier/baseline accounting implemented; corrected matched fallback generation and local replay complete. Owner reference scoring and paired CPU replay complete; Fixed-cap matches and saved accounting reviewed; tested group-separated validation supplied. Owner group-separated development validation complete. Conditional paired intervals reviewed; no final dominance/cost claim. Owner recovery preparation complete; All 4,824 CPU tokenizer contexts fit; bounded smoke staging/ledger supplied; owner smoke staging complete (30 requests); pinned L4 notebook supplied; 30-response L4 smoke complete and independently replayed; owner CPU import complete; owner reference diagnostic complete (4/24; relevance 3/6); owner structural review complete; owner matched fallback smoke complete, all 155 hashes and exact independent replay verified; owner import and paired scoring complete (reference 4/24 versus 10/24, six gains/zero losses; relevance 3/6 each, two gains/losses); paired behaviour review complete; remaining development preparation supplied; broader recovery, final objective, live escalation and full costs pending |
-| Task 5 — Final package | Pending |
+| Task 1 — Benchmark and experiment engine | Complete within scope. Benchmark, grouped split, and model settings frozen. |
+| Task 2 — Parser and uncertainty engine | Complete within scope. Parser and uncertainty definitions frozen with documented format exclusions. Repeated sampling was evaluated on development data. |
+| Task 3 — Robustness study | Held-out static collection, reference scoring, calibration evaluation, and final figures verified. |
+| Task 4 — Routing and recovery | Group-separated development validation and held-out static and recovery policy replay complete. Replay measured request time and tokens. Live escalation and full policy cost remain unmeasured. |
+| Task 5 — Final package | Held-out figures and tables reproduced. See [remaining work](#remaining-work). |
 
-The reference Llama 3B clean run scored 102/199 against 103/199 on the seeded leaderboard. We accepted the one-case difference as a near reproduction after reviewing the result; the published score was not matched exactly. The split uses dataset identities alone, without model scores.
-
-Task 2 has working single-sample and repeated-sample measures, with scoped
-development evidence for the conservative alignment rules. The expanded
-APIBank rule has been re-audited on all 24 saved APIBank/ToolAlpaca format
-responses. The recorded exclusions remain part of the frozen methods:
-ToolAlpaca has no meaningful-token score, and unsupported or ambiguous
-formats retain an unavailable status. Qwen 1.5B has a checked 69-case
-development throughput diagnostic. Llama 3B has a checked fresh 69-request run:
-61 complete and eight truncated outcomes in 508.11 seconds. Both fresh server
-logs show requested temperature 0.001 clamped to 0.01; this effective setting
-must be disclosed without rewriting the frozen request configuration.
-Qwen 7B has a checked fresh 69-request run: 68 complete and one truncated
-outcome in 661.17 seconds. The 14B AWQ fallback has 62 complete, five
-invalid-evidence and two truncated outcomes in 480.57 seconds. The invalid
-records contain internal generated special tokens absent from visible text;
-the frozen validator correctly leaves their probability scores unavailable.
-Held-out perturbed
-evaluation has not begun. Literature review completion remains separate from
-these implementation milestones; see `docs/literature/EVIDENCE_MATRIX.md`.
+See the [literature evidence matrix](literature/EVIDENCE_MATRIX.md) for the
+research background.
 
 ## Completion standard
 
@@ -673,7 +669,7 @@ Every completed component must include:
 - [x] Validate ten seeded requests on one selected clean development BFCL case with Qwen 1.5B; all ten user-reported records were complete, byte-aligned, and parsed as calls.
 - [x] Complete the selected 30-case development repeated-sample subset for all three small models. Uploaded status-aware audits score all 30 cases for each model.
 - [x] Review and freeze the repeated-sample settings and status policy before held-out evaluation. The truncation policy was added after inspecting Qwen 1.5B development outputs and is disclosed as a retrospective development decision.
-- [x] Approve and publish the parser and uncertainty freeze in `docs/config/task2_uncertainty_v1.json` at commit `b03ddf4`. It pins the implementation fingerprints, score formulas, format eligibility, and unavailable-evidence rules. The full patched suite passed 53 tests on Windows. ReAct duplicate JSON keys are rejected; Task 3–4 analysis, calibration, routing, and recovery decisions remain draft.
+- [x] Approve and publish the parser and uncertainty freeze in `docs/config/task2_uncertainty_v1.json` at commit `b03ddf4`. It pins the implementation fingerprints, score formulas, format eligibility, and unavailable-evidence rules. The full patched suite passed 53 tests on Windows. ReAct duplicate JSON keys are rejected. Task 3–4 analysis, calibration, routing, and recovery decisions were still draft at this checkpoint.
 
 ## Task 3 — Robustness study
 
@@ -683,7 +679,9 @@ updates the completed development evidence and remaining closure requirements.
 The preserved original audit and denominator sidecar retain all 26 construction
 blocks. All three small models have now completed corrected primary-development
 runs, the corrected repeated subset and the separate sensitivity extension.
-Final analysis freeze and new held-out access remain disabled.
+The [approved protocol](config/held_out_protocol_v1.json) froze the final
+analysis rules. The [held-out results](research_track_v1/HELD_OUT_RESULTS_V1.md)
+record the completed static evaluation.
 
 - [x] Complete the original primary-development construction/reference audit with all rows retained.
 - [x] Diagnose all 26 construction blocks without changing schemas or official labels.
@@ -708,44 +706,34 @@ Final analysis freeze and new held-out access remain disabled.
 - [x] Complete corrected matched 14B AWQ fallback generation, context/runtime verification, replay and owner reference scoring; routing benefit remains a separate question.
 
 - [x] Record completed per-model development session timings, usage and runtime allocation attestations.
-- [ ] Check available quota and resource capacity before scheduling any further inference; session timing is not full policy cost.
+- [ ] Check available quota and resource capacity for future inference. Completed run timings establish feasibility for the recorded runs only.
 - [x] Implement the separate development-only throughput runner; user verified 68 tests and Ruff on Windows.
 - [x] Check supplied Qwen 1.5B manifest, original summary, runtime metadata and server log; retain the resume-accounting limitation.
 - [x] Verify Llama 3B and Qwen 7B timing artifacts and replay their supplied truncated token evidence.
 - [x] Verify 14B AWQ timing artifacts and replay all seven supplied non-complete records without changing frozen validation.
 - [x] Check the uploaded 276-record CPU audit, its score eligibility, record fingerprints, usage and session accounting.
-- [ ] Preserve current quota/budget evidence for future inference scheduling; do not infer it from completed runs.
+- [ ] Preserve current quota and budget evidence for future inference. The held-out evidence contains request timing and token counts only for replay accounting.
 - [x] Run corrected primary-development clean/static experiments for all three small models; retain non-complete evidence statuses.
 - [x] Complete corrected repeated sampling: 900 slots across 30 selected cases per model, with saved-slot scoring and three-model signal comparisons.
 - [x] Complete separate sensitivity-only development audit, preparation, 105 responses, local replay and scoring; no clean anchors.
 - [x] Calculate development reference compliance, separate ToolEyes relevance, AUROC and noninterpolated AP, including missingness and shared cohorts.
-- [ ] Finalize success-proxy and reference/objective dispositions; execution success remains unmeasured.
+- [x] Finalize the held-out scoring endpoints. Reference compliance and ToolEyes tool-name relevance are reported separately in the [held-out results](research_track_v1/HELD_OUT_RESULTS_V1.md).
 - [x] Analyze development risk–coverage and group-separated OOF calibration, including the constrained mapping diagnostic.
-- [ ] Freeze final mapping, validation, denominator, risk–coverage and figure rules; record immutable development-only method selection.
+- [x] Freeze the development-only mappings and final validation, denominator, risk–coverage, and figure rules. See the [approved protocol](config/held_out_protocol_v1.json), [static operating points](config/static_operating_points_v1.json), and [held-out results](research_track_v1/HELD_OUT_RESULTS_V1.md).
 - [x] Produce retrospective development failure bands/catalogue and illustrative cross-model review.
-- [ ] Finalize catalogue interpretation and failure-band rules for final evaluation.
-- [ ] Approve the final shared protocol, then evaluate frozen methods on held-out groups and preserve immutable final results.
+- [ ] Finalize catalogue interpretation and failure-band rules for final evaluation. The held-out report covers the frozen high-confidence cutoff. The broader failure catalogue remains a development diagnostic.
+- [x] Approve the [final shared protocol](config/held_out_protocol_v1.json), evaluate frozen methods on held-out groups, and preserve the verified [summary metrics](evidence/held_out_summary_metrics_v1.json).
 - [x] Calculate diagnostic group-bootstrap metric intervals and clean/perturbed paired-change intervals.
-- [ ] Freeze final interval/weighting settings and reproduce final result figures before Task 3 closure.
+- [x] Freeze final interval and weighting settings in the [approved protocol](config/held_out_protocol_v1.json) and reproduce the result figures from the verified metrics with the [result renderer](../tools/held_out_evaluation_v1/render_results.py).
 
 ## Task 4 — Routing and recovery
 
-See [development routing and fallback preparation](research_track_v1/DEVELOPMENT_ROUTING_V1.md).
-The implementation and actual saved-pair replay are development-only. The owner
-supplied all-pair transition totals and the gated/random report. Fixed-cap match
-counts and saved usage/usability accounting are reviewed. Group-separated validation
-and conditional intervals are owner-executed and reviewed. Recovery preparation
-and the bounded controller/ledger are implemented. Owner context checks and
-the 30-response L4 smoke are complete, with exact independent frozen replay.
-Owner local import, reference scoring and structural review are complete.
-Matched thirty-episode fallback preparation is owner-complete, with an exact
-independently reconstructed transfer. The L4 fallback smoke is owner-complete; all thirty responses independently
-replay exactly, with all 155 export hashes verified. Owner CPU import is complete;
-paired reference scoring is owner-complete, with six primary-panel gains and
-zero losses. Paired structural review is owner-complete; remaining original
-development preparation is supplied. Broader recovery, runtime/quota feasibility
-and the final objective remain pending.
-No final threshold or held-out routing-effectiveness claim is supplied.
+The [group-separated development validation](research_track_v1/GROUPED_ROUTING_DEVELOPMENT_V1.md)
+and recovery replay informed the policies frozen in the
+[approved protocol](config/held_out_protocol_v1.json). The verified
+[held-out results](research_track_v1/HELD_OUT_RESULTS_V1.md) cover static
+routing, matched recovery after simulated faults, and replayed policy time
+and token usage. Live escalation and full policy cost remain open.
 
 - [x] Implement a label-independent CPU gate with inclusive threshold ties and explicit unavailable/invalid-evidence escalation.
 - [x] Implement offline threshold-frontier replay without choosing an operating point.
@@ -763,8 +751,8 @@ No final threshold or held-out routing-effectiveness claim is supplied.
 - [x] Implement paired group-bootstrap contrasts conditional on fixed OOF decisions, with shared benchmark-stratified draws, usage/missingness safeguards and explicit learning-uncertainty limits; 26 new tests pass.
 - [x] Execute/review owner conditional intervals at `ec2317e`, with 73 focused checks passing; no final reliability, timing-efficiency or monetary-saving conclusion is recorded.
 - [x] Implement a reference-free clean-development recovery preparer and bounded decision controller; separate planned/observed injection, no-fault/unknown partitions and context-bound responses. Owner preparation completed at `f2bbb44` with 52 checks passing.
-- [ ] Select and validate a grouped development operating point under a fixed objective.
-- [ ] Implement and measure live fallback escalation; offline cached timing is not online latency.
+- [x] Select and validate grouped development operating points under fixed escalation rules. See the [static operating points](config/static_operating_points_v1.json) and [grouped recovery replay](../tools/development_audits/three_model_recovery_routing_v1/run.py).
+- [ ] Implement and measure live fallback escalation. The replay sums saved model-request times and excludes live controller and tool latency.
 - [x] Execute/review owner recovery preparation: 750/828/834 pending eligible episodes and 90/12/6 terminal no-injection plans; zero generation or observed injection.
 - [x] Supply an owner-archive-bound CPU tokenizer preflight for both roles, complete context inventories and overflow reporting; 19 synthetic checks pass, including production-built nonstreaming requests.
 - [x] Run/review owner pinned-tokenizer context preflight at `2b9527d`: all 4,824 contexts fit with zero overflows; largest prompt plus output allowance is 6,627/8,192 tokens.
@@ -787,12 +775,12 @@ No final threshold or held-out routing-effectiveness claim is supplied.
 - [x] Supply a paired structural/private-example review with 14 passing frozen-parser checks and independently verified all 30 structural transitions.
 - [x] Execute/review owner structural/reference joins: five primary gains are no-call-to-call, one changes names; ToolEyes gains/losses change names. All 30 pairs/control cases and original labels remain; smoke is closed.
 - [x] Supply remaining original three-model development preparation with 60 known-slot reuse, at most 30 requests per batch and known-parent fallback requirements; 14 tests pass.
-- [ ] Run/review owner remaining inventories, resource/quota feasibility and bounded executor before new development generation.
-- [ ] Complete broader recovery model/resource checks, collection and scoring dispositions; the smoke does not certify other roles or full-study quota/cost.
-- [ ] Implement durable recovery dispatch, record actual injection/response evidence, and evaluate recovery/baselines with the frozen scoring dispositions.
-- [ ] Add complete policy cost measurement, including repeated sampling/recovery/overhead and uncertainty in usage/pricing.
-- [ ] Validate all routing baselines on group-separated development evidence, then review full policy costs and uncertainty.
-- [ ] Freeze the shared protocol and selected threshold before held-out evaluation.
+- [x] Complete the remaining request inventories, verify context and runtime feasibility for the collected runs, and run the bounded executor. See the [recovery preparation](research_track_v1/RECOVERY_REMAINING_DEVELOPMENT_V1.md) and [verified collections](#final-development-replay-and-held-out-results).
+- [x] Complete broader recovery collection and scoring under the [approved recovery runtime](config/held_out_recovery_kaggle_t4_fp16_v1.json). See the [verified post-fault results](research_track_v1/HELD_OUT_RESULTS_V1.md#rq3-does-the-gate-improve-recovery-after-simulated-faults).
+- [x] Implement [durable recovery dispatch](../tools/held_out_evaluation_v1/execution.py), record simulated fault injection and matched responses, and evaluate recovery and baselines under the frozen scoring rules. See the [post-fault results](research_track_v1/HELD_OUT_RESULTS_V1.md#rq3-does-the-gate-improve-recovery-after-simulated-faults).
+- [ ] Measure full policy costs and pricing. The runs measured request time and tokens. Monetary cost, GPU billing, quota consumption, and live overhead were unmeasured.
+- [x] Validate the routing baselines on group-separated development evidence. See the [static validation](research_track_v1/GROUPED_ROUTING_DEVELOPMENT_V1.md) and [recovery replay](../tools/development_audits/three_model_recovery_routing_v1/run.py).
+- [x] Freeze the shared protocol and selected thresholds before held-out evaluation. See the [approved protocol](config/held_out_protocol_v1.json) and [static operating points](config/static_operating_points_v1.json).
 
 ## Task 5 — Final package
 
@@ -803,22 +791,40 @@ No final threshold or held-out routing-effectiveness claim is supplied.
 - [ ] Build the cached demonstration.
 - [ ] Complete the report and presentation.
 
+## Remaining work
+
+- Complete the required ablations.
+- Run the clean-environment test.
+- Package the code and documentation.
+- Build the cached demonstration.
+- Finalize the report for the Dec 8 deadline.
+- Finalize the presentation.
+
+### Known limitations to state in the report
+
+The measurement limits are described in [interpretation and reproducibility](research_track_v1/HELD_OUT_RESULTS_V1.md#interpretation-and-reproducibility).
+
+- Monetary cost was unmeasured.
+- Saved request times exclude live controller and tool-execution latency.
+- Calibration may fail to transfer across hardware and precision profiles.
+- The endpoints measure benchmark reference agreement and tool-name relevance. Live task completion was unmeasured.
+- The 0.75 AUROC target was not met. The best held-out reference-panel AUROC was 0.714.
+
 ## Compute readiness
 
-The Colab L4 has served all four pinned models on five development cases each,
-including the 14B AWQ fallback. Colab Pro+ and Kaggle T4 are the planned
-inference resources; local CPU work covers scoring, analysis, figures, and
-writing. No additional GPU has been identified as required by the pilot.
+All 2,852 static and 2,040 post-fault responses are complete and verified.
+The small models used the approved Kaggle T4 FP16 profiles, including two
+T4s for Qwen 7B. Qwen 14B AWQ used Colab and Kaggle T4 for static collection
+and Kaggle T4 for post-fault collection.
 
-Full-run capacity is not yet measured. Running all four models once on each
-of the 2,477 primary static cases would require 9,908 generations. The frozen
-30-case repeated-sample subset has generated 900 saved slots across the three
-small models, before retries, recovery experiments, or other ablations. Run
-and time a representative batch for each model, record GPU hours and current
-platform quota, then schedule resumable batches. Reassess external compute
-only if those measurements show the available resources are insufficient.
+CPU replay verified scores and policy decisions from the saved responses.
+The request times and tokens support replay comparisons. Platform quota
+consumption and GPU billing remain unmeasured.
 
 ## Verified evidence
+
+The rows below record each check at its original checkpoint. See the
+[held-out results](research_track_v1/HELD_OUT_RESULTS_V1.md) for the current evaluation.
 
 | Evidence | Result |
 |---|---|
@@ -897,11 +903,16 @@ The Task 1 subset is frozen: 199 clean-anchored groups for the primary
 population, all 248 single-turn groups for sensitivity analysis, the grouped
 split manifest, four model revisions/roles, and single-sample serving settings.
 Task 2 definitions are frozen in `docs/config/task2_uncertainty_v1.json`
-by the approved, published commit `b03ddf4`. The full protocol remains
-draft until calibration, routing, recovery, cost, and held-out analysis
-decisions are frozen.
+by the approved, published commit `b03ddf4`. The
+[approved held-out protocol](config/held_out_protocol_v1.json) froze the
+development-fit calibration, static gates, recovery policy, and analysis
+rules. The approved [static runtime amendment](config/held_out_static_kaggle_t4_fp16_v1.json)
+and [recovery runtime amendment](config/held_out_recovery_kaggle_t4_fp16_v1.json)
+record the Kaggle T4 FP16 profiles used for the small models.
 
-Clean results for Qwen 1.5B and Llama 3B and five Qwen 7B clean cases were seen before splitting. Report those clean scores descriptively. Use development groups for tuning and reserve unseen perturbed test cases for confirmatory analysis.
+The held-out report treats previously exposed clean cases as descriptive.
+Development groups were used for fitting, and unseen perturbed test cases
+were reserved for confirmatory static analysis.
 
 ## Final development replay and held-out results
 
@@ -948,7 +959,7 @@ and fit provenance. Six nondecreasing error mappings use perturbed primary
 development rows only, with models and endpoints fitted separately. The 25%
 escalation cap is feasible in each of the six model/endpoint fits and both
 pooled calibrated comparisons. It is a development cap, and held-out reporting
-will give realized rates. The reference and inventory sidecars were rebuilt
+gives realized rates. The reference and inventory sidecars were rebuilt
 from the pinned sources. Their byte hashes differ from the historical copies.
 Every archived case identity and prompt fingerprint was checked against the
 rebuilt audit, and all published aggregate match counts reconciled.
@@ -965,8 +976,10 @@ has at most 354 recovery episodes across the six released fault templates.
 
 The [Colab launcher builder](../tools/held_out_evaluation_v1/build_notebook.py)
 packages the four request plans with their hashes and no scoring sidecars.
-Use T4 for Qwen 14B AWQ and L4 for the three bfloat16 small models. The launcher
-checks the recorded serving stack, model configuration, local and server token
+The original launcher specified T4 for Qwen 14B AWQ and L4 for the three
+bfloat16 small models. The approved amendments below record the small-model
+profiles used for collection. The launcher checks the recorded serving stack,
+model configuration, local and server token
 sequences, context limits, and a synthetic log-probability response before the
 first held-out call. It can dispatch bounded batches into a persistent ledger.
 CPU tests verify that resume never resubmits occupied slots. The
@@ -979,14 +992,14 @@ The held-out perturbed reference panel scored 329/579, and the separate perturbe
 ToolEyes relevance panel scored 63/75. Clean results were 31/44 and 13/15,
 respectively. Ten construction-blocked rows remain in the inventory. Mean-token
 NLL was available for 661 replies. A five-case platform check matched visible
-outputs and raw token log probabilities. Report observed timing by provider;
-account quota and billing time still require measurement.
+outputs and raw token log probabilities. Static fallback timings cover requests
+from both providers. Account quota consumption and billing time were unmeasured.
 
 The [CPU static scorer](../tools/held_out_evaluation_v1/score_static.py) validates
 export hashes, request lineage and runtime evidence. It scores completed ledgers
 against the pinned references and retains construction blocks and missing
-uncertainty in the denominators. Static collection, matched fault recovery, and
-final held-out analysis remain before Task 5 packaging.
+uncertainty in the denominators. The [held-out results](research_track_v1/HELD_OUT_RESULTS_V1.md)
+record the completed static collection, matched fault recovery, and analysis.
 
 ### Kaggle T4 development pilots for the three small models
 
@@ -1068,7 +1081,7 @@ The recovery planner verified the three small-model static archives and
 prepared 1,020 post-fault small-model requests from their clean anchors.
 The counts are 324 for Qwen 1.5B, 348 for Llama 3B, and 348 for Qwen 7B.
 Another 42 candidate episodes were ineligible for fault injection. The
-matched fallback cohort will be finalized from the post-fault small-model
+matched fallback cohort was reconstructed from the post-fault small-model
 ledgers.
 
 Ravindra approved the [Kaggle T4 FP16 recovery runtime amendment](
@@ -1113,8 +1126,8 @@ tables for both endpoints. The three figures export as PNG and vector PDF.
 The CPU audit re-scored all 2,852 static and 2,040 post-fault responses
 from their archives. It verified the split, request lineage, and hash
 of each archived file against its export index. The replays matched the
-saved scores and frozen routing decisions. The report, presentation,
-cached demo, and final release packaging remain open.
+saved scores and frozen routing decisions. See [remaining work](#remaining-work)
+for the final package.
 
 ## Earlier diagnostic next action (historical)
 
