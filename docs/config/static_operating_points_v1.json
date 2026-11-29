@@ -1,0 +1,272 @@
+{
+  "calibration_method": "nonnegative_slope_ridge_logistic_log1p_mean_nll",
+  "calibration_source_sha256_lf": "e1e78962227fec4832e71c3191630366f58057959116b43c4afbc68e671ff91b",
+  "global_calibrated_error_probability_gates_by_panel": {
+    "official_reference_compliance": {
+      "feasible": true,
+      "threshold_inclusive": 0.6681355206154136,
+      "training_allowed_fallback": 1056,
+      "training_fallback_rows": 1056,
+      "training_forced_fallback": 263,
+      "training_rows": 4224
+    },
+    "tooleyes_relevance": {
+      "feasible": true,
+      "threshold_inclusive": 0.1684868300578812,
+      "training_allowed_fallback": 135,
+      "training_fallback_rows": 135,
+      "training_forced_fallback": 3,
+      "training_rows": 540
+    }
+  },
+  "global_score": "model-and-panel calibrated probability of reference error",
+  "held_out_content_used": false,
+  "high_confidence_correctness_threshold_proposed": 0.9,
+  "model_fits": {
+    "llama3b": {
+      "official_reference_compliance": {
+        "calibration": {
+          "boundary_solution": false,
+          "constraint": "error_probability_nondecreasing_with_nll",
+          "intercept": 0.4028512850634796,
+          "iterations": 5,
+          "log1p_train_mean": 0.1485366170535769,
+          "log1p_train_scale": 0.07954329899892608,
+          "slope": 0.4455049554751617
+        },
+        "model_specific_mean_nll_gate": {
+          "feasible": true,
+          "threshold_inclusive": 0.2308997207034908,
+          "training_allowed_fallback": 352,
+          "training_fallback_rows": 352,
+          "training_forced_fallback": 40,
+          "training_rows": 1408
+        },
+        "training_data_sha256": "32d3e83e3653898aad6e6267e34c656fe65199774dcf4c986502270868644d0f",
+        "training_group_count_with_nll": 104,
+        "training_reference_errors_with_nll": 833,
+        "training_rows_with_nll": 1399
+      },
+      "tooleyes_relevance": {
+        "calibration": {
+          "boundary_solution": false,
+          "constraint": "error_probability_nondecreasing_with_nll",
+          "intercept": -1.9539832089259563,
+          "iterations": 6,
+          "log1p_train_mean": 0.15481027884162127,
+          "log1p_train_scale": 0.05174673565382763,
+          "slope": 0.9222208330872848
+        },
+        "model_specific_mean_nll_gate": {
+          "feasible": true,
+          "threshold_inclusive": 0.20879193939109447,
+          "training_allowed_fallback": 45,
+          "training_fallback_rows": 45,
+          "training_forced_fallback": 1,
+          "training_rows": 180
+        },
+        "training_data_sha256": "90b850955f455bef1c88e7304c3df4715911dd75ef0d0319d04b95cfb95c09ad",
+        "training_group_count_with_nll": 36,
+        "training_reference_errors_with_nll": 28,
+        "training_rows_with_nll": 179
+      }
+    },
+    "qwen15b": {
+      "official_reference_compliance": {
+        "calibration": {
+          "boundary_solution": false,
+          "constraint": "error_probability_nondecreasing_with_nll",
+          "intercept": 0.6448804034543445,
+          "iterations": 6,
+          "log1p_train_mean": 0.21066685276444527,
+          "log1p_train_scale": 0.17254672573083116,
+          "slope": 0.8574397816170823
+        },
+        "model_specific_mean_nll_gate": {
+          "feasible": true,
+          "threshold_inclusive": 0.46833491682788225,
+          "training_allowed_fallback": 352,
+          "training_fallback_rows": 352,
+          "training_forced_fallback": 212,
+          "training_rows": 1408
+        },
+        "training_data_sha256": "6a8a6e5d3874264c6d3c64a4ef13b1671b2e2f58e6358ce675a5ca93a1b0e594",
+        "training_group_count_with_nll": 104,
+        "training_reference_errors_with_nll": 881,
+        "training_rows_with_nll": 1397
+      },
+      "tooleyes_relevance": {
+        "calibration": {
+          "boundary_solution": false,
+          "constraint": "error_probability_nondecreasing_with_nll",
+          "intercept": -1.667966653380179,
+          "iterations": 6,
+          "log1p_train_mean": 0.2682924040651564,
+          "log1p_train_scale": 0.10763694691087028,
+          "slope": 0.9035552994324716
+        },
+        "model_specific_mean_nll_gate": {
+          "feasible": true,
+          "threshold_inclusive": 0.37554196491065234,
+          "training_allowed_fallback": 45,
+          "training_fallback_rows": 45,
+          "training_forced_fallback": 2,
+          "training_rows": 180
+        },
+        "training_data_sha256": "8f858ed03a8046976d0ccd7192b5820cc1ae7b24f36cebfb72d9609c859b7521",
+        "training_group_count_with_nll": 36,
+        "training_reference_errors_with_nll": 34,
+        "training_rows_with_nll": 178
+      }
+    },
+    "qwen7b": {
+      "official_reference_compliance": {
+        "calibration": {
+          "boundary_solution": false,
+          "constraint": "error_probability_nondecreasing_with_nll",
+          "intercept": -0.054210401913600346,
+          "iterations": 4,
+          "log1p_train_mean": 0.07201054573050955,
+          "log1p_train_scale": 0.06209079425791007,
+          "slope": 0.34157557767978336
+        },
+        "model_specific_mean_nll_gate": {
+          "feasible": true,
+          "threshold_inclusive": 0.11297745589224473,
+          "training_allowed_fallback": 352,
+          "training_fallback_rows": 352,
+          "training_forced_fallback": 11,
+          "training_rows": 1408
+        },
+        "training_data_sha256": "a5430eed2212519c1c7b17d0a8f237afb25835122a69b86ec4f41b2a97dcc2ec",
+        "training_group_count_with_nll": 104,
+        "training_reference_errors_with_nll": 684,
+        "training_rows_with_nll": 1407
+      },
+      "tooleyes_relevance": {
+        "calibration": {
+          "boundary_solution": false,
+          "constraint": "error_probability_nondecreasing_with_nll",
+          "intercept": -2.8218521350595323,
+          "iterations": 6,
+          "log1p_train_mean": 0.1045895342831086,
+          "log1p_train_scale": 0.04976291139496075,
+          "slope": 0.4186767092473398
+        },
+        "model_specific_mean_nll_gate": {
+          "feasible": true,
+          "threshold_inclusive": 0.13599505999302255,
+          "training_allowed_fallback": 45,
+          "training_fallback_rows": 45,
+          "training_forced_fallback": 0,
+          "training_rows": 180
+        },
+        "training_data_sha256": "29048ff38e02fad6a0eb7a06847020ffad3ebc8e422ba312e62563792d4656ca",
+        "training_group_count_with_nll": 36,
+        "training_reference_errors_with_nll": 11,
+        "training_rows_with_nll": 180
+      }
+    }
+  },
+  "routing_rule": "known unusable or no NLL escalates; otherwise accept on score <= threshold. Unknown submission terminal.",
+  "routing_training_cap": 0.25,
+  "source_archive_provenance": {
+    "llama3b": {
+      "archive_sha256": "f111f4e3c20bad403c47876abaf93e453568a61900c6792da7196f6b37a5b7b1",
+      "matches_by_panel": {
+        "official_reference_compliance": 621,
+        "tooleyes_relevance": 181
+      },
+      "original_sidecar_sha256": {
+        "attestation_sha256": "77071dc342a19b0f32995fed9f9f9e25840294e633ef5368830f07a3ccf3ccb9",
+        "inventory_sha256": "99af596ebf79a97bbdb98e89b2f6536e98f5e24880271e90ce31a5eeead454e0"
+      },
+      "panel_counts": {
+        "official_reference_compliance": {
+          "blocked_rows": 26,
+          "constructed_rows": 1512,
+          "inventory_rows": 1538
+        },
+        "tooleyes_relevance": {
+          "blocked_rows": 0,
+          "constructed_rows": 216,
+          "inventory_rows": 216
+        }
+      },
+      "prepared_manifest_sha256": "c150b291712314af67607cd801d74ea7e6cd77ccb3b13c0f7c34d3e8764bef0a",
+      "rebuilt_per_case_lineage_and_original_replay_verified": true,
+      "rebuilt_sidecar_sha256": {
+        "attestation_sha256": "288e3a13d58344dbfb3880b6eaafc30ee01d78850a3748f80b353a340a9f3bd4",
+        "inventory_sha256": "f580efca236cf7b31245b87b541ef1d23cb23f3e6e71ad67459a963ad7d4a365"
+      },
+      "scored_rows": 1728,
+      "verified_members": 6941
+    },
+    "qwen15b": {
+      "archive_sha256": "736c7ccea94eabc1d988cb5d194cdc284bbf62d2374f64d8b6f1472cb8822041",
+      "matches_by_panel": {
+        "official_reference_compliance": 572,
+        "tooleyes_relevance": 174
+      },
+      "original_sidecar_sha256": {
+        "attestation_sha256": "77071dc342a19b0f32995fed9f9f9e25840294e633ef5368830f07a3ccf3ccb9",
+        "inventory_sha256": "99af596ebf79a97bbdb98e89b2f6536e98f5e24880271e90ce31a5eeead454e0"
+      },
+      "panel_counts": {
+        "official_reference_compliance": {
+          "blocked_rows": 26,
+          "constructed_rows": 1512,
+          "inventory_rows": 1538
+        },
+        "tooleyes_relevance": {
+          "blocked_rows": 0,
+          "constructed_rows": 216,
+          "inventory_rows": 216
+        }
+      },
+      "prepared_manifest_sha256": "310daceecaedb4c5de38046fcab33222f7dd81bb54568192dca54f12be8d1aa0",
+      "rebuilt_per_case_lineage_and_original_replay_verified": true,
+      "rebuilt_sidecar_sha256": {
+        "attestation_sha256": "288e3a13d58344dbfb3880b6eaafc30ee01d78850a3748f80b353a340a9f3bd4",
+        "inventory_sha256": "f580efca236cf7b31245b87b541ef1d23cb23f3e6e71ad67459a963ad7d4a365"
+      },
+      "scored_rows": 1728,
+      "verified_members": 6940
+    },
+    "qwen7b": {
+      "archive_sha256": "4de2c2170af330f60e03d407fff6b05f305a0be83b031e795797f09f301e2a2e",
+      "matches_by_panel": {
+        "official_reference_compliance": 790,
+        "tooleyes_relevance": 204
+      },
+      "original_sidecar_sha256": {
+        "attestation_sha256": "77071dc342a19b0f32995fed9f9f9e25840294e633ef5368830f07a3ccf3ccb9",
+        "inventory_sha256": "99af596ebf79a97bbdb98e89b2f6536e98f5e24880271e90ce31a5eeead454e0"
+      },
+      "panel_counts": {
+        "official_reference_compliance": {
+          "blocked_rows": 26,
+          "constructed_rows": 1512,
+          "inventory_rows": 1538
+        },
+        "tooleyes_relevance": {
+          "blocked_rows": 0,
+          "constructed_rows": 216,
+          "inventory_rows": 216
+        }
+      },
+      "prepared_manifest_sha256": "4547ebed5cef4224b5966e393febb590281d875533297d47f4c7e8742b1a389c",
+      "rebuilt_per_case_lineage_and_original_replay_verified": true,
+      "rebuilt_sidecar_sha256": {
+        "attestation_sha256": "288e3a13d58344dbfb3880b6eaafc30ee01d78850a3748f80b353a340a9f3bd4",
+        "inventory_sha256": "f580efca236cf7b31245b87b541ef1d23cb23f3e6e71ad67459a963ad7d4a365"
+      },
+      "scored_rows": 1728,
+      "verified_members": 6940
+    }
+  },
+  "split_sha256": "688c1013d8fe9d5c1b454d14d4cbe215659e48adc7bdfd63175580e83e2eb0db",
+  "status": "development_fit_pending_shared_protocol_approval",
+  "training_population": "constructed_perturbed_primary_development_rows_separated_by_panel",
+  "version": "uqroute-static-operating-points-v1"
+}

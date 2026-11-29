@@ -1,0 +1,21 @@
+{
+  "version": "uqroute-held-out-recovery-kaggle-t4-fp16-v1",
+  "status": "approved",
+  "approval_date": "2026-11-28",
+  "approved_by": "Ravindra Siva Sai Kumar Medicharla",
+  "approval": "appprove in response to the proposed extension of the Kaggle T4 FP16 setup to recovery",
+  "base_protocol_sha256": "9b223117ab6b4c9b2bf1d6033c3870832d980012ed8deee888bf049bd42928ba",
+  "static_operating_points_sha256": "4898f68aacd6d11aaed70fe422cb82036c72e1b2207746160e41fd1fb1ab0fcb",
+  "stage": "postfault_small",
+  "runtime_provider": "kaggle",
+  "gpu": "T4",
+  "dtype": "float16",
+  "tensor_parallel_sizes": {"qwen15b": 1, "llama3b": 1, "qwen7b": 2},
+  "manifest_sha256": {
+    "qwen15b": "9bab2c5cdf6389b96892dfa6413104d02e845c3033f1132190cadbe346977499",
+    "llama3b": "36db10353945f023a5cf8eb7290673d9627952c2c95715debcc1ee031942c9a5",
+    "qwen7b": "3ca8aa2763c52b272029f796221f8c344f36cc06995e47c8448202167bb062a7"
+  },
+  "reason": "Use the same approved Kaggle runtime for each small model's static and post-fault calls. The original protocol supplies the recovery routing thresholds and the T4 Qwen 14B AWQ fallback profile.",
+  "held_out_exposure_at_approval": "All four static runs were scored and preliminary held-out routing counts were viewed. Held-out post-fault outcomes were unavailable."
+}

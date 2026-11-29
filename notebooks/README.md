@@ -52,3 +52,25 @@ The Drive variant uses `MyDrive/UQRoute_TC/sensitivity_inputs` and
 `sensitivity_outputs`; the earlier pilots above use the distinct `UQRoute-TC`
 folder. Existing saved evidence blocks redispatch. Export to Drive is not a
 continuous backup before a run finishes.
+
+## Recovery resource smoke: Qwen 1.5B on L4
+
+`UQRoute_TC_Qwen15B_Recovery_Resource_Smoke_v1.ipynb` runs the fingerprint-bound
+30-request development small-stage smoke after completed owner staging and all
+4,824 context checks. Select L4, upload the existing smoke-preparation INPUT ZIP,
+record the current quota note, execute once, then download the OUTPUT evidence ZIP
+and delete the GPU runtime. It preserves unknown slots, performs no fallback or
+reference scoring, and exports frozen parser/token replay plus partial evidence.
+See [execution scope](../docs/research_track_v1/RECOVERY_GPU_SMOKE_V1.md).
+The owner completed this smoke; all 30 responses independently replay exactly.
+Owner local import, reference scoring and behaviour review are complete. Do not
+rerun the completed small batch. Matched fallback CPU preparation and the thirty-response
+14B L4 notebook are also complete. All 155 export hashes and exact independent
+replay pass; 24 outputs contain parsed calls and six are unparsed/no-call.
+Owner fallback import is complete at `d5be459`. Do not rerun either completed
+GPU smoke. The paired behaviour review is also complete: five primary gains
+are no-call-to-call changes and one is changed names, with no primary losses.
+Next run [remaining development preparation](../docs/research_track_v1/RECOVERY_REMAINING_DEVELOPMENT_V1.md)
+on CPU. It reuses all 60 saved smoke responses and inventories the original
+remaining requests in bounded batches; it performs no generation. Semantic
+recovery and full runtime/quota feasibility remain unresolved.

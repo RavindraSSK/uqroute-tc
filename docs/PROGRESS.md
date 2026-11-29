@@ -17,9 +17,26 @@ paired group-bootstrap analysis on the saved evidence.
 Recovery context preparation and a bounded CPU controller are now implemented
 and tested. The owner completed preparation at `f2bbb44`: 2,412 pending eligible
 episodes and 108 terminal no-injection plans across the three small models. A CPU
-pinned-tokenizer preflight is supplied; actual context results, resource checks,
-recovery execution, the final objective/operating point and full cost evaluation
-remain outstanding. Task 5 final
+pinned-tokenizer preflight is owner-complete: all 4,824 potential role/context
+requests fit with zero overflows. Bounded Qwen 1.5B resource-smoke staging and
+a tested write-once small-stage ledger are supplied. Owner smoke staging is
+complete: 30 planned post-fault small requests, five groups and all five benchmarks, with no fallback
+requests. The owner completed that L4 smoke: all 30 responses and submission
+records are present, all token evidence is complete, and independent CPU replay
+matches every saved record exactly. Nineteen outputs contain parsed calls; eleven
+are unparsed or contain no call. The owner local import is complete with identical results (nine checks, one
+Windows symlink skip). The owner completed reference scoring: 4/24 post-fault reference matches versus
+18/24 repeated initial matches; separate ToolEyes relevance is 3/6 versus 6/6.
+The owner completed the structural review: eleven no-call outputs account for
+eleven of fourteen lost reference matches; the other three losses involve
+changed calls. The owner completed the matched thirty-response 14B L4 smoke; all 155 export
+hashes and exact independent replay pass. Twenty-four outputs contain parsed
+calls and six are unparsed/no-call. Owner fallback import is complete. Paired scoring is owner-complete: reference 4/24 versus 10/24, with six gains
+and zero losses; relevance 3/6 each, with two gains/losses. The paired behaviour review is owner-complete: five primary gains are
+no-call-to-call changes and one changes names. The bounded smoke is closed.
+Remaining original development preparation is supplied, reusing 60 responses
+and inventorying at most 4,764 pending role calls. Semantic/execution recovery, broader
+collection, the final objective/operating point and full costs remain open. Task 5 final
 packaging remains outstanding. No defensible overall completion percentage is
 assigned.
 
@@ -30,7 +47,7 @@ assigned.
 | Categories and failures | Released clean/Observation/Action/Reward summaries; 489 catalogue entries / 460 unique model-cases; illustrative reviews | Reference flags retained; no executable-success or exhaustive semantic-adjudication claim |
 | Corrected repeated sampling | 30 cases / 15 groups per model, ten slots/case; 900 slots, scored and compared | Small selected development subset; dependent samples, no confidence guarantee |
 | Sensitivity extension | 35 BFCL same-name cases / 34 additional development groups per model; all 105 responses complete, verified and scored | Separate population without clean anchors; no paired estimate or calibration refit |
-| Corrected 14B AWQ fallback | 1,728 responses; 1,558 complete / 128 invalid evidence / 42 truncated; all 6,942 evidence hashes and full local replay verified | Owner CPU scoring: 787/1,512 reference matches; separate ToolEyes relevance 208/216. Owner paired replay complete; Fixed-cap matches and saved accounting reviewed; Group-separated development validation and conditional intervals complete; no fallback dominance/cost-saving claim. Owner recovery preparation complete (2,412 eligible episodes / 108 terminal no injection); tokenizer/resource checks, execution and final objective remain pending |
+| Corrected 14B AWQ fallback | 1,728 responses; 1,558 complete / 128 invalid evidence / 42 truncated; all 6,942 evidence hashes and full local replay verified | Owner CPU scoring: 787/1,512 reference matches; separate ToolEyes relevance 208/216. Owner paired replay complete; Fixed-cap matches and saved accounting reviewed; Group-separated development validation and conditional intervals complete; no fallback dominance/cost-saving claim. Owner recovery preparation complete (2,412 eligible episodes / 108 terminal no injection); all 4,824 tokenizer contexts fit; bounded smoke staging/ledger supplied; owner staging complete (30 requests, five groups); pinned L4 notebook supplied; 30-response L4 smoke complete and independently replayed; owner CPU import complete; owner reference diagnostic complete (4/24; separate relevance 3/6); owner structural review complete; owner matched 30-response fallback smoke complete; 155 file hashes and exact independent replay verified; 24 parsed / six no-call outputs; owner import and paired scoring complete (reference 4/24 versus 10/24, six gains/zero losses; relevance 3/6 each, two gains/losses); paired behaviour review complete; remaining development preparation supplied; broader recovery and final objective remain pending |
 | Final static evaluation | No new held-out evaluation | Final shared protocol freeze and immutable development decision artifact still required |
 
 Primary reference compliance is Qwen 1.5B 572/1,512, Llama 3B 621/1,512 and
@@ -157,7 +174,179 @@ nonstreaming field and builds regression fixtures with the production static and
 recovery request constructors. All 19 corrected context checks and 52 existing
 preparation/controller/routing checks pass. Original archive pins and prepared
 outputs remain unchanged; rerun preflight only. Actual token counts, context fit
-and runtime/quota feasibility remain pending.
+and runtime/quota feasibility were pending at that point. The owner subsequently
+completed preflight at `2b9527d`, with all 19 context tests passing and all 4,824
+potential request contexts fitting without overflow, truncation or dropping:
+
+| Initial small model | Small contexts | Fallback contexts | Maximum small prompt tokens | Maximum fallback prompt tokens |
+|---|---:|---:|---:|---:|
+| Qwen 1.5B | 750 | 750 | 4,937 | 4,937 |
+| Llama 3B | 828 | 828 | 5,474 | 5,603 |
+| Qwen 7B | 834 | 834 | 4,954 | 4,954 |
+
+The largest prompt plus its full completion allowance is 5,603 + 1,024 = 6,627
+of 8,192 tokens. Prompt-token totals are 900,620/900,620 for Qwen 1.5B
+small/fallback roles, 1,029,804/1,017,510 for Llama-history small/fallback roles,
+and 986,566/986,566 for Qwen 7B. All role tokenizer/template/backend identities
+were reported. The original Qwen/Llama tokenizer differences remain explicit.
+These aggregate figures are owner-reported, not independently recomputed here.
+The new [bounded resource-smoke preparation](research_track_v1/RECOVERY_RESOURCE_SMOKE_V1.md)
+checks the actual saved per-request preflight before selecting at most one
+eligible clean group per benchmark, all six faults, and only Qwen 1.5B small-stage
+requests (at most 30). A tested write-once ledger distinguishes intents, observed
+local HTTP writes and saved/unknown responses; it is not a GPU launcher or final
+adaptive recovery executor. Owner smoke staging is now complete according to
+the supplied saved summary: 30 planned small-stage requests, five eligible groups, all five benchmarks,
+zero fallback requests and no missing benchmark group. The occupied-output check
+preserved this earlier successful preparation. The owner-reported ZIP SHA256 is
+`ecd1e39441ddffdd4623d699cd6112dc791c322bfcec9336390f71d1cde2f453` and
+manifest SHA256 is `3b747531cb19eb6e11a5fd74cdf338382f47e22ac0b5c9f596c84f08006d105c`.
+The private archive was not independently inspected here. A
+[pinned Colab L4 smoke notebook](research_track_v1/RECOVERY_GPU_SMOKE_V1.md)
+validates those actual bytes and sends at most 30 new post-fault small requests,
+with matching local/server tokenization, explicit execution, preserved unknown
+slots, automatic shutdown and partial-evidence export. It retains the requested
+0.001 temperature and records the prior constructor clamp to 0.01. All 18 new
+CPU tests and 96 existing focused checks pass; actual GPU execution is untested
+in this checkout. No actual smoke generation, observed injection, correctness
+scoring, recovery result, final policy or readiness change is claimed. Runtime/
+quota results, responses/replay, full recovery/scoring and policy costs remain
+pending at that point. The owner subsequently uploaded the completed smoke
+archive, SHA256 `dd91a73f5f565269f83d70773fd25fd64c82785029e3d96b139682c072b59595`.
+All 152 indexed evidence-file hashes, exact ZIP inventory, prepared/source
+fingerprints, local/server token sequences and returned prompt-token counts
+were verified. The 30 actual responses and all ledger records independently
+replay with both saved records and summary matching byte-for-byte. Results:
+
+| Qwen 1.5B recovery smoke metric | Verified value |
+|---|---:|
+| Requests / observed submissions / saved responses | 30 / 30 / 30 |
+| Frozen token-evidence status complete | 30 |
+| Parsed calls / unparsed or no call | 19 / 11 |
+| Parsed finite-NLL candidates | 19 |
+| HTTP errors / unknown slots | 0 / 0 |
+| Prompt / completion tokens | 56,606 / 1,798 |
+| Request elapsed sum / dispatch wall seconds | 26.103 / 28.002 |
+| Supervisor wall seconds | 244.132 |
+| Fallback requests | 0 |
+
+Both generation and server shutdown were recorded true. Official correctness
+and RQ3 outcomes remain unscored: complete evidence and a parsed call do not
+establish correct recovery. This is five groups with dependent fault scenarios,
+not a full-development effectiveness estimate. Times omit full environment setup,
+allocation and billing, with no monetary claim. See the
+[verified smoke evidence and owner import](research_track_v1/RECOVERY_SMOKE_EVIDENCE_V1.md)
+and aggregate-only `docs/evidence/qwen15b_recovery_resource_smoke_v1_summary.json`.
+A CPU owner import/replay command is supplied with nine synthetic safeguards and
+actual archive replay validation. Full source and raw case-level evidence remain
+ignored/private. No new generation was performed by the independent verification.
+The owner subsequently completed local import at `be2ef44`: nine tests finished
+with one Windows symlink skip; all 152 hashes and exact 30-record replay match,
+with the same counts/tokens/timings and no inference. The new
+[CPU smoke reference diagnostic](research_track_v1/RECOVERY_SMOKE_REFERENCE_SCORING_V1.md)
+uses unchanged clean references/configuration, as retained by the released
+Transition writer. It will score all 30 saved outputs and their reused initial
+clean outputs with the pinned parser/scorer, preserve original audit flags and
+report the 24-row reference and six-row ToolEyes relevance panels separately.
+Auth/schema fault appropriateness and executed recovery are explicitly unmeasured;
+these are post-inspection development diagnostics, not a final scoring freeze.
+Sixteen new tests with production request/context builders and the actual frozen
+parser/scorer pass. Actual smoke hashes, runtime/context and ledger checks were
+exercised locally up to the protected reference-loader boundary; the private
+reference sidecars and initial raw responses are unavailable in this checkout.
+The owner completed that reference diagnostic at `e25c8e6`, with all 16 tests
+passing. Supplied aggregate results are:
+
+| Endpoint | Episodes / groups | Initial matches, repeated per episode | Post-fault matches | Match to mismatch | Mismatch to match |
+|---|---:|---:|---:|---:|---:|
+| Original reference compliance | 24 / 4 | 18 | 4 | 14 | 0 |
+| ToolEyes name relevance | 6 / 1 | 6 | 3 | 3 | 0 |
+
+Reference-panel post-fault counts by auth/malformed/rate/schema/server/timeout
+are 0/4, 1/4, 0/4, 2/4, 0/4 and 1/4. ToolEyes counts are 0/1, 1/1, 0/1,
+1/1, 1/1 and 0/1. These supplied scores were not independently recomputed here
+because the protected references/initial responses remain on the owner machine.
+The previously verified raw smoke text was independently parsed locally: 4
+identical canonical outputs, 7 same-name-sequence argument changes, 8 name/order
+changes and 11 no-parsed-call outputs. Six episodes start from a literal control
+name and eight post-fault outputs include a literal control name in the ReAct
+benchmarks. Two same-name episodes remove initial argument keys, and one replaces
+an empty string with a nonempty string. These structural observations neither
+assign semantic correctness nor justify any case exclusion.
+The new [CPU smoke behaviour review](research_track_v1/RECOVERY_SMOKE_BEHAVIOUR_REVIEW_V1.md)
+recomputes the original scores exactly, joins structural buckets to the separate
+reference/relevance outcomes and writes local private examples. All 14 new frozen-
+parser tests pass; actual structural buckets were verified against saved outputs.
+The owner completed review at `4f7b584`, with all fourteen checks passing and
+exact score reproduction. Supplied endpoint cross-tabs are:
+
+| Structural group | Reference rows / post-fault matches / lost initial matches | ToolEyes rows / post-fault matches / lost initial matches |
+|---|---:|---:|
+| Changed name sequence | 5 / 0 / 2 | 3 / 0 / 3 |
+| Identical canonical calls | 2 / 2 / 0 | 2 / 2 / 0 |
+| No parsed post-fault call | 11 / 0 / 11 | 0 / 0 / 0 |
+| Same name sequence, changed arguments | 6 / 2 / 1 | 1 / 1 / 0 |
+
+Eleven no-call outputs account for eleven of fourteen lost reference matches;
+the other three have changed names/arguments. All three ToolEyes relevance losses
+have changed names. These cross-tabs are owner-reported, not recomputed here.
+They do not label deferral or control actions semantically wrong, exclude cases,
+or establish executed recovery. The next
+[matched fallback smoke preparation](research_track_v1/RECOVERY_MATCHED_FALLBACK_SMOKE_V1.md)
+retains all thirty contexts and known small responses, preparing only the frozen
+14B AWQ fallback role. It selects no cases by correctness or uncertainty and
+appends no later small answer. The original full fallback plan, review, parent
+ledger and saved 14B tokenizer counts are checked before any transfer publication.
+Thirty new fallback staging/ledger checks pass; production context construction
+also matches all thirty actual saved histories locally. The owner completed staging at `c3cbf9f` (thirty checks, one Windows skip),
+with maximum selected prompt length 3,872 and zero overflows. Both archive and
+manifest fingerprints match independent reconstruction from preserved parent
+histories. The
+[pinned L4 fallback notebook](research_track_v1/RECOVERY_MATCHED_FALLBACK_GPU_SMOKE_V1.md)
+loads the exact transfer, validates known parent receipts and preserves unknown
+slots. Twenty-five GPU-client CPU tests pass. The owner completed the fallback
+smoke on L4: thirty saved responses, no HTTP errors/unknown slots, thirty complete
+token-evidence records, 24 parsed calls and six unparsed/no-call outputs. All 155
+indexed hashes match; exact independent CPU replay reproduces all records and
+the summary. All thirty parent histories/receipts remain unchanged. The fallback
+retains pinned inherited repetition penalty 1.05 versus small-model 1.1. Recorded
+usage is 56,606 prompt and 1,754 completion tokens, summed request time 71.953s,
+dispatch wall 74.007s and supervisor wall 370.675s; these exclude full installation/
+allocation/billing and are not a cost-saving result. The
+[owner CPU import](research_track_v1/RECOVERY_MATCHED_FALLBACK_SMOKE_EVIDENCE_V1.md)
+is owner-complete at `d5be459`: fifteen tests passed with one Windows skip,
+and all counts/hashes/exact replay match. The new
+[paired reference scorer](research_track_v1/RECOVERY_MATCHED_SMOKE_PAIRED_REFERENCE_SCORING_V1.md)
+reproduces the original small scores byte for byte and compares all thirty
+fallback outputs with unchanged references, preserving separate ToolEyes
+relevance. Twenty-four new tests and all sixteen original scorer tests pass;
+actual fallback/runtime/pair verification is exercised locally without opening
+reference sidecars. Protected original references/small-score files are not
+available here; the owner subsequently completed scoring at `1cf2bd7`, with all
+24 checks passing and exact original small-score reproduction. The supplied
+reference panel is 4/24 small versus 10/24 fallback, with six gains and no losses;
+ToolEyes is 3/6 each, with two gains and two losses. Gains in the reference panel
+are server error 3, malformed response 2 and timeout 1; no auth/rate-limit matches
+and no schema-drift gain occur. No labels/cases change. The
+[paired behaviour review](research_track_v1/RECOVERY_MATCHED_SMOKE_BEHAVIOUR_REVIEW_V1.md)
+is supplied with fourteen passing tests. Actual saved structural counts were
+independently checked: six small-no-call to fallback-call, one converse,
+five neither-parsed, two identical, six same-name argument changes and ten name
+changes. The owner supplied the completed review: five primary gains are
+no-call-to-call changes, one changes names, and one other no-call-to-call change
+remains a mismatch. All ToolEyes gains/losses change names. All six initial
+control episodes and all thirty pairs remain. These score joins are owner-reported.
+The smoke is closed; the
+[remaining development preparer](research_track_v1/RECOVERY_REMAINING_DEVELOPMENT_V1.md)
+verifies original plans/context evidence and the completed review, reuses all 60
+known slots and inventories 720/828/834 pending requests per role (4,764 maximum
+potential new calls). It keeps all eligible original cases and 108 no-injection
+plans separate, with at most 30 requests per batch and known-parent fallback
+requirements. Fourteen new production-based checks pass. Owner preparation,
+current runtime/quota feasibility and a new durable executor remain pending;
+this package sends no requests or enables held-out access. Literal control-action injection, appropriate
+deferral and the released matcher's argument limits remain explicit boundaries. No original score/label/cohort is changed,
+and no larger collection, final threshold or held-out access is enabled.
 Planned fault feedback is not observed injection or measured recovery. No new
 inference, reference scoring, held-out access or final threshold selection occurred.
 
@@ -420,7 +609,7 @@ with 53 tests passing in the local Windows verification.
 | Task 1 — Benchmark and experiment engine | Complete; settings frozen |
 | Task 2 — Parser and uncertainty engine | Complete; methods frozen with scoped format exclusions |
 | Task 3 — Robustness study | Development studies complete for three small models: primary static, corrected repeated and sensitivity; diagnostics/reporting supplied. Final protocol decisions, held-out evaluation and final result freeze remain pending |
-| Task 4 — Routing and recovery | Offline gate/frontier/baseline accounting implemented; corrected matched fallback generation and local replay complete. Owner reference scoring and paired CPU replay complete; Fixed-cap matches and saved accounting reviewed; tested group-separated validation supplied. Owner group-separated development validation complete. Conditional paired intervals reviewed; no final dominance/cost claim. Owner recovery preparation complete; CPU tokenizer preflight supplied; actual context/runtime checks, recovery, final objective, live escalation and full cost evaluation pending |
+| Task 4 — Routing and recovery | Offline gate/frontier/baseline accounting implemented; corrected matched fallback generation and local replay complete. Owner reference scoring and paired CPU replay complete; Fixed-cap matches and saved accounting reviewed; tested group-separated validation supplied. Owner group-separated development validation complete. Conditional paired intervals reviewed; no final dominance/cost claim. Owner recovery preparation complete; All 4,824 CPU tokenizer contexts fit; bounded smoke staging/ledger supplied; owner smoke staging complete (30 requests); pinned L4 notebook supplied; 30-response L4 smoke complete and independently replayed; owner CPU import complete; owner reference diagnostic complete (4/24; relevance 3/6); owner structural review complete; owner matched fallback smoke complete, all 155 hashes and exact independent replay verified; owner import and paired scoring complete (reference 4/24 versus 10/24, six gains/zero losses; relevance 3/6 each, two gains/losses); paired behaviour review complete; remaining development preparation supplied; broader recovery, final objective, live escalation and full costs pending |
 | Task 5 — Final package | Pending |
 
 The reference Llama 3B clean run scored 102/199 against 103/199 on the seeded leaderboard. We accepted the one-case difference as a near reproduction after reviewing the result; the published score was not matched exactly. The split uses dataset identities alone, without model scores.
@@ -546,8 +735,16 @@ The implementation and actual saved-pair replay are development-only. The owner
 supplied all-pair transition totals and the gated/random report. Fixed-cap match
 counts and saved usage/usability accounting are reviewed. Group-separated validation
 and conditional intervals are owner-executed and reviewed. Recovery preparation
-and a bounded CPU controller are supplied and owner preparation is complete;
-tokenizer/resource checks, actual recovery and the final objective remain pending.
+and the bounded controller/ledger are implemented. Owner context checks and
+the 30-response L4 smoke are complete, with exact independent frozen replay.
+Owner local import, reference scoring and structural review are complete.
+Matched thirty-episode fallback preparation is owner-complete, with an exact
+independently reconstructed transfer. The L4 fallback smoke is owner-complete; all thirty responses independently
+replay exactly, with all 155 export hashes verified. Owner CPU import is complete;
+paired reference scoring is owner-complete, with six primary-panel gains and
+zero losses. Paired structural review is owner-complete; remaining original
+development preparation is supplied. Broader recovery, runtime/quota feasibility
+and the final objective remain pending.
 No final threshold or held-out routing-effectiveness claim is supplied.
 
 - [x] Implement a label-independent CPU gate with inclusive threshold ties and explicit unavailable/invalid-evidence escalation.
@@ -570,7 +767,28 @@ No final threshold or held-out routing-effectiveness claim is supplied.
 - [ ] Implement and measure live fallback escalation; offline cached timing is not online latency.
 - [x] Execute/review owner recovery preparation: 750/828/834 pending eligible episodes and 90/12/6 terminal no-injection plans; zero generation or observed injection.
 - [x] Supply an owner-archive-bound CPU tokenizer preflight for both roles, complete context inventories and overflow reporting; 19 synthetic checks pass, including production-built nonstreaming requests.
-- [ ] Run/review the pinned-tokenizer context preflight and complete server/runtime/quota feasibility checks.
+- [x] Run/review owner pinned-tokenizer context preflight at `2b9527d`: all 4,824 contexts fit with zero overflows; largest prompt plus output allowance is 6,627/8,192 tokens.
+- [x] Supply bounded, label-independent Qwen 1.5B smoke staging and a separate write-once small-stage ledger; 25 synthetic checks pass, including complete staging/publication and unknown-slot handling.
+- [x] Execute/review owner smoke-staging summary: 30 small-stage requests, five groups, all five benchmarks and zero fallback requests; generation remains zero.
+- [x] Supply an archive/manifest-bound Colab L4 smoke notebook with matching local/server token sequences, bounded dispatch, frozen replay, shutdown and partial export; 18 new CPU tests pass.
+- [x] Execute/review the bounded L4 smoke: 30 complete responses, 30 recorded submissions, zero unknown/HTTP-failure slots, all 152 hashes verified and exact independent frozen replay; 19 parsed candidates, not a correctness claim.
+- [x] Supply a source/archive-bound CPU owner importer with nine synthetic safeguards; actual archive replay matches all records and summary exactly.
+- [x] Run/review owner local import at `be2ef44`: all nine checks completed with one Windows symlink skip; all 152 hashes, records and summary match, with no inference.
+- [x] Specify a development-only unchanged-clean-reference endpoint after fault feedback and supply CPU smoke scoring with context/initial-source/reference guards; 16 new tests pass.
+- [x] Run/review owner reference diagnostic at `e25c8e6`: 4/24 post-fault reference matches versus 18/24 repeated initial matches; separate relevance 3/6 versus 6/6, with no mismatch-to-match episodes.
+- [x] Independently inspect saved-text structure and supply a reference-preserving CPU behaviour/private-example review; 14 new frozen-parser tests pass.
+- [x] Run/review owner behaviour cross-tabs at `4f7b584`, with all 14 checks passing and exact score reproduction; eleven no-call outputs account for eleven of fourteen reference losses, with no relabeling/exclusion.
+- [x] Supply all-thirty-context matched 14B AWQ fallback staging and a separate no-retry fallback ledger with known-parent binding; 30 tests pass and actual saved-history construction checks pass.
+- [x] Execute/review owner matched fallback staging at `c3cbf9f`: thirty successful checks, one Windows skip, all 30 pairs retained, max prompt 3,872 and no overflow; independently reconstruct both transfer hashes and supply a pinned L4 launcher with 25 passing CPU checks.
+- [x] Generate/review all thirty matched fallback smoke responses on L4; verify all 155 indexed hashes and exact independent replay, with no unknown/HTTP failures; supply owner CPU import with fifteen passing checks.
+- [x] Run/review owner fallback import at `d5be459`: fifteen checks, one Windows skip, all 155 hashes and exact independent replay match.
+- [x] Supply a reference-preserving paired CPU scorer with byte-exact original small-score reproduction, all 30 pairs and separate ToolEyes relevance; 24 new plus 16 original scorer tests pass.
+- [x] Run/review owner paired scores at `1cf2bd7`: 24 tests pass; reference 4/24 versus 10/24 with six gains/no losses; relevance 3/6 each with two gains/two losses. Original scores and all 30 pairs remain.
+- [x] Supply a paired structural/private-example review with 14 passing frozen-parser checks and independently verified all 30 structural transitions.
+- [x] Execute/review owner structural/reference joins: five primary gains are no-call-to-call, one changes names; ToolEyes gains/losses change names. All 30 pairs/control cases and original labels remain; smoke is closed.
+- [x] Supply remaining original three-model development preparation with 60 known-slot reuse, at most 30 requests per batch and known-parent fallback requirements; 14 tests pass.
+- [ ] Run/review owner remaining inventories, resource/quota feasibility and bounded executor before new development generation.
+- [ ] Complete broader recovery model/resource checks, collection and scoring dispositions; the smoke does not certify other roles or full-study quota/cost.
 - [ ] Implement durable recovery dispatch, record actual injection/response evidence, and evaluate recovery/baselines with the frozen scoring dispositions.
 - [ ] Add complete policy cost measurement, including repeated sampling/recovery/overhead and uncertainty in usage/pricing.
 - [ ] Validate all routing baselines on group-separated development evidence, then review full policy costs and uncertainty.
@@ -579,7 +797,7 @@ No final threshold or held-out routing-effectiveness claim is supplied.
 ## Task 5 — Final package
 
 - [ ] Complete the required ablations.
-- [ ] Reconstruct figures from saved records.
+- [x] Reconstruct held-out figures and tables from saved records.
 - [ ] Run a clean-environment test.
 - [ ] Package the code and documentation.
 - [ ] Build the cached demonstration.
@@ -685,38 +903,218 @@ decisions are frozen.
 
 Clean results for Qwen 1.5B and Llama 3B and five Qwen 7B clean cases were seen before splitting. Report those clean scores descriptively. Use development groups for tuning and reserve unseen perturbed test cases for confirmatory analysis.
 
-## Current next action
+## Final development replay and held-out results
 
-Run the [CPU recovery context preflight](research_track_v1/RECOVERY_CONTEXT_PREFLIGHT_V1.md):
-`python tools/development_audits/recovery_context_preflight_v1/preflight.py`.
-Use the recorded `transformers==5.20.2` tokenizer runtime and existing authorized
-Hugging Face access for Llama. All three prepared owner ZIPs are fingerprint-bound
-before tokenizer downloads. The command checks every potential small/fallback
-request, reserves the full completion allowance, and saves overflows without
-trimming or dropping contexts. It sends no generation requests and authorizes no
-dispatch. Do not rerun preparation over its existing output. Review actual context
-counts before runtime/quota checks and a durable dedicated recovery executor.
-The static dispatcher is incompatible; all readiness flags remain false.
+The Qwen 7B post-fault development collection now has all 834 paired replies,
+with Qwen 14B AWQ fallback generation completed on T4. The
+[Qwen 7B recovery policy candidate](research_track_v1/QWEN7B_RECOVERY_ROUTING_V1.md)
+records the development-fitted mean-NLL threshold, grouped replay, and
+stage-level model calls and token usage for the primary reference panel.
 
-Review [readiness v3](research_track_v1/TASK3_DEVELOPMENT_READINESS_V3.md)
-and record the final development-only signal decision. Resolve population,
-reference/objective interpretation, uncertainty applicability/missingness,
-calibration mapping and fitting, weighting, bootstrap settings, risk–coverage,
-failure-band and figure rules in an immutable shared protocol artifact.
-Completed diagnostic policies are not a final freeze.
+The remaining three-model development recovery scoring is complete. The
+[CPU scorer](../tools/development_audits/remaining_recovery_scoring_v1/score_pairs.py)
+verifies the saved exports and pairs 828 Llama 3B and 720 Qwen 1.5B replies with
+their matching fallback replies. Together with Qwen 7B, the result contains
+2,382 scored pairs. The 30 previously scored Qwen 1.5B smoke pairs remain
+in their own cohort.
 
-Keep the primary and sensitivity populations, reference compliance and ToolEyes
-relevance distinct. Preserve official labels, all previous outputs and the
-pre-split clean-exposure disclosure. Repeated-sampling slots are dependent;
-small-cohort ranking gains do not establish deployment confidence or routing
-benefits. Mean NLL is a practical single-response candidate; Qwen 7B canonical
-entropy remains a ten-call challenger for further development comparison.
+| Initial model | Primary reference matches (small → fallback) | ToolEyes relevance (small → fallback) |
+|---|---:|---:|
+| Qwen 1.5B | 32/510 → 174/510 | 153/210 → 112/210 |
+| Llama 3B | 241/612 → 171/612 | 101/216 → 111/216 |
+| Qwen 7B | 84/618 → 190/618 | 69/216 → 122/216 |
 
-Implement and validate the separate Task 4 gate/fallback/recovery workflow and
-full policy cost accounting under its own requirements. Freeze final shared
-evaluation decisions before any new held-out access; then run the separately
-authorized final static evaluation, reproduce final figures/catalogue and close
-Task 3 only after reviewing its original requirements.
+The directions of change are preserved on the 498 primary and 210 ToolEyes
+task and fault combinations shared by all three models. Each model retains
+its original fault-conditioned messages.
+
+The [three-model CPU replay](../tools/development_audits/three_model_recovery_routing_v1/run.py)
+now compares mean-NLL gates against small only, automatic escalation only,
+always cascade, and random routing with the same mandatory referrals. Thresholds
+are fitted within five grouped development folds. On the reference panel,
+the 75% training target gives Qwen 1.5B 172/510 matches with 381 fallback calls
+versus 174/510 with 510 calls under always cascade. The same target reproduces
+Qwen 7B's 199/618 matches with 465 fallback calls. For Llama 3B, automatic
+escalation alone gives 248/612 matches with 93 fallback calls, compared with
+246/612 and 151 calls at the 25% mean-NLL training target. These development
+comparisons informed the shared evaluation rules below.
+
+The three corrected small-model archives have now been verified, replayed and
+CPU-scored again. The 5,184 outcomes reconcile with the previously reported
+reference and ToolEyes totals. The calibration and static routing candidate is
+recorded in [static operating points](config/static_operating_points_v1.json),
+with the [reproduction command](../tools/development_audits/static_operating_points_v1/fit.py)
+and fit provenance. Six nondecreasing error mappings use perturbed primary
+development rows only, with models and endpoints fitted separately. The 25%
+escalation cap is feasible in each of the six model/endpoint fits and both
+pooled calibrated comparisons. It is a development cap, and held-out reporting
+will give realized rates. The reference and inventory sidecars were rebuilt
+from the pinned sources. Their byte hashes differ from the historical copies.
+Every archived case identity and prompt fingerprint was checked against the
+rebuilt audit, and all published aggregate match counts reconciled.
+
+Ravindra approved the [held-out protocol](config/held_out_protocol_v1.json).
+The [CPU preparer](../tools/held_out_evaluation_v1/plan.py) verified the pinned
+RobustBench-TC Git blobs and grouped split, then constructed the four static
+plans. The plan covers 59 groups and 723 source rows per model. Among the 664
+perturbed rows, 579 reference and 75 ToolEyes rows can be constructed. Ten
+reference-panel construction blocks remain in reporting. All 59 clean anchors
+can be constructed. Each model plan contains 713 requests, or 2,852 requests
+across the four models. Before observing the initial calls, each small model
+has at most 354 recovery episodes across the six released fault templates.
+
+The [Colab launcher builder](../tools/held_out_evaluation_v1/build_notebook.py)
+packages the four request plans with their hashes and no scoring sidecars.
+Use T4 for Qwen 14B AWQ and L4 for the three bfloat16 small models. The launcher
+checks the recorded serving stack, model configuration, local and server token
+sequences, context limits, and a synthetic log-probability response before the
+first held-out call. It can dispatch bounded batches into a persistent ledger.
+CPU tests verify that resume never resubmits occupied slots. The
+[recovery planner](../tools/held_out_evaluation_v1/recovery.py) builds matched
+fault histories after the required clean and post-fault evidence is available.
+
+All 713 T4 fallback responses are verified and scored against the static plan.
+Kaggle preserved the 365-response Colab checkpoint and added 348 responses.
+The held-out perturbed reference panel scored 329/579, and the separate perturbed
+ToolEyes relevance panel scored 63/75. Clean results were 31/44 and 13/15,
+respectively. Ten construction-blocked rows remain in the inventory. Mean-token
+NLL was available for 661 replies. A five-case platform check matched visible
+outputs and raw token log probabilities. Report observed timing by provider;
+account quota and billing time still require measurement.
+
+The [CPU static scorer](../tools/held_out_evaluation_v1/score_static.py) validates
+export hashes, request lineage and runtime evidence. It scores completed ledgers
+against the pinned references and retains construction blocks and missing
+uncertainty in the denominators. Static collection, matched fault recovery, and
+final held-out analysis remain before Task 5 packaging.
+
+### Kaggle T4 development pilots for the three small models
+
+Matched each T4 FP16 pilot to 30 saved L4 BF16 development responses.
+Qwen 1.5B and Llama 3B used one T4 each. Qwen 7B used two T4s with
+tensor parallelism. The routing comparison applies the existing
+model- and panel-specific mean-token NLL thresholds to the 25 perturbed
+requests per model.
+
+| Model | Verified T4 export | Same parsed tool call | Same correctness judgment | Same routing decision |
+|---|---|---:|---:|---:|
+| Qwen 1.5B | `uqroute_t4_dev_pilot_qwen15b_b82575ed.zip` | 25/30 | 29/30 | 23/25 |
+| Llama 3B | `uqroute_t4_dev_pilot_llama3b_ab163163.zip` | 22/30 | 29/30 | 24/25 |
+| Qwen 7B | `uqroute_t4_dev_pilot_qwen7b_0b172460.zip` | 26/30 | 29/30 | 22/25 |
+
+Six routing decisions changed. Five scores crossed a threshold and one
+Qwen 1.5B score became unavailable on T4. Four requests changed from accept
+to escalate, and two changed from escalate to accept. The pilot compares
+serving profiles that differ in hardware and precision, with tensor
+parallelism also changing for Qwen 7B.
+
+Ravindra approved the [Kaggle T4 FP16 static runtime amendment](
+config/held_out_static_kaggle_t4_fp16_v1.json) on November 27, 2026. The
+amendment uses the measured Kaggle T4 profiles and retains the approved
+development-fit thresholds. This measures how the frozen policy transfers
+to T4, with realized escalation rates reported by model and panel. The pilot
+involved development data only. The Qwen 14B AWQ held-out fallback run was
+already scored when the amendment was approved.
+
+The Kaggle notebook builder, runner, checkpoint importer, and static scorer
+accept the amended runtime through `--kaggle-t4-fp16`. The three static
+plans preserve the original request bytes and manifest hashes. The amended
+scorer checks Kaggle provenance, FP16 launch arguments, tensor parallel
+size, and preflight evidence.
+
+Qwen 1.5B static collection and scoring are complete. The final Kaggle
+export `uqroute_heldout_static_qwen15b_1bbc5fec.zip` carried forward all
+310 previous responses and added the remaining 403. The scorer verified
+713 returned responses across five runtime sessions. The perturbed
+reference panel scored 221/579 runnable requests, with 10 construction
+blocks for a full-panel denominator of 589. Perturbed ToolEyes relevance
+scored 61/75. The descriptive clean scores were 25/44 and 12/15,
+respectively. Mean-token NLL was available for 698 of 713 responses.
+Llama 3B static collection and scoring are also complete. The final Kaggle
+export `uqroute_heldout_static_llama3b_18d1579f.zip` preserved the previous
+300 responses and added the remaining 413. All 713 returned responses
+verified across three runtime sessions and had mean-token NLL available.
+The perturbed reference panel scored 298/579 runnable requests, with 10
+construction blocks for a full-panel denominator of 589. Perturbed
+ToolEyes relevance scored 60/75. The descriptive clean scores were 31/44
+and 12/15, respectively.
+
+Qwen 7B static collection and scoring are complete. The final Kaggle export
+`uqroute_heldout_static_qwen7b_6e070323.zip` preserved the first 100 responses
+and added the remaining 613. All 713 verified responses had mean-token NLL
+available. Perturbed correctness was 337/579 runnable reference requests
+and 62/75 ToolEyes relevance requests. The clean descriptive results were
+32/44 and 13/15. The four model ledgers now cover all 2,852 runnable static
+requests.
+
+Applying the frozen model-specific mean-token NLL thresholds gave these
+paired held-out counts. The 589-case reference denominator includes ten
+construction blocks. Escalations count only runnable requests.
+
+| Model | Perturbed reference correct, standalone to routed | Reference escalations | Perturbed ToolEyes relevance correct, standalone to routed | ToolEyes escalations |
+|---|---:|---:|---:|---:|
+| Qwen 1.5B | 221 to 271 of 589 | 145/579 | 61 to 63 of 75 | 29/75 |
+| Llama 3B | 298 to 297 of 589 | 166/579 | 60 to 60 of 75 | 23/75 |
+| Qwen 7B | 337 to 334 of 589 | 164/579 | 62 to 63 of 75 | 18/75 |
+
+These counts apply the existing thresholds to the verified small-model and
+fallback pairs. The [CPU summary](../tools/held_out_evaluation_v1/summarize_results.py)
+computes paired intervals, request-time sums, and token totals. The Qwen 1.5B
+model-specific static gate gained 8.49 percentage points over standalone
+on the reference panel (95% paired interval +1.73 to +14.97). Its interval
+against matched random routing spans zero.
+
+The recovery planner verified the three small-model static archives and
+prepared 1,020 post-fault small-model requests from their clean anchors.
+The counts are 324 for Qwen 1.5B, 348 for Llama 3B, and 348 for Qwen 7B.
+Another 42 candidate episodes were ineligible for fault injection. The
+matched fallback cohort will be finalized from the post-fault small-model
+ledgers.
+
+Ravindra approved the [Kaggle T4 FP16 recovery runtime amendment](
+config/held_out_recovery_kaggle_t4_fp16_v1.json) on November 28, 2026.
+It binds the 324/348/348 reference-free post-fault plans and uses the same
+FP16 serving profiles as the static runs. The approved base protocol
+supplies the recovery rules and the Qwen 14B AWQ fallback profile. Static
+scores and preliminary routing counts had already been viewed. No held-out
+post-fault responses were available at approval. The Kaggle notebook starts
+with 25 Qwen 1.5B requests and exports verified checkpoints at the top level
+of its output directory.
+
+The recovered `UQRoute_TC_Recovery_All_6.zip` contains all six post-fault
+archives. The ledgers verified 2,040 responses across 1,020 injected episodes.
+The fallback plans regenerated from the small-model ledgers matched the
+uploaded plans. The 42 no-fault episodes remain outside the scoring
+denominators. For the first 50 Qwen 1.5B requests, the complete archive has
+different runtime session IDs and the same visible response texts as the
+earlier checkpoint. All post-fault scores use the complete archive.
+
+The released scorer uses the clean-anchor references. On the reference
+compliance panel, the frozen recovery gate changed 19/234 to 88/234 for
+Qwen 1.5B, 126/258 to 87/258 for Llama 3B, and 31/258 to 93/258 for Qwen 7B.
+On the separate ToolEyes name-relevance panel, the corresponding counts
+were 61 to 58, 43 to 50, and 31 to 40 out of 90 each. Llama 3B's
+development-selected rule sends every episode to fallback. These outcomes
+measure reference agreement after simulated faults. Saved request-time
+sums and 2,000 benchmark-stratified base-group bootstrap draws accompany
+the per-episode scores.
+
+In the paired reference-panel replay, Qwen 7B recovery gained eight
+matches over always-cascade while making 55 fewer fallback calls. It gained
+2.91 percentage points over matched random (95% paired interval +1.08 to
++5.04). The random comparison holds the mandatory referrals and total
+fallback calls fixed.
+
+The [result renderer](../tools/held_out_evaluation_v1/render_results.py)
+uses the verified metrics JSON to reproduce the risk–coverage curves,
+static paired intervals, recovery time and accuracy trade-off, and final
+tables for both endpoints. The three figures export as PNG and vector PDF.
+
+The CPU audit re-scored all 2,852 static and 2,040 post-fault responses
+from their archives. It verified the split, request lineage, and hash
+of each archived file against its export index. The replays matched the
+saved scores and frozen routing decisions. The report, presentation,
+cached demo, and final release packaging remain open.
 
 ## Earlier diagnostic next action (historical)
 
