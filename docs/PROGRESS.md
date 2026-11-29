@@ -797,7 +797,7 @@ No final threshold or held-out routing-effectiveness claim is supplied.
 ## Task 5 — Final package
 
 - [ ] Complete the required ablations.
-- [ ] Reconstruct figures from saved records.
+- [x] Reconstruct held-out figures and tables from saved records.
 - [ ] Run a clean-environment test.
 - [ ] Package the code and documentation.
 - [ ] Build the cached demonstration.
@@ -903,37 +903,218 @@ decisions are frozen.
 
 Clean results for Qwen 1.5B and Llama 3B and five Qwen 7B clean cases were seen before splitting. Report those clean scores descriptively. Use development groups for tuning and reserve unseen perturbed test cases for confirmatory analysis.
 
-## Current next action
+## Final development replay and held-out results
 
-Run the [remaining recovery development preparer](research_track_v1/RECOVERY_REMAINING_DEVELOPMENT_V1.md):
-`python tools/development_audits/recovery_remaining_development_v1/prepare.py`.
-The matched smoke is closed. This CPU step reuses all sixty known responses,
-checks the original three plans and complete context evidence, and inventories
-pending work without label-based exclusions: 720/828/834 requests per role,
-4,764 maximum potential new calls. Paste only its aggregate summary/transfer
-fingerprints. No generation or runnable dispatcher is supplied. Review current
-quota/runtime feasibility and pin a durable executor before any new model call;
-keep no-injection/unknown partitions, all labels and held-out boundaries intact.
+The Qwen 7B post-fault development collection now has all 834 paired replies,
+with Qwen 14B AWQ fallback generation completed on T4. The
+[Qwen 7B recovery policy candidate](research_track_v1/QWEN7B_RECOVERY_ROUTING_V1.md)
+records the development-fitted mean-NLL threshold, grouped replay, and
+stage-level model calls and token usage for the primary reference panel.
 
-Review [readiness v3](research_track_v1/TASK3_DEVELOPMENT_READINESS_V3.md)
-and record the final development-only signal decision. Resolve population,
-reference/objective interpretation, uncertainty applicability/missingness,
-calibration mapping and fitting, weighting, bootstrap settings, risk–coverage,
-failure-band and figure rules in an immutable shared protocol artifact.
-Completed diagnostic policies are not a final freeze.
+The remaining three-model development recovery scoring is complete. The
+[CPU scorer](../tools/development_audits/remaining_recovery_scoring_v1/score_pairs.py)
+verifies the saved exports and pairs 828 Llama 3B and 720 Qwen 1.5B replies with
+their matching fallback replies. Together with Qwen 7B, the result contains
+2,382 scored pairs. The 30 previously scored Qwen 1.5B smoke pairs remain
+in their own cohort.
 
-Keep the primary and sensitivity populations, reference compliance and ToolEyes
-relevance distinct. Preserve official labels, all previous outputs and the
-pre-split clean-exposure disclosure. Repeated-sampling slots are dependent;
-small-cohort ranking gains do not establish deployment confidence or routing
-benefits. Mean NLL is a practical single-response candidate; Qwen 7B canonical
-entropy remains a ten-call challenger for further development comparison.
+| Initial model | Primary reference matches (small → fallback) | ToolEyes relevance (small → fallback) |
+|---|---:|---:|
+| Qwen 1.5B | 32/510 → 174/510 | 153/210 → 112/210 |
+| Llama 3B | 241/612 → 171/612 | 101/216 → 111/216 |
+| Qwen 7B | 84/618 → 190/618 | 69/216 → 122/216 |
 
-Implement and validate the separate Task 4 gate/fallback/recovery workflow and
-full policy cost accounting under its own requirements. Freeze final shared
-evaluation decisions before any new held-out access; then run the separately
-authorized final static evaluation, reproduce final figures/catalogue and close
-Task 3 only after reviewing its original requirements.
+The directions of change are preserved on the 498 primary and 210 ToolEyes
+task and fault combinations shared by all three models. Each model retains
+its original fault-conditioned messages.
+
+The [three-model CPU replay](../tools/development_audits/three_model_recovery_routing_v1/run.py)
+now compares mean-NLL gates against small only, automatic escalation only,
+always cascade, and random routing with the same mandatory referrals. Thresholds
+are fitted within five grouped development folds. On the reference panel,
+the 75% training target gives Qwen 1.5B 172/510 matches with 381 fallback calls
+versus 174/510 with 510 calls under always cascade. The same target reproduces
+Qwen 7B's 199/618 matches with 465 fallback calls. For Llama 3B, automatic
+escalation alone gives 248/612 matches with 93 fallback calls, compared with
+246/612 and 151 calls at the 25% mean-NLL training target. These development
+comparisons informed the shared evaluation rules below.
+
+The three corrected small-model archives have now been verified, replayed and
+CPU-scored again. The 5,184 outcomes reconcile with the previously reported
+reference and ToolEyes totals. The calibration and static routing candidate is
+recorded in [static operating points](config/static_operating_points_v1.json),
+with the [reproduction command](../tools/development_audits/static_operating_points_v1/fit.py)
+and fit provenance. Six nondecreasing error mappings use perturbed primary
+development rows only, with models and endpoints fitted separately. The 25%
+escalation cap is feasible in each of the six model/endpoint fits and both
+pooled calibrated comparisons. It is a development cap, and held-out reporting
+will give realized rates. The reference and inventory sidecars were rebuilt
+from the pinned sources. Their byte hashes differ from the historical copies.
+Every archived case identity and prompt fingerprint was checked against the
+rebuilt audit, and all published aggregate match counts reconciled.
+
+Ravindra approved the [held-out protocol](config/held_out_protocol_v1.json).
+The [CPU preparer](../tools/held_out_evaluation_v1/plan.py) verified the pinned
+RobustBench-TC Git blobs and grouped split, then constructed the four static
+plans. The plan covers 59 groups and 723 source rows per model. Among the 664
+perturbed rows, 579 reference and 75 ToolEyes rows can be constructed. Ten
+reference-panel construction blocks remain in reporting. All 59 clean anchors
+can be constructed. Each model plan contains 713 requests, or 2,852 requests
+across the four models. Before observing the initial calls, each small model
+has at most 354 recovery episodes across the six released fault templates.
+
+The [Colab launcher builder](../tools/held_out_evaluation_v1/build_notebook.py)
+packages the four request plans with their hashes and no scoring sidecars.
+Use T4 for Qwen 14B AWQ and L4 for the three bfloat16 small models. The launcher
+checks the recorded serving stack, model configuration, local and server token
+sequences, context limits, and a synthetic log-probability response before the
+first held-out call. It can dispatch bounded batches into a persistent ledger.
+CPU tests verify that resume never resubmits occupied slots. The
+[recovery planner](../tools/held_out_evaluation_v1/recovery.py) builds matched
+fault histories after the required clean and post-fault evidence is available.
+
+All 713 T4 fallback responses are verified and scored against the static plan.
+Kaggle preserved the 365-response Colab checkpoint and added 348 responses.
+The held-out perturbed reference panel scored 329/579, and the separate perturbed
+ToolEyes relevance panel scored 63/75. Clean results were 31/44 and 13/15,
+respectively. Ten construction-blocked rows remain in the inventory. Mean-token
+NLL was available for 661 replies. A five-case platform check matched visible
+outputs and raw token log probabilities. Report observed timing by provider;
+account quota and billing time still require measurement.
+
+The [CPU static scorer](../tools/held_out_evaluation_v1/score_static.py) validates
+export hashes, request lineage and runtime evidence. It scores completed ledgers
+against the pinned references and retains construction blocks and missing
+uncertainty in the denominators. Static collection, matched fault recovery, and
+final held-out analysis remain before Task 5 packaging.
+
+### Kaggle T4 development pilots for the three small models
+
+Matched each T4 FP16 pilot to 30 saved L4 BF16 development responses.
+Qwen 1.5B and Llama 3B used one T4 each. Qwen 7B used two T4s with
+tensor parallelism. The routing comparison applies the existing
+model- and panel-specific mean-token NLL thresholds to the 25 perturbed
+requests per model.
+
+| Model | Verified T4 export | Same parsed tool call | Same correctness judgment | Same routing decision |
+|---|---|---:|---:|---:|
+| Qwen 1.5B | `uqroute_t4_dev_pilot_qwen15b_b82575ed.zip` | 25/30 | 29/30 | 23/25 |
+| Llama 3B | `uqroute_t4_dev_pilot_llama3b_ab163163.zip` | 22/30 | 29/30 | 24/25 |
+| Qwen 7B | `uqroute_t4_dev_pilot_qwen7b_0b172460.zip` | 26/30 | 29/30 | 22/25 |
+
+Six routing decisions changed. Five scores crossed a threshold and one
+Qwen 1.5B score became unavailable on T4. Four requests changed from accept
+to escalate, and two changed from escalate to accept. The pilot compares
+serving profiles that differ in hardware and precision, with tensor
+parallelism also changing for Qwen 7B.
+
+Ravindra approved the [Kaggle T4 FP16 static runtime amendment](
+config/held_out_static_kaggle_t4_fp16_v1.json) on November 27, 2026. The
+amendment uses the measured Kaggle T4 profiles and retains the approved
+development-fit thresholds. This measures how the frozen policy transfers
+to T4, with realized escalation rates reported by model and panel. The pilot
+involved development data only. The Qwen 14B AWQ held-out fallback run was
+already scored when the amendment was approved.
+
+The Kaggle notebook builder, runner, checkpoint importer, and static scorer
+accept the amended runtime through `--kaggle-t4-fp16`. The three static
+plans preserve the original request bytes and manifest hashes. The amended
+scorer checks Kaggle provenance, FP16 launch arguments, tensor parallel
+size, and preflight evidence.
+
+Qwen 1.5B static collection and scoring are complete. The final Kaggle
+export `uqroute_heldout_static_qwen15b_1bbc5fec.zip` carried forward all
+310 previous responses and added the remaining 403. The scorer verified
+713 returned responses across five runtime sessions. The perturbed
+reference panel scored 221/579 runnable requests, with 10 construction
+blocks for a full-panel denominator of 589. Perturbed ToolEyes relevance
+scored 61/75. The descriptive clean scores were 25/44 and 12/15,
+respectively. Mean-token NLL was available for 698 of 713 responses.
+Llama 3B static collection and scoring are also complete. The final Kaggle
+export `uqroute_heldout_static_llama3b_18d1579f.zip` preserved the previous
+300 responses and added the remaining 413. All 713 returned responses
+verified across three runtime sessions and had mean-token NLL available.
+The perturbed reference panel scored 298/579 runnable requests, with 10
+construction blocks for a full-panel denominator of 589. Perturbed
+ToolEyes relevance scored 60/75. The descriptive clean scores were 31/44
+and 12/15, respectively.
+
+Qwen 7B static collection and scoring are complete. The final Kaggle export
+`uqroute_heldout_static_qwen7b_6e070323.zip` preserved the first 100 responses
+and added the remaining 613. All 713 verified responses had mean-token NLL
+available. Perturbed correctness was 337/579 runnable reference requests
+and 62/75 ToolEyes relevance requests. The clean descriptive results were
+32/44 and 13/15. The four model ledgers now cover all 2,852 runnable static
+requests.
+
+Applying the frozen model-specific mean-token NLL thresholds gave these
+paired held-out counts. The 589-case reference denominator includes ten
+construction blocks. Escalations count only runnable requests.
+
+| Model | Perturbed reference correct, standalone to routed | Reference escalations | Perturbed ToolEyes relevance correct, standalone to routed | ToolEyes escalations |
+|---|---:|---:|---:|---:|
+| Qwen 1.5B | 221 to 271 of 589 | 145/579 | 61 to 63 of 75 | 29/75 |
+| Llama 3B | 298 to 297 of 589 | 166/579 | 60 to 60 of 75 | 23/75 |
+| Qwen 7B | 337 to 334 of 589 | 164/579 | 62 to 63 of 75 | 18/75 |
+
+These counts apply the existing thresholds to the verified small-model and
+fallback pairs. The [CPU summary](../tools/held_out_evaluation_v1/summarize_results.py)
+computes paired intervals, request-time sums, and token totals. The Qwen 1.5B
+model-specific static gate gained 8.49 percentage points over standalone
+on the reference panel (95% paired interval +1.73 to +14.97). Its interval
+against matched random routing spans zero.
+
+The recovery planner verified the three small-model static archives and
+prepared 1,020 post-fault small-model requests from their clean anchors.
+The counts are 324 for Qwen 1.5B, 348 for Llama 3B, and 348 for Qwen 7B.
+Another 42 candidate episodes were ineligible for fault injection. The
+matched fallback cohort will be finalized from the post-fault small-model
+ledgers.
+
+Ravindra approved the [Kaggle T4 FP16 recovery runtime amendment](
+config/held_out_recovery_kaggle_t4_fp16_v1.json) on November 28, 2026.
+It binds the 324/348/348 reference-free post-fault plans and uses the same
+FP16 serving profiles as the static runs. The approved base protocol
+supplies the recovery rules and the Qwen 14B AWQ fallback profile. Static
+scores and preliminary routing counts had already been viewed. No held-out
+post-fault responses were available at approval. The Kaggle notebook starts
+with 25 Qwen 1.5B requests and exports verified checkpoints at the top level
+of its output directory.
+
+The recovered `UQRoute_TC_Recovery_All_6.zip` contains all six post-fault
+archives. The ledgers verified 2,040 responses across 1,020 injected episodes.
+The fallback plans regenerated from the small-model ledgers matched the
+uploaded plans. The 42 no-fault episodes remain outside the scoring
+denominators. For the first 50 Qwen 1.5B requests, the complete archive has
+different runtime session IDs and the same visible response texts as the
+earlier checkpoint. All post-fault scores use the complete archive.
+
+The released scorer uses the clean-anchor references. On the reference
+compliance panel, the frozen recovery gate changed 19/234 to 88/234 for
+Qwen 1.5B, 126/258 to 87/258 for Llama 3B, and 31/258 to 93/258 for Qwen 7B.
+On the separate ToolEyes name-relevance panel, the corresponding counts
+were 61 to 58, 43 to 50, and 31 to 40 out of 90 each. Llama 3B's
+development-selected rule sends every episode to fallback. These outcomes
+measure reference agreement after simulated faults. Saved request-time
+sums and 2,000 benchmark-stratified base-group bootstrap draws accompany
+the per-episode scores.
+
+In the paired reference-panel replay, Qwen 7B recovery gained eight
+matches over always-cascade while making 55 fewer fallback calls. It gained
+2.91 percentage points over matched random (95% paired interval +1.08 to
++5.04). The random comparison holds the mandatory referrals and total
+fallback calls fixed.
+
+The [result renderer](../tools/held_out_evaluation_v1/render_results.py)
+uses the verified metrics JSON to reproduce the risk–coverage curves,
+static paired intervals, recovery time and accuracy trade-off, and final
+tables for both endpoints. The three figures export as PNG and vector PDF.
+
+The CPU audit re-scored all 2,852 static and 2,040 post-fault responses
+from their archives. It verified the split, request lineage, and hash
+of each archived file against its export index. The replays matched the
+saved scores and frozen routing decisions. The report, presentation,
+cached demo, and final release packaging remain open.
 
 ## Earlier diagnostic next action (historical)
 

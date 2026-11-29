@@ -29,7 +29,8 @@ The study uses the official [RobustBench-TC release](https://github.com/WillChow
 
 The benchmark README reports 3,721 predictions per model. That is not a row count: 2,527 static single-turn records plus 1,194 runtime-generated Transition predictions. See [`docs/PROTOCOL.md`](docs/PROTOCOL.md) §4.
 
-The benchmark clone, model weights, credentials, and generated outputs are kept outside this repository.
+The benchmark clone, model weights, credentials, and raw inference archives are kept outside
+this repository.
 
 ## Reproduction and split
 
@@ -38,6 +39,22 @@ We accepted the one-case difference for the feasibility gate after seeing the
 result; it is a near reproduction, not an exact match. The [grouped split](docs/splits/group_split_v1.json)
 keeps all variants of a task together. See the [protocol](docs/PROTOCOL.md) for
 the method and [progress record](docs/PROGRESS.md) for measured results.
+
+## Held-out results
+
+The [results summary](docs/research_track_v1/HELD_OUT_RESULTS_V1.md) covers 2,852
+static responses and 1,020 matched recovery episodes after simulated faults. The
+[aggregate metrics](docs/evidence/held_out_summary_metrics_v1.json) include the
+paired estimates and risk–coverage points used in the figures. After installing
+the analysis dependencies, regenerate the figures and tables on CPU:
+
+```bash
+python -m tools.held_out_evaluation_v1.render_results docs/evidence/held_out_summary_metrics_v1.json outputs/held_out_figures
+```
+
+Run the core and held-out workflow tests together with
+`pytest -q tests tools/held_out_evaluation_v1`. The development audit suites
+under `tools/development_audits` run one subdirectory per pytest process.
 
 ## Setup
 

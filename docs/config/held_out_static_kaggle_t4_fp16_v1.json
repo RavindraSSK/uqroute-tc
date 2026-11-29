@@ -1,0 +1,21 @@
+{
+  "version": "uqroute-held-out-static-kaggle-t4-fp16-v1",
+  "status": "approved",
+  "approval_date": "2026-11-27",
+  "approved_by": "Ravindra Siva Sai Kumar Medicharla",
+  "approval": "APPROVE in response to the proposed switch to Kaggle T4 FP16 with frozen thresholds",
+  "base_protocol_sha256": "9b223117ab6b4c9b2bf1d6033c3870832d980012ed8deee888bf049bd42928ba",
+  "static_operating_points_sha256": "4898f68aacd6d11aaed70fe422cb82036c72e1b2207746160e41fd1fb1ab0fcb",
+  "stage": "static",
+  "runtime_provider": "kaggle",
+  "gpu": "T4",
+  "dtype": "float16",
+  "tensor_parallel_sizes": {"qwen15b": 1, "llama3b": 1, "qwen7b": 2},
+  "reason": "Kaggle T4s were available and completed the paired development pilots for all three models. The original development-fit thresholds are carried forward to measure transfer across serving profiles.",
+  "held_out_exposure_at_approval": "The Qwen 14B AWQ static fallback was already scored. The three small-model held-out ledgers had not been collected under this amendment.",
+  "development_pilots_sha256": {
+    "qwen15b": "b9a6eba93b6925c441319b52583485a1371a3e96c5d7e17f55591e6ac257f7ba",
+    "llama3b": "4ed37e972e7df228a9f08cee4eeac1212b8ea844b3c73c01b0de08ad62dd6348",
+    "qwen7b": "c5fd5be47f107276aaaefc54942a39aab00df090683b02a799429fb8062fa21e"
+  }
+}
