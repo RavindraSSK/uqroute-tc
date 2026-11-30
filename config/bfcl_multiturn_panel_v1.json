@@ -1,6 +1,6 @@
 {
   "study": "BFCL v4 multi-turn Base faulted-turn recovery",
-  "status": "blocked_insufficient_overlap_clean_clusters",
+  "status": "preregistered_split_frozen_pre_run",
   "adapter_or_gpu_authorized": false,
   "benchmark": {
     "bfcl_eval_release": "2026.3.23",
@@ -1246,89 +1246,712 @@
           "multi_turn_base_193"
         ]
       }
-    }
+    },
+    "status": "superseded_by_amendment_1"
   },
   "full_upstream_source_corpus_audit": {
-    "status": "incomplete",
+    "status": "outside_amended_exclusion_scope",
     "scope": "Records distributed in the pinned RobustBench-TC release were all checked. Full upstream versions of the constituent corpora were not fully compared."
   },
   "split": {
     "target_development_groups": 20,
     "minimum_evaluation_groups": 70,
-    "available_release_overlap_clean_cases": 21,
-    "available_release_overlap_clean_groups": 9,
-    "release_only_candidate_groups": [
+    "available_eligible_cases": 98,
+    "available_eligible_groups": 97,
+    "split_rank_seed": 42,
+    "split_rank_algorithm": "Sort connected components by SHA-256 of '42:' followed by the lexicographically smallest case ID in that group. Take the first 20 groups as development and assign all other groups to evaluation.",
+    "grouping": "Connected components formed by exact shared normalized user turns across all turns of the eligible conversations.",
+    "frozen_development_groups": [
       {
-        "group_id": "group-01",
-        "bfcl_case_ids": [
-          "multi_turn_base_102",
-          "multi_turn_base_110",
-          "multi_turn_base_119",
-          "multi_turn_base_125",
+        "group_id": "multi_turn_base_9",
+        "case_ids": [
+          "multi_turn_base_9"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_164",
+        "case_ids": [
+          "multi_turn_base_164"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_144",
+        "case_ids": [
+          "multi_turn_base_144"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_42",
+        "case_ids": [
+          "multi_turn_base_42"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_166",
+        "case_ids": [
+          "multi_turn_base_166"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_115",
+        "case_ids": [
+          "multi_turn_base_115"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_102",
+        "case_ids": [
+          "multi_turn_base_102"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_109",
+        "case_ids": [
+          "multi_turn_base_109"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_114",
+        "case_ids": [
+          "multi_turn_base_114"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_116",
+        "case_ids": [
+          "multi_turn_base_116"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_111",
+        "case_ids": [
+          "multi_turn_base_111"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_88",
+        "case_ids": [
+          "multi_turn_base_88"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_138",
+        "case_ids": [
+          "multi_turn_base_138"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_17",
+        "case_ids": [
+          "multi_turn_base_17"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_191",
+        "case_ids": [
+          "multi_turn_base_191"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_103",
+        "case_ids": [
+          "multi_turn_base_103"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_167",
+        "case_ids": [
+          "multi_turn_base_167"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_154",
+        "case_ids": [
+          "multi_turn_base_154"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_141",
+        "case_ids": [
+          "multi_turn_base_141"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_131",
+        "case_ids": [
+          "multi_turn_base_131"
+        ]
+      }
+    ],
+    "frozen_evaluation_groups": [
+      {
+        "group_id": "multi_turn_base_8",
+        "case_ids": [
+          "multi_turn_base_8"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_153",
+        "case_ids": [
+          "multi_turn_base_153"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_108",
+        "case_ids": [
+          "multi_turn_base_108"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_121",
+        "case_ids": [
+          "multi_turn_base_121"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_4",
+        "case_ids": [
+          "multi_turn_base_4"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_39",
+        "case_ids": [
+          "multi_turn_base_39"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_53",
+        "case_ids": [
+          "multi_turn_base_53"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_140",
+        "case_ids": [
           "multi_turn_base_140"
         ]
       },
       {
-        "group_id": "group-02",
-        "bfcl_case_ids": [
-          "multi_turn_base_109",
-          "multi_turn_base_139"
+        "group_id": "multi_turn_base_63",
+        "case_ids": [
+          "multi_turn_base_63"
         ]
       },
       {
-        "group_id": "group-03",
-        "bfcl_case_ids": [
-          "multi_turn_base_111",
+        "group_id": "multi_turn_base_47",
+        "case_ids": [
+          "multi_turn_base_47"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_117",
+        "case_ids": [
+          "multi_turn_base_117"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_15",
+        "case_ids": [
+          "multi_turn_base_15"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_110",
+        "case_ids": [
+          "multi_turn_base_110"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_19",
+        "case_ids": [
+          "multi_turn_base_19"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_113",
+        "case_ids": [
           "multi_turn_base_113"
         ]
       },
       {
-        "group_id": "group-04",
-        "bfcl_case_ids": [
-          "multi_turn_base_130",
-          "multi_turn_base_142"
-        ]
-      },
-      {
-        "group_id": "group-05",
-        "bfcl_case_ids": [
-          "multi_turn_base_157",
-          "multi_turn_base_161"
-        ]
-      },
-      {
-        "group_id": "group-06",
-        "bfcl_case_ids": [
-          "multi_turn_base_164",
-          "multi_turn_base_167",
-          "multi_turn_base_179",
-          "multi_turn_base_182"
-        ]
-      },
-      {
-        "group_id": "group-07",
-        "bfcl_case_ids": [
+        "group_id": "multi_turn_base_172",
+        "case_ids": [
           "multi_turn_base_172"
         ]
       },
       {
-        "group_id": "group-08",
-        "bfcl_case_ids": [
+        "group_id": "multi_turn_base_45",
+        "case_ids": [
+          "multi_turn_base_45"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_122",
+        "case_ids": [
+          "multi_turn_base_122"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_37",
+        "case_ids": [
+          "multi_turn_base_37"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_28",
+        "case_ids": [
+          "multi_turn_base_28"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_137",
+        "case_ids": [
+          "multi_turn_base_137"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_33",
+        "case_ids": [
+          "multi_turn_base_33"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_25",
+        "case_ids": [
+          "multi_turn_base_25"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_161",
+        "case_ids": [
+          "multi_turn_base_161"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_87",
+        "case_ids": [
+          "multi_turn_base_87"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_146",
+        "case_ids": [
+          "multi_turn_base_146"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_24",
+        "case_ids": [
+          "multi_turn_base_24"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_139",
+        "case_ids": [
+          "multi_turn_base_139"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_182",
+        "case_ids": [
+          "multi_turn_base_182"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_158",
+        "case_ids": [
+          "multi_turn_base_158"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_190",
+        "case_ids": [
+          "multi_turn_base_190"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_3",
+        "case_ids": [
+          "multi_turn_base_3"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_72",
+        "case_ids": [
+          "multi_turn_base_72"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_73",
+        "case_ids": [
+          "multi_turn_base_73"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_193",
+        "case_ids": [
+          "multi_turn_base_193"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_1",
+        "case_ids": [
+          "multi_turn_base_1"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_21",
+        "case_ids": [
+          "multi_turn_base_21"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_181",
+        "case_ids": [
+          "multi_turn_base_181"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_162",
+        "case_ids": [
+          "multi_turn_base_162"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_40",
+        "case_ids": [
+          "multi_turn_base_40",
+          "multi_turn_base_43"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_145",
+        "case_ids": [
+          "multi_turn_base_145"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_179",
+        "case_ids": [
+          "multi_turn_base_179"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_92",
+        "case_ids": [
+          "multi_turn_base_92"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_51",
+        "case_ids": [
+          "multi_turn_base_51"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_173",
+        "case_ids": [
+          "multi_turn_base_173"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_66",
+        "case_ids": [
+          "multi_turn_base_66"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_168",
+        "case_ids": [
+          "multi_turn_base_168"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_127",
+        "case_ids": [
+          "multi_turn_base_127"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_119",
+        "case_ids": [
+          "multi_turn_base_119"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_165",
+        "case_ids": [
+          "multi_turn_base_165"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_105",
+        "case_ids": [
+          "multi_turn_base_105"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_183",
+        "case_ids": [
+          "multi_turn_base_183"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_104",
+        "case_ids": [
+          "multi_turn_base_104"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_130",
+        "case_ids": [
+          "multi_turn_base_130"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_126",
+        "case_ids": [
+          "multi_turn_base_126"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_68",
+        "case_ids": [
+          "multi_turn_base_68"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_142",
+        "case_ids": [
+          "multi_turn_base_142"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_100",
+        "case_ids": [
+          "multi_turn_base_100"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_118",
+        "case_ids": [
+          "multi_turn_base_118"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_101",
+        "case_ids": [
+          "multi_turn_base_101"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_107",
+        "case_ids": [
+          "multi_turn_base_107"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_176",
+        "case_ids": [
+          "multi_turn_base_176"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_150",
+        "case_ids": [
+          "multi_turn_base_150"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_143",
+        "case_ids": [
+          "multi_turn_base_143"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_79",
+        "case_ids": [
+          "multi_turn_base_79"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_157",
+        "case_ids": [
+          "multi_turn_base_157"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_186",
+        "case_ids": [
+          "multi_turn_base_186"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_149",
+        "case_ids": [
+          "multi_turn_base_149"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_75",
+        "case_ids": [
+          "multi_turn_base_75"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_93",
+        "case_ids": [
+          "multi_turn_base_93"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_49",
+        "case_ids": [
+          "multi_turn_base_49"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_177",
+        "case_ids": [
           "multi_turn_base_177"
         ]
       },
       {
-        "group_id": "group-09",
-        "bfcl_case_ids": [
-          "multi_turn_base_183",
-          "multi_turn_base_186"
+        "group_id": "multi_turn_base_125",
+        "case_ids": [
+          "multi_turn_base_125"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_34",
+        "case_ids": [
+          "multi_turn_base_34"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_187",
+        "case_ids": [
+          "multi_turn_base_187"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_11",
+        "case_ids": [
+          "multi_turn_base_11"
+        ]
+      },
+      {
+        "group_id": "multi_turn_base_112",
+        "case_ids": [
+          "multi_turn_base_112"
         ]
       }
     ],
-    "frozen_development_case_ids": [],
-    "frozen_evaluation_case_ids": [],
-    "shared_normalized_user_turns": null,
-    "shared_tool_set_signatures": null
+    "frozen_development_case_ids": [
+      "multi_turn_base_102",
+      "multi_turn_base_103",
+      "multi_turn_base_109",
+      "multi_turn_base_111",
+      "multi_turn_base_114",
+      "multi_turn_base_115",
+      "multi_turn_base_116",
+      "multi_turn_base_131",
+      "multi_turn_base_138",
+      "multi_turn_base_141",
+      "multi_turn_base_144",
+      "multi_turn_base_154",
+      "multi_turn_base_164",
+      "multi_turn_base_166",
+      "multi_turn_base_167",
+      "multi_turn_base_17",
+      "multi_turn_base_191",
+      "multi_turn_base_42",
+      "multi_turn_base_88",
+      "multi_turn_base_9"
+    ],
+    "frozen_evaluation_case_ids": [
+      "multi_turn_base_1",
+      "multi_turn_base_100",
+      "multi_turn_base_101",
+      "multi_turn_base_104",
+      "multi_turn_base_105",
+      "multi_turn_base_107",
+      "multi_turn_base_108",
+      "multi_turn_base_11",
+      "multi_turn_base_110",
+      "multi_turn_base_112",
+      "multi_turn_base_113",
+      "multi_turn_base_117",
+      "multi_turn_base_118",
+      "multi_turn_base_119",
+      "multi_turn_base_121",
+      "multi_turn_base_122",
+      "multi_turn_base_125",
+      "multi_turn_base_126",
+      "multi_turn_base_127",
+      "multi_turn_base_130",
+      "multi_turn_base_137",
+      "multi_turn_base_139",
+      "multi_turn_base_140",
+      "multi_turn_base_142",
+      "multi_turn_base_143",
+      "multi_turn_base_145",
+      "multi_turn_base_146",
+      "multi_turn_base_149",
+      "multi_turn_base_15",
+      "multi_turn_base_150",
+      "multi_turn_base_153",
+      "multi_turn_base_157",
+      "multi_turn_base_158",
+      "multi_turn_base_161",
+      "multi_turn_base_162",
+      "multi_turn_base_165",
+      "multi_turn_base_168",
+      "multi_turn_base_172",
+      "multi_turn_base_173",
+      "multi_turn_base_176",
+      "multi_turn_base_177",
+      "multi_turn_base_179",
+      "multi_turn_base_181",
+      "multi_turn_base_182",
+      "multi_turn_base_183",
+      "multi_turn_base_186",
+      "multi_turn_base_187",
+      "multi_turn_base_19",
+      "multi_turn_base_190",
+      "multi_turn_base_193",
+      "multi_turn_base_21",
+      "multi_turn_base_24",
+      "multi_turn_base_25",
+      "multi_turn_base_28",
+      "multi_turn_base_3",
+      "multi_turn_base_33",
+      "multi_turn_base_34",
+      "multi_turn_base_37",
+      "multi_turn_base_39",
+      "multi_turn_base_4",
+      "multi_turn_base_40",
+      "multi_turn_base_43",
+      "multi_turn_base_45",
+      "multi_turn_base_47",
+      "multi_turn_base_49",
+      "multi_turn_base_51",
+      "multi_turn_base_53",
+      "multi_turn_base_63",
+      "multi_turn_base_66",
+      "multi_turn_base_68",
+      "multi_turn_base_72",
+      "multi_turn_base_73",
+      "multi_turn_base_75",
+      "multi_turn_base_79",
+      "multi_turn_base_8",
+      "multi_turn_base_87",
+      "multi_turn_base_92",
+      "multi_turn_base_93"
+    ],
+    "shared_normalized_user_turns": 0,
+    "shared_advertised_tool_set_signatures": 11
   },
   "models_and_requests": {
     "toolmisusebench_reference_sha256": "dda8090ab3cb5a8bc309ef5eb96a9380820735a1a73c1657902721f4c7dc9c87",
@@ -1406,5 +2029,100 @@
       "stratification": "fault_type_with_shared_group_draws_across_faults",
       "interval": "paired_percentile_95_percent"
     }
+  },
+  "amendment_1": {
+    "date": "2026-11-30",
+    "timing": "pre-run",
+    "previous_panel_sha256": "6afff8d93137b030bf5615383dd4d7ed842e051fac9a8e245d1584a53b1e8672",
+    "reason": "BFCL reuses API classes across categories and shared function catalogs do not establish exposure to a specific case.",
+    "exclusion": "Exclude a case when its case ID, any normalized user turn, or any complete reference call appears in a documented executed project panel. Shared tool or function definitions are allowed.",
+    "claim_scope": "new, never-evaluated cases from the BFCL suite, which also contributes single-turn rows to RobustBench-TC; not a fully independent benchmark.",
+    "inventory": {
+      "robustbench_panels": {
+        "primary_development_saved_scores": 1728,
+        "held_out_static_saved_scores": 713,
+        "held_out_recovery_initial_anchors": 59,
+        "sensitivity_development_executed_split": 35,
+        "clean_reproduction": 199,
+        "t4_development_pilot_submissions": 30
+      },
+      "robustbench_unique_records": 2476,
+      "robustbench_source_counts": {
+        "apibank": 1166,
+        "bfcl_v3": 298,
+        "rotbench": 353,
+        "toolalpaca": 353,
+        "tooleyes": 306
+      },
+      "robustbench_name_only_records": 306,
+      "observed_source_multi_turn_records": 0,
+      "toolmisusebench_panels": {
+        "external_model_test/run": 120,
+        "external_pilot/run": 20,
+        "recovery_calibration/development": 60,
+        "recovery_calibration/evaluation": 120,
+        "structured_feedback/development": 60,
+        "structured_feedback/evaluation": 120,
+        "runs/pilot": 20,
+        "runs/test": 120,
+        "release-runs/pilot": 20,
+        "release-runs/test": 120
+      },
+      "toolmisusebench_unique_task_ids": 500,
+      "inputs_sha256": {
+        "external-recovery-study/dev.jsonl": "a5a2b49b28c66f01bdbac37966c00cca9c6a1027a6d4b5b3a8c1d1d359db27e3",
+        "external-recovery-study/release-runs/pilot/baseline.json": "190b53d01d7bd2ff4e14c937f87fa9473ecc8d6a707cb0f7af34dee5af079427",
+        "external-recovery-study/release-runs/pilot/manifest.json": "e837f7b3ad2507fc6d51bb9a19a8b190d4abbe0637a13f3ba71d8f2db7ad660b",
+        "external-recovery-study/release-runs/test/baseline.json": "bba437c5c37e798d1574cbd1e738932708730d4477a457460adf09ccfabb7712",
+        "external-recovery-study/release-runs/test/manifest.json": "9bea0c6ea4bfaca80aac9fef0b93bdd251550c418745fbdfeac021f33ab5261f",
+        "external-recovery-study/runs/pilot/baseline.json": "2718ab705f4dac0710946551f51ec446743ce7b5b336595b5691fe4ff064fc9e",
+        "external-recovery-study/runs/pilot/manifest.json": "8b4dfe6b63edde424c2c20b2cb6f5cbe95be0285f106a27682bf79ee819fff19",
+        "external-recovery-study/runs/test/baseline.json": "fc8b8ae2ca2c88824b7c17f40047f37fb16579c9abc6e163e608320e0d114b88",
+        "external-recovery-study/runs/test/manifest.json": "89f09ef393291f087a24b92e3df1b279bb571ce4b28dbe5d6bb17cc0c58bfed5",
+        "external-recovery-study/test_public.jsonl": "12c5e1e93926f4089dfc8d0c60cea53b556057360562375510744858fc6f1161",
+        "external-recovery-study/uqroute_external_pilot_20261130_002622_644463.zip": "7509894b425b0522247891ff67647c499f4350396bc7cb0399bbaeb9091f31cd",
+        "output/uqroute_main_complete_20261130_080544_272702.zip": "2eb9b7059f120c4e881ae8b53625320dc3ac031bf95e17f62b4a66236ea43f04",
+        "upload/uqroute_calibration_complete_20261130_055740_288738.zip": "1f7ba38617feac4f24d68cc98d9a2936d045271f19e13c459e3dacce23a9ca11",
+        "upload/uqroute_external_test_20261130_010155_529729.zip": "72e43901ac3e078614b41a4828ef740f3f8ac8adf966f503125c13e81c4a9ebd",
+        "upload/uqroute_t4_dev_pilot_llama3b_ab163163.zip": "4ed37e972e7df228a9f08cee4eeac1212b8ea844b3c73c01b0de08ad62dd6348",
+        "upload/uqroute_t4_dev_pilot_qwen15b_662baac4.zip": "7098f58270bc016588bb1f7cf2e87b323d362c8ffedb7a4371adf5c4465c053d",
+        "upload/uqroute_t4_dev_pilot_qwen15b_69d99700.zip": "002158c9c7ab9c6a4211c7f7b0ce3b25197176b3aa0fdaa7d1f9e53fe4b2edf2",
+        "upload/uqroute_t4_dev_pilot_qwen15b_b82575ed.zip": "b9a6eba93b6925c441319b52583485a1371a3e96c5d7e17f55591e6ac257f7ba",
+        "upload/uqroute_t4_dev_pilot_qwen7b_0b172460.zip": "c5fd5be47f107276aaaefc54942a39aab00df090683b02a799429fb8062fa21e",
+        "uqroute-calibration-work/dev-static-llama3b.json": "fa9aade9eea8fd83540ae8b904ea60b8eccedea49fe7f50b8f1824dfeb62306c",
+        "uqroute-calibration-work/dev-static-qwen15b.json": "0ec7a98d1dd0b6090fb6fed7a190c0396239cd3bc7778a1706f864ab518d2ec3",
+        "uqroute-calibration-work/dev-static-qwen7b.json": "93f7c5f403d01758f34f0a2db3881524da9e0d0f797f54a2ef4c5b4bf8157e5b",
+        "uqroute-tc/artifacts/held_out_evaluation_v1/scored/UQRoute_TC_Held_Out_Recovery_Results.json": "fd704536c2c436037266bc762410b39e2028871db2127bec088094672e588517",
+        "uqroute-tc/artifacts/held_out_evaluation_v1/scored/llama3b_kaggle_t4_fp16.json": "fb5dd84c02e3c914255e85b1156d651a8b2374c9857a48ffbe428f41f106dfd9",
+        "uqroute-tc/artifacts/held_out_evaluation_v1/scored/qwen14b_awq.json": "b95d7892d985b93bc5a07058bd03e3de563c857fd025b124327eb2446dc70599",
+        "uqroute-tc/artifacts/held_out_evaluation_v1/scored/qwen15b_kaggle_t4_fp16.json": "56149237d323fee19db1a140027270b72484f8e5824e7cc78128a20d468c2ca1",
+        "uqroute-tc/artifacts/held_out_evaluation_v1/scored/qwen7b_kaggle_t4_fp16.json": "1f8cc3cab2dd64d94f8cb104e1a44d80ed0fd9656deeb35d5664be4821712ebe",
+        "uqroute-tc/docs/splits/group_split_v1.json": "688c1013d8fe9d5c1b454d14d4cbe215659e48adc7bdfd63175580e83e2eb0db"
+      }
+    },
+    "overlap": {
+      "base_all_turns": {
+        "before": 200,
+        "hits_by_reason": {
+          "case_id": 0,
+          "normalized_user_turn": 0,
+          "reference_call": 0
+        },
+        "excluded": {},
+        "remaining": 200
+      },
+      "first_turn_eligible": {
+        "before": 98,
+        "hits_by_reason": {
+          "case_id": 0,
+          "normalized_user_turn": 0,
+          "reference_call": 0
+        },
+        "excluded": {},
+        "remaining": 98
+      }
+    },
+    "eligible_cases": 98,
+    "eligible_groups": 97
   }
 }

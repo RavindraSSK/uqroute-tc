@@ -1,19 +1,65 @@
 # BFCL multi-turn recovery pre-registration
 
-**Status: blocked by the overlap audit.** The released BFCL pool does not
-support the requested disjoint split. This commit records the audit and the
-planned protocol. The panel contains no assigned development or evaluation
-cases. The adapter and GPU evaluation require an eligible split.
+**Status: split frozen under Amendment 1.** The protocol and panel were
+amended before any BFCL model run. The original audit is retained below.
 
 [Panel and overlap evidence](../../config/bfcl_multiturn_panel_v1.json)
 
 Panel JSON SHA-256
 
 ```text
-6afff8d93137b030bf5615383dd4d7ed842e051fac9a8e245d1584a53b1e8672
+090d933c00c8d63ff589e39f1fab55214ab0c2a82848966992bd054ab7867735
 ```
 
-## Sources and overlap
+## Amendment 1 (pre-run)
+
+**Date: November 30, 2026.** BFCL reuses API classes across categories.
+Shared tool or function definitions are allowed because catalog reuse does
+not establish prior exposure to an evaluation case. Exclude a BFCL case only
+if its case ID, any normalized user turn, or any complete reference call
+appeared in a documented executed panel.
+
+The audit compares BFCL v4 Base against 2,476 deduplicated RobustBench-TC
+records from primary development, held-out static and recovery, sensitivity
+development, the clean reproduction, and saved development pilot submissions.
+It also checks 500 unique ToolMisuseBench task IDs across the recorded
+pilot, baseline, calibration, external evaluation, and structured-feedback
+panels. The manifest records panel counts and SHA-256 hashes of the audit
+inputs. This audit uses the prior runs for which membership evidence is
+available.
+
+User turns use Unicode NFKC, case folding, and whitespace collapse. The audit
+checks all user turns and reference calls in each BFCL conversation, including
+turns after the faulted turn. A reference call match requires the same
+unqualified function name and complete argument map. Positional BFCL
+arguments are bound using the pinned simulator signatures. ToolEyes
+name-only relevance labels and ToolMisuseBench state assertions contribute
+case and user-turn checks. They supply no argument-level reference calls.
+
+| Population | Before exclusion | Excluded under original rule | Retained under original rule | Excluded under amendment | Retained under amendment |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BFCL v4 multi-turn Base | 200 | 163 | 37 | 0 | 200 |
+| Base with one first-turn user message and one first-turn reference call | 98 | 77 | 21 | 0 | 98 |
+
+The 98 eligible first-turn cases form 97 connected groups by shared
+normalized user turns. Rank groups by SHA-256 of `42:` followed by the
+lexicographically smallest case ID in the group. Freeze the first 20 groups
+for development and the rest for evaluation.
+
+| Split | Groups | Cases |
+| --- | ---: | ---: |
+| Development | 20 | 20 |
+| Evaluation | 77 | 78 |
+
+The split has zero shared normalized user turns. Eleven advertised tool-set
+signatures occur in both splits. The amended group definition governs the
+grouped bootstrap in the analysis below.
+
+Claim scope
+
+> new, never-evaluated cases from the BFCL suite, which also contributes single-turn rows to RobustBench-TC; not a fully independent benchmark.
+
+## Original sources and overlap audit
 
 RobustBench-TC uses API-Bank, BFCL v3, RoTBench, ToolAlpaca, and ToolEyes.
 The audit used all 2,718 stored static JSONL rows across these sources at the
