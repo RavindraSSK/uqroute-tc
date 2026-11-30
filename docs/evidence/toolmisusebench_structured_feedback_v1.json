@@ -1,0 +1,269 @@
+{
+  "design": "uqroute-structured-feedback-v1",
+  "benchmark": "ToolMisuseBench v0.2 large",
+  "run_date": "2026-11-30",
+  "runtime": {
+    "platform": "Kaggle",
+    "accelerator": "NVIDIA T4 x2",
+    "engine": "vLLM 0.30.0",
+    "effective_temperature": 0.01
+  },
+  "archive": {
+    "name": "uqroute_main_complete_20261130_080544_272702.zip",
+    "bytes": 3452880,
+    "sha256": "2eb9b7059f120c4e881ae8b53625320dc3ac031bf95e17f62b4a66236ea43f04"
+  },
+  "notebook": {
+    "path": "notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb",
+    "sha256": "6b1f03300d75226e72c8a5e0431d715d813565333bd139dcff5d557aae2eefd2"
+  },
+  "project_revision": "3e522183e0f121bd3c8cd0c5ca1b15485b9448ed",
+  "evaluator_revision": "b6ee3412f98d2058ee487e182a72b26c58046d51",
+  "dataset_sha256": {
+    "development": "a5a2b49b28c66f01bdbac37966c00cca9c6a1027a6d4b5b3a8c1d1d359db27e3",
+    "evaluation": "12c5e1e93926f4089dfc8d0c60cea53b556057360562375510744858fc6f1161"
+  },
+  "code_sha256": {
+    "main_experiment.py": "841dce793954c196ff95fee7db89106bf6a61d548723b388b083eeb834dd1f74",
+    "calibrate.py": "01c112420c45b9424fdbb4bb336454ad67982ed260f608eec991b468bfe6dea7",
+    "study.py": "600f60fd69a0b8341e91b15e63a16f0a0772e5a174e3d44eef2147a5e41830e9",
+    "panels.json": "c6386e25df910e8601aeaac9b3de74eded4cb83a4713c9a7afd489bb4e9f36a9"
+  },
+  "panels": {
+    "development": {
+      "tasks": 60,
+      "wording_templates": 8
+    },
+    "evaluation": {
+      "tasks": 120,
+      "wording_templates": 15
+    }
+  },
+  "profiles": {
+    "small": {
+      "role": "small",
+      "model_id": "Qwen/Qwen2.5-7B-Instruct",
+      "model_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "tokenizer_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "dtype": "float16",
+      "quantization": "none"
+    },
+    "fallback": {
+      "role": "fallback",
+      "model_id": "Qwen/Qwen2.5-14B-Instruct-AWQ",
+      "model_revision": "539535859b135b0244c91f3e59816150c8056698",
+      "tokenizer_revision": "539535859b135b0244c91f3e59816150c8056698",
+      "dtype": "float16",
+      "quantization": "AWQ 4-bit checkpoint"
+    }
+  },
+  "request_settings": {
+    "temperature": 0.001,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "max_tokens": 256,
+    "logprobs": true,
+    "top_logprobs": 5,
+    "stream": false
+  },
+  "per_arm_development_optional_fraction": 0.25,
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 42,
+    "cluster": "wording template",
+    "stratify_by": "domain"
+  },
+  "verification": {
+    "stage_records": 780,
+    "model_servers": {
+      "7b": {
+        "saved_model_calls": 468,
+        "http_200_in_final_log": 468,
+        "effective_temperature_clamps": 468,
+        "errors_before_last_http_200": 0,
+        "errors_after_last_http_200": 8
+      },
+      "14b": {
+        "saved_model_calls": 192,
+        "http_200_in_final_log": 192,
+        "effective_temperature_clamps": 192,
+        "errors_before_last_http_200": 0,
+        "errors_after_last_http_200": 0
+      }
+    }
+  },
+  "cutoffs": {
+    "control": {
+      "cutoff": 0.0020160001246745194,
+      "development_eligible_retries": 48,
+      "development_scored_usable_retries": 48,
+      "development_mandatory_referrals": 0,
+      "development_optional_referrals_target": 12,
+      "development_optional_referrals_realized": 12,
+      "target_optional_fraction": 0.25,
+      "ties": "All scores equal to the cutoff are accepted.",
+      "development_records_sha256": "31f77dfdd87057cbbaa04ab4b34584c6d6132bc567eede3178251cf2887ead66"
+    },
+    "structured": {
+      "cutoff": 0.012495301016013979,
+      "development_eligible_retries": 48,
+      "development_scored_usable_retries": 45,
+      "development_mandatory_referrals": 3,
+      "development_optional_referrals_target": 11,
+      "development_optional_referrals_realized": 11,
+      "target_optional_fraction": 0.25,
+      "ties": "All scores equal to the cutoff are accepted.",
+      "development_records_sha256": "3e7c5716688812630eee587af9c3004125d75d1253eb09b8a29915b7f7687b14"
+    }
+  },
+  "summary": {
+    "primary": "Structured versus control 7B retry, paired executable completion over all frozen evaluation tasks.",
+    "tasks": 120,
+    "retry_eligible": 96,
+    "observed_injection": 120,
+    "paired_7b_success": {
+      "difference_pp": -15.833333333333332,
+      "ci95_pp": [
+        -23.275862068965516,
+        -8.695652173913043
+      ],
+      "template_groups": 15
+    },
+    "structured_only_rescues": 1,
+    "control_only_rescues": 20,
+    "retry_eligible_contrast": {
+      "difference_pp": -19.791666666666664,
+      "ci95_pp": [
+        -27.835051546391753,
+        -10.112359550561797
+      ],
+      "template_groups": 14
+    },
+    "deterministic_repair_baseline": {
+      "successes": 87,
+      "recovery_model_calls": 0
+    },
+    "by_fault": {
+      "adversarial_error": {
+        "tasks": 24,
+        "control_7b": 21,
+        "structured_7b": 18,
+        "deterministic": 23
+      },
+      "authz": {
+        "tasks": 24,
+        "control_7b": 0,
+        "structured_7b": 0,
+        "deterministic": 0
+      },
+      "rate_limit": {
+        "tasks": 24,
+        "control_7b": 22,
+        "structured_7b": 12,
+        "deterministic": 22
+      },
+      "schema_drift": {
+        "tasks": 24,
+        "control_7b": 18,
+        "structured_7b": 16,
+        "deterministic": 21
+      },
+      "timeout": {
+        "tasks": 24,
+        "control_7b": 19,
+        "structured_7b": 15,
+        "deterministic": 21
+      }
+    },
+    "arms": {
+      "control": {
+        "small_retry_successes": 80,
+        "direct_fallback_successes": 80,
+        "fallback_rescues": 7,
+        "fallback_harms": 7,
+        "model_candidate_coverage": 87,
+        "all_candidate_coverage_with_rule": 87,
+        "retry": {
+          "requests": 96,
+          "requests_with_usage": 96,
+          "reported_prompt_tokens": 29874,
+          "reported_completion_tokens": 3425,
+          "mean_measured_request_seconds": 2.003433939874989
+        },
+        "fallback_collection": {
+          "requests": 96,
+          "requests_with_usage": 96,
+          "reported_prompt_tokens": 29874,
+          "reported_completion_tokens": 3427,
+          "mean_measured_request_seconds": 2.1735654577083374
+        },
+        "gated_successes": 87,
+        "gated_fallback_calls": 30,
+        "mandatory_referrals": 0,
+        "matched_random_expected_successes": 84.16666666666667,
+        "gate_vs_matched_random": {
+          "difference_pp": 2.361111111111111,
+          "ci95_pp": [
+            0.5649717514124293,
+            4.738562091503268
+          ],
+          "template_groups": 15
+        },
+        "gate_vs_deterministic": {
+          "difference_pp": 0,
+          "ci95_pp": [
+            0,
+            0
+          ],
+          "template_groups": 15
+        },
+        "gate_misses_with_successful_model_candidate": 0
+      },
+      "structured": {
+        "small_retry_successes": 61,
+        "direct_fallback_successes": 76,
+        "fallback_rescues": 23,
+        "fallback_harms": 8,
+        "model_candidate_coverage": 84,
+        "all_candidate_coverage_with_rule": 87,
+        "retry": {
+          "requests": 96,
+          "requests_with_usage": 96,
+          "reported_prompt_tokens": 40174,
+          "reported_completion_tokens": 3411,
+          "mean_measured_request_seconds": 2.0412223441458175
+        },
+        "fallback_collection": {
+          "requests": 96,
+          "requests_with_usage": 96,
+          "reported_prompt_tokens": 40174,
+          "reported_completion_tokens": 3350,
+          "mean_measured_request_seconds": 2.143802232979155
+        },
+        "gated_successes": 72,
+        "gated_fallback_calls": 30,
+        "mandatory_referrals": 5,
+        "matched_random_expected_successes": 70.1,
+        "gate_vs_matched_random": {
+          "difference_pp": 1.583333333333333,
+          "ci95_pp": [
+            -2.080378250591017,
+            5.6156156156156145
+          ],
+          "template_groups": 15
+        },
+        "gate_vs_deterministic": {
+          "difference_pp": -12.5,
+          "ci95_pp": [
+            -20.535714285714285,
+            -4.807692307692308
+          ],
+          "template_groups": 15
+        },
+        "gate_misses_with_successful_model_candidate": 12
+      }
+    }
+  }
+}
