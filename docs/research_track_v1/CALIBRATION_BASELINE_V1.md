@@ -32,6 +32,8 @@ in percentage points.
 | Recovery | Llama 3B | 87/258 | 87/258 | 258 | 258 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | Recovery | Qwen 7B | 93/258 | 91/258 | 203 | 183 | +2.91 [+1.08, +5.04] | +2.05 [+0.62, +3.72] |
 
+Isotonic calibration is a monotonic map of mean token NLL, so it preserves the ranking of cases. A gate on calibrated probability is equivalent to a raw-NLL gate at a different cutoff, apart from ties. The routing differences in this table therefore reflect the selected operating point and tie handling, not a stronger uncertainty signal. Calibration's added value is interpretable probabilities, shown by lower Brier and ECE than the logistic baseline.
+
 For Qwen 1.5B recovery, the isotonic gate made 165 mandatory referrals and one
 optional referral, and the small and fallback replies had the same correctness
 on every optional case selected by the gate or matched random, producing a zero
@@ -78,3 +80,7 @@ The [evidence JSON](../evidence/calibration_baseline_v1.json) records input
 hashes, fitted knots, operating points, scores, and the mandatory-only
 diagnostic. The CPU replay reproduced the frozen routing counts, matched-random
 counts, and paired intervals before comparing the new policies.
+
+## Verification
+
+Replay script and reproduction test: pending. The inputs are the archived response and score files listed by SHA-256 in the evidence JSON.
