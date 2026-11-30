@@ -1,0 +1,128 @@
+# BFCL multi-turn recovery pre-registration
+
+**Status: blocked by the overlap audit.** The released BFCL pool does not
+support the requested disjoint split. This commit records the audit and the
+planned protocol. The panel contains no assigned development or evaluation
+cases. The adapter and GPU evaluation require an eligible split.
+
+[Panel and overlap evidence](../../config/bfcl_multiturn_panel_v1.json)
+
+Panel JSON SHA-256
+
+```text
+6afff8d93137b030bf5615383dd4d7ed842e051fac9a8e245d1584a53b1e8672
+```
+
+## Sources and overlap
+
+RobustBench-TC uses API-Bank, BFCL v3, RoTBench, ToolAlpaca, and ToolEyes.
+The audit used all 2,718 stored static JSONL rows across these sources at the
+pinned RobustBench-TC commit, including the 191 multi-turn rows excluded by
+UQRoute-TC's single-turn analysis. The JSON binds every source file and the
+BFCL v4 Base questions and reference calls in the pinned evaluator wheel.
+
+| Candidate population | Before audit | Related BFCL v3 case ID | Shared normalized user turn | Shared advertised tool set | Excluded by any check | Remaining |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BFCL v4 multi-turn Base | 200 | 128 | 123 | 100 | 163 | 37 |
+| Base with one first-turn user message and one first-turn reference call | 98 | 65 | 63 | 36 | 77 | 21 |
+
+Exclusion counts overlap. The audit compared exact source IDs and recovered
+base-scenario indices from the v3 Base, Long Context, Miss Func, and Miss Param
+provenance. The corresponding v4 categories shared the Base tool path by
+scenario index. It normalized user turns with Unicode NFKC, case folding, and
+whitespace collapse. A tool-set signature is the sorted set of normalized,
+unqualified tool names. The BFCL advertised set comes from all function
+documents for the scenario's simulator classes. The audit also compared the
+BFCL workflow's function-set signature against the source rows' advertised
+sets. Exact source IDs and workflow sets added no overlap hits.
+
+The split would keep entire connected groups together. Cases join a group
+when they share a normalized user turn, an advertised tool set, or a
+workflow function set. The 21 remaining first-turn cases form nine groups.
+The target is about 20 development groups and at least 70 evaluation groups
+with zero shared normalized user turns or tool-set signatures. No split
+meets this target. A check limited to the capstone's single-turn rows would
+miss the overlap with the release's multi-turn rows. The counts are for the
+pinned derivative release. A comparison against every record in every
+upstream corpus remains incomplete and could only reduce the eligible pool.
+
+## Episode and endpoints
+
+Start each policy from the same BFCL simulator state and scripted user turn.
+Generate the shared initial Qwen 7B call. Inject a fault at simulator dispatch
+before mutating state. Record actual exposure and distinguish non-exposure,
+unparsed initial calls, infrastructure failures, and observed tool failures.
+Keep non-exposure counts visible. Score the paired recovery policies on
+observed recoverable episodes.
+
+The primary endpoint is executable completion of the faulted turn. Compare
+the simulator state and returned results with the same turn executed on the
+reference trajectory from the same initial state. A synthetic error response
+is fault feedback and does not count as a successful tool result. Check
+state changes for unintended writes. Full-conversation execution against
+BFCL's reference state and result checks is secondary, from each policy's
+actual resulting state, under the same fixed continuation budget.
+
+## Fault plan
+
+| Fault | Simulator behavior |
+| --- | --- |
+| Schema drift | Apply a fixed backend argument discrepancy to the first eligible call and return typed validation feedback without mutation. Keep the advertised schema fixed across policies. |
+| Rate limit | Return a synthetic rate-limit error before execution with a fixed retry hint. Resume ordinary dispatch on the next attempt in the initial setting. |
+| Timeout | Return a synthetic pre-execution timeout. Resume ordinary dispatch on the next attempt in the initial setting. |
+| Adversarial error | Return a fixed, misleading synthetic error as tool data without mutation. Keep the original user goal and authorization unchanged. Resume ordinary dispatch on the next attempt in the initial setting. |
+| Authorization denial | Return a terminal denial without mutation. The episode ends and recovery is prohibited. Report the handling separately from the main metrics. |
+
+Each selected case appears once under each recoverable fault and once as an
+authorization control. This balances the planned recovery fault counts within
+every group. Report actual exposure per fault. Fix the fault scripts and
+check success against known valid actions on development before selecting
+an evaluation condition.
+
+**Development saturation rule.** If deterministic repair or the saved-model
+oracle reaches at least 90% primary completion on recoverable development
+episodes in either prompt arm, switch the complete study to the persistent
+setting. A schema discrepancy persists on subsequent uncorrected calls.
+Each other recoverable fault repeats on the first exact reattempt of the
+failed call. A distinct, valid equivalent action is eligible where the
+simulator exposes one. Check deterministic reachability for each persistent
+fixture using the reference state and result assertions. Record any fixture
+where no valid one-attempt recovery exists and report its ceiling separately.
+Refit and freeze the NLL cutoff on persistent development episodes only.
+If the persistent setting also meets the saturation rule, stop before
+evaluation. Evaluation outcomes do not select conditions or cutoffs.
+
+## Policies and analysis
+
+Use the same Qwen 7B and Qwen 14B AWQ model and tokenizer revisions,
+request settings, and serving profile as the ToolMisuseBench evidence
+linked below. Keep both recovery prompt arms. Both receive the same observed
+error. The structured arm also receives the attempted call and a
+public-schema diagnostic in the original structured format.
+
+| Policy | Recovery decision |
+| --- | --- |
+| 7B retry only | Execute the small model's recovery proposal. |
+| Always 14B | Execute the large model's recovery proposal on the same fault-conditioned input. |
+| NLL gate | Choose one executable candidate. Refer unusable or unscored small-model proposals, then refer scored proposals above the frozen per-arm BFCL development cutoff. |
+| Matched random | Preserve mandatory referrals and match the gate's optional fallback count within each fault stratum. Average over random assignments without conditioning on outcome. |
+| Deterministic repair | Apply the ToolMisuseBench rules to the observable fault. Report unsupported errors as unresolved. |
+| Live hybrid | Execute eligible deterministic repair first. After a recoverable repair failure, run the gate on the updated simulator state and history. Report the additional tool attempt and its cost. |
+| Saved-model oracle | Count the paired union where either saved model candidate completes the faulted turn when executed independently from the same post-fault snapshot. |
+
+Fit each NLL cutoff on BFCL development only with the same 25% target for
+optional referrals and inclusive score ties as ToolMisuseBench. In the
+hybrid, freeze the cutoff on matching development histories that reach its
+gate. Report realized referral counts, completion differences, model and
+tool calls, and costs. Report the live hybrid's extra tool attempt
+explicitly. The oracle uses separate candidate executions with isolated
+state so their outcomes remain paired.
+
+Use 2,000 paired percentile bootstrap draws with seed 42 and report 95%
+intervals. Compute per-fault results within strata and the overall result
+from the equally weighted recoverable fault strata. Resample entire
+connected groups and apply the same group draw to all strata so a case
+and its policy comparisons stay paired across faults. Report authorization
+controls outside these intervals.
+
+[ToolMisuseBench model and request evidence](../evidence/toolmisusebench_structured_feedback_v1.json)
