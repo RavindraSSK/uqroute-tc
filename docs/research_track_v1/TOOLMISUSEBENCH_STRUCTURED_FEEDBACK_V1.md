@@ -23,11 +23,24 @@ and evaluation wording templates were disjoint. The evaluation panel contained
 categories. All 120 evaluation tasks had an observed injected fault and 96
 were eligible for a retry. Both gates referred otherwise eligible retries
 with a missing action or NLL, then applied their development-only cutoff to the
-remaining retries. Matched random routing preserves mandatory referrals and
+remaining retries. The frozen cutoffs were **0.0020** for the control arm and
+**0.0125** for the structured arm. Each arm targeted **25% optional referral**
+among development retries with an available action and NLL.
+Matched random routing preserves mandatory referrals and
 matches optional referral counts within each domain and fault stratum. The
 reported random baseline is the expected number of completions under those
 assignments. Paired intervals use 2,000 bootstrap draws with seed 42 and
 resample wording templates within each domain.
+
+**Deterministic repair baseline.** The rule retries the initial action unchanged
+for timeouts, rate-limit errors, and ambiguous errors from the adversarial
+fault category. For schema errors, it removes reported unknown arguments,
+renames a known alias to a missing required field when available, or casts a
+reported argument to its expected type. A failed cast ends the repair attempt.
+Authorization denials end the episode. The rules are in `rule_repair` and
+`retry_context` in the `study.py` source embedded in the
+[Kaggle notebook](../../notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb).
+Rule authoring date not recorded.
 
 ## Recovery outcomes
 
@@ -42,8 +55,10 @@ resample wording templates within each domain.
 | Deterministic repair | 87 | 72.5% | 0 |
 
 The original retry alone completed 20 tasks where the structured retry failed.
-The structured retry alone completed one where the original failed. The largest
-drop occurred on rate-limit tasks, from **22/24 to 12/24**. Structured 7B retries
+The structured retry alone completed one where the original failed. Across the
+**96 retry-eligible tasks**, the paired difference was **−19.79 percentage
+points** (95% interval **−27.84 to −10.11**). The largest drop occurred on
+rate-limit tasks, from **22/24 to 12/24**. Structured 7B retries
 used **40,174** prompt tokens across 96 requests, up **34.5%** from **29,874**.
 
 | Fault category | Tasks | Original 7B retry | Structured 7B retry | Deterministic repair |
@@ -58,15 +73,31 @@ The original-prompt gate gained **2.36 points** over matched random routing
 (95% interval **0.56 to 4.74**). The structured-prompt gate gained **1.58
 points** (95% interval **−2.08 to 5.62**). Both used 30 fallback calls. The
 original-prompt gate and deterministic repair tied in total completions, with
-the repair rules requiring only the shared initial model action. These results
-apply to the tested prompts, models, rules, and sandbox panel. The primary
-contrast measures the whole prompt change.
+the repair rules requiring only the shared initial model action.
+
+With the original prompt, the 14B fallback rescued **7** tasks the 7B retry
+failed and harmed **7** tasks the 7B retry completed. An oracle that chose a
+successful response whenever either model succeeded could complete **87** tasks
+from the saved responses. The original-prompt gate reached that total with
+**0 misses**. The structured-prompt oracle could complete **84** tasks, and its
+gate missed **12** tasks with a successful model response available.
+
+## Limitations
+
+- The evaluation used one external sandbox, one small model, and one fallback model.
+- The development panel had 60 tasks across 8 wording templates and the
+  evaluation panel had 120 tasks across 15. The small panels limit precision,
+  and the paired intervals are wide.
+- Authorization denials are terminal. Of the 120 evaluation tasks, 96 were
+  eligible for a retry.
+- The runner requested a temperature of 0.001. Both vLLM servers applied 0.01.
+- The deterministic repair rules are specific to the five fault categories
+  studied. The primary contrast measures the whole prompt change.
 
 ## Verification and reproduction
 
 The Kaggle run used Qwen2.5-7B-Instruct in FP16 and a Qwen2.5-14B-Instruct-AWQ
-fallback on a T4 ×2 session. The runner requested a temperature of 0.001. Both
-vLLM servers applied a minimum of 0.01, as recorded in the logs.
+fallback on a T4 ×2 session.
 
 The CPU replay verified **780 stage records** against the pinned task manifest,
 recomputed parsed calls and token scores from saved responses, and reproduced

@@ -789,6 +789,7 @@ and token usage. Live escalation and full policy cost remain open.
 - [ ] Measure full policy costs and pricing. The runs measured request time and tokens. Monetary cost, GPU billing, quota consumption, and live overhead were unmeasured.
 - [x] Validate the routing baselines on group-separated development evidence. See the [static validation](research_track_v1/GROUPED_ROUTING_DEVELOPMENT_V1.md) and [recovery replay](../tools/development_audits/three_model_recovery_routing_v1/run.py).
 - [x] Freeze the shared protocol and selected thresholds before held-out evaluation. See the [approved protocol](config/held_out_protocol_v1.json) and [static operating points](config/static_operating_points_v1.json).
+- [x] ToolMisuseBench extension. Complete and verify the structured-feedback experiment. See the [results](research_track_v1/TOOLMISUSEBENCH_STRUCTURED_FEEDBACK_V1.md) and [evidence JSON](evidence/toolmisusebench_structured_feedback_v1.json).
 
 ## Task 5 — Final package
 
@@ -801,12 +802,12 @@ and token usage. Live escalation and full policy cost remain open.
 
 ## Remaining work
 
+- Finalize the report for the Dec 8 deadline.
+- Finalize the presentation slides.
 - Complete the required ablations.
 - Run the clean-environment test.
 - Package the code and documentation.
 - Build the cached demonstration.
-- Finalize the report for the Dec 8 deadline.
-- Finalize the presentation.
 
 ### Known limitations to state in the report
 
@@ -816,6 +817,7 @@ The measurement limits are described in [interpretation and reproducibility](res
 - Saved request times exclude live controller and tool-execution latency.
 - Calibration may fail to transfer across hardware and precision profiles.
 - The endpoints measure benchmark reference agreement and tool-name relevance. Live task completion was unmeasured.
+- Executable completion was checked on one external sandbox (ToolMisuseBench); RobustBench-TC results remain reference agreement.
 - The 0.75 AUROC target was not met. The best held-out reference-panel AUROC was 0.714.
 
 ## Compute readiness
