@@ -8,7 +8,7 @@ amended before any BFCL model run. The original audit is retained below.
 Panel JSON SHA-256
 
 ```text
-090d933c00c8d63ff589e39f1fab55214ab0c2a82848966992bd054ab7867735
+2c365fbe46ce4eca84b310e3e6be2063de0113b0aa06a433594fb31cf7863b21
 ```
 
 ## Amendment 1 (pre-run)
@@ -55,9 +55,15 @@ The split has zero shared normalized user turns. Eleven advertised tool-set
 signatures occur in both splits. The amended group definition governs the
 grouped bootstrap in the analysis below.
 
-Claim scope
+## Amendment 1a (wording only, pre-run)
 
-> new, never-evaluated cases from the BFCL suite, which also contributes single-turn rows to RobustBench-TC; not a fully independent benchmark.
+**Date: November 30, 2026.** Clarified the scope of prior exposure.
+
+> New to our experiments and never evaluated by us. The public RobustBench-TC release contains perturbed variants of most of these BFCL multi-turn cases (163 of 200 under the original audit); our RobustBench-TC study used only single-turn rows and never ran them. Not a fully independent benchmark.
+
+## Alternatives considered
+
+ToolMaze was excluded because no license was found for its code or data. τ²-bench (MIT) is the backup.
 
 ## Original sources and overlap audit
 

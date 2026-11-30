@@ -2036,7 +2036,7 @@
     "previous_panel_sha256": "6afff8d93137b030bf5615383dd4d7ed842e051fac9a8e245d1584a53b1e8672",
     "reason": "BFCL reuses API classes across categories and shared function catalogs do not establish exposure to a specific case.",
     "exclusion": "Exclude a case when its case ID, any normalized user turn, or any complete reference call appears in a documented executed project panel. Shared tool or function definitions are allowed.",
-    "claim_scope": "new, never-evaluated cases from the BFCL suite, which also contributes single-turn rows to RobustBench-TC; not a fully independent benchmark.",
+    "claim_scope": "New to our experiments and never evaluated by us. The public RobustBench-TC release contains perturbed variants of most of these BFCL multi-turn cases (163 of 200 under the original audit); our RobustBench-TC study used only single-turn rows and never ran them. Not a fully independent benchmark.",
     "inventory": {
       "robustbench_panels": {
         "primary_development_saved_scores": 1728,
