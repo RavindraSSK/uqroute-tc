@@ -1,0 +1,1462 @@
+{
+  "status": "CPU feasibility only. Proposal is not pre-registered and no model calls were made.",
+  "sources": {
+    "uqroute_main_revision": "c96ff18eae28c8cad6763042c4466414c8a18458",
+    "v1_evidence_sha256": "dda8090ab3cb5a8bc309ef5eb96a9380820735a1a73c1657902721f4c7dc9c87",
+    "v1_archive_sha256": "2eb9b7059f120c4e881ae8b53625320dc3ac031bf95e17f62b4a66236ea43f04",
+    "v1_archive_manifest_sha256": "4d4389caf9669201be3f80ff090c6e2db22d77c19ad89787e8ab606d5ea15ea9",
+    "v1_frozen_panel_sha256": "c6386e25df910e8601aeaac9b3de74eded4cb83a4713c9a7afd489bb4e9f36a9",
+    "evaluator_revision": "b6ee3412f98d2058ee487e182a72b26c58046d51",
+    "dataset_sha256": {
+      "development": "a5a2b49b28c66f01bdbac37966c00cca9c6a1027a6d4b5b3a8c1d1d359db27e3",
+      "evaluation": "12c5e1e93926f4089dfc8d0c60cea53b556057360562375510744858fc6f1161"
+    }
+  },
+  "public_test": {
+    "tasks": 1200,
+    "wording_templates": 27,
+    "domains": 4,
+    "fault_categories_excluding_clean": 5,
+    "clean_tasks": 207,
+    "faulted_tasks": 993,
+    "fault_counts": {
+      "clean": 207,
+      "adversarial_error": 198,
+      "authz": 198,
+      "rate_limit": 198,
+      "schema_drift": 198,
+      "timeout": 201
+    },
+    "domain_fault_counts": {
+      "crud": {
+        "clean": 54,
+        "adversarial_error": 54,
+        "authz": 54,
+        "rate_limit": 54,
+        "schema_drift": 54,
+        "timeout": 54
+      },
+      "files": {
+        "clean": 54,
+        "adversarial_error": 45,
+        "authz": 45,
+        "rate_limit": 45,
+        "schema_drift": 45,
+        "timeout": 48
+      },
+      "retrieval": {
+        "clean": 54,
+        "adversarial_error": 54,
+        "authz": 54,
+        "rate_limit": 54,
+        "schema_drift": 54,
+        "timeout": 54
+      },
+      "scheduling": {
+        "clean": 45,
+        "adversarial_error": 45,
+        "authz": 45,
+        "rate_limit": 45,
+        "schema_drift": 45,
+        "timeout": 45
+      }
+    },
+    "template_counts": {
+      "crud/close/0": 33,
+      "crud/close/1": 33,
+      "crud/close/2": 42,
+      "crud/create/0": 36,
+      "crud/create/1": 39,
+      "crud/create/2": 33,
+      "crud/update/0": 33,
+      "crud/update/1": 34,
+      "crud/update/2": 41,
+      "files/read/0": 52,
+      "files/read/1": 39,
+      "files/read/2": 50,
+      "files/write/0": 43,
+      "files/write/1": 54,
+      "files/write/2": 44,
+      "retrieval/get/0": 52,
+      "retrieval/get/1": 58,
+      "retrieval/get/2": 52,
+      "retrieval/search/0": 55,
+      "retrieval/search/1": 59,
+      "retrieval/search/2": 48,
+      "scheduling/create/0": 42,
+      "scheduling/create/1": 32,
+      "scheduling/create/2": 61,
+      "scheduling/validate/0": 44,
+      "scheduling/validate/1": 46,
+      "scheduling/validate/2": 45
+    }
+  },
+  "v1": {
+    "combined_wording_templates": 23,
+    "development": {
+      "tasks": 60,
+      "wording_templates": 8,
+      "task_ids_by_template": {
+        "crud/close/0": [
+          "dev_v2_crud_adversarial_error_hard_standard_00052",
+          "dev_v2_crud_authz_hard_tight_00474",
+          "dev_v2_crud_rate_limit_hard_relaxed_00890",
+          "dev_v2_crud_rate_limit_medium_standard_00022",
+          "dev_v2_crud_schema_drift_easy_relaxed_00245",
+          "dev_v2_crud_timeout_easy_tight_00441"
+        ],
+        "crud/create/0": [
+          "dev_v2_crud_adversarial_error_hard_relaxed_00701",
+          "dev_v2_crud_adversarial_error_medium_tight_00264",
+          "dev_v2_crud_authz_medium_relaxed_00041",
+          "dev_v2_crud_rate_limit_medium_relaxed_00671",
+          "dev_v2_crud_schema_drift_easy_relaxed_00029",
+          "dev_v2_crud_schema_drift_hard_tight_00897",
+          "dev_v2_crud_timeout_medium_standard_00445"
+        ],
+        "crud/update/0": [
+          "dev_v2_crud_authz_easy_tight_00036",
+          "dev_v2_crud_timeout_medium_standard_00229"
+        ],
+        "files/read/0": [
+          "dev_v2_files_adversarial_error_easy_relaxed_00587"
+        ],
+        "files/write/0": [
+          "dev_v2_files_adversarial_error_hard_standard_00592",
+          "dev_v2_files_adversarial_error_hard_tight_00807",
+          "dev_v2_files_authz_easy_standard_00361",
+          "dev_v2_files_authz_hard_tight_00150",
+          "dev_v2_files_authz_medium_standard_00580",
+          "dev_v2_files_rate_limit_easy_standard_00775",
+          "dev_v2_files_rate_limit_medium_standard_00130",
+          "dev_v2_files_rate_limit_medium_tight_00777",
+          "dev_v2_files_schema_drift_easy_relaxed_00353",
+          "dev_v2_files_schema_drift_medium_relaxed_00572",
+          "dev_v2_files_schema_drift_medium_tight_00570",
+          "dev_v2_files_timeout_easy_standard_00550",
+          "dev_v2_files_timeout_easy_tight_00333",
+          "dev_v2_files_timeout_hard_standard_00556"
+        ],
+        "retrieval/get/0": [
+          "dev_v2_retrieval_adversarial_error_hard_tight_00753",
+          "dev_v2_retrieval_authz_easy_standard_00739",
+          "dev_v2_retrieval_authz_hard_relaxed_00098",
+          "dev_v2_retrieval_authz_hard_tight_00528",
+          "dev_v2_retrieval_rate_limit_hard_standard_00295",
+          "dev_v2_retrieval_schema_drift_medium_standard_00301",
+          "dev_v2_retrieval_timeout_easy_standard_00064",
+          "dev_v2_retrieval_timeout_hard_standard_00502"
+        ],
+        "retrieval/search/0": [
+          "dev_v2_retrieval_adversarial_error_easy_standard_00316",
+          "dev_v2_retrieval_adversarial_error_hard_standard_00754",
+          "dev_v2_retrieval_rate_limit_easy_standard_00505",
+          "dev_v2_retrieval_rate_limit_hard_tight_00294",
+          "dev_v2_retrieval_schema_drift_medium_standard_00085",
+          "dev_v2_retrieval_schema_drift_medium_tight_00300",
+          "dev_v2_retrieval_timeout_medium_relaxed_00284"
+        ],
+        "scheduling/create/1": [
+          "dev_v2_scheduling_adversarial_error_hard_standard_00214",
+          "dev_v2_scheduling_adversarial_error_hard_standard_00646",
+          "dev_v2_scheduling_adversarial_error_medium_standard_00859",
+          "dev_v2_scheduling_authz_hard_relaxed_00206",
+          "dev_v2_scheduling_authz_hard_relaxed_00638",
+          "dev_v2_scheduling_authz_hard_standard_00853",
+          "dev_v2_scheduling_rate_limit_easy_relaxed_00614",
+          "dev_v2_scheduling_rate_limit_hard_standard_00835",
+          "dev_v2_scheduling_rate_limit_medium_relaxed_00833",
+          "dev_v2_scheduling_schema_drift_easy_tight_00837",
+          "dev_v2_scheduling_schema_drift_hard_relaxed_00845",
+          "dev_v2_scheduling_schema_drift_hard_standard_00196",
+          "dev_v2_scheduling_timeout_easy_tight_00387",
+          "dev_v2_scheduling_timeout_medium_relaxed_00176",
+          "dev_v2_scheduling_timeout_medium_standard_00391"
+        ]
+      }
+    },
+    "evaluation": {
+      "tasks": 120,
+      "wording_templates": 15,
+      "task_ids_by_template": {
+        "crud/close/1": [
+          "test_public_v2_crud_adversarial_error_easy_tight_00909",
+          "test_public_v2_crud_adversarial_error_hard_standard_00484",
+          "test_public_v2_crud_authz_easy_tight_00252",
+          "test_public_v2_crud_authz_medium_relaxed_00041",
+          "test_public_v2_crud_authz_medium_standard_00472",
+          "test_public_v2_crud_schema_drift_easy_standard_01108",
+          "test_public_v2_crud_timeout_hard_relaxed_00665"
+        ],
+        "crud/close/2": [
+          "test_public_v2_crud_adversarial_error_easy_relaxed_00047",
+          "test_public_v2_crud_adversarial_error_medium_standard_00481",
+          "test_public_v2_crud_rate_limit_hard_tight_00888",
+          "test_public_v2_crud_schema_drift_hard_standard_01114"
+        ],
+        "crud/create/1": [
+          "test_public_v2_crud_authz_easy_tight_00684",
+          "test_public_v2_crud_authz_hard_tight_00042",
+          "test_public_v2_crud_rate_limit_easy_relaxed_01100",
+          "test_public_v2_crud_rate_limit_hard_standard_00241",
+          "test_public_v2_crud_schema_drift_easy_relaxed_00461",
+          "test_public_v2_crud_timeout_easy_tight_00657"
+        ],
+        "crud/create/2": [
+          "test_public_v2_crud_authz_medium_standard_00256",
+          "test_public_v2_crud_timeout_easy_relaxed_00443",
+          "test_public_v2_crud_timeout_easy_standard_00226"
+        ],
+        "crud/update/1": [
+          "test_public_v2_crud_adversarial_error_hard_relaxed_00917",
+          "test_public_v2_crud_rate_limit_easy_relaxed_00236",
+          "test_public_v2_crud_schema_drift_easy_relaxed_00893",
+          "test_public_v2_crud_schema_drift_hard_tight_00465"
+        ],
+        "crud/update/2": [
+          "test_public_v2_crud_adversarial_error_medium_relaxed_00914",
+          "test_public_v2_crud_rate_limit_easy_tight_01098",
+          "test_public_v2_crud_rate_limit_medium_standard_00670",
+          "test_public_v2_crud_schema_drift_hard_relaxed_00251",
+          "test_public_v2_crud_timeout_hard_standard_00664",
+          "test_public_v2_crud_timeout_medium_tight_00444"
+        ],
+        "files/read/1": [
+          "test_public_v2_files_authz_easy_relaxed_00362"
+        ],
+        "files/write/1": [
+          "test_public_v2_files_adversarial_error_easy_tight_00801",
+          "test_public_v2_files_adversarial_error_medium_relaxed_00158",
+          "test_public_v2_files_authz_easy_standard_00361",
+          "test_public_v2_files_authz_medium_tight_00363",
+          "test_public_v2_files_authz_medium_tight_00795",
+          "test_public_v2_files_rate_limit_easy_standard_00775",
+          "test_public_v2_files_rate_limit_hard_relaxed_00134",
+          "test_public_v2_files_rate_limit_hard_tight_00996",
+          "test_public_v2_files_rate_limit_medium_relaxed_00779",
+          "test_public_v2_files_schema_drift_easy_standard_00568",
+          "test_public_v2_files_schema_drift_hard_tight_00357",
+          "test_public_v2_files_schema_drift_medium_standard_00787",
+          "test_public_v2_files_schema_drift_medium_tight_00570",
+          "test_public_v2_files_timeout_hard_relaxed_00341",
+          "test_public_v2_files_timeout_medium_relaxed_00122",
+          "test_public_v2_files_timeout_medium_standard_00769"
+        ],
+        "files/write/2": [
+          "test_public_v2_files_adversarial_error_easy_relaxed_00371",
+          "test_public_v2_files_adversarial_error_easy_standard_00154",
+          "test_public_v2_files_adversarial_error_hard_tight_00807",
+          "test_public_v2_files_adversarial_error_medium_standard_00805",
+          "test_public_v2_files_authz_hard_relaxed_00152",
+          "test_public_v2_files_authz_hard_tight_01014",
+          "test_public_v2_files_rate_limit_medium_standard_00130",
+          "test_public_v2_files_rate_limit_medium_tight_00345",
+          "test_public_v2_files_schema_drift_hard_relaxed_00359",
+          "test_public_v2_files_schema_drift_medium_tight_01002",
+          "test_public_v2_files_timeout_easy_relaxed_00767",
+          "test_public_v2_files_timeout_easy_relaxed_01199",
+          "test_public_v2_files_timeout_medium_tight_00984"
+        ],
+        "retrieval/get/1": [
+          "test_public_v2_retrieval_adversarial_error_hard_tight_00321",
+          "test_public_v2_retrieval_adversarial_error_medium_standard_00319",
+          "test_public_v2_retrieval_authz_hard_relaxed_00530",
+          "test_public_v2_retrieval_authz_hard_tight_00960",
+          "test_public_v2_retrieval_authz_medium_standard_00094",
+          "test_public_v2_retrieval_rate_limit_easy_relaxed_00506",
+          "test_public_v2_retrieval_rate_limit_hard_standard_00295",
+          "test_public_v2_retrieval_timeout_easy_tight_00279",
+          "test_public_v2_retrieval_timeout_medium_relaxed_00932"
+        ],
+        "retrieval/get/2": [
+          "test_public_v2_retrieval_adversarial_error_easy_standard_00964",
+          "test_public_v2_retrieval_adversarial_error_medium_standard_00751",
+          "test_public_v2_retrieval_authz_easy_relaxed_00956",
+          "test_public_v2_retrieval_rate_limit_hard_relaxed_00080",
+          "test_public_v2_retrieval_rate_limit_hard_tight_00510",
+          "test_public_v2_retrieval_rate_limit_medium_tight_00291",
+          "test_public_v2_retrieval_schema_drift_easy_standard_00946",
+          "test_public_v2_retrieval_schema_drift_hard_standard_00952",
+          "test_public_v2_retrieval_timeout_easy_relaxed_00281",
+          "test_public_v2_retrieval_timeout_medium_standard_01147",
+          "test_public_v2_retrieval_timeout_medium_tight_00930"
+        ],
+        "retrieval/search/1": [
+          "test_public_v2_retrieval_authz_easy_standard_00523",
+          "test_public_v2_retrieval_authz_hard_tight_00744",
+          "test_public_v2_retrieval_rate_limit_medium_standard_01156",
+          "test_public_v2_retrieval_schema_drift_medium_relaxed_01166",
+          "test_public_v2_retrieval_schema_drift_medium_standard_00949"
+        ],
+        "retrieval/search/2": [
+          "test_public_v2_retrieval_adversarial_error_easy_tight_00963",
+          "test_public_v2_retrieval_adversarial_error_hard_relaxed_00107",
+          "test_public_v2_retrieval_schema_drift_easy_tight_00945",
+          "test_public_v2_retrieval_schema_drift_hard_standard_01168",
+          "test_public_v2_retrieval_timeout_hard_standard_00286"
+        ],
+        "scheduling/create/0": [
+          "test_public_v2_scheduling_adversarial_error_easy_relaxed_00425",
+          "test_public_v2_scheduling_adversarial_error_easy_tight_00855",
+          "test_public_v2_scheduling_adversarial_error_medium_tight_01074",
+          "test_public_v2_scheduling_authz_easy_tight_00198",
+          "test_public_v2_scheduling_authz_hard_relaxed_00638",
+          "test_public_v2_scheduling_rate_limit_easy_relaxed_01046",
+          "test_public_v2_scheduling_rate_limit_easy_standard_00397",
+          "test_public_v2_scheduling_rate_limit_easy_tight_00612",
+          "test_public_v2_scheduling_schema_drift_easy_tight_00837",
+          "test_public_v2_scheduling_schema_drift_hard_standard_01060",
+          "test_public_v2_scheduling_schema_drift_hard_tight_00411",
+          "test_public_v2_scheduling_schema_drift_medium_tight_00192",
+          "test_public_v2_scheduling_timeout_hard_tight_00393"
+        ],
+        "scheduling/create/2": [
+          "test_public_v2_scheduling_adversarial_error_easy_standard_00640",
+          "test_public_v2_scheduling_adversarial_error_easy_standard_01072",
+          "test_public_v2_scheduling_adversarial_error_easy_tight_00423",
+          "test_public_v2_scheduling_authz_hard_relaxed_01070",
+          "test_public_v2_scheduling_authz_hard_tight_01068",
+          "test_public_v2_scheduling_authz_medium_relaxed_00851",
+          "test_public_v2_scheduling_authz_medium_tight_00849",
+          "test_public_v2_scheduling_rate_limit_easy_relaxed_00614",
+          "test_public_v2_scheduling_rate_limit_hard_standard_00403",
+          "test_public_v2_scheduling_rate_limit_hard_standard_00835",
+          "test_public_v2_scheduling_schema_drift_hard_relaxed_00845",
+          "test_public_v2_scheduling_schema_drift_hard_standard_00196",
+          "test_public_v2_scheduling_timeout_easy_relaxed_00821",
+          "test_public_v2_scheduling_timeout_easy_tight_00819",
+          "test_public_v2_scheduling_timeout_medium_relaxed_00176",
+          "test_public_v2_scheduling_timeout_medium_relaxed_01040",
+          "test_public_v2_scheduling_timeout_medium_standard_00823"
+        ]
+      }
+    }
+  },
+  "remaining": {
+    "wording_templates": 4,
+    "template_counts": {
+      "files/read/2": 50,
+      "scheduling/validate/0": 44,
+      "scheduling/validate/1": 46,
+      "scheduling/validate/2": 45
+    },
+    "tasks": 185,
+    "faulted_tasks_with_retry_budget": 150,
+    "balanced_max_using_only_v1_exclusions": 135,
+    "earlier_pilot_tasks": 140,
+    "earlier_calibration_tasks": 180,
+    "faulted_tasks_with_retry_budget_and_fresh_ids": 128,
+    "domain_fault_counts_with_fresh_ids": {
+      "crud": {
+        "adversarial_error": 0,
+        "authz": 0,
+        "rate_limit": 0,
+        "schema_drift": 0,
+        "timeout": 0
+      },
+      "files": {
+        "adversarial_error": 4,
+        "authz": 7,
+        "rate_limit": 5,
+        "schema_drift": 5,
+        "timeout": 9
+      },
+      "retrieval": {
+        "adversarial_error": 0,
+        "authz": 0,
+        "rate_limit": 0,
+        "schema_drift": 0,
+        "timeout": 0
+      },
+      "scheduling": {
+        "adversarial_error": 20,
+        "authz": 18,
+        "rate_limit": 19,
+        "schema_drift": 22,
+        "timeout": 19
+      }
+    },
+    "faulted_tasks_with_retry_budget_and_fresh_initial_prompts": 0
+  },
+  "proposed": {
+    "selection": "Exclude v1 templates and task IDs from the earlier pilot and calibration panels. Equalize fault counts within each surviving domain. Process strata from smallest pool to largest, with ties by domain and fault. Prioritize unseen initial prompt hashes within each stratum. Rank candidates by SHA-256 of uqroute-toolmisusebench-v2-feasibility:<task_id>.",
+    "tasks": 110,
+    "wording_templates": 4,
+    "domain_fault_counts": {
+      "crud": {
+        "adversarial_error": 0,
+        "authz": 0,
+        "rate_limit": 0,
+        "schema_drift": 0,
+        "timeout": 0
+      },
+      "files": {
+        "adversarial_error": 4,
+        "authz": 4,
+        "rate_limit": 4,
+        "schema_drift": 4,
+        "timeout": 4
+      },
+      "retrieval": {
+        "adversarial_error": 0,
+        "authz": 0,
+        "rate_limit": 0,
+        "schema_drift": 0,
+        "timeout": 0
+      },
+      "scheduling": {
+        "adversarial_error": 18,
+        "authz": 18,
+        "rate_limit": 18,
+        "schema_drift": 18,
+        "timeout": 18
+      }
+    },
+    "tasks_per_domain_per_fault": {
+      "crud": 0,
+      "files": 4,
+      "retrieval": 0,
+      "scheduling": 18
+    },
+    "template_counts": {
+      "files/read/2": 20,
+      "scheduling/validate/0": 28,
+      "scheduling/validate/1": 33,
+      "scheduling/validate/2": 29
+    },
+    "distinct_initial_prompts": 20,
+    "distinct_initial_prompts_seen_in_prior_development": 8,
+    "distinct_initial_prompts_seen_in_prior_evaluation": 13,
+    "distinct_initial_prompts_seen_in_either": 20,
+    "tasks_reusing_prior_initial_prompts": 110,
+    "tasks_reusing_prior_task_ids": 0,
+    "unused_templates_left_after_proposal": 0,
+    "records": [
+      {
+        "task_id": "test_public_v2_files_adversarial_error_easy_relaxed_01019",
+        "domain": "files",
+        "fault": "adversarial_error",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "ab27bc5daf06c1d2ebd770c50389badb62caf021f1e04983a164b1ac41887e98",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_files_adversarial_error_easy_standard_00370",
+        "domain": "files",
+        "fault": "adversarial_error",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "c1ef75e30d2401b8016b30088d3dee0f95274a8b50b565bbe11ac6306c56f030",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_adversarial_error_easy_tight_00585",
+        "domain": "files",
+        "fault": "adversarial_error",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "c1ef75e30d2401b8016b30088d3dee0f95274a8b50b565bbe11ac6306c56f030",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_adversarial_error_hard_standard_00376",
+        "domain": "files",
+        "fault": "adversarial_error",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "c1ef75e30d2401b8016b30088d3dee0f95274a8b50b565bbe11ac6306c56f030",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_authz_hard_relaxed_00368",
+        "domain": "files",
+        "fault": "authz",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "0bd7bea1560c79202b9649a366b8ae1808b74b2d69befa8f0f08750f03c64375",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_authz_hard_tight_00366",
+        "domain": "files",
+        "fault": "authz",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "ab27bc5daf06c1d2ebd770c50389badb62caf021f1e04983a164b1ac41887e98",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_files_authz_medium_relaxed_00149",
+        "domain": "files",
+        "fault": "authz",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "0bd7bea1560c79202b9649a366b8ae1808b74b2d69befa8f0f08750f03c64375",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_authz_medium_relaxed_01013",
+        "domain": "files",
+        "fault": "authz",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "0bd7bea1560c79202b9649a366b8ae1808b74b2d69befa8f0f08750f03c64375",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_rate_limit_easy_relaxed_00344",
+        "domain": "files",
+        "fault": "rate_limit",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "4680946b5ad6ece5d7a2031da561fdd8dcc4d1b89e874fe8f32e3194cfdfb772",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_rate_limit_easy_tight_00342",
+        "domain": "files",
+        "fault": "rate_limit",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "5d3c70c7e93fcc9b4f04fe7bc87bad1c745c30d670b38e86333379b18bbabc5d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_rate_limit_hard_relaxed_00350",
+        "domain": "files",
+        "fault": "rate_limit",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "4680946b5ad6ece5d7a2031da561fdd8dcc4d1b89e874fe8f32e3194cfdfb772",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_rate_limit_medium_tight_00129",
+        "domain": "files",
+        "fault": "rate_limit",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "0bd7bea1560c79202b9649a366b8ae1808b74b2d69befa8f0f08750f03c64375",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_schema_drift_easy_tight_00135",
+        "domain": "files",
+        "fault": "schema_drift",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "ab27bc5daf06c1d2ebd770c50389badb62caf021f1e04983a164b1ac41887e98",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_files_schema_drift_hard_standard_00358",
+        "domain": "files",
+        "fault": "schema_drift",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "ab27bc5daf06c1d2ebd770c50389badb62caf021f1e04983a164b1ac41887e98",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_files_schema_drift_hard_tight_00141",
+        "domain": "files",
+        "fault": "schema_drift",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "0bd7bea1560c79202b9649a366b8ae1808b74b2d69befa8f0f08750f03c64375",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_schema_drift_medium_tight_00786",
+        "domain": "files",
+        "fault": "schema_drift",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "c1ef75e30d2401b8016b30088d3dee0f95274a8b50b565bbe11ac6306c56f030",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_timeout_easy_standard_01198",
+        "domain": "files",
+        "fault": "timeout",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "5d3c70c7e93fcc9b4f04fe7bc87bad1c745c30d670b38e86333379b18bbabc5d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_timeout_hard_standard_00772",
+        "domain": "files",
+        "fault": "timeout",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "5d3c70c7e93fcc9b4f04fe7bc87bad1c745c30d670b38e86333379b18bbabc5d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_timeout_medium_relaxed_00770",
+        "domain": "files",
+        "fault": "timeout",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "0bd7bea1560c79202b9649a366b8ae1808b74b2d69befa8f0f08750f03c64375",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_files_timeout_medium_tight_00768",
+        "domain": "files",
+        "fault": "timeout",
+        "template": "files/read/2",
+        "initial_prompt_sha256": "5d3c70c7e93fcc9b4f04fe7bc87bad1c745c30d670b38e86333379b18bbabc5d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_easy_relaxed_00209",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_easy_relaxed_01073",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "c7e8686d41ef9e1d64ec569f75af5ad0d501a6a04e0c8cbb10b26cdbc191846b",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_easy_standard_00856",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "63a679eeb63b67508ad861ebc953bfbbf47c7ecf10b12cf585d473057b2e9127",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_easy_tight_00207",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "7f2d7b17e3bee8eda7c8ca1c6248f47805620bf12f5bec684c12018ad757bbe6",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_easy_tight_00639",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_hard_relaxed_00215",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_hard_relaxed_00647",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "befd65e879d5bf8c11ef0f2c33d469163e5fb07b8fcb205cbfecf074edff1897",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_hard_relaxed_01079",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "d98672d1e36e48a4a0f4845e89377662cdd920eb9ba3b507d43be15a09df508b",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_hard_standard_00430",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "4ef337fcb42f14f057fa156447d689467bfae3dea52699ed7cb0263467b43597",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_hard_standard_00862",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_hard_tight_00645",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "93672e8a59d795493d044fd59dc691d4f547a8d8d3d30d338496a1c7d146aa12",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_hard_tight_01077",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_medium_relaxed_00428",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "4ef337fcb42f14f057fa156447d689467bfae3dea52699ed7cb0263467b43597",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_medium_relaxed_00860",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "fe7e2bb67611c07ae1ce35941db67fa1c02715e403dfcf32b6a0884f0aba94a0",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_medium_standard_00211",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "31c6225dafadee04da59c09170208664037e66ed5e46369db8a014e5dfafea62",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_medium_standard_00643",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_medium_tight_00426",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "4ef337fcb42f14f057fa156447d689467bfae3dea52699ed7cb0263467b43597",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_adversarial_error_medium_tight_00858",
+        "domain": "scheduling",
+        "fault": "adversarial_error",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "23c6e9fd3af39d843720f1446ab65bf380fc77431aaa4eb3f196879d0cbca301",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_easy_relaxed_00416",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "35af3bbfd2d3dd8030ffd4d6876f7a69d89eba9b54db5f4d3c0a006b5d40957d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_easy_relaxed_00848",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_easy_standard_00199",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_easy_standard_00631",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "befd65e879d5bf8c11ef0f2c33d469163e5fb07b8fcb205cbfecf074edff1897",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_easy_standard_01063",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "627921c32fb8d4a3051c1f7ecfbca78d8925481ae67f95b0747ff00594c81468",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_easy_tight_00414",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "627921c32fb8d4a3051c1f7ecfbca78d8925481ae67f95b0747ff00594c81468",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_easy_tight_00846",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_hard_relaxed_00422",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "35af3bbfd2d3dd8030ffd4d6876f7a69d89eba9b54db5f4d3c0a006b5d40957d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_hard_relaxed_00854",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "4ef337fcb42f14f057fa156447d689467bfae3dea52699ed7cb0263467b43597",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_hard_standard_00205",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "fe7e2bb67611c07ae1ce35941db67fa1c02715e403dfcf32b6a0884f0aba94a0",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_hard_standard_01069",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_hard_tight_00420",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "23c6e9fd3af39d843720f1446ab65bf380fc77431aaa4eb3f196879d0cbca301",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_medium_relaxed_00203",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "d98672d1e36e48a4a0f4845e89377662cdd920eb9ba3b507d43be15a09df508b",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_medium_relaxed_00635",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_medium_relaxed_01067",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "4ef337fcb42f14f057fa156447d689467bfae3dea52699ed7cb0263467b43597",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_medium_standard_00418",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_medium_tight_00633",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_authz_medium_tight_01065",
+        "domain": "scheduling",
+        "fault": "authz",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_easy_relaxed_00398",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "23c6e9fd3af39d843720f1446ab65bf380fc77431aaa4eb3f196879d0cbca301",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_easy_relaxed_00830",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "23c6e9fd3af39d843720f1446ab65bf380fc77431aaa4eb3f196879d0cbca301",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_easy_standard_00181",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "fe7e2bb67611c07ae1ce35941db67fa1c02715e403dfcf32b6a0884f0aba94a0",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_easy_standard_01045",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "93672e8a59d795493d044fd59dc691d4f547a8d8d3d30d338496a1c7d146aa12",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_easy_tight_00396",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "c7e8686d41ef9e1d64ec569f75af5ad0d501a6a04e0c8cbb10b26cdbc191846b",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_easy_tight_00828",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "7f2d7b17e3bee8eda7c8ca1c6248f47805620bf12f5bec684c12018ad757bbe6",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_hard_relaxed_00404",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "d98672d1e36e48a4a0f4845e89377662cdd920eb9ba3b507d43be15a09df508b",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_hard_relaxed_00836",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "befd65e879d5bf8c11ef0f2c33d469163e5fb07b8fcb205cbfecf074edff1897",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_hard_standard_00187",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "63a679eeb63b67508ad861ebc953bfbbf47c7ecf10b12cf585d473057b2e9127",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_hard_standard_00619",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "fe7e2bb67611c07ae1ce35941db67fa1c02715e403dfcf32b6a0884f0aba94a0",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_hard_tight_00402",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_hard_tight_00834",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "4ef337fcb42f14f057fa156447d689467bfae3dea52699ed7cb0263467b43597",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_medium_relaxed_00185",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "fe7e2bb67611c07ae1ce35941db67fa1c02715e403dfcf32b6a0884f0aba94a0",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_medium_relaxed_00617",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_medium_standard_00400",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "627921c32fb8d4a3051c1f7ecfbca78d8925481ae67f95b0747ff00594c81468",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_medium_standard_00832",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_medium_tight_00183",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "d98672d1e36e48a4a0f4845e89377662cdd920eb9ba3b507d43be15a09df508b",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_rate_limit_medium_tight_00615",
+        "domain": "scheduling",
+        "fault": "rate_limit",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "31c6225dafadee04da59c09170208664037e66ed5e46369db8a014e5dfafea62",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_easy_relaxed_00191",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_easy_relaxed_00623",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "63a679eeb63b67508ad861ebc953bfbbf47c7ecf10b12cf585d473057b2e9127",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_easy_relaxed_01055",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_easy_standard_00406",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "31c6225dafadee04da59c09170208664037e66ed5e46369db8a014e5dfafea62",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_easy_standard_00838",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "63a679eeb63b67508ad861ebc953bfbbf47c7ecf10b12cf585d473057b2e9127",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_easy_tight_00189",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "c7e8686d41ef9e1d64ec569f75af5ad0d501a6a04e0c8cbb10b26cdbc191846b",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_hard_relaxed_00629",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "63a679eeb63b67508ad861ebc953bfbbf47c7ecf10b12cf585d473057b2e9127",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_hard_standard_00412",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "d98672d1e36e48a4a0f4845e89377662cdd920eb9ba3b507d43be15a09df508b",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_hard_standard_00844",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "35af3bbfd2d3dd8030ffd4d6876f7a69d89eba9b54db5f4d3c0a006b5d40957d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_hard_tight_00627",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "c7e8686d41ef9e1d64ec569f75af5ad0d501a6a04e0c8cbb10b26cdbc191846b",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_hard_tight_01059",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_medium_relaxed_00410",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "627921c32fb8d4a3051c1f7ecfbca78d8925481ae67f95b0747ff00594c81468",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_medium_relaxed_00842",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "4ef337fcb42f14f057fa156447d689467bfae3dea52699ed7cb0263467b43597",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_medium_standard_00193",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "93672e8a59d795493d044fd59dc691d4f547a8d8d3d30d338496a1c7d146aa12",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_medium_standard_00625",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_medium_standard_01057",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "fe7e2bb67611c07ae1ce35941db67fa1c02715e403dfcf32b6a0884f0aba94a0",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_medium_tight_00408",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_schema_drift_medium_tight_00840",
+        "domain": "scheduling",
+        "fault": "schema_drift",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "7f2d7b17e3bee8eda7c8ca1c6248f47805620bf12f5bec684c12018ad757bbe6",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_easy_relaxed_00605",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "c6f919dfeed72e111d4b3a6adcf2f80c071daa398a014fd80f0aa3b3e1e66f26",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_easy_standard_00388",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_easy_standard_00820",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_easy_tight_00171",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "c7e8686d41ef9e1d64ec569f75af5ad0d501a6a04e0c8cbb10b26cdbc191846b",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_easy_tight_00603",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "627921c32fb8d4a3051c1f7ecfbca78d8925481ae67f95b0747ff00594c81468",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_easy_tight_01035",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "35af3bbfd2d3dd8030ffd4d6876f7a69d89eba9b54db5f4d3c0a006b5d40957d",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_hard_relaxed_01043",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "93672e8a59d795493d044fd59dc691d4f547a8d8d3d30d338496a1c7d146aa12",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_hard_standard_00394",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "c7e8686d41ef9e1d64ec569f75af5ad0d501a6a04e0c8cbb10b26cdbc191846b",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_hard_tight_00177",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "c7e8686d41ef9e1d64ec569f75af5ad0d501a6a04e0c8cbb10b26cdbc191846b",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_hard_tight_00609",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "627921c32fb8d4a3051c1f7ecfbca78d8925481ae67f95b0747ff00594c81468",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_hard_tight_01041",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "bbfb684abd8dbdc59803b2f10e416a27479a2d6c707d9a1c4589dbe1e68bcec5",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_medium_relaxed_00392",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "7f2d7b17e3bee8eda7c8ca1c6248f47805620bf12f5bec684c12018ad757bbe6",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_medium_relaxed_00824",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "befd65e879d5bf8c11ef0f2c33d469163e5fb07b8fcb205cbfecf074edff1897",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_medium_standard_00175",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/2",
+        "initial_prompt_sha256": "d98672d1e36e48a4a0f4845e89377662cdd920eb9ba3b507d43be15a09df508b",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_medium_standard_00607",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "cc6c02ac571a3d6370d0819323011acde1c323d6023cdfd5c62d2c43cbcb3309",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_medium_standard_01039",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "fe7e2bb67611c07ae1ce35941db67fa1c02715e403dfcf32b6a0884f0aba94a0",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_medium_tight_00390",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/1",
+        "initial_prompt_sha256": "627921c32fb8d4a3051c1f7ecfbca78d8925481ae67f95b0747ff00594c81468",
+        "initial_prompt_seen_in_prior_development": true,
+        "initial_prompt_seen_in_prior_evaluation": false
+      },
+      {
+        "task_id": "test_public_v2_scheduling_timeout_medium_tight_00822",
+        "domain": "scheduling",
+        "fault": "timeout",
+        "template": "scheduling/validate/0",
+        "initial_prompt_sha256": "31c6225dafadee04da59c09170208664037e66ed5e46369db8a014e5dfafea62",
+        "initial_prompt_seen_in_prior_development": false,
+        "initial_prompt_seen_in_prior_evaluation": true
+      }
+    ]
+  },
+  "kaggle_t4x2_estimate": {
+    "assumptions": "One shared initial 7B call per task. One 7B retry and one 14B candidate per non-authorization task per arm. Initial call time uses recovery call time as a proxy. Download, startup, checkpoint transfer and disconnect overhead are not recorded.",
+    "v1_recorded_seconds_by_arm": {
+      "control": {
+        "7b_retry": 2.003433939874989,
+        "14b_candidate": 2.1735654577083374
+      },
+      "structured": {
+        "7b_retry": 2.0412223441458175,
+        "14b_candidate": 2.143802232979155
+      }
+    },
+    "seconds_per_planned_7b_call": 2.0,
+    "seconds_per_planned_14b_call": 2.2,
+    "proposed": {
+      "tasks": 110,
+      "assumed_terminal_authorization": 22,
+      "assumed_retry_eligible": 88,
+      "7b_calls": 286,
+      "14b_calls": 176,
+      "inference_seconds": 959.2,
+      "inference_minutes": 15.986666666666668,
+      "inference_hours": 0.2664444444444445
+    },
+    "hypothetical_600_tasks": {
+      "tasks": 600,
+      "assumed_terminal_authorization": 120,
+      "assumed_retry_eligible": 480,
+      "7b_calls": 1560,
+      "14b_calls": 960,
+      "inference_seconds": 5232.0,
+      "inference_minutes": 87.2,
+      "inference_hours": 1.4533333333333334
+    }
+  }
+}
