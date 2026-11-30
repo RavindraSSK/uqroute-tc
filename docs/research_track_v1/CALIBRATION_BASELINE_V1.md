@@ -13,10 +13,7 @@ together. Mandatory referrals and cohort exclusions follow the
 [held-out protocol](../config/held_out_protocol_v1.json).
 
 The frozen Llama recovery cutoff is null. The runtime interprets null as
-accept none, so the main calibration comparison preserves that decision. A
-separate mandatory-only diagnostic evaluates the rule described in the
-development review. The diagnostic refers unusable replies and replies
-without NLL.
+accept none, so the main calibration comparison preserves that decision.
 
 ## Routing on held-out groups
 
@@ -35,6 +32,18 @@ in percentage points.
 | Recovery | Llama 3B | 87/258 | 87/258 | 258 | 258 | 0.00 [0.00, 0.00] | 0.00 [0.00, 0.00] |
 | Recovery | Qwen 7B | 93/258 | 91/258 | 203 | 183 | +2.91 [+1.08, +5.04] | +2.05 [+0.62, +3.72] |
 
+For Qwen 1.5B recovery, the isotonic gate made 165 mandatory referrals and one
+optional referral, and the small and fallback replies had the same correctness
+on every optional case selected by the gate or matched random, producing a zero
+difference in every paired bootstrap draw.
+
+For Llama 3B and Qwen 7B static gating, reference matches held steady or
+increased. Calibration cut fallback calls with no loss in reference matches,
+but no gate beat matched random, indicating escalation before a fault adds
+little on this panel. All static intervals against matched random included
+zero. Qwen 1.5B static calibration used fewer fallback calls and had two fewer
+reference matches.
+
 ## Error probability calibration
 
 Brier score and expected calibration error (ECE) use only rows with NLL.
@@ -51,13 +60,19 @@ rows. A corresponding frozen recovery probability baseline is not recorded.
 | Recovery | Llama 3B | 258 | not recorded | 0.223 | not recorded | 0.099 |
 | Recovery | Qwen 7B | 258 | not recorded | 0.086 | not recorded | 0.044 |
 
-Calibration preserved the Llama recovery gate's 258 referrals. The separate
-mandatory-only diagnostic matched 128/258 references with 24 referrals.
-Changing the null-cutoff handling would change the policy. The isotonic fit
-alone leaves that behavior intact. For Qwen 7B, isotonic recovery reduced
-fallback calls and retained an advantage over matched random, with two fewer
-reference matches. Isotonic ties changed the referral budgets in both stages,
-so the frozen and isotonic gates ran at different operating points.
+Calibration preserved the Llama recovery gate's 258 referrals. For Qwen 7B,
+isotonic recovery reduced fallback calls and retained an advantage over matched
+random, with two fewer reference matches. Isotonic ties changed the referral
+budgets in both stages, so the frozen and isotonic gates ran at different
+operating points.
+
+## Diagnostic — EXPLORATORY, POST-HOC
+
+The Llama 3B mandatory-only diagnostic was selected after the held-out results
+had been seen. It applies the rule described in the development review, referring
+only replies with unusable calls or missing NLL. The diagnostic matched 128/258
+references with 24 referrals. This replay changes the referral rule and does
+not measure the effect of isotonic calibration.
 
 The [evidence JSON](../evidence/calibration_baseline_v1.json) records input
 hashes, fitted knots, operating points, scores, and the mandatory-only

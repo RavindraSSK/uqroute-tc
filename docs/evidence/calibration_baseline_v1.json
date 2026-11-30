@@ -5,7 +5,7 @@
     "sklearn_version": "1.8.0",
     "ece_equal_width_bins": 10,
     "training": "Fit on scored primary development groups only; hold-out outcomes are loaded only after maps and operating points are fixed.",
-    "original_recovery_null": "Keep null accept-none behavior for the frozen-to-isotonic comparison; additionally report the development-description mandatory-only policy as a separate diagnostic.",
+    "original_recovery_null": "Keep null accept-none behavior for the frozen-to-isotonic comparison.",
     "frozen_nll_probability_metrics": "Unavailable because raw NLL is not a probability. Published static ridge-logistic probability metrics are supplied separately.",
     "static_development_referral_cap": 0.25,
     "qwen_recovery_development_referral_cap": 0.75
@@ -586,7 +586,14 @@
           ]
         },
         "frozen_raw_nll_probability_metrics": null,
-        "evaluation_canonical_groups": 39
+        "evaluation_canonical_groups": 39,
+        "isotonic_matched_random_tie_audit": {
+          "mandatory_referrals": 165,
+          "optional_referrals": 1,
+          "distinct_optional_cases_selected_by_matched_random": 10,
+          "optional_cases_selected_by_either_policy_have_identical_small_and_fallback_correctness": true,
+          "episodes_with_zero_paired_difference": 234
+        }
       }
     },
     "llama3b": {
@@ -1000,33 +1007,6 @@
               87,
               87,
               87
-            ],
-            "gate_minus_matched_random": {
-              "point": 0,
-              "interval_95_percentile": [
-                0.0,
-                0.0
-              ],
-              "interval_unavailable_reason": null,
-              "valid_replicates": 2000,
-              "undefined_replicates": 0,
-              "canonical_groups": 43
-            }
-          },
-          "mandatory_only_diagnostic": {
-            "reference_matches": 128,
-            "fallback_calls": 24,
-            "matched_random_matches_by_seed": [
-              128,
-              128,
-              128,
-              128,
-              128,
-              128,
-              128,
-              128,
-              128,
-              128
             ],
             "gate_minus_matched_random": {
               "point": 0,
@@ -1668,6 +1648,41 @@
         },
         "frozen_raw_nll_probability_metrics": null,
         "evaluation_canonical_groups": 43
+      }
+    }
+  },
+  "diagnostic": {
+    "classification": "EXPLORATORY, POST-HOC",
+    "model": "llama3b",
+    "stage": "recovery",
+    "selection_timing": "Chosen after held-out results had been seen.",
+    "policy": "Mandatory referrals only, as described in the development review. The frozen null-cutoff behavior is preserved in the primary comparison.",
+    "evaluation_rows": 258,
+    "mandatory_only": {
+      "reference_matches": 128,
+      "fallback_calls": 24,
+      "matched_random_matches_by_seed": [
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "gate_minus_matched_random": {
+        "point": 0,
+        "interval_95_percentile": [
+          0.0,
+          0.0
+        ],
+        "interval_unavailable_reason": null,
+        "valid_replicates": 2000,
+        "undefined_replicates": 0,
+        "canonical_groups": 43
       }
     }
   }
