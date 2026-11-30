@@ -56,6 +56,14 @@ Run the core and held-out workflow tests together with
 `pytest -q tests tools/held_out_evaluation_v1`. The development audit suites
 under `tools/development_audits` run one subdirectory per pytest process.
 
+## ToolMisuseBench recovery extension
+
+The [structured-feedback experiment](docs/research_track_v1/TOOLMISUSEBENCH_STRUCTURED_FEEDBACK_V1.md)
+measures executable recovery on 120 sandbox tasks. The structured Qwen 7B retry
+completed 61 tasks, compared with 80 using the original prompt. The
+original-prompt gate and deterministic repair each completed 87 tasks. The
+gate required 30 fallback calls.
+
 ## Setup
 
 UQRoute-TC supports Python 3.10 through 3.13.

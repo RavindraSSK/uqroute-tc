@@ -1,5 +1,13 @@
 # UQRoute-TC: Uncertainty-Gated Routing and Recovery for Reliable Tool Calling
 
+## Progress update — 2026-11-30
+
+The [ToolMisuseBench recovery extension](research_track_v1/TOOLMISUSEBENCH_STRUCTURED_FEEDBACK_V1.md)
+completed and passed CPU replay. The structured Qwen 7B prompt reduced paired
+sandbox completion by 15.83 percentage points on 120 evaluation tasks. The
+original-prompt gate completed 87 tasks with 30 fallback calls. Deterministic
+repair also completed 87 tasks and used zero recovery model calls.
+
 ## Progress update — 2026-11-28
 
 - **RQ1.** Qwen 1.5B had the best reference-panel AUROC, 0.714.
