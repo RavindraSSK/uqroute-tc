@@ -1,0 +1,76 @@
+{
+  "source": {
+    "snapshot_json_sha256": "d1938f282b9b98fc782dc67cecb316b5554c7e13e83719ff0b9bcc31e8d42fab",
+    "archive_sha256": "fe4ff05b73c3a1f0f9bdae080e47a563b232a1e891a598b30d52b4aaf9513a6e",
+    "transient_rows_sha256": "92e74974c9e733536d4237b67c32288bba4393ecff12c4b0a9f1ea1cd3ad01cb"
+  },
+  "endpoint": "Primary faulted-turn success on exposed recoverable episodes",
+  "arms": {
+    "original": {
+      "exposed_recoverable_episodes": 304,
+      "cross_tab": {
+        "mandatory": {
+          "both_succeed": 0,
+          "14b_only": 11,
+          "7b_only": 0,
+          "both_fail": 1
+        },
+        "optional": {
+          "both_succeed": 17,
+          "14b_only": 11,
+          "7b_only": 2,
+          "both_fail": 22
+        },
+        "kept_7b": {
+          "both_succeed": 183,
+          "14b_only": 8,
+          "7b_only": 13,
+          "both_fail": 36
+        }
+      },
+      "gate_vs_7b": {
+        "rescues": 22,
+        "harms": 2,
+        "net_successes": 20
+      },
+      "gate_vs_always_14b": {
+        "avoided_harms": 13,
+        "missed_rescues": 8,
+        "net_successes": 5
+      }
+    },
+    "structured": {
+      "exposed_recoverable_episodes": 304,
+      "cross_tab": {
+        "mandatory": {
+          "both_succeed": 0,
+          "14b_only": 23,
+          "7b_only": 0,
+          "both_fail": 9
+        },
+        "optional": {
+          "both_succeed": 31,
+          "14b_only": 21,
+          "7b_only": 9,
+          "both_fail": 28
+        },
+        "kept_7b": {
+          "both_succeed": 143,
+          "14b_only": 9,
+          "7b_only": 11,
+          "both_fail": 20
+        }
+      },
+      "gate_vs_7b": {
+        "rescues": 44,
+        "harms": 9,
+        "net_successes": 35
+      },
+      "gate_vs_always_14b": {
+        "avoided_harms": 11,
+        "missed_rescues": 9,
+        "net_successes": 2
+      }
+    }
+  }
+}

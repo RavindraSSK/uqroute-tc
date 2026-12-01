@@ -480,6 +480,31 @@ interval is above zero, and the BFCL interval includes zero. The
 ToolMisuseBench comparison is descriptive because its interval was not
 pre-registered.
 
+#### BFCL decision breakdown
+
+The table pairs the saved Qwen 7B retry and Qwen 14B fallback outcomes on
+the same episode, grouped by the gate's recorded route. Each arm contains
+304 exposed recoverable episodes. Success refers to the faulted turn.
+
+| Prompt arm | Gate decision | Both succeed | 14B only | 7B only | Both fail |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Original | Mandatory referral | 0 | 11 | 0 | 1 |
+| Original | Optional referral | 17 | 11 | 2 | 22 |
+| Original | Kept 7B | 183 | 8 | 13 | 36 |
+| Structured | Mandatory referral | 0 | 23 | 0 | 9 |
+| Structured | Optional referral | 31 | 21 | 9 | 28 |
+| Structured | Kept 7B | 143 | 9 | 11 | 20 |
+
+In the original arm, referrals rescued 22 failed 7B retries and lost
+2 successes that 7B would have achieved, for **20 more successes** than
+7B alone. Keeping 7B avoided 13 failures of 14B and missed 8 rescues,
+for **5 more successes** than always using 14B. In the structured arm,
+the corresponding gains were **35** (44 rescues minus 9 harms) and **2**
+(11 avoided harms minus 9 missed rescues). In hindsight, 17 of the
+52 original-arm optional referrals were unnecessary for faulted-turn
+success because both candidates succeeded.
+[Decision breakdown and source checksums](../../docs/evidence/bfcl_decision_breakdown_v1.json)
+
 ### 5.3 Repair and the BFCL hybrid
 
 ToolMisuseBench repair and the gate each completed 87 tasks. On BFCL's
@@ -693,15 +718,18 @@ faulted-turn recoveries, full-conversation completions, and fallback calls
 for the selected arm. The app reads a checksummed snapshot and runs no
 live inference or tool execution. [Snapshot checksum](../../app/data/bfcl_replay.json.gz.sha256)
 
-In Figure 3, the default case (`multi_turn_base_1`, schema drift, original
-prompt) shows a missing required argument. The saved Qwen 7B retry was
-usable, and its NLL of **0.01088** exceeded the frozen cutoff of
-**0.01029**, so the gate made an optional referral to Qwen 14B. The
-fallback recovered the faulted turn. The full conversation remained
-incomplete. The saved 7B retry also recovered this turn when evaluated
-under the 7B-only policy.
+The **Featured examples** selector opens two original-prompt cases. The
+default rescue (`multi_turn_base_107`, schema drift) shows a failed 7B retry.
+Its NLL of **0.01598** exceeded the frozen cutoff of **0.01029**, so the
+gate made an optional referral to Qwen 14B, which recovered the faulted
+turn. The smart keep (`multi_turn_base_100`, adversarial error) has NLL
+**0.00178** below the same cutoff. The gate kept the successful 7B retry,
+and the cached 14B alternative failed. These cases illustrate both
+directions of the gate decision. Some escalations were unnecessary in
+hindsight for the primary endpoint. Both candidates succeeded on 17 of
+the original arm's 52 optional referrals.
 
-![Cached BFCL replay of the default schema-drift episode.](figures/demo_replay.png){width=85%}
+![Default schema-drift rescue in the BFCL replay. The Featured examples selector also opens the adversarial-error smart keep, where 7B succeeds and 14B fails.](figures/demo_replay.png){width=92%}
 
 Run `docker compose up --build` from the repository root. For a local
 Python run, install the demo dependencies with

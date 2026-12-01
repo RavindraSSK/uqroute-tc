@@ -105,7 +105,30 @@ Point to BFCL's 64 versus 304 fallback calls as an example of the request reduct
 
 Adapted from the [always-fallback comparison in Report §5.2](../capstone_report/report.md#52-gate-versus-always-fallback).
 
-## 8. Repair is competitive, and the hybrid can try again
+## 8. Where the gate's gain comes from
+
+- Original prompt, versus 7B alone. Referrals rescued 22 failures and lost 2 successes, a net gain of 20.
+- Original prompt, versus always-14B. Keeping 7B avoided 13 failures and missed 8 rescues, a net gain of 5.
+- Structured prompt. The corresponding gains were 35 and 2.
+
+| Prompt arm | Gate decision | Both succeed | 14B only | 7B only | Both fail |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Original | Mandatory referral | 0 | 11 | 0 | 1 |
+| Original | Optional referral | 17 | 11 | 2 | 22 |
+| Original | Kept 7B | 183 | 8 | 13 | 36 |
+| Structured | Mandatory referral | 0 | 23 | 0 | 9 |
+| Structured | Optional referral | 31 | 21 | 9 | 28 |
+| Structured | Kept 7B | 143 | 9 | 11 | 20 |
+
+**Speaker notes**
+
+Read each row against the alternative policy. When the gate refers, 14B-only successes are rescues and 7B-only successes are harms. When it keeps 7B, the same columns identify missed rescues and avoided harms. Both candidates succeeded on 17 of 52 original-arm optional referrals, so those escalations were unnecessary for faulted-turn success in hindsight. Each arm has 304 exposed recoverable episodes.
+
+**Figure reference**
+
+[BFCL decision breakdown in Report §5.2](../capstone_report/report.md#bfcl-decision-breakdown), reproduced from the [verified paired outcomes](../../docs/evidence/bfcl_decision_breakdown_v1.json).
+
+## 9. Repair is competitive, and the hybrid can try again
 
 - Deterministic repair reaches 87 successes on ToolMisuseBench and 236 on original BFCL, compared with 87 and 235 for the gate.
 - The BFCL hybrid attempts repair first. If a repair fails recoverably, it can route a retry from the new state.
@@ -119,7 +142,7 @@ Use a known schema mismatch to explain why deterministic repair can be sufficien
 
 [Figure 2. BFCL successes versus fallback calls](../capstone_report/figures/bfcl_policy_tradeoff.png)
 
-## 9. Structured feedback reduced small-model retry success
+## 10. Structured feedback reduced small-model retry success
 
 - The structured prompt added the attempted call and a schema diagnostic.
 - Held-out Qwen 7B retry success fell by 15.83 points on ToolMisuseBench and 6.91 on BFCL.
@@ -133,7 +156,7 @@ Both small-model retry intervals for structured minus original were below zero. 
 
 [Structured-feedback comparisons in Report §5.4](../capstone_report/report.md#54-structured-feedback)
 
-## 10. Error-ranking signal did not establish a static routing gain
+## 11. Error-ranking signal did not establish a static routing gain
 
 - RQ1 found held-out error-ranking signal. The best perturbed reference-panel AUROC was 0.714.
 - Transfer varied on ToolEyes. Qwen 7B achieved 0.691 and Llama 3B was at chance.
@@ -147,21 +170,21 @@ Explain that AUROC measures how well the score orders errors relative to success
 
 Use the AUROC table and static comparison in the [report's proposal research questions](../capstone_report/report.md#research-questions-from-the-proposal).
 
-## 11. Replay one verified BFCL decision
+## 12. Replay a rescue and a smart keep
 
-- Open the default original-prompt episode with schema drift.
-- NLL 0.01088 exceeds the frozen cutoff of 0.01029, so the gate optionally refers to Qwen 14B.
-- The saved 14B response recovered the faulted turn. The demo replays the archive without live inference.
+- **Rescue** (`multi_turn_base_107`, schema drift). The 7B retry failed, and NLL 0.01598 exceeded the 0.01029 cutoff. The gate referred to 14B, which recovered.
+- **Smart keep** (`multi_turn_base_100`, adversarial error). NLL 0.00178 was below the cutoff. The gate kept the successful 7B retry, and the cached 14B alternative failed.
+- Both candidates succeeded on 17 of 52 original-arm optional referrals. Those escalations were unnecessary for faulted-turn success in hindsight.
 
 **Speaker notes**
 
-Show the fault, parsed retry, score, cutoff, and chosen route in that order. In the running demo, point to the cached 14B response and the five policy outcomes. The 7B-only retry also recovered this particular turn, so the episode illustrates how the rule operates. The benchmark-level comparison comes from the paired replay across episodes.
+Use the Featured examples selector to switch from the default rescue to the smart keep. Point to the score, cutoff, and two saved policy outcomes in each case. Both examples use the original prompt arm and replay verified outcomes without live inference. The decision breakdown shows how often each pattern occurred beyond these two cases.
 
 **Figure reference**
 
-[Figure 3. Default BFCL recovery replay](../capstone_report/figures/demo_replay.png)
+[Figure 3. Default rescue in the BFCL recovery replay](../capstone_report/figures/demo_replay.png)
 
-## 12. What the evidence supports and what to test next
+## 13. What the evidence supports and what to test next
 
 - Post-fault selection helped at a matched fallback budget on the reported RobustBench-TC and original executable panels.
 - Reference agreement, simulator outcomes, partial benchmark overlap, and one fallback family limit generalization.
