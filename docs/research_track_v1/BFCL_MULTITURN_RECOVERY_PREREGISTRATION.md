@@ -178,3 +178,56 @@ and its policy comparisons stay paired across faults. Report authorization
 controls outside these intervals.
 
 [ToolMisuseBench model and request evidence](../evidence/toolmisusebench_structured_feedback_v1.json)
+
+## Development implementation
+
+The [development notebook](../../notebooks/UQRoute_TC_BFCL_Development_Kaggle.ipynb)
+and [runner](../../tools/bfcl_recovery_v1/run.py) use only the frozen
+development case IDs. The runner verifies the panel, wheel, question and
+reference SHA-256 values before inference. The simulator dispatches
+structured tool calls to advertised Base methods in local BFCL instances.
+Exposure requires a parsed call naming an advertised tool. A model
+transport failure is recorded separately and leaves the request pending
+for resume. The original ToolMisuseBench request code and the existing
+token-byte alignment scorer are reused.
+
+Primary success requires a successful tool return, exact equality with
+the reference turn's results, and equality of simulator state, including
+relevant private state such as the simulated working directory and random
+stream. A standard policy gets one post-fault tool attempt. The hybrid
+executes its rule on a separate live simulator trajectory and uses that
+trajectory's next history and state if repair produces another error.
+Authorization denial ends the episode at dispatch. Gate usability requires
+an advertised, parsed call with valid aligned NLL. Ties at the development
+cutoff stay on the small model.
+
+For the secondary endpoint, a shared small model continues an accepted
+first-turn action and result on that policy's resulting simulator state.
+The subsequent user turns are the pinned BFCL turns and each turn's tool
+call budget is the length of its reference execution. The continuation
+prompt receives the accepted call and tool result, then subsequent user
+turns and model tool results. The first-turn error transcript is omitted
+from this shared continuation. Full-conversation success requires the
+primary endpoint and matching reference state and results at each later
+turn.
+
+For each development arm and setting, let $n$ be the number of observed
+recoverable episodes. Let $r$ be the number completed by deterministic
+repair and $o$ the number completed by either independently replayed
+model candidate. Trigger saturation when 10 × $r$ ≥ 9 × $n$ or
+10 × $o$ ≥ 9 × $n$, provided $n$ is positive. With complete exposure the
+denominator is the frozen development case count multiplied by the
+recoverable fault count. Terminal authorization controls and non-exposures
+are outside this calculation.
+An arm with zero observed recoverable episodes stops development.
+If either transient arm triggers, run the persistent development setting
+and fit its cutoffs separately. If either persistent arm triggers, stop
+before evaluation. The persistent reachability audit executes the reference
+action, variants with explicit or omitted defaults, and saved candidates
+in separate snapshots. An episode with no executable witness in these
+calls is reported as unresolved reachability.
+
+The notebook preserves every saved model response across restarts and
+exports a ZIP with a SHA-256 sidecar. CPU replay reconstructs prompts,
+parsed actions, aligned NLLs, cutoffs, policy outcomes, and the saturation
+decision from the saved choices.
