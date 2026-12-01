@@ -25,7 +25,6 @@ repair remained competitive, and the BFCL hybrid improved completion with
 an additional attempt opportunity. Static gates showed no clear advantage
 over matched random. These results support post-fault case selection under
 a fixed fallback budget while identifying where simpler recovery remains competitive.
-[RobustBench-TC evidence][rb] · [ToolMisuseBench evidence][tmb] · [BFCL evidence][bfcl]
 
 ## 1 Introduction
 
@@ -43,23 +42,21 @@ two with executable completion**. Matched random preserves the gate's budget
 and mandatory referrals. Comparing at a fixed budget tests whether
 uncertainty helps select which cases should receive the larger model.
 The experiments use frozen models and development-selected operating points.
-[RobustBench-TC protocol][protocol] · [ToolMisuseBench design][tmb] · [BFCL preregistration][bfcl-prereg]
 
 The held-out findings were:
 
 - The Qwen recovery gate on RobustBench-TC and the original-prompt gates
   on ToolMisuseBench and BFCL beat matched random with paired intervals
   above zero. The structured BFCL interval included zero.
-  [RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl]
+
 - The gate used fewer fallback calls than always-fallback on each reported
   panel. A paired interval above zero supported the success contrast on
-  RobustBench-TC. [RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl]
+  RobustBench-TC.
 - Deterministic repair tied the ToolMisuseBench gate and was close to the
   BFCL gate. The BFCL repair-first hybrid improved faulted-turn completion
-  over the gate with a larger attempt budget. [ToolMisuseBench][tmb] · [BFCL][bfcl]
+  over the gate with a larger attempt budget.
 - Structured feedback reduced small-model retry success on both executable
   benchmarks. The static gates offered no clear gain over matched random.
-  [ToolMisuseBench][tmb] · [BFCL][bfcl] · [RobustBench-TC][rb]
 
 ## Research questions from the proposal
 
@@ -68,7 +65,6 @@ deployment perturbations, whether it improves pre-execution routing, and
 whether it helps recover after a tool fault. The following answers use the
 frozen held-out runs and distinguish predictive discrimination, the value
 of case selection, and the resources used for that selection.
-[Proposal](../../docs/PROJECT_TASKS.md) · [Held-out evidence][rb]
 
 ### RQ1. Do uncertainty signals survive deployment perturbations?
 
@@ -93,7 +89,7 @@ The held-out evidence showed no clear improvement. The paired intervals
 for the static model-specific and shared gates included zero against
 matched random. A gain over the standalone small model addresses a
 different comparison, because both routing policies can benefit from
-access to the fallback. [Static held-out metrics][rb] · [Results and paired comparisons][rb-report]
+access to the fallback.
 
 ### RQ3. Does post-fault recovery gating help?
 
@@ -104,7 +100,6 @@ original-prompt gate gained **2.75 pp** on BFCL. The paired intervals for
 these comparisons were above zero. The BFCL structured gate gained
 **2.86 pp**, with an interval that included zero. This fixed-budget
 post-fault comparison is the main contribution.
-[RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl]
 
 ### Cost per success
 
@@ -116,14 +111,12 @@ with always-fallback. Mean saved model-request time per episode was
 **11.02 versus 13.24 seconds**. The replayed time and token counts support
 request-level comparisons per success. Billing, GPU allocation charges,
 and live controller and tool overhead were unmeasured.
-[RobustBench-TC request accounting][rb] · [Cost scope][rb-report] · [ToolMisuseBench request accounting][tmb]
 
 The static comparisons gave no clear advantage over random selection at
 the same fallback budget. Recovery showed a positive signal after a fault
 was exposed, including on executable endpoints. The write-up therefore
 concentrates on the post-fault decision, where the evidence supports a
 claim about the selection of fallback cases.
-[RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl]
 
 ## 2 Background and related work
 
@@ -143,7 +136,7 @@ NLL rule. Mapes et al. study embedding-based tool-call routers under
 distribution shift on BFCL and use simple call validity checks as a runtime
 verification signal [@mapes2026lightweightrouters]. UQRoute-TC uses usability
 checks for mandatory referrals and ranks usable retries by uncertainty for
-optional referrals. [Calibration evidence][calibration] · [BFCL preregistration][bfcl-prereg]
+optional referrals.
 
 ToolRobustBench investigates stage-specific perturbations and failure
 diagnosis [@zheng2026toolrobustbench]. The BFCL evaluates function calling
@@ -173,15 +166,13 @@ exceeds the development-frozen cutoff. Ties retain the small retry. An
 unusable call or unavailable score triggers mandatory referral in an
 eligible recovery episode. Optional referrals are the extra cases selected
 by score. Terminal authorization denials in the executable benchmarks
-end the episode. [RobustBench-TC protocol][protocol] · [ToolMisuseBench cutoffs][tmb] ·
-[BFCL gate implementation](../../tools/bfcl_recovery_v1/experiment.py)
+end the episode.
 
 RobustBench-TC uses model-specific recovery thresholds. The executable
 studies freeze separate cutoffs for the original and structured prompts.
 The structured prompt adds the attempted call and a schema diagnostic to
 the fault context. BFCL freezes separate hybrid cutoffs on the development
 histories where the model can follow a failed repair.
-[RobustBench-TC protocol][protocol] · [ToolMisuseBench evidence][tmb] · [BFCL development cutoffs][bfcl-dev]
 
 #### What the score measures
 
@@ -196,7 +187,6 @@ form. It has no direct access to whether executing the call would produce the
 desired result. This is why agreement with the reference or executable task
 success is scored by the evaluator separately and then joined to the
 decision for analysis.
-[Uncertainty-method configuration](../../docs/config/task2_uncertainty_v1.json) · [Held-out results][rb-report]
 
 Token evidence and call usability answer separate questions. The parser
 establishes whether the returned content can be interpreted as a candidate
@@ -207,7 +197,7 @@ generation can still be unexecutable or semantically incorrect. The hard
 referral rule protects the route when the required inputs are missing.
 Among the remaining calls the NLL ordering is a soft signal. On its own, a
 high score grants no authority to retry a terminal error or change the
-user's intent. [Held-out protocol][protocol] · [BFCL runner](../../tools/bfcl_recovery_v1/experiment.py)
+user's intent.
 
 #### The frozen cutoff
 
@@ -221,7 +211,6 @@ additional cases the score can select. A population with many unusable retry
 proposals can spend much of its fallback budget on mandatory referrals.
 A setting with no accepted small-model retry offers no remaining opportunity
 to rank cases into different routes.
-[RobustBench-TC protocol][protocol] · [BFCL routing implementation](../../tools/bfcl_recovery_v1/experiment.py)
 
 For ToolMisuseBench and BFCL, the optional referral target was 25% of
 development episodes with a usable, scored retry for the corresponding
@@ -235,7 +224,6 @@ respective development histories. The latter only uses examples for which
 repair leaves a recovery decision. The selected cutoffs remain fixed
 when eligibility, score distributions, or the number of referrals change
 in the held-out panel.
-[ToolMisuseBench cutoffs][tmb] · [BFCL development evidence][bfcl-dev] · [BFCL cutoff implementation](../../tools/bfcl_recovery_v1/experiment.py)
 
 The RobustBench-TC recovery rules came from grouped development replay.
 These model-specific rules were frozen in the approved protocol, including
@@ -245,8 +233,6 @@ keep each base-task group together during policy selection. Treating
 development thresholds as deployment limits would obscure that the same
 cutoff can have different realized coverage after the score or fault mix
 changes. The tables therefore use realized held-out calls throughout.
-[RobustBench-TC protocol][protocol] · [Grouped development replay](../../docs/PROGRESS.md#final-development-replay-and-held-out-results) ·
-[Static operating points](../../docs/config/static_operating_points_v1.json)
 
 ### 3.2 Matched random and always-fallback
 
@@ -257,8 +243,7 @@ within domain and fault strata. BFCL matches within prompt arm and fault
 strata. The latter two use expected outcomes under matched assignments.
 Always-fallback uses the larger candidate for every eligible recovery
 episode. Request accounting includes a small retry whenever required by
-the policy. [RobustBench-TC comparator](../../tools/held_out_evaluation_v1/summarize_results.py) ·
-[ToolMisuseBench design][tmb-design] · [BFCL comparator](../../tools/bfcl_recovery_v1/experiment.py)
+the policy.
 
 #### What the random comparison holds fixed
 
@@ -274,8 +259,6 @@ which explains the noninteger matched-random marker in Figure 2.
 RobustBench-TC uses the average across a fixed set of assignments
 recorded in the protocol. In both designs, keeping the budget fixed
 isolates the selection of optional cases.
-[RobustBench-TC comparator](../../tools/held_out_evaluation_v1/summarize_results.py) ·
-[ToolMisuseBench design][tmb-design] · [BFCL comparator](../../tools/bfcl_recovery_v1/experiment.py)
 
 The experiment accounts for post-fault serving choices using saved
 responses. It pairs alternatives on the same injected episode and
@@ -287,7 +270,6 @@ has been observed. An equal fallback budget therefore controls the
 number of large requests for gate versus matched random. The
 always-fallback tables compare realized success and large requests
 without treating the policies as identical in total request cost.
-[RobustBench-TC accounting][rb-report] · [ToolMisuseBench accounting][tmb] · [BFCL accounting][bfcl]
 
 ### 3.3 Deterministic repair and live hybrid
 
@@ -298,7 +280,6 @@ or casting a value. It makes no recovery model request. The BFCL live
 hybrid attempts eligible repair in the simulator. After a recoverable
 repair failure it constructs a new context from the resulting state and
 applies its frozen gate. This branch can execute an additional tool attempt.
-[ToolMisuseBench repair][tmb-design] · [BFCL preregistration][bfcl-prereg]
 
 The recovery rule, gate, and hybrid use different information. A rule
 acts on the original call and the diagnostic error. The standard gate
@@ -310,7 +291,7 @@ error. The second model decision is evaluated from that new context.
 BFCL keeps this stateful policy separate from the standard gate and
 reports both the extra tool attempts and the fallback calls. Comparing
 the hybrid with the gate evaluates the combined policy under its own
-attempt budget. [BFCL preregistration][bfcl-prereg] · [BFCL policy evidence][bfcl]
+attempt budget.
 
 ## 4 Experimental setup
 
@@ -318,9 +299,9 @@ attempt budget. [BFCL preregistration][bfcl-prereg] · [BFCL policy evidence][bf
 
 | Benchmark | Endpoint | Development and held-out grouping |
 | --- | --- | --- |
-| RobustBench-TC | Agreement with the clean-anchor tool-call reference after injection. ToolEyes tool-name relevance is separate. | 140 primary development groups and 59 primary held-out canonical groups. The static confirmatory analysis uses perturbed cases. [Frozen split](../../docs/splits/group_split_v1.json) · [Held-out evidence][rb] |
+| RobustBench-TC | Agreement with the clean-anchor tool-call reference after injection. ToolEyes tool-name relevance is separate. | 140 primary development groups and 59 primary held-out canonical groups. The static confirmatory analysis uses perturbed cases. |
 | ToolMisuseBench | Executable sandbox task completion. The structured-prompt retry contrast uses all evaluation tasks. | 60 development tasks across 8 wording templates and 120 evaluation tasks across 15 disjoint templates. Of the evaluation tasks, 96 were retry-eligible. [Panel and evidence][tmb] |
-| BFCL multi-turn Base | Primary success executes the faulted turn and matches the reference result and simulator state. Full-conversation success is secondary. | 20 development cases in 20 connected groups and 78 held-out cases in 77 groups. Each arm has 304 exposed recoverable episodes. The two unparsed initial calls per fault did not expose a fault. Authorization controls are separate. [Frozen panel][bfcl-panel] · [Evaluation evidence][bfcl] |
+| BFCL multi-turn Base | Primary success executes the faulted turn and matches the reference result and simulator state. Full-conversation success is secondary. | 20 development cases in 20 connected groups and 78 held-out cases in 77 groups. Each arm has 304 exposed recoverable episodes. The two unparsed initial calls per fault did not expose a fault. Authorization controls are separate. |
 
 #### RobustBench-TC construction
 
@@ -336,8 +317,6 @@ uses the frozen split of clean-anchored groups. The sensitivity-only groups
 have a different eligibility scope, and the clean descriptive subset
 has prior-exposure caveats. The confirmatory static results use perturbed
 held-out rows.
-[Proposal and benchmark scope](../../docs/PROJECT_TASKS.md) ·
-[Frozen group split](../../docs/splits/group_split_v1.json) · [Held-out accounting][rb-report]
 
 The post-fault experiment starts from a clean anchor and saves the initial
 small-model output. The transition writer can inject a failure in response
@@ -350,7 +329,6 @@ from including episodes in which the decision under study never existed.
 ToolEyes remains a tool-name relevance endpoint. A valid refusal or other
 reasonable response to a tool error can differ from the original reference,
 so the RobustBench-TC score measures agreement under feedback.
-[Transition protocol](../../docs/PROTOCOL.md) · [Held-out results][rb-report]
 
 #### ToolMisuseBench construction
 
@@ -364,7 +342,6 @@ evaluation panels use disjoint wording templates, preventing the threshold
 from being fitted on alternate phrasings within an evaluation template.
 The frozen data and evaluator fingerprints identify the exact sampled
 panels used for this comparison.
-[Dataset, evaluator, and panel evidence][tmb] · [Verified design][tmb-design]
 
 The two prompt arms start from the same initial Qwen 7B action and the
 same observed error. Each model arm has one recovery attempt. The
@@ -374,7 +351,6 @@ task outcome in the sandbox. Authorization denials terminate the episode.
 They remain in the whole-panel small-retry comparison but are ineligible
 for a retry. This explains why the completion denominator and the
 maximum number of fallback requests differ in the efficiency table.
-[Prompt design][tmb-design] · [Eligibility and endpoint evidence][tmb]
 
 #### BFCL construction
 
@@ -388,7 +364,6 @@ normalized user turns, or complete reference calls. Amendment 1a records
 that the public RobustBench-TC release contains related multi-turn
 variants. This scope supports evaluating new cases relative to the
 documented executed panels while retaining the benchmark overlap caveat.
-[Panel and overlap audit][bfcl-panel] · [Preregistration and amendments][bfcl-prereg]
 
 The simulator injects a backend schema discrepancy, rate limit, timeout, or
 misleading error at the first eligible call. Initial calls that cannot be
@@ -400,7 +375,6 @@ reported control records do not imply independent simulator dispatches.
 Faulted-turn success compares the returned result and the simulator state
 with a separately executed reference. The full-conversation metric adds a
 continuation from the successful first-turn state under a shared budget.
-[BFCL fault plan and endpoint][bfcl-prereg] · [Exposure and controls][bfcl]
 
 BFCL development also tested whether the transient setting offered a useful
 comparison. The registered saturation rule would switch to a persistent
@@ -410,31 +384,26 @@ transient setting. The held-out run used that setting and the frozen cutoffs.
 The evaluation loader verified the panel and development-evidence bindings
 before running and replaying the evaluation. The exact-decimal representation
 used by the simulator preserves values in MathAPI references through
-serialization and replay. [BFCL preregistration][bfcl-prereg] ·
-[Development evidence][bfcl-dev] · [Evaluation replay][bfcl-replay]
+serialization and replay.
 
 ### 4.2 Models and serving
 
 The cross-benchmark recovery comparison uses Qwen 7B and Qwen 14B AWQ.
 RobustBench-TC also evaluates the smaller Qwen and Llama models. Model and
-tokenizer revisions were pinned together.
+tokenizer revisions were pinned together. Appendix A lists the full revisions.
 
-| Role | Checkpoint | Model and tokenizer revision |
+| Role | Checkpoint | Revision prefix |
 | --- | --- | --- |
-| Small model, RobustBench-TC | Qwen2.5-1.5B-Instruct | 989aa7980e4cf806f80c7fef2b1adb7bc71aa306 |
-| Small model, RobustBench-TC | Llama-3.2-3B-Instruct | 0cb88a4f764b7a12671c53f0838cd831a0843b95 |
-| Small model, cross-benchmark headline | Qwen2.5-7B-Instruct | a09a35458c702b33eeacc393d103063234e8bc28 |
-| Fallback | Qwen2.5-14B-Instruct-AWQ | 539535859b135b0244c91f3e59816150c8056698 |
-
-[Model configuration](../../docs/config/task1_single_sample_v1.json) · [ToolMisuseBench model profiles][tmb] · [BFCL model profiles][bfcl-panel]
+| Small model, RobustBench-TC | Qwen2.5-1.5B-Instruct | 989aa7980e4c |
+| Small model, RobustBench-TC | Llama-3.2-3B-Instruct | 0cb88a4f764b |
+| Small model, cross-benchmark headline | Qwen2.5-7B-Instruct | a09a35458c70 |
+| Fallback | Qwen2.5-14B-Instruct-AWQ | 539535859b13 |
 
 ToolMisuseBench and BFCL used Kaggle T4 ×2 with FP16 and vLLM 0.30.0.
 RobustBench-TC's Kaggle FP16 recovery amendment used two T4s for Qwen 7B
 and one T4 each for Qwen 1.5B and Llama 3B. The fallback used T4.
 RobustBench-TC static fallback evidence spans Colab and Kaggle. The
 serving logs record an effective temperature of 0.01.
-[RobustBench-TC results][rb-report] · [Runtime amendment][rb-runtime] ·
-[ToolMisuseBench runtime][tmb] · [BFCL runtime][bfcl-panel]
 
 ### 4.3 Frozen design and intervals
 
@@ -448,14 +417,12 @@ froze the split before collection. Amendment 1a clarified independence.
 Amendment 1b records the serving profile and implementation. Development
 selected the transient setting. The held-out evaluation used it with the
 frozen cutoffs.
-[RobustBench-TC protocol][protocol] · [Runtime amendment][rb-runtime] ·
-[ToolMisuseBench design][tmb-design] · [BFCL preregistration][bfcl-prereg] · [BFCL development evidence][bfcl-dev]
 
 | Benchmark | Resampling unit | Draws | Seed | Overall aggregation |
 | --- | --- | ---: | ---: | --- |
 | RobustBench-TC | Canonical base group, stratified by source benchmark | 2,000 | 1729 | Case-weighted within endpoint. [Evidence][rb] |
 | ToolMisuseBench | Wording template, stratified by domain | 2,000 | 42 | Evaluation-task completion. [Evidence][tmb] |
-| BFCL | Connected case group, with paired draws shared across faults | 2,000 | 42 | Equal weight across exposed recoverable fault strata. [Panel][bfcl-panel] · [Evidence][bfcl] |
+| BFCL | Connected case group, with paired draws shared across faults | 2,000 | 42 | Equal weight across exposed recoverable fault strata. |
 
 Reported 95% intervals are pointwise paired percentile intervals. The
 studies use distinct endpoints and group designs, so each contrast is
@@ -473,8 +440,6 @@ weights fault strata equally. It therefore summarizes performance over
 the prescribed faults and their exposure rules, rather than a production
 distribution of faults. Terminal controls are reported outside those
 recovery intervals.
-[RobustBench-TC interval evidence][rb] · [ToolMisuseBench template bootstrap][tmb] ·
-[BFCL interval plan][bfcl-prereg]
 
 These bootstrap intervals reflect the evaluated groups and fixed operating
 points. For example, the RobustBench-TC matched-random comparison conditions
@@ -483,7 +448,6 @@ reselecting thresholds or changing the model pair. Each effect is interpreted
 within its own benchmark and arm. The cross-benchmark table presents related
 results without pooling tasks, equating endpoints, or treating the two BFCL
 arms as independent benchmark replications.
-[RobustBench-TC interval scope][rb-report] · [BFCL evidence][bfcl]
 
 ## 5 Results
 
@@ -514,14 +478,13 @@ The gate made fewer fallback calls on each reported panel and had at least
 as many successes in the observed samples. The RobustBench-TC success
 interval is above zero, and the BFCL interval includes zero. The
 ToolMisuseBench comparison is descriptive because its interval was not
-pre-registered. [RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl]
+pre-registered.
 
 ### 5.3 Repair and the BFCL hybrid
 
 ToolMisuseBench repair and the gate each completed 87 tasks. On BFCL's
 original prompt, repair completed 236 faulted turns and the gate completed
 235. The paired BFCL gate-versus-repair interval included zero.
-[ToolMisuseBench evidence][tmb] · [BFCL evidence][bfcl]
 
 | BFCL hybrid versus gate | Difference (pp) | 95% CI (pp) | Evidence |
 | --- | ---: | ---: | --- |
@@ -534,13 +497,12 @@ original prompt, repair completed 236 faulted turns and the gate completed
 The matched-random point is the expected success count at the gate's
 fallback budget. In each arm the hybrid also used 56 small-model retry
 calls in total and 88–90 tool attempts per fault stratum, versus 76 for
-deterministic repair. Its x-position shows fallback calls only. [Vector figure](figures/bfcl_policy_tradeoff.pdf) · [BFCL evidence][bfcl]
+deterministic repair. Its x-position shows fallback calls only.
 
 The hybrid used 88–90 tool attempts per arm–fault stratum, compared with
 76 for deterministic repair. Its gain includes the opportunity to recover
 after a failed repair. Hybrid-versus-repair comparisons are descriptive
 because the preregistration specifies no interval for that contrast.
-[BFCL evidence][bfcl] · [Preregistration][bfcl-prereg]
 
 ### 5.4 Structured feedback
 
@@ -551,15 +513,15 @@ because the preregistration specifies no interval for that contrast.
 
 BFCL's structured gate needed 121 fallback calls versus 64 in the original
 arm. The held-out small-model difference reversed the direction seen in
-BFCL development. [Evaluation evidence][bfcl] · [Development evidence][bfcl-dev]
+BFCL development.
 
 ### 5.5 What replicated and what did not
 
 | What replicated | What did not |
 | --- | --- |
-| The reported recovery gates had paired intervals above zero against matched random on the RobustBench-TC Qwen panel and in the original ToolMisuseBench and BFCL arms. [RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl] | The BFCL structured arm and the static comparisons had intervals that included zero. [BFCL][bfcl] · [RobustBench-TC][rb] |
-| The reported gate saved fallback calls on all three panels with equal or higher observed success. [RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl] | A success interval above zero against always-fallback was established only on RobustBench-TC. The BFCL interval included zero, and the ToolMisuseBench interval was not pre-registered. The Llama 3B recovery gate also made every fallback referral. [RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl] |
-| Structured feedback reduced small-model retry success on both executable held-out panels. [ToolMisuseBench][tmb] · [BFCL][bfcl] | The favorable BFCL development direction reversed on the held-out split. [BFCL development][bfcl-dev] · [BFCL evaluation][bfcl] |
+| The reported recovery gates had paired intervals above zero against matched random on the RobustBench-TC Qwen panel and in the original ToolMisuseBench and BFCL arms. | The BFCL structured arm and the static comparisons had intervals that included zero. |
+| The reported gate saved fallback calls on all three panels with equal or higher observed success. | A success interval above zero against always-fallback was established only on RobustBench-TC. The BFCL interval included zero, and the ToolMisuseBench interval was not pre-registered. The Llama 3B recovery gate also made every fallback referral. |
+| Structured feedback reduced small-model retry success on both executable held-out panels. | The favorable BFCL development direction reversed on the held-out split. |
 
 ## 6 Discussion
 
@@ -578,7 +540,6 @@ fallback both completed 80 tasks, while the gate completed 87. Their
 aggregate accuracy hides the fact that some successes belong to
 different cases. The matched-random control tests the value of selecting
 among those differences at equal fallback volume.
-[ToolMisuseBench paired outcomes][tmb] · [Verified results][tmb-design]
 
 The original BFCL adversarial-error stratum offers a more specific example.
 Of 76 exposed episodes, the 7B retry completed 53 and direct 14B fallback
@@ -606,7 +567,6 @@ value as a fallback if it succeeds on nearly the same cases as the
 small model. The evidence here supports the evaluated model pairings and
 operating points, while transfer to a different fallback or fault mix
 remains an empirical question.
-[RobustBench-TC recovery evidence][rb] · [BFCL route counts][bfcl]
 
 ### 6.2 What the repair comparison adds
 
@@ -619,7 +579,6 @@ gate shows that a model-only comparison can overstate the practical
 case for routing. It also makes a raw completion comparison incomplete
 as a measure of efficiency, because repair and the gate use different
 numbers and types of requests.
-[ToolMisuseBench repair implementation][tmb-design] · [Policy evidence][tmb]
 
 The BFCL hybrid tests a different sequence of work. A successful repair
 ends its recovery path. When repair fails and another attempt is allowed,
@@ -630,7 +589,6 @@ The hybrid points in Figure 2 therefore describe the combination of
 completion and large-model volume. A comparison of whole policies
 also needs small-model retry calls and tool attempts. Hybrid versus
 repair remains descriptive under the registered interval plan.
-[BFCL policy and attempt evidence][bfcl] · [Preregistration][bfcl-prereg]
 
 ### 6.3 Interpreting structured feedback
 
@@ -644,7 +602,6 @@ of the resulting prompt and leaves the contribution of each field
 unidentified. Either facilitation or distraction is a possible explanation
 for a particular model response, but the comparison cannot isolate
 those mechanisms.
-[ToolMisuseBench prompt design][tmb-design] · [BFCL prompt design][bfcl-prereg]
 
 The measured decline in both held-out executable studies establishes
 the direction of the effect for the evaluated small model and prompts.
@@ -656,7 +613,6 @@ both arms, but that count did not erase the small-model decline. A
 fair prompt evaluation should compare task outcomes and the realized
 referral budget together. Measuring prompt length or schema compliance
 alone cannot decide whether the added context improves recovery.
-[ToolMisuseBench evidence][tmb] · [BFCL development][bfcl-dev] · [BFCL evaluation][bfcl]
 
 ### 6.4 Implications for deployment
 
@@ -669,7 +625,6 @@ models succeed on different cases, a gate can be evaluated against
 matched random with the same mandatory referrals and large-model budget.
 This checks whether routing is learning which cases to escalate rather
 than measuring the value of access to the fallback.
-[ToolMisuseBench evidence][tmb] · [BFCL evidence][bfcl]
 
 For a deployment decision, retain the actual cost counters, including
 the small retries that are needed to score candidates and the tool
@@ -681,25 +636,23 @@ then checked on new groups and the endpoint that the deployed system
 must satisfy. The static results are a reason to evaluate uncertainty
 gating at that operating point against a budget-matched control before
 using it on all requests.
-[RobustBench-TC cost scope][rb-report] · [Calibration evidence][calibration] · [BFCL policy evidence][bfcl]
 
 ### 6.5 Static routing and calibration
 
 Static intervals against matched random included zero. The monotonic
 isotonic map can shift cutoff behavior and create ties. The replay
 therefore diagnoses the operating point and tie handling.
-[RobustBench-TC evidence][rb] · [Calibration evidence][calibration]
 
 ## 7 Limitations
 
 - **Endpoint scope.** RobustBench-TC measures reference agreement. The
   executable endpoints use a sandbox or simulator. BFCL's primary result
   covers the faulted turn, with full-conversation success as a secondary
-  endpoint. [RobustBench-TC][rb] · [ToolMisuseBench][tmb] · [BFCL][bfcl]
+  endpoint.
 - **Fallback and cost scope.** The fallback comes from the Qwen family.
   Model requests and saved timing or tokens account for part of policy
   cost. Billing and live orchestration overhead were unmeasured.
-  [RobustBench-TC results][rb-report] · [ToolMisuseBench evidence][tmb]
+
 - **Benchmark overlap.** BFCL Amendment 1a identifies partial overlap with
   multi-turn variants in the public RobustBench-TC release. The
   RobustBench-TC runs here used single-turn rows, and the BFCL panel was new
@@ -708,15 +661,14 @@ therefore diagnoses the operating point and tie handling.
   Timing and calibration can depend on serving configuration. The BFCL
   record also documents the nonfatal wrapt startup warning and the
   exact-decimal handling of BFCL MathAPI values.
-  [ToolMisuseBench runtime][tmb] · [BFCL preregistration][bfcl-prereg] · [BFCL replay][bfcl-replay]
+
 - **Panel coverage.** ToolMisuseBench exhausted the unused-template budget
   for a fresh replication on the pinned release. BFCL development hints
   can reverse on the held-out split.
-  [Template audit](../../docs/evidence/toolmisusebench_v2_feasibility.json) ·
-  [BFCL development][bfcl-dev] · [BFCL evaluation][bfcl]
+
 - **Hybrid effort and inference.** The hybrid can make an extra tool
   attempt. Its contrast against repair is descriptive, and the reported
-  intervals are pointwise. [BFCL evidence][bfcl] · [Preregistration][bfcl-prereg]
+  intervals are pointwise.
 
 ## 8 Conclusion and future work
 
@@ -744,7 +696,16 @@ uncertain contrasts. [Cross-benchmark summary](../../docs/REPORT_RESULTS_SUMMARY
 | BFCL development | f088271ab7802099e77963c01b9f6bf46164023d | [CPU replay record](../../docs/evidence/replay_verification.txt) · [Development notebook](../../notebooks/UQRoute_TC_BFCL_Development_Kaggle.ipynb) |
 | BFCL evaluation | feb557341a9b97d88699beb9a066cae28fc29048 | [Exact CPU replay][bfcl-replay] · [Evaluation notebook](../../notebooks/UQRoute_TC_BFCL_Evaluation_Kaggle.ipynb) · [Panel and runtime][bfcl-panel] |
 
-### A.2 Committed evidence fingerprints
+### A.2 Full model and tokenizer revisions
+
+- **Qwen2.5-1.5B-Instruct** — `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`
+- **Llama-3.2-3B-Instruct** — `0cb88a4f764b7a12671c53f0838cd831a0843b95`
+- **Qwen2.5-7B-Instruct** — `a09a35458c702b33eeacc393d103063234e8bc28`
+- **Qwen2.5-14B-Instruct-AWQ** — `539535859b135b0244c91f3e59816150c8056698`
+
+[Model configuration](../../docs/config/task1_single_sample_v1.json) · [ToolMisuseBench profiles][tmb] · [BFCL profiles][bfcl-panel]
+
+### A.3 Committed evidence fingerprints
 
 The SHA-256 values below cover the exact committed JSON files. The evidence
 also records input archive and configuration hashes where available.
@@ -765,7 +726,37 @@ requires the project's analysis extra. From the repository root, run
 python paper/capstone_report/make_figures.py
 ~~~
 
-### A.3 Build the report
+### A.4 Evidence index
+
+Sources supporting the research questions, method, setup, and discussion.
+
+| Source | Link |
+| --- | --- |
+| RobustBench-TC held-out metrics, timing, and policy comparisons | [Open source](../../docs/evidence/held_out_summary_metrics_v1.json) |
+| ToolMisuseBench structured-feedback evidence and profiles | [Open source](../../docs/evidence/toolmisusebench_structured_feedback_v1.json) |
+| BFCL held-out policy, fault, and interval evidence | [Open source](../../docs/evidence/bfcl_evaluation_v1.json) |
+| RobustBench-TC held-out protocol and thresholds | [Open source](../../docs/config/held_out_protocol_v1.json) |
+| BFCL preregistration, endpoints, and amendments | [Open source](../../docs/research_track_v1/BFCL_MULTITURN_RECOVERY_PREREGISTRATION.md) |
+| Project proposal and benchmark scope | [Open source](../../docs/PROJECT_TASKS.md) |
+| RobustBench-TC held-out results and replay scope | [Open source](../../docs/research_track_v1/HELD_OUT_RESULTS_V1.md) |
+| RobustBench-TC isotonic calibration evidence | [Open source](../../docs/evidence/calibration_baseline_v1.json) |
+| BFCL retry, cutoff, and comparator implementation | [Open source](../../tools/bfcl_recovery_v1/experiment.py) |
+| BFCL development evidence and frozen cutoffs | [Open source](../../docs/evidence/bfcl_development_v1.json) |
+| Uncertainty-method configuration | [Open source](../../docs/config/task2_uncertainty_v1.json) |
+| Grouped development replay | [Open source](../../docs/PROGRESS.md#final-development-replay-and-held-out-results) |
+| Static operating points | [Open source](../../docs/config/static_operating_points_v1.json) |
+| RobustBench-TC comparator and summarizer | [Open source](../../tools/held_out_evaluation_v1/summarize_results.py) |
+| ToolMisuseBench design, policy details, and CPU verification | [Open source](../../docs/research_track_v1/TOOLMISUSEBENCH_STRUCTURED_FEEDBACK_V1.md) |
+| Frozen split | [Open source](../../docs/splits/group_split_v1.json) |
+| BFCL frozen panel, overlap audit, and model profiles | [Open source](../../config/bfcl_multiturn_panel_v1.json) |
+| Transition protocol | [Open source](../../docs/PROTOCOL.md) |
+| BFCL evaluation replay record | [Open source](../../docs/evidence/replay_verification_evaluation.txt) |
+| Model configuration | [Open source](../../docs/config/task1_single_sample_v1.json) |
+| RobustBench-TC Kaggle recovery amendment | [Open source](../../docs/config/held_out_recovery_kaggle_t4_fp16_v1.json) |
+| Figure 2 vector PDF | [Open source](figures/bfcl_policy_tradeoff.pdf) |
+| Template audit | [Open source](../../docs/evidence/toolmisusebench_v2_feasibility.json) |
+
+### A.5 Build the report
 
 Install Pandoc with citeproc and a PDF engine. The script defaults to
 XeLaTeX, so a LaTeX installation with the Pandoc template packages and
@@ -793,3 +784,5 @@ saved artifacts and does not run model inference.
 [overlap]: ../../docs/research_track_v1/BFCL_MULTITURN_RECOVERY_PREREGISTRATION.md#amendment-1a-wording-only-pre-run
 [bfcl-replay]: ../../docs/evidence/replay_verification_evaluation.txt
 [calibration]: ../../docs/evidence/calibration_baseline_v1.json
+
+# References
