@@ -34,6 +34,7 @@ def test_page_and_case_catalog(client, evidence):
     assert page.headers["content-type"].startswith("text/html")
     assert "Cached Qwen 7B retry" in page.text
     assert "Cached Qwen 14B fallback" in page.text
+    assert "Featured examples" in page.text
     response = client.get("/api/cases")
     assert response.status_code == 200
     catalog = response.json()
@@ -84,6 +85,25 @@ def test_episode_replays_mandatory_referral(client):
     assert episode["referral"] == "mandatory"
     assert episode["route"] == "fallback"
     assert episode["outcome"]["primary_success"] is False
+
+
+@pytest.mark.parametrize(
+    ("case_id", "fault", "referral", "route", "small", "fallback"),
+    [
+        ("multi_turn_base_107", "schema_drift", "optional", "fallback", False, True),
+        ("multi_turn_base_100", "adversarial_error", "none", "small", True, False),
+    ],
+)
+def test_featured_episodes(client, case_id, fault, referral, route, small, fallback):
+    assert f'data-case-id="{case_id}" data-fault="{fault}"' in client.get("/").text
+    response = client.get(f"/api/cases/{case_id}/episodes/{fault}", params={"arm": "original"})
+    assert response.status_code == 200
+    episode = response.json()
+    assert episode["referral"] == referral
+    assert episode["route"] == route
+    assert episode["policy_successes"]["small"] is small
+    assert episode["policy_successes"]["fallback"] is fallback
+    assert episode["policy_successes"]["gate"] is True
 
 
 def test_terminal_and_unexposed_episodes(client):

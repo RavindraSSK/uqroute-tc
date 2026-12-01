@@ -40,7 +40,7 @@
       padding: clamp(1rem, 3vw, 1.5rem);
     }
     .filters, .detail, .decision { display: grid; gap: 1rem; }
-    .filters { grid-template-columns: 2fr 1.3fr 1fr; }
+    .filters { grid-template-columns: 2fr 1.7fr 1.25fr 1fr; }
     .filters > div { min-width: 0; }
     label, dt { font-size: .84rem; font-weight: 650; color: var(--muted); }
     select {
@@ -86,10 +86,9 @@
     thead { background: var(--wash); font-size: .87rem; }
     tbody tr[data-policy="gate"] { background: #e7f1f8; color: var(--navy); font-weight: 700; }
     footer a { color: var(--blue); }
-    @media (max-width: 40rem) {
+    @media (max-width: 46rem) {
       .detail { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; }
-      .filters > div:first-child { grid-column: 1 / -1; }
       th, td { padding: .35rem; }
     }
   </style>
@@ -104,6 +103,16 @@
   </header>
   <main class="wrap">
     <section class="panel filters" aria-label="Episode selection">
+      <div>
+        <label for="featured">Featured examples</label>
+        <select id="featured" disabled>
+          <option value="" disabled>Custom episode</option>
+          <option value="rescue" data-case-id="multi_turn_base_107" data-fault="schema_drift"
+            data-arm="original" selected>Rescue · Schema drift</option>
+          <option value="keep" data-case-id="multi_turn_base_100" data-fault="adversarial_error"
+            data-arm="original">Smart keep · Adversarial error</option>
+        </select>
+      </div>
       <div><label for="case-id">Case</label><select id="case-id" disabled></select></div>
       <div><label for="fault">Fault</label><select id="fault" disabled></select></div>
       <div><label for="arm">Prompt arm</label><select id="arm" disabled></select></div>
@@ -171,6 +180,8 @@
     const element = id => document.getElementById(id);
     const show = (id, value) => { element(id).textContent = value; };
     const controls = ["case-id", "fault", "arm"].map(element);
+    const featured = element("featured");
+    const selection = option => [option.dataset.caseId, option.dataset.fault, option.dataset.arm];
     const policyNames = {
       small: "7B retry", fallback: "Always 14B", gate: "Recovery gate",
       matched_random: "Matched random", repair: "Deterministic repair",
@@ -198,7 +209,19 @@
     function options(control, values, label) {
       for (const value of values) control.add(new Option(label(value), value));
       control.disabled = false;
-      control.addEventListener("change", update);
+      control.addEventListener("change", () => {
+        const match = Array.from(featured.options).find(option =>
+          selection(option).every((value, i) => controls[i].value === value));
+        featured.value = match?.value ?? "";
+        update();
+      });
+    }
+
+    function applyFeatured() {
+      selection(featured.selectedOptions[0]).forEach((value, i) => {
+        controls[i].value = value;
+      });
+      return update();
     }
 
     function renderEpisodePolicies(row) {
@@ -307,7 +330,9 @@
         options(controls[0], metadata.case_ids, value => value);
         options(controls[1], metadata.faults, title);
         options(controls[2], metadata.arms, title);
-        await update();
+        featured.addEventListener("change", applyFeatured);
+        featured.disabled = false;
+        await applyFeatured();
       } catch (error) {
         show("status", error.message);
       }
