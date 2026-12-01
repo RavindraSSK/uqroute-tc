@@ -41,6 +41,7 @@
     }
     .filters, .detail, .decision { display: grid; gap: 1rem; }
     .filters { grid-template-columns: 2fr 1.3fr 1fr; }
+    .filters > div { min-width: 0; }
     label, dt { font-size: .84rem; font-weight: 650; color: var(--muted); }
     select {
       display: block;
@@ -85,7 +86,7 @@
     @media (max-width: 40rem) {
       .detail { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; }
-      .filters label:first-child { grid-column: 1 / -1; }
+      .filters > div:first-child { grid-column: 1 / -1; }
       th, td { padding: .35rem; }
     }
   </style>
@@ -100,9 +101,9 @@
   </header>
   <main class="wrap">
     <section class="panel filters" aria-label="Episode selection">
-      <label>Case <select id="case-id" disabled></select></label>
-      <label>Fault <select id="fault" disabled></select></label>
-      <label>Prompt arm <select id="arm" disabled></select></label>
+      <div><label for="case-id">Case</label><select id="case-id" disabled></select></div>
+      <div><label for="fault">Fault</label><select id="fault" disabled></select></div>
+      <div><label for="arm">Prompt arm</label><select id="arm" disabled></select></div>
     </section>
     <p id="status" class="note" role="status">Loading cached evaluation…</p>
     <section class="panel" aria-labelledby="episode-heading">
