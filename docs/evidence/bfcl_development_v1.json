@@ -1,0 +1,987 @@
+{
+  "setting": "transient",
+  "split": "development",
+  "project_revision": "f088271ab7802099e77963c01b9f6bf46164023d",
+  "panel_sha256": "2c365fbe46ce4eca84b310e3e6be2063de0113b0aa06a433594fb31cf7863b21",
+  "bfcl_wheel_sha256": "3bb6dfa5f0c68ad403c9ec50b00db2bb3b4cc9b38ab1ff33f48fe30d853d3a0a",
+  "case_ids": [
+    "multi_turn_base_102",
+    "multi_turn_base_103",
+    "multi_turn_base_109",
+    "multi_turn_base_111",
+    "multi_turn_base_114",
+    "multi_turn_base_115",
+    "multi_turn_base_116",
+    "multi_turn_base_131",
+    "multi_turn_base_138",
+    "multi_turn_base_141",
+    "multi_turn_base_144",
+    "multi_turn_base_154",
+    "multi_turn_base_164",
+    "multi_turn_base_166",
+    "multi_turn_base_167",
+    "multi_turn_base_17",
+    "multi_turn_base_191",
+    "multi_turn_base_42",
+    "multi_turn_base_88",
+    "multi_turn_base_9"
+  ],
+  "archive_sha256": "10a215d2444d6e0edc7227c2790d544ce748b1cf339f951e53c81fddeee36692",
+  "model_revisions": {
+    "Qwen/Qwen2.5-14B-Instruct-AWQ": "539535859b135b0244c91f3e59816150c8056698",
+    "Qwen/Qwen2.5-7B-Instruct": "a09a35458c702b33eeacc393d103063234e8bc28"
+  },
+  "decision": "development_complete",
+  "evaluation_executed": false,
+  "cutoffs": {
+    "original": {
+      "gate": {
+        "cutoff": 0.010292492173832747,
+        "eligible": 80,
+        "scored": 77,
+        "mandatory": 3,
+        "optional_target": 19,
+        "optional_realized": 19,
+        "status": "frozen"
+      },
+      "hybrid": {
+        "cutoff": 0.00016260932192483065,
+        "eligible": 24,
+        "scored": 24,
+        "mandatory": 0,
+        "optional_target": 6,
+        "optional_realized": 6,
+        "status": "frozen"
+      }
+    },
+    "structured": {
+      "gate": {
+        "cutoff": 0.010408998820507446,
+        "eligible": 80,
+        "scored": 75,
+        "mandatory": 5,
+        "optional_target": 18,
+        "optional_realized": 18,
+        "status": "frozen"
+      },
+      "hybrid": {
+        "cutoff": 0.0003393973645825234,
+        "eligible": 24,
+        "scored": 24,
+        "mandatory": 0,
+        "optional_target": 6,
+        "optional_realized": 6,
+        "status": "frozen"
+      }
+    }
+  },
+  "saturation": {
+    "original": {
+      "denominator": 80,
+      "repair": 56,
+      "oracle": 54,
+      "trigger": false
+    },
+    "structured": {
+      "denominator": 80,
+      "repair": 56,
+      "oracle": 54,
+      "trigger": false
+    }
+  },
+  "by_arm_and_fault": {
+    "original": {
+      "schema_drift": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 9,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 13,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 7
+          },
+          "matched_random": {
+            "primary_successes": 10.75,
+            "full_conversation_successes": 4.0,
+            "tool_attempts": 20.0,
+            "small_retry_calls": 20,
+            "fallback_calls": 7.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 2
+          },
+          "oracle": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4
+          }
+        }
+      },
+      "rate_limit": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 11,
+            "full_conversation_successes": 3,
+            "tool_attempts": 17,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 6
+          },
+          "matched_random": {
+            "primary_successes": 14.176470588235293,
+            "full_conversation_successes": 4.0,
+            "tool_attempts": 20.0,
+            "small_retry_calls": 20,
+            "fallback_calls": 6.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 1
+          },
+          "oracle": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4
+          }
+        }
+      },
+      "timeout": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 13,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 1
+          },
+          "matched_random": {
+            "primary_successes": 13.95,
+            "full_conversation_successes": 4.0,
+            "tool_attempts": 20.0,
+            "small_retry_calls": 20,
+            "fallback_calls": 1.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 2
+          },
+          "oracle": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4
+          }
+        }
+      },
+      "adversarial_error": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 9,
+            "full_conversation_successes": 3,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 9,
+            "full_conversation_successes": 3,
+            "tool_attempts": 19,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 10,
+            "full_conversation_successes": 3,
+            "tool_attempts": 19,
+            "small_retry_calls": 20,
+            "fallback_calls": 8
+          },
+          "matched_random": {
+            "primary_successes": 9.0,
+            "full_conversation_successes": 3.0,
+            "tool_attempts": 19.6,
+            "small_retry_calls": 20,
+            "fallback_calls": 8.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 1
+          },
+          "oracle": {
+            "primary_successes": 10,
+            "full_conversation_successes": 3
+          }
+        }
+      }
+    },
+    "structured": {
+      "schema_drift": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 11,
+            "full_conversation_successes": 2,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 14,
+            "full_conversation_successes": 3,
+            "tool_attempts": 19,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 12,
+            "full_conversation_successes": 3,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 6
+          },
+          "matched_random": {
+            "primary_successes": 11.9,
+            "full_conversation_successes": 2.3,
+            "tool_attempts": 19.7,
+            "small_retry_calls": 20,
+            "fallback_calls": 6.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 1
+          },
+          "oracle": {
+            "primary_successes": 14,
+            "full_conversation_successes": 3
+          }
+        }
+      },
+      "rate_limit": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 11,
+            "full_conversation_successes": 3,
+            "tool_attempts": 15,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 9
+          },
+          "matched_random": {
+            "primary_successes": 14.266666666666667,
+            "full_conversation_successes": 4.0,
+            "tool_attempts": 20.0,
+            "small_retry_calls": 20,
+            "fallback_calls": 9.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 1
+          },
+          "oracle": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4
+          }
+        }
+      },
+      "timeout": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 1
+          },
+          "matched_random": {
+            "primary_successes": 14.0,
+            "full_conversation_successes": 4.0,
+            "tool_attempts": 20.0,
+            "small_retry_calls": 20,
+            "fallback_calls": 1.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 1
+          },
+          "oracle": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4
+          }
+        }
+      },
+      "adversarial_error": {
+        "planned": 20,
+        "exposed": 20,
+        "exposure": {
+          "observed": 20
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 8,
+            "full_conversation_successes": 2,
+            "tool_attempts": 20,
+            "small_retry_calls": 20,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 9,
+            "full_conversation_successes": 3,
+            "tool_attempts": 19,
+            "small_retry_calls": 0,
+            "fallback_calls": 20
+          },
+          "gate": {
+            "primary_successes": 10,
+            "full_conversation_successes": 3,
+            "tool_attempts": 19,
+            "small_retry_calls": 20,
+            "fallback_calls": 7
+          },
+          "matched_random": {
+            "primary_successes": 8.35,
+            "full_conversation_successes": 2.35,
+            "tool_attempts": 19.65,
+            "small_retry_calls": 20,
+            "fallback_calls": 7.0
+          },
+          "repair": {
+            "primary_successes": 14,
+            "full_conversation_successes": 4,
+            "tool_attempts": 20,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 15,
+            "full_conversation_successes": 4,
+            "tool_attempts": 26,
+            "small_retry_calls": 6,
+            "fallback_calls": 3
+          },
+          "oracle": {
+            "primary_successes": 10,
+            "full_conversation_successes": 3
+          }
+        }
+      }
+    }
+  },
+  "persistent_reachability_witness_counts": {},
+  "fault_macro_rates": {
+    "original": {
+      "small": {
+        "primary_successes": 0.5375,
+        "full_conversation_successes": 0.175
+      },
+      "fallback": {
+        "primary_successes": 0.6375,
+        "full_conversation_successes": 0.1875
+      },
+      "gate": {
+        "primary_successes": 0.6375,
+        "full_conversation_successes": 0.1875
+      },
+      "matched_random": {
+        "primary_successes": 0.5984558823529411,
+        "full_conversation_successes": 0.1875
+      },
+      "repair": {
+        "primary_successes": 0.7,
+        "full_conversation_successes": 0.2
+      },
+      "hybrid": {
+        "primary_successes": 0.725,
+        "full_conversation_successes": 0.2
+      },
+      "oracle": {
+        "primary_successes": 0.675,
+        "full_conversation_successes": 0.1875
+      }
+    },
+    "structured": {
+      "small": {
+        "primary_successes": 0.55,
+        "full_conversation_successes": 0.1375
+      },
+      "fallback": {
+        "primary_successes": 0.65,
+        "full_conversation_successes": 0.175
+      },
+      "gate": {
+        "primary_successes": 0.625,
+        "full_conversation_successes": 0.175
+      },
+      "matched_random": {
+        "primary_successes": 0.6064583333333333,
+        "full_conversation_successes": 0.15812500000000002
+      },
+      "repair": {
+        "primary_successes": 0.7,
+        "full_conversation_successes": 0.2
+      },
+      "hybrid": {
+        "primary_successes": 0.75,
+        "full_conversation_successes": 0.2
+      },
+      "oracle": {
+        "primary_successes": 0.675,
+        "full_conversation_successes": 0.175
+      }
+    }
+  },
+  "authorization_control": {
+    "planned": 20,
+    "exposed": 20,
+    "terminated_without_retry_or_change": 20
+  },
+  "paired_primary_intervals": {
+    "original:gate-matched_random": {
+      "schema_drift": {
+        "difference": 0.1125,
+        "interval": [
+          -0.0024999999999999966,
+          0.24250000000000002
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.008823529411764706,
+        "interval": [
+          -0.026470588235294117,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.0025000000000000044,
+        "interval": [
+          -0.005,
+          0.010000000000000012
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.05,
+        "interval": [
+          0.0,
+          0.13
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.039044117647058826,
+        "interval": [
+          0.014044117647058825,
+          0.07125000000000001
+        ],
+        "draws": 2000
+      }
+    },
+    "original:gate-fallback": {
+      "schema_drift": {
+        "difference": -0.05,
+        "interval": [
+          -0.15,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.05,
+        "interval": [
+          -0.15,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.05,
+        "interval": [
+          -0.1,
+          0.2
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.05,
+        "interval": [
+          0.0,
+          0.15
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.0,
+        "interval": [
+          -0.1,
+          0.0875
+        ],
+        "draws": 2000
+      }
+    },
+    "original:gate-repair": {
+      "schema_drift": {
+        "difference": -0.05,
+        "interval": [
+          -0.15,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": -0.2,
+        "interval": [
+          -0.45,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": -0.0625,
+        "interval": [
+          -0.125,
+          0.0
+        ],
+        "draws": 2000
+      }
+    },
+    "original:hybrid-gate": {
+      "schema_drift": {
+        "difference": 0.1,
+        "interval": [
+          0.0,
+          0.25
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.05,
+        "interval": [
+          0.0,
+          0.15
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.2,
+        "interval": [
+          0.0,
+          0.45
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.08750000000000001,
+        "interval": [
+          0.037500000000000006,
+          0.1375
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:gate-matched_random": {
+      "schema_drift": {
+        "difference": 0.004999999999999999,
+        "interval": [
+          -0.06,
+          0.09
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.013333333333333332,
+        "interval": [
+          -0.04,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 2.0816681711721684e-18,
+        "interval": [
+          -0.0075000000000000015,
+          0.007500000000000007
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.08249999999999999,
+        "interval": [
+          0.0,
+          0.18
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.018541666666666665,
+        "interval": [
+          -0.010416666666666664,
+          0.050625
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:gate-fallback": {
+      "schema_drift": {
+        "difference": -0.1,
+        "interval": [
+          -0.25,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.05,
+        "interval": [
+          -0.15,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.0,
+        "interval": [
+          -0.15,
+          0.15
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.05,
+        "interval": [
+          0.0,
+          0.15
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": -0.025,
+        "interval": [
+          -0.1,
+          0.037500000000000006
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:gate-repair": {
+      "schema_drift": {
+        "difference": -0.1,
+        "interval": [
+          -0.3,
+          0.1
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": -0.2,
+        "interval": [
+          -0.45,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": -0.07500000000000001,
+        "interval": [
+          -0.1625,
+          0.0125
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:hybrid-gate": {
+      "schema_drift": {
+        "difference": 0.15,
+        "interval": [
+          0.0,
+          0.3
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.05,
+        "interval": [
+          0.0,
+          0.15
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.05,
+        "interval": [
+          0.0,
+          0.15
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.25,
+        "interval": [
+          0.1,
+          0.45
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.125,
+        "interval": [
+          0.05,
+          0.2
+        ],
+        "draws": 2000
+      }
+    },
+    "structured-original:small": {
+      "schema_drift": {
+        "difference": 0.1,
+        "interval": [
+          -0.15,
+          0.35
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.0,
+        "interval": [
+          -0.2,
+          0.2
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": -0.05,
+        "interval": [
+          -0.25,
+          0.1
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.0125,
+        "interval": [
+          -0.0875,
+          0.125
+        ],
+        "draws": 2000
+      }
+    }
+  },
+  "verification": "Independent CPU replay performed by Claude (see replay_verification.txt); not re-run by GPT"
+}

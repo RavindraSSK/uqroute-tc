@@ -1,5 +1,18 @@
 # UQRoute-TC: Uncertainty-Gated Routing and Recovery for Reliable Tool Calling
 
+## BFCL multi-turn held-out recovery
+
+The held-out evaluation used frozen development cutoffs and reproduced exactly
+in CPU replay. Over 304 exposed recoverable episodes per arm, the gate gained
++2.75 pp over matched random in the original arm and +2.86 pp in the structured
+arm. The structured interval contains zero. All 152 exposed arm-level authorization
+denials terminated without retry or state change. The evidence records all paired
+intervals and per-fault counts.
+
+[Results](research_track_v1/BFCL_MULTITURN_RECOVERY_RESULTS_V1.md) ·
+[Machine-readable evidence](evidence/bfcl_evaluation_v1.json) ·
+[CPU replay record](evidence/replay_verification_evaluation.txt)
+
 ## Progress update — 2026-11-30
 
 The [ToolMisuseBench recovery extension](research_track_v1/TOOLMISUSEBENCH_STRUCTURED_FEEDBACK_V1.md)
