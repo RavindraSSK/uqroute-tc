@@ -1,0 +1,26 @@
+BFCL evaluation archive: independent CPU replay record (Claude)
+
+Archive:          uqroute_bfcl_evaluation.zip
+Archive SHA-256:  fe4ff05b73c3a1f0f9bdae080e47a563b232a1e891a598b30d52b4aaf9513a6e (matches sidecar)
+Entries:          1769, ZIP integrity OK
+Manifest:         split=evaluation, project_revision=feb557341a9b97d88699beb9a066cae28fc29048,
+                  panel 2c365fbe..., wheel 3bb6dfa5..., development evidence c28b423f...,
+                  78 case IDs, setting=transient, cutoffs = frozen development cutoffs
+
+Code:             uqroute-tc @ feb557341a9b97d88699beb9a066cae28fc29048
+Command:          PYTHONPATH=src python -m tools.bfcl_recovery_v1.evaluate \
+                    --wheel bfcl_eval-2026.3.23-py3-none-any.whl \
+                    --out <extracted archive> --archive-dir <separate dir> --mode replay
+Output:           CPU preflight passed for all 78 frozen evaluation reference trajectories.
+                  replay: evaluation_complete
+Checkpoint before/after replay: identical (diff -rq).
+
+Server logs: vLLM 0.30.0; dtype float16; Qwen2.5-7B-Instruct @ a09a35458c70...,
+tensor_parallel_size 2; Qwen2.5-14B-Instruct-AWQ @ 539535859b13...
+Log warnings only: "No module named 'wrapt'" (sitecustomize) and vLLM raising
+temperature 0.001 to 0.01 (same as ToolMisuseBench v1).
+
+Pre-run checks at feb5573 (also by Claude): 129 tests passed with the pinned wheel;
+development archive replayed under the feb5573 simulator with the revision
+binding overridden to f088271 -> development_complete, no divergence (the mpf
+serialization change did not alter any development result).

@@ -1,0 +1,1164 @@
+{
+  "decision": "evaluation_complete",
+  "evaluation_executed": true,
+  "setting": "transient",
+  "split": "evaluation",
+  "project_revision": "feb557341a9b97d88699beb9a066cae28fc29048",
+  "panel_sha256": "2c365fbe46ce4eca84b310e3e6be2063de0113b0aa06a433594fb31cf7863b21",
+  "bfcl_wheel_sha256": "3bb6dfa5f0c68ad403c9ec50b00db2bb3b4cc9b38ab1ff33f48fe30d853d3a0a",
+  "development_evidence_sha256": "c28b423f713449260f55630926ec88782b7a4586e5d1a3c1ff561b43324282fb",
+  "case_ids": [
+    "multi_turn_base_1",
+    "multi_turn_base_100",
+    "multi_turn_base_101",
+    "multi_turn_base_104",
+    "multi_turn_base_105",
+    "multi_turn_base_107",
+    "multi_turn_base_108",
+    "multi_turn_base_11",
+    "multi_turn_base_110",
+    "multi_turn_base_112",
+    "multi_turn_base_113",
+    "multi_turn_base_117",
+    "multi_turn_base_118",
+    "multi_turn_base_119",
+    "multi_turn_base_121",
+    "multi_turn_base_122",
+    "multi_turn_base_125",
+    "multi_turn_base_126",
+    "multi_turn_base_127",
+    "multi_turn_base_130",
+    "multi_turn_base_137",
+    "multi_turn_base_139",
+    "multi_turn_base_140",
+    "multi_turn_base_142",
+    "multi_turn_base_143",
+    "multi_turn_base_145",
+    "multi_turn_base_146",
+    "multi_turn_base_149",
+    "multi_turn_base_15",
+    "multi_turn_base_150",
+    "multi_turn_base_153",
+    "multi_turn_base_157",
+    "multi_turn_base_158",
+    "multi_turn_base_161",
+    "multi_turn_base_162",
+    "multi_turn_base_165",
+    "multi_turn_base_168",
+    "multi_turn_base_172",
+    "multi_turn_base_173",
+    "multi_turn_base_176",
+    "multi_turn_base_177",
+    "multi_turn_base_179",
+    "multi_turn_base_181",
+    "multi_turn_base_182",
+    "multi_turn_base_183",
+    "multi_turn_base_186",
+    "multi_turn_base_187",
+    "multi_turn_base_19",
+    "multi_turn_base_190",
+    "multi_turn_base_193",
+    "multi_turn_base_21",
+    "multi_turn_base_24",
+    "multi_turn_base_25",
+    "multi_turn_base_28",
+    "multi_turn_base_3",
+    "multi_turn_base_33",
+    "multi_turn_base_34",
+    "multi_turn_base_37",
+    "multi_turn_base_39",
+    "multi_turn_base_4",
+    "multi_turn_base_40",
+    "multi_turn_base_43",
+    "multi_turn_base_45",
+    "multi_turn_base_47",
+    "multi_turn_base_49",
+    "multi_turn_base_51",
+    "multi_turn_base_53",
+    "multi_turn_base_63",
+    "multi_turn_base_66",
+    "multi_turn_base_68",
+    "multi_turn_base_72",
+    "multi_turn_base_73",
+    "multi_turn_base_75",
+    "multi_turn_base_79",
+    "multi_turn_base_8",
+    "multi_turn_base_87",
+    "multi_turn_base_92",
+    "multi_turn_base_93"
+  ],
+  "archive": {
+    "filename": "uqroute_bfcl_evaluation.zip",
+    "sha256": "fe4ff05b73c3a1f0f9bdae080e47a563b232a1e891a598b30d52b4aaf9513a6e"
+  },
+  "transient_summary_sha256": "ac35e59596e46c2a74852428cc9950eea7a61d92531e40499ffb6fbb010a7223",
+  "per_arm_totals": {
+    "original": {
+      "planned": 312,
+      "exposed": 304,
+      "unparsed": 8,
+      "policies": {
+        "small": {
+          "primary_successes": 215,
+          "full_conversation_successes": 36,
+          "tool_attempts": 292,
+          "small_retry_calls": 304,
+          "fallback_calls": 0
+        },
+        "fallback": {
+          "primary_successes": 230,
+          "full_conversation_successes": 43,
+          "tool_attempts": 301,
+          "small_retry_calls": 0,
+          "fallback_calls": 304
+        },
+        "gate": {
+          "primary_successes": 235,
+          "full_conversation_successes": 41,
+          "tool_attempts": 303,
+          "small_retry_calls": 304,
+          "fallback_calls": 64
+        },
+        "matched_random": {
+          "primary_successes": 226.63461787145997,
+          "full_conversation_successes": 39.74075391180654,
+          "tool_attempts": 303.4679943100996,
+          "small_retry_calls": 304,
+          "fallback_calls": 64.0
+        },
+        "repair": {
+          "primary_successes": 236,
+          "full_conversation_successes": 44,
+          "tool_attempts": 304,
+          "small_retry_calls": 0,
+          "fallback_calls": 0
+        },
+        "hybrid": {
+          "primary_successes": 255,
+          "full_conversation_successes": 46,
+          "tool_attempts": 357,
+          "small_retry_calls": 56,
+          "fallback_calls": 47
+        },
+        "oracle": {
+          "primary_successes": 245,
+          "full_conversation_successes": 44,
+          "tool_attempts": null,
+          "small_retry_calls": null,
+          "fallback_calls": null
+        }
+      }
+    },
+    "structured": {
+      "planned": 312,
+      "exposed": 304,
+      "unparsed": 8,
+      "policies": {
+        "small": {
+          "primary_successes": 194,
+          "full_conversation_successes": 36,
+          "tool_attempts": 272,
+          "small_retry_calls": 304,
+          "fallback_calls": 0
+        },
+        "fallback": {
+          "primary_successes": 227,
+          "full_conversation_successes": 40,
+          "tool_attempts": 299,
+          "small_retry_calls": 0,
+          "fallback_calls": 304
+        },
+        "gate": {
+          "primary_successes": 229,
+          "full_conversation_successes": 41,
+          "tool_attempts": 302,
+          "small_retry_calls": 304,
+          "fallback_calls": 121
+        },
+        "matched_random": {
+          "primary_successes": 220.29315789473685,
+          "full_conversation_successes": 41.14666666666667,
+          "tool_attempts": 302.5394736842105,
+          "small_retry_calls": 304,
+          "fallback_calls": 121.0
+        },
+        "repair": {
+          "primary_successes": 236,
+          "full_conversation_successes": 44,
+          "tool_attempts": 304,
+          "small_retry_calls": 0,
+          "fallback_calls": 0
+        },
+        "hybrid": {
+          "primary_successes": 255,
+          "full_conversation_successes": 48,
+          "tool_attempts": 357,
+          "small_retry_calls": 56,
+          "fallback_calls": 47
+        },
+        "oracle": {
+          "primary_successes": 247,
+          "full_conversation_successes": 45,
+          "tool_attempts": null,
+          "small_retry_calls": null,
+          "fallback_calls": null
+        }
+      }
+    }
+  },
+  "cutoffs": {
+    "original": {
+      "gate": {
+        "cutoff": 0.010292492173832747,
+        "eligible": 80,
+        "scored": 77,
+        "mandatory": 3,
+        "optional_target": 19,
+        "optional_realized": 19,
+        "status": "frozen"
+      },
+      "hybrid": {
+        "cutoff": 0.00016260932192483065,
+        "eligible": 24,
+        "scored": 24,
+        "mandatory": 0,
+        "optional_target": 6,
+        "optional_realized": 6,
+        "status": "frozen"
+      }
+    },
+    "structured": {
+      "gate": {
+        "cutoff": 0.010408998820507446,
+        "eligible": 80,
+        "scored": 75,
+        "mandatory": 5,
+        "optional_target": 18,
+        "optional_realized": 18,
+        "status": "frozen"
+      },
+      "hybrid": {
+        "cutoff": 0.0003393973645825234,
+        "eligible": 24,
+        "scored": 24,
+        "mandatory": 0,
+        "optional_target": 6,
+        "optional_realized": 6,
+        "status": "frozen"
+      }
+    }
+  },
+  "by_arm_and_fault": {
+    "original": {
+      "schema_drift": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 54,
+            "full_conversation_successes": 9,
+            "tool_attempts": 74,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 61,
+            "full_conversation_successes": 12,
+            "tool_attempts": 75,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 60,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 18
+          },
+          "matched_random": {
+            "primary_successes": 56.2972972972973,
+            "full_conversation_successes": 9.64864864864865,
+            "tool_attempts": 75.78378378378379,
+            "small_retry_calls": 76,
+            "fallback_calls": 18.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 63,
+            "full_conversation_successes": 11,
+            "tool_attempts": 88,
+            "small_retry_calls": 14,
+            "fallback_calls": 13
+          },
+          "oracle": {
+            "primary_successes": 62,
+            "full_conversation_successes": 12
+          }
+        }
+      },
+      "rate_limit": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 49,
+            "full_conversation_successes": 8,
+            "tool_attempts": 66,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 61,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 22
+          },
+          "matched_random": {
+            "primary_successes": 59.36363636363637,
+            "full_conversation_successes": 11.0,
+            "tool_attempts": 76.0,
+            "small_retry_calls": 76,
+            "fallback_calls": 22.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 62,
+            "full_conversation_successes": 11,
+            "tool_attempts": 89,
+            "small_retry_calls": 14,
+            "fallback_calls": 9
+          },
+          "oracle": {
+            "primary_successes": 61,
+            "full_conversation_successes": 11
+          }
+        }
+      },
+      "timeout": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 59,
+            "full_conversation_successes": 10,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 60,
+            "full_conversation_successes": 11,
+            "tool_attempts": 75,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 60,
+            "full_conversation_successes": 10,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 7
+          },
+          "matched_random": {
+            "primary_successes": 59.0921052631579,
+            "full_conversation_successes": 10.092105263157896,
+            "tool_attempts": 75.90789473684211,
+            "small_retry_calls": 76,
+            "fallback_calls": 7.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 65,
+            "full_conversation_successes": 12,
+            "tool_attempts": 90,
+            "small_retry_calls": 14,
+            "fallback_calls": 12
+          },
+          "oracle": {
+            "primary_successes": 63,
+            "full_conversation_successes": 11
+          }
+        }
+      },
+      "adversarial_error": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 53,
+            "full_conversation_successes": 9,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 48,
+            "full_conversation_successes": 9,
+            "tool_attempts": 75,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 56,
+            "full_conversation_successes": 9,
+            "tool_attempts": 75,
+            "small_retry_calls": 76,
+            "fallback_calls": 17
+          },
+          "matched_random": {
+            "primary_successes": 51.88157894736842,
+            "full_conversation_successes": 9.0,
+            "tool_attempts": 75.77631578947368,
+            "small_retry_calls": 76,
+            "fallback_calls": 17.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 65,
+            "full_conversation_successes": 12,
+            "tool_attempts": 90,
+            "small_retry_calls": 14,
+            "fallback_calls": 13
+          },
+          "oracle": {
+            "primary_successes": 59,
+            "full_conversation_successes": 10
+          }
+        }
+      }
+    },
+    "structured": {
+      "schema_drift": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 52,
+            "full_conversation_successes": 10,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 57,
+            "full_conversation_successes": 10,
+            "tool_attempts": 72,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 55,
+            "full_conversation_successes": 10,
+            "tool_attempts": 74,
+            "small_retry_calls": 76,
+            "fallback_calls": 23
+          },
+          "matched_random": {
+            "primary_successes": 53.51315789473684,
+            "full_conversation_successes": 10.0,
+            "tool_attempts": 74.78947368421052,
+            "small_retry_calls": 76,
+            "fallback_calls": 23.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 64,
+            "full_conversation_successes": 12,
+            "tool_attempts": 90,
+            "small_retry_calls": 14,
+            "fallback_calls": 12
+          },
+          "oracle": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11
+          }
+        }
+      },
+      "rate_limit": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 38,
+            "full_conversation_successes": 5,
+            "tool_attempts": 45,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 61,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 60,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 46
+          },
+          "matched_random": {
+            "primary_successes": 61.0,
+            "full_conversation_successes": 11.0,
+            "tool_attempts": 76.0,
+            "small_retry_calls": 76,
+            "fallback_calls": 46.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 64,
+            "full_conversation_successes": 12,
+            "tool_attempts": 89,
+            "small_retry_calls": 14,
+            "fallback_calls": 10
+          },
+          "oracle": {
+            "primary_successes": 62,
+            "full_conversation_successes": 11
+          }
+        }
+      },
+      "timeout": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 58,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 60,
+            "full_conversation_successes": 11,
+            "tool_attempts": 75,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 60,
+            "full_conversation_successes": 10,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 19
+          },
+          "matched_random": {
+            "primary_successes": 58.5,
+            "full_conversation_successes": 11.0,
+            "tool_attempts": 75.75,
+            "small_retry_calls": 76,
+            "fallback_calls": 19.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 64,
+            "full_conversation_successes": 12,
+            "tool_attempts": 89,
+            "small_retry_calls": 14,
+            "fallback_calls": 12
+          },
+          "oracle": {
+            "primary_successes": 66,
+            "full_conversation_successes": 12
+          }
+        }
+      },
+      "adversarial_error": {
+        "planned": 78,
+        "exposed": 76,
+        "exposure": {
+          "observed": 76,
+          "unparsed": 2
+        },
+        "policies": {
+          "small": {
+            "primary_successes": 46,
+            "full_conversation_successes": 10,
+            "tool_attempts": 75,
+            "small_retry_calls": 76,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 49,
+            "full_conversation_successes": 8,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 76
+          },
+          "gate": {
+            "primary_successes": 54,
+            "full_conversation_successes": 10,
+            "tool_attempts": 76,
+            "small_retry_calls": 76,
+            "fallback_calls": 33
+          },
+          "matched_random": {
+            "primary_successes": 47.28,
+            "full_conversation_successes": 9.146666666666667,
+            "tool_attempts": 76.0,
+            "small_retry_calls": 76,
+            "fallback_calls": 33.0
+          },
+          "repair": {
+            "primary_successes": 59,
+            "full_conversation_successes": 11,
+            "tool_attempts": 76,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 63,
+            "full_conversation_successes": 12,
+            "tool_attempts": 89,
+            "small_retry_calls": 14,
+            "fallback_calls": 13
+          },
+          "oracle": {
+            "primary_successes": 60,
+            "full_conversation_successes": 11
+          }
+        }
+      }
+    }
+  },
+  "persistent_reachability_witness_counts": {},
+  "fault_macro_rates": {
+    "original": {
+      "small": {
+        "primary_successes": 0.7072368421052632,
+        "full_conversation_successes": 0.11842105263157894
+      },
+      "fallback": {
+        "primary_successes": 0.756578947368421,
+        "full_conversation_successes": 0.14144736842105263
+      },
+      "gate": {
+        "primary_successes": 0.7730263157894737,
+        "full_conversation_successes": 0.13486842105263158
+      },
+      "matched_random": {
+        "primary_successes": 0.7455086114192763,
+        "full_conversation_successes": 0.13072616418357416
+      },
+      "repair": {
+        "primary_successes": 0.7763157894736842,
+        "full_conversation_successes": 0.14473684210526316
+      },
+      "hybrid": {
+        "primary_successes": 0.8388157894736842,
+        "full_conversation_successes": 0.1513157894736842
+      },
+      "oracle": {
+        "primary_successes": 0.805921052631579,
+        "full_conversation_successes": 0.14473684210526316
+      }
+    },
+    "structured": {
+      "small": {
+        "primary_successes": 0.6381578947368421,
+        "full_conversation_successes": 0.11842105263157894
+      },
+      "fallback": {
+        "primary_successes": 0.7467105263157895,
+        "full_conversation_successes": 0.13157894736842105
+      },
+      "gate": {
+        "primary_successes": 0.7532894736842105,
+        "full_conversation_successes": 0.13486842105263158
+      },
+      "matched_random": {
+        "primary_successes": 0.7246485457063712,
+        "full_conversation_successes": 0.13535087719298244
+      },
+      "repair": {
+        "primary_successes": 0.7763157894736842,
+        "full_conversation_successes": 0.14473684210526316
+      },
+      "hybrid": {
+        "primary_successes": 0.8388157894736842,
+        "full_conversation_successes": 0.15789473684210525
+      },
+      "oracle": {
+        "primary_successes": 0.8125,
+        "full_conversation_successes": 0.14802631578947367
+      }
+    }
+  },
+  "authorization_control": {
+    "planned": 156,
+    "exposed": 152,
+    "terminated_without_retry_or_change": 152,
+    "shared_dispatches": 78,
+    "by_arm": {
+      "original": {
+        "planned": 78,
+        "exposed": 76
+      },
+      "structured": {
+        "planned": 78,
+        "exposed": 76
+      }
+    }
+  },
+  "paired_primary_intervals": {
+    "original:gate-matched_random": {
+      "schema_drift": {
+        "difference": 0.04871977240398293,
+        "interval": [
+          0.009246088193456613,
+          0.09585585585585586
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.004784688995215311,
+        "interval": [
+          -0.01196172248803828,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.011945983379501384,
+        "interval": [
+          -0.03019568151147099,
+          0.05087719298245614
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.05418975069252077,
+        "interval": [
+          0.008771929824561408,
+          0.1037049861495845
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.027517704370197443,
+        "interval": [
+          0.005077776719050958,
+          0.05272973568506809
+        ],
+        "draws": 2000
+      }
+    },
+    "original:gate-fallback": {
+      "schema_drift": {
+        "difference": -0.013157894736842105,
+        "interval": [
+          -0.0641025641025641,
+          0.02666666666666667
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.02631578947368421,
+        "interval": [
+          -0.06578947368421052,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.0,
+        "interval": [
+          -0.05263157894736842,
+          0.05263157894736842
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.10526315789473684,
+        "interval": [
+          0.02564102564102564,
+          0.1891891891891892
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.01644736842105263,
+        "interval": [
+          -0.017361111111111112,
+          0.05263157894736842
+        ],
+        "draws": 2000
+      }
+    },
+    "original:gate-repair": {
+      "schema_drift": {
+        "difference": 0.013157894736842105,
+        "interval": [
+          -0.05263157894736842,
+          0.08108108108108109
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.013157894736842105,
+        "interval": [
+          -0.0410958904109589,
+          0.06756756756756757
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": -0.039473684210526314,
+        "interval": [
+          -0.12162162162162163,
+          0.04054054054054054
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": -0.003289473684210526,
+        "interval": [
+          -0.045454545454545456,
+          0.03767123287671233
+        ],
+        "draws": 2000
+      }
+    },
+    "original:hybrid-gate": {
+      "schema_drift": {
+        "difference": 0.039473684210526314,
+        "interval": [
+          -0.02631578947368421,
+          0.10810810810810811
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.039473684210526314,
+        "interval": [
+          0.0,
+          0.0821917808219178
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.06578947368421052,
+        "interval": [
+          0.013333333333333334,
+          0.12987012987012986
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.11842105263157894,
+        "interval": [
+          0.02702702702702703,
+          0.21052631578947367
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.06578947368421052,
+        "interval": [
+          0.02531645569620253,
+          0.11538461538461539
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:gate-matched_random": {
+      "schema_drift": {
+        "difference": 0.01956371191135734,
+        "interval": [
+          -0.011945983379501387,
+          0.05827067669172933
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.013157894736842105,
+        "interval": [
+          -0.03463203463203464,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.019736842105263157,
+        "interval": [
+          -0.039473684210526314,
+          0.08223684210526316
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.08842105263157894,
+        "interval": [
+          0.022337662337662337,
+          0.15431111111111112
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.028640927977839334,
+        "interval": [
+          -0.00023817455029979907,
+          0.05802005012531328
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:gate-fallback": {
+      "schema_drift": {
+        "difference": -0.02631578947368421,
+        "interval": [
+          -0.09210526315789473,
+          0.037037037037037035
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.013157894736842105,
+        "interval": [
+          -0.04054054054054054,
+          0.0
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.0,
+        "interval": [
+          -0.05263157894736842,
+          0.05263157894736842
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.06578947368421052,
+        "interval": [
+          -0.012987012987012988,
+          0.14473684210526316
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.006578947368421052,
+        "interval": [
+          -0.025974025974025976,
+          0.03666666666666667
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:gate-repair": {
+      "schema_drift": {
+        "difference": -0.05263157894736842,
+        "interval": [
+          -0.1282051282051282,
+          0.013513513513513514
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.013157894736842105,
+        "interval": [
+          0.0,
+          0.04
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.013157894736842105,
+        "interval": [
+          -0.05405405405405406,
+          0.07894736842105263
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": -0.06578947368421052,
+        "interval": [
+          -0.17567567567567569,
+          0.038461538461538464
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": -0.023026315789473683,
+        "interval": [
+          -0.0756578947368421,
+          0.028846153846153844
+        ],
+        "draws": 2000
+      }
+    },
+    "structured:hybrid-gate": {
+      "schema_drift": {
+        "difference": 0.11842105263157894,
+        "interval": [
+          0.05263157894736842,
+          0.19480519480519481
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": 0.05263157894736842,
+        "interval": [
+          0.012987012987012988,
+          0.10810810810810811
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": 0.05263157894736842,
+        "interval": [
+          -0.013333333333333334,
+          0.1282051282051282
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": 0.11842105263157894,
+        "interval": [
+          0.013513513513513514,
+          0.22972972972972974
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": 0.08552631578947367,
+        "interval": [
+          0.03571428571428571,
+          0.14285714285714285
+        ],
+        "draws": 2000
+      }
+    },
+    "structured-original:small": {
+      "schema_drift": {
+        "difference": -0.02631578947368421,
+        "interval": [
+          -0.08974358974358974,
+          0.038461538461538464
+        ],
+        "draws": 2000
+      },
+      "rate_limit": {
+        "difference": -0.14473684210526316,
+        "interval": [
+          -0.2602739726027397,
+          -0.02666666666666667
+        ],
+        "draws": 2000
+      },
+      "timeout": {
+        "difference": -0.013157894736842105,
+        "interval": [
+          -0.09210526315789473,
+          0.05555555555555555
+        ],
+        "draws": 2000
+      },
+      "adversarial_error": {
+        "difference": -0.09210526315789473,
+        "interval": [
+          -0.18666666666666668,
+          -0.01282051282051282
+        ],
+        "draws": 2000
+      },
+      "overall": {
+        "difference": -0.06907894736842105,
+        "interval": [
+          -0.12171052631578946,
+          -0.019736842105263157
+        ],
+        "draws": 2000
+      }
+    }
+  }
+}
