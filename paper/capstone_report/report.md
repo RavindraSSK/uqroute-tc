@@ -683,7 +683,31 @@ uncertain contrasts. [Cross-benchmark summary](../../docs/REPORT_RESULTS_SUMMARY
 
 ## System demonstration
 
-[Placeholder for the cached-replay system demonstration.]
+The CPU-only web demo replays verified BFCL held-out decisions from both
+prompt arms. Select a case, fault, and prompt arm to inspect the recorded
+tool error, Qwen 7B retry, mean token NLL, frozen cutoff, referral type,
+chosen route, and outcome. The current episode view also shows the cached
+Qwen 14B response evaluated under always-fallback and the recorded
+faulted-turn success for each episode policy. The summary table gives
+faulted-turn recoveries, full-conversation completions, and fallback calls
+for the selected arm. The app reads a checksummed snapshot and runs no
+live inference or tool execution. [Snapshot checksum](../../app/data/bfcl_replay.json.gz.sha256)
+
+In Figure 3, the default case (`multi_turn_base_1`, schema drift, original
+prompt) shows a missing required argument. The saved Qwen 7B retry was
+usable, and its NLL of **0.01088** exceeded the frozen cutoff of
+**0.01029**, so the gate made an optional referral to Qwen 14B. The
+fallback recovered the faulted turn. The full conversation remained
+incomplete. The saved 7B retry also recovered this turn when evaluated
+under the 7B-only policy.
+
+![Cached BFCL replay of the default schema-drift episode.](figures/demo_replay.png){width=85%}
+
+Run `docker compose up --build` from the repository root. For a local
+Python run, install the demo dependencies with
+`python -m pip install -r app/requirements.txt` and start the server with
+`python -m uvicorn app.main:app`. Either command serves the demo at
+`http://localhost:8000`. [Demo instructions](../../README.md#demo-replay-of-verified-held-out-decisions)
 
 ## Appendix A. Reproducibility
 
