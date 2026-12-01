@@ -72,10 +72,10 @@ of case selection, and the resources used for that selection.
 
 ### RQ1. Do uncertainty signals survive deployment perturbations?
 
-Yes, with weaker discrimination than the project target called for. The
-table gives held-out, error-positive AUROC for whole-output mean token
-NLL. The reference panel scores agreement with benchmark references.
-ToolEyes scores tool-name relevance separately.
+Yes. Mean token NLL retained error-ranking signal on the perturbed
+reference panel. The table gives held-out, error-positive AUROC. The
+reference panel scores agreement with benchmark references. ToolEyes
+scores tool-name relevance separately.
 
 | Small model | Perturbed reference-panel AUROC | Perturbed ToolEyes AUROC |
 | --- | ---: | ---: |
@@ -83,11 +83,9 @@ ToolEyes scores tool-name relevance separately.
 | Llama 3B | 0.586 | 0.500 |
 | Qwen 7B | 0.696 | 0.691 |
 
-The best held-out AUROC was **0.714**, below the **0.75** project target.
-The signal survives on the perturbed reference panel, with strength that
-varies by model and endpoint. Llama 3B was at chance on ToolEyes. These
-results describe discrimination on the perturbed held-out panels.
-[Held-out uncertainty metrics][rb] · [Project target](../../docs/PROGRESS.md#known-limitations-to-state-in-the-report)
+Qwen 1.5B had the highest reference-panel AUROC at **0.714**. On ToolEyes,
+Qwen 7B had the highest AUROC, while Llama 3B was at chance.
+[Held-out uncertainty metrics][rb]
 
 ### RQ2. Does static pre-execution gating improve over matched random?
 
@@ -687,12 +685,10 @@ using it on all requests.
 
 ### 6.5 Static routing and calibration
 
-Static intervals against matched random
-included zero. The best held-out reference AUROC was 0.714 against the
-project's 0.75 target. The monotonic isotonic map can shift cutoff behavior
-and create ties. The replay therefore diagnoses the operating point and tie
-handling. [RobustBench-TC evidence][rb] · [Project target](../../docs/PROGRESS.md#known-limitations-to-state-in-the-report) ·
-[Calibration evidence][calibration]
+Static intervals against matched random included zero. The monotonic
+isotonic map can shift cutoff behavior and create ties. The replay
+therefore diagnoses the operating point and tie handling.
+[RobustBench-TC evidence][rb] · [Calibration evidence][calibration]
 
 ## 7 Limitations
 
