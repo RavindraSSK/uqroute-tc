@@ -32,11 +32,11 @@ agreement with the reference result and simulator state. Its full-conversation
 endpoint is secondary. The counts are descriptive comparisons within each
 benchmark.
 
-| Benchmark and arm | Gate successes | Always-fallback successes | Gate fallback calls | Always-fallback calls | Evidence |
-| --- | ---: | ---: | ---: | ---: | --- |
-| RobustBench-TC, Qwen 7B recovery | 93 | 85 | 203 | 258 | [Held-out metrics](evidence/held_out_summary_metrics_v1.json) |
-| ToolMisuseBench, original prompt | 87 | 80 | 30 | 96 | [Structured-feedback metrics](evidence/toolmisusebench_structured_feedback_v1.json) |
-| BFCL, original prompt | 235 | 230 | 64 | 304 | [Held-out metrics](evidence/bfcl_evaluation_v1.json) |
+| Benchmark and arm | Gate successes | Always-fallback successes | Gate fallback calls | Always-fallback calls | Difference (pp) [95% CI] | Evidence |
+| --- | ---: | ---: | ---: | ---: | --- | --- |
+| RobustBench-TC, Qwen 7B recovery | 93 | 85 | 203 | 258 | +3.10 [+0.78, +5.43] | [Held-out metrics](evidence/held_out_summary_metrics_v1.json) |
+| ToolMisuseBench, original prompt | 87 | 80 | 30 | 96 | not computed | [Structured-feedback metrics](evidence/toolmisusebench_structured_feedback_v1.json) |
+| BFCL, original prompt | 235 | 230 | 64 | 304 | +1.64 [−1.74, +5.26] | [Held-out metrics](evidence/bfcl_evaluation_v1.json) |
 
 ## Deterministic repair and the live hybrid
 
@@ -97,7 +97,7 @@ direction of the small-model contrast in development.
 | What replicated | What did not |
 | --- | --- |
 | The Qwen recovery gate on RobustBench-TC and the original-prompt gates on ToolMisuseBench and BFCL had paired intervals above zero against matched random. [RobustBench-TC](evidence/held_out_summary_metrics_v1.json) · [ToolMisuseBench](evidence/toolmisusebench_structured_feedback_v1.json) · [BFCL](evidence/bfcl_evaluation_v1.json) | The BFCL structured gate's interval included zero, and the static gates had no clear advantage over matched random. [BFCL](evidence/bfcl_evaluation_v1.json) · [RobustBench-TC](evidence/held_out_summary_metrics_v1.json) |
-| The reported recovery gate in each benchmark used fewer fallback calls and recorded more successes than always-fallback on its own endpoint. [RobustBench-TC](evidence/held_out_summary_metrics_v1.json) · [ToolMisuseBench](evidence/toolmisusebench_structured_feedback_v1.json) · [BFCL](evidence/bfcl_evaluation_v1.json) | The Llama recovery rule did not preserve those savings. It made the same referrals as always-fallback. [RobustBench-TC](evidence/held_out_summary_metrics_v1.json) |
+| The recovery gate made fewer fallback calls than always-fallback on every benchmark (203 vs 258, 30 vs 96, 64 vs 304) with equal or higher success. The success difference was significant on RobustBench-TC (+3.10 [+0.78, +5.43]) but not on BFCL (+1.64 [−1.74, +5.26]). ToolMisuseBench: interval not pre-registered. [RobustBench-TC](evidence/held_out_summary_metrics_v1.json) · [ToolMisuseBench](evidence/toolmisusebench_structured_feedback_v1.json) · [BFCL](evidence/bfcl_evaluation_v1.json) | The Llama recovery rule did not preserve those savings. It made the same referrals as always-fallback. [RobustBench-TC](evidence/held_out_summary_metrics_v1.json) |
 | Structured feedback hurt the small-model retry in both held-out executable evaluations. [ToolMisuseBench](evidence/toolmisusebench_structured_feedback_v1.json) · [BFCL](evidence/bfcl_evaluation_v1.json) | The favorable direction of BFCL's development small-model contrast did not carry into held-out evaluation. [BFCL development](evidence/bfcl_development_v1.json) · [BFCL evaluation](evidence/bfcl_evaluation_v1.json) |
 
 ## Limitations
