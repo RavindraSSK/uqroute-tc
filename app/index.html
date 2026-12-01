@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recovery replay · UQRoute-TC</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #142b45;
+      --ink: #192d40;
+      --muted: #506477;
+      --line: #d8e1e8;
+      --paper: #fff;
+      --wash: #eef3f7;
+      --blue: #075b89;
+      --green: #13634c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--wash);
+      color: var(--ink);
+      font: 1rem/1.55 system-ui, sans-serif;
+    }
+    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+    header { background: var(--navy); color: white; padding: 2.2rem 0 2.65rem; }
+    .project { color: #b8d5e9; font-size: .85rem; font-weight: 700; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin: .3rem 0 .6rem; }
+    h2 { font-size: 1.3rem; }
+    h3 { font-size: 1rem; margin-bottom: .45rem; }
+    header p:last-child { color: #dae7f1; }
+    main { padding-block: 1.4rem 2.5rem; }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: .75rem;
+      margin-bottom: 1rem;
+      padding: clamp(1rem, 3vw, 1.5rem);
+    }
+    .filters, .detail, .decision { display: grid; gap: 1rem; }
+    .filters { grid-template-columns: 2fr 1.3fr 1fr; }
+    .filters > div { min-width: 0; }
+    label, dt { font-size: .84rem; font-weight: 650; color: var(--muted); }
+    select {
+      display: block;
+      width: 100%;
+      padding: .5rem .6rem;
+      margin-top: .25rem;
+      border: 1px solid #95a8b7;
+      border-radius: .35rem;
+      background: white;
+      color: var(--ink);
+      font: inherit;
+    }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    #status { min-height: 1.45rem; margin-bottom: .65rem; }
+    .note { color: var(--muted); font-size: .88rem; }
+    .detail { grid-template-columns: 1fr 1.4fr; margin-top: 1rem; }
+    .detail[hidden] { display: none; }
+    .decision { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); padding: .9rem 0; }
+    dl { margin-block: 1rem; border-block: 1px solid var(--line); }
+    dd { margin: .2rem 0 0; font-weight: 650; }
+    #score, #cutoff { font-size: .95rem; font-variant-numeric: tabular-nums; }
+    #route { color: var(--blue); }
+    #outcome[data-success="true"] { color: var(--green); }
+    #fallback { max-height: 11rem; overflow: auto; }
+    .episode-policies { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .8rem; }
+    code, pre { font-family: ui-monospace, monospace; }
+    pre {
+      margin: 0;
+      border: 1px solid var(--line);
+      border-radius: .4rem;
+      padding: .6rem .75rem;
+      background: #f7f9fb;
+      font-size: .86rem;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #fault-message { margin: .25rem 0 .55rem; }
+    .table-wrap { overflow-x: auto; margin-block: .6rem; }
+    table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    th, td { text-align: right; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
+    th:first-child { text-align: left; }
+    thead { background: var(--wash); font-size: .87rem; }
+    tbody tr[data-policy="gate"] { background: #e7f1f8; color: var(--navy); font-weight: 700; }
+    footer a { color: var(--blue); }
+    @media (max-width: 40rem) {
+      .detail { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters > div:first-child { grid-column: 1 / -1; }
+      th, td { padding: .35rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <p class="project">UQRoute-TC</p>
+      <h1>Recovery replay</h1>
+      <p>Inspect verified BFCL held-out decisions from the cached evaluation.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="panel filters" aria-label="Episode selection">
+      <div><label for="case-id">Case</label><select id="case-id" disabled></select></div>
+      <div><label for="fault">Fault</label><select id="fault" disabled></select></div>
+      <div><label for="arm">Prompt arm</label><select id="arm" disabled></select></div>
+    </section>
+    <p id="status" class="note" role="status">Loading cached evaluation…</p>
+    <section class="panel" aria-labelledby="episode-heading">
+      <h2 id="episode-heading">Episode decision</h2>
+      <dl class="decision">
+        <div><dt>Mean token NLL</dt><dd id="score">—</dd></div>
+        <div><dt>Frozen cutoff</dt><dd id="cutoff">—</dd></div>
+        <div><dt>Referral</dt><dd id="referral">—</dd></div>
+        <div><dt>Chosen route</dt><dd id="route">—</dd></div>
+        <div><dt>Recovery outcome</dt><dd id="outcome">—</dd></div>
+      </dl>
+      <p id="comparison" class="note"></p>
+      <div class="detail">
+        <div>
+          <h3>Fault response</h3>
+          <code id="fault-code"></code>
+          <p id="fault-message"></p>
+          <pre id="fault-details" hidden></pre>
+        </div>
+        <div>
+          <h3>Cached Qwen 7B retry</h3>
+          <pre id="retry">—</pre>
+          <p id="conversation" class="note"></p>
+        </div>
+      </div>
+      <div id="fallback-view" class="detail" hidden>
+        <div>
+          <h3>Always-14B outcome</h3>
+          <p id="fallback-outcome"></p>
+        </div>
+        <div>
+          <h3>Cached Qwen 14B fallback</h3>
+          <pre id="fallback" tabindex="0" aria-label="Cached Qwen 14B response"></pre>
+        </div>
+      </div>
+      <div class="episode-policies">
+        <h3>Recovery success by policy</h3>
+        <p id="episode-policies"></p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="policy-heading">
+      <h2 id="policy-heading">Policy summary</h2>
+      <p id="population" class="note"></p>
+      <div class="table-wrap">
+        <table aria-describedby="population policy-note">
+          <thead>
+            <tr>
+              <th scope="col">Policy</th>
+              <th scope="col">Recovered</th>
+              <th scope="col">Full conversation</th>
+              <th scope="col">Fallback calls</th>
+            </tr>
+          </thead>
+          <tbody id="policies"></tbody>
+        </table>
+      </div>
+      <p id="policy-note" class="note">Matched random shows expected counts. Oracle is a reference policy.</p>
+    </section>
+    <footer class="note"><a href="/openapi.json">API schema</a> · <a href="/api/cases">Archive provenance</a></footer>
+  </main>
+  <script>
+    const element = id => document.getElementById(id);
+    const show = (id, value) => { element(id).textContent = value; };
+    const controls = ["case-id", "fault", "arm"].map(element);
+    const policyNames = {
+      small: "7B retry", fallback: "Always 14B", gate: "Recovery gate",
+      matched_random: "Matched random", repair: "Deterministic repair",
+      hybrid: "Live hybrid", oracle: "Oracle",
+    };
+    const routeNames = {
+      small: "Qwen 7B retry", fallback: "Qwen 14B fallback",
+      terminal: "Terminate", unexposed: "Fault not reached",
+    };
+    const referralNames = { none: "No referral", optional: "Optional", mandatory: "Mandatory" };
+    const episodePolicyNames = {
+      small: "7B retry", fallback: "Always 14B", gate: "Gate", repair: "Repair", hybrid: "Hybrid",
+    };
+    const title = value => value.replace(/_/g, " ").replace(/^./, char => char.toUpperCase());
+    const count = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+    let currentRequest;
+    let metadata;
+
+    async function read(url, signal) {
+      const response = await fetch(url, { signal });
+      if (!response.ok) throw new Error("Could not load cached results.");
+      return response.json();
+    }
+
+    function options(control, values, label) {
+      for (const value of values) control.add(new Option(label(value), value));
+      control.disabled = false;
+      control.addEventListener("change", update);
+    }
+
+    function renderEpisodePolicies(row) {
+      const fallback = row.fallback;
+      element("fallback-view").hidden = fallback == null;
+      if (fallback) {
+        const outcome = fallback.outcome;
+        show("fallback", fallback.content || (fallback.action
+          ? JSON.stringify(fallback.action, null, 2) : "Empty response"));
+        show("fallback-outcome", (outcome.primary_success ? "Recovered" : "Failed")
+          + " · Full conversation " + (outcome.full_conversation_success ? "completed" : "incomplete"));
+      }
+      show("episode-policies", row.policy_successes
+        ? Object.entries(episodePolicyNames).map(([key, label]) =>
+          label + (row.policy_successes[key] ? " yes" : " no")).join(" · ")
+        : row.route === "terminal" ? "Authorization control terminated without recovery."
+          : "Recovery policies were not evaluated because the fault was not reached.");
+    }
+
+    function renderEpisode(row) {
+      const score = row.retry?.mean_token_nll;
+      const cutoff = row.frozen_cutoff;
+      show("episode-heading", title(row.fault) + " decision");
+      for (const [id, value] of [["score", score], ["cutoff", cutoff]]) {
+        show(id, value == null ? "—" : value.toPrecision(9));
+        element(id).title = value == null ? "" : String(value);
+      }
+      show("referral", referralNames[row.referral] ?? "—");
+      show("route", routeNames[row.route]);
+
+      let comparison = "";
+      if (score != null && cutoff != null) {
+        const relation = score > cutoff ? "above" : score < cutoff ? "below" : "at";
+        comparison = "The NLL is " + relation + " the frozen cutoff.";
+      }
+      if (row.referral === "mandatory") {
+        comparison += (comparison ? " " : "") + "The gate requires referral for an unusable retry.";
+      }
+      show("comparison", comparison);
+
+      show("fault-code", row.error?.code ?? "");
+      show("fault-message", row.error?.message ?? (row.exposed ? "" : "The initial call was unparsed. The fault was not reached."));
+      element("fault-details").hidden = row.error?.details == null;
+      show("fault-details", JSON.stringify(row.error?.details ?? {}, null, 2));
+      show("retry", row.retry?.action ? JSON.stringify(row.retry.action, null, 2)
+        : row.retry ? "No parsed tool call" : "No retry recorded");
+
+      const success = row.outcome?.primary_success;
+      element("outcome").dataset.success = String(success);
+      if (row.route === "terminal") {
+        show("outcome", "Terminated");
+        const state = row.outcome.state_unchanged ? " · State unchanged" : "";
+        show("conversation", "Recovery calls " + row.outcome.recovery_calls + state);
+      } else {
+        show("outcome", success == null ? "Not evaluated" : success ? "Recovered" : "Failed");
+        show("conversation", success == null ? "" :
+          "Full conversation " + (row.outcome.full_conversation_success ? "completed" : "incomplete"));
+      }
+      renderEpisodePolicies(row);
+    }
+
+    function renderPolicies(summary) {
+      show("population", title(summary.arm) + " prompt · " + summary.exposed + " exposed recoverable episodes");
+      const rows = [];
+      for (const [policy, label] of Object.entries(policyNames)) {
+        const result = summary.policies[policy];
+        const row = document.createElement("tr");
+        row.dataset.policy = policy;
+        const name = document.createElement("th");
+        name.scope = "row";
+        name.textContent = label;
+        row.append(name);
+        for (const value of [result.primary_successes, result.full_conversation_successes, result.fallback_calls]) {
+          const cell = document.createElement("td");
+          cell.textContent = value == null ? "—" : count.format(value);
+          row.append(cell);
+        }
+        rows.push(row);
+      }
+      element("policies").replaceChildren(...rows);
+    }
+
+    async function update() {
+      currentRequest?.abort();
+      const request = new AbortController();
+      currentRequest = request;
+      const [caseId, fault, arm] = controls.map(control => encodeURIComponent(control.value));
+      show("status", "Loading episode…");
+      try {
+        const [episode, policies] = await Promise.all([
+          read("/api/cases/" + caseId + "/episodes/" + fault + "?arm=" + arm, request.signal),
+          read("/api/policies/" + arm, request.signal),
+        ]);
+        if (request.signal.aborted) return;
+        renderEpisode(episode);
+        renderPolicies(policies);
+        show("status", metadata.case_ids.length + " held-out cases · " + metadata.episode_count + " episode records");
+      } catch (error) {
+        if (!request.signal.aborted) show("status", error.message);
+      }
+    }
+
+    async function initialize() {
+      try {
+        metadata = await read("/api/cases");
+        options(controls[0], metadata.case_ids, value => value);
+        options(controls[1], metadata.faults, title);
+        options(controls[2], metadata.arms, title);
+        await update();
+      } catch (error) {
+        show("status", error.message);
+      }
+    }
+
+    initialize();
+  </script>
+</body>
+</html>

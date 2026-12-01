@@ -64,6 +64,60 @@ completed 61 tasks, compared with 80 using the original prompt. The
 original-prompt gate and deterministic repair each completed 87 tasks. The
 gate required 30 fallback calls.
 
+## Demo: replay of verified held-out decisions
+
+Run the CPU-only demo locally with Docker Compose.
+
+```bash
+docker-compose up --build
+```
+
+Open [http://localhost:8000](http://localhost:8000). Select a case, fault, and
+prompt arm to inspect the saved Qwen 7B retry, its mean token NLL and frozen
+cutoff, the recovery gate's referral and route, and the recorded outcome.
+The episode also shows the cached Qwen 14B response evaluated under
+always-fallback and the recorded recovery outcome for each of the five
+episode policies.
+The policy table compares recoveries, full-conversation completions, and
+fallback calls for the selected arm. The page reads cached decisions without
+model weights, GPUs, API keys, or paid services.
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/cases` | Case IDs, faults, prompt arms, and archive provenance |
+| `GET /api/cases/{case_id}/episodes/{fault}?arm=original` | Cached model responses, the gate decision, and episode policy outcomes |
+| `GET /api/policies/{arm}` | The recorded totals for each policy in the selected arm |
+
+The [snapshot](app/data/bfcl_replay.json.gz) covers all 78 held-out cases
+and both arms, including authorization controls and records in which the initial
+call did not reach the injected fault. At startup the service checks the
+[SHA-256 sidecar](app/data/bfcl_replay.json.gz.sha256) for both the gzip file
+and the decompressed JSON. The case catalog exposes the latter as
+`provenance.snapshot_json_sha256`. The exporter checks the source archive
+against the [committed BFCL evidence](docs/evidence/bfcl_evaluation_v1.json).
+
+To verify reproduction across zlib versions, compare the hash of the
+decompressed JSON with the `bfcl_replay.json` line in the sidecar.
+
+```bash
+python app/export_replay.py /path/to/uqroute_bfcl_evaluation.zip
+gzip -dc app/data/bfcl_replay.json.gz | sha256sum
+```
+
+For a local run without Docker, install the demo dependencies and start Uvicorn.
+
+```bash
+python -m pip install -r app/requirements.txt
+python -m uvicorn app.main:app
+```
+
+With the demo dependencies installed, run the endpoint tests separately.
+
+```bash
+python -m pip install httpx pytest
+python -m pytest tests/unit/test_recovery_demo.py
+```
+
 ## Setup
 
 UQRoute-TC supports Python 3.10 through 3.13.
