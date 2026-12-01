@@ -16,12 +16,22 @@ Arm = Literal["original", "structured"]
 
 def load_snapshot(path: Path) -> dict:
     payload = path.read_bytes()
-    expected, filename = path.with_suffix(path.suffix + ".sha256").read_text(
+    sidecar = path.with_suffix(path.suffix + ".sha256").read_text(
         encoding="ascii"
-    ).split()
-    if filename != path.name or sha256(payload).hexdigest() != expected:
+    )
+    checksums = {}
+    for line in sidecar.splitlines():
+        digest, filename = line.split(maxsplit=1)
+        checksums[filename] = digest
+    if sha256(payload).hexdigest() != checksums.get(path.name):
         raise ValueError("BFCL demo snapshot SHA-256 does not match its sidecar")
-    return json.loads(gzip.decompress(payload))
+    contents = gzip.decompress(payload)
+    json_digest = sha256(contents).hexdigest()
+    if json_digest != checksums.get(path.stem):
+        raise ValueError("BFCL demo snapshot JSON SHA-256 does not match its sidecar")
+    snapshot = json.loads(contents)
+    snapshot["provenance"]["snapshot_json_sha256"] = json_digest
+    return snapshot
 
 
 snapshot = load_snapshot(DATA_PATH)

@@ -11,13 +11,28 @@ from zipfile import ZipFile
 APP_DIR = Path(__file__).resolve().parent
 EVIDENCE_PATH = APP_DIR.parent / "docs" / "evidence" / "bfcl_evaluation_v1.json"
 SNAPSHOT_PATH = APP_DIR / "data" / "bfcl_replay.json.gz"
+EPISODE_POLICIES = ("small", "fallback", "gate", "repair", "hybrid")
+
+
+def outcome(policy):
+    return {
+        "primary_success": policy["success"],
+        "full_conversation_success": policy["full_conversation"],
+        "tool_attempts": policy["tool_attempts"],
+    }
 
 
 def project_episode(archive, row, cutoffs):
     case_id, fault, arm = (row[key] for key in ("case_id", "fault", "arm"))
     episode = {key: row[key] for key in ("case_id", "fault", "arm", "exposed", "exposure")}
     episode.update(
-        error=row.get("error"), retry=None, frozen_cutoff=None, referral=None, outcome=None
+        error=row.get("error"),
+        retry=None,
+        fallback=None,
+        frozen_cutoff=None,
+        referral=None,
+        outcome=None,
+        policy_successes=None,
     )
     if not row["exposed"]:
         return episode | {"route": "unexposed"}
@@ -26,10 +41,13 @@ def project_episode(archive, row, cutoffs):
 
     member = f"calls/transient/small/{case_id}/{fault}/{arm}/standard.json"
     retry = json.loads(archive.read(member))["response"]
+    fallback_member = f"calls/transient/fallback/{case_id}/{fault}/{arm}/standard.json"
+    fallback = json.loads(archive.read(fallback_member))["response"]
+    policies = row["policies"]
     referral = row["route"]
     route = "small" if referral == "small" else "fallback"
     cutoff = cutoffs[arm]["gate"]["cutoff"]
-    gate = row["policies"]["gate"]
+    gate = policies["gate"]
     if referral != "mandatory":
         above_cutoff = cutoff is not None and retry["nll"] > cutoff
         if referral != ("optional" if above_cutoff else "small") or retry["action"] is None:
@@ -39,14 +57,16 @@ def project_episode(archive, row, cutoffs):
 
     return episode | {
         "retry": {"action": retry["action"], "mean_token_nll": retry["nll"]},
+        "fallback": {
+            "content": fallback["choice"]["message"]["content"],
+            "action": fallback["action"],
+            "outcome": outcome(policies["fallback"]),
+        },
         "frozen_cutoff": cutoff,
         "referral": "none" if referral == "small" else referral,
         "route": route,
-        "outcome": {
-            "primary_success": gate["success"],
-            "full_conversation_success": gate["full_conversation"],
-            "tool_attempts": gate["tool_attempts"],
-        },
+        "outcome": outcome(gate),
+        "policy_successes": {name: policies[name]["success"] for name in EPISODE_POLICIES},
     }
 
 
@@ -87,15 +107,20 @@ def export(archive_path, output):
         "episodes": episodes,
         "policy_totals": evidence["per_arm_totals"],
     }
-    contents = json.dumps(snapshot, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
+    contents = json.dumps(
+        snapshot, ensure_ascii=False, allow_nan=False, separators=(",", ":")
+    ).encode("utf-8")
     buffer = io.BytesIO()
     with gzip.GzipFile(fileobj=buffer, mode="wb", filename="", mtime=0) as stream:
-        stream.write(contents.encode("utf-8"))
+        stream.write(contents)
     payload = buffer.getvalue()
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_bytes(payload)
     output.with_suffix(output.suffix + ".sha256").write_text(
-        f"{sha256(payload).hexdigest()}  {output.name}\n", encoding="ascii"
+        f"{sha256(payload).hexdigest()}  {output.name}\n"
+        f"{sha256(contents).hexdigest()}  {output.stem}\n",
+        encoding="ascii",
+        newline="\n",
     )
 
 

@@ -58,12 +58,15 @@
     #status { min-height: 1.45rem; margin-bottom: .65rem; }
     .note { color: var(--muted); font-size: .88rem; }
     .detail { grid-template-columns: 1fr 1.4fr; margin-top: 1rem; }
+    .detail[hidden] { display: none; }
     .decision { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); padding: .9rem 0; }
     dl { margin-block: 1rem; border-block: 1px solid var(--line); }
     dd { margin: .2rem 0 0; font-weight: 650; }
     #score, #cutoff { font-size: .95rem; font-variant-numeric: tabular-nums; }
     #route { color: var(--blue); }
     #outcome[data-success="true"] { color: var(--green); }
+    #fallback { max-height: 11rem; overflow: auto; }
+    .episode-policies { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .8rem; }
     code, pre { font-family: ui-monospace, monospace; }
     pre {
       margin: 0;
@@ -129,6 +132,20 @@
           <p id="conversation" class="note"></p>
         </div>
       </div>
+      <div id="fallback-view" class="detail" hidden>
+        <div>
+          <h3>Always-14B outcome</h3>
+          <p id="fallback-outcome"></p>
+        </div>
+        <div>
+          <h3>Cached Qwen 14B fallback</h3>
+          <pre id="fallback" tabindex="0" aria-label="Cached Qwen 14B response"></pre>
+        </div>
+      </div>
+      <div class="episode-policies">
+        <h3>Recovery success by policy</h3>
+        <p id="episode-policies"></p>
+      </div>
     </section>
     <section class="panel" aria-labelledby="policy-heading">
       <h2 id="policy-heading">Policy summary</h2>
@@ -164,6 +181,9 @@
       terminal: "Terminate", unexposed: "Fault not reached",
     };
     const referralNames = { none: "No referral", optional: "Optional", mandatory: "Mandatory" };
+    const episodePolicyNames = {
+      small: "7B retry", fallback: "Always 14B", gate: "Gate", repair: "Repair", hybrid: "Hybrid",
+    };
     const title = value => value.replace(/_/g, " ").replace(/^./, char => char.toUpperCase());
     const count = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
     let currentRequest;
@@ -179,6 +199,23 @@
       for (const value of values) control.add(new Option(label(value), value));
       control.disabled = false;
       control.addEventListener("change", update);
+    }
+
+    function renderEpisodePolicies(row) {
+      const fallback = row.fallback;
+      element("fallback-view").hidden = fallback == null;
+      if (fallback) {
+        const outcome = fallback.outcome;
+        show("fallback", fallback.content || (fallback.action
+          ? JSON.stringify(fallback.action, null, 2) : "Empty response"));
+        show("fallback-outcome", (outcome.primary_success ? "Recovered" : "Failed")
+          + " · Full conversation " + (outcome.full_conversation_success ? "completed" : "incomplete"));
+      }
+      show("episode-policies", row.policy_successes
+        ? Object.entries(episodePolicyNames).map(([key, label]) =>
+          label + (row.policy_successes[key] ? " yes" : " no")).join(" · ")
+        : row.route === "terminal" ? "Authorization control terminated without recovery."
+          : "Recovery policies were not evaluated because the fault was not reached.");
     }
 
     function renderEpisode(row) {
@@ -220,6 +257,7 @@
         show("conversation", success == null ? "" :
           "Full conversation " + (row.outcome.full_conversation_success ? "completed" : "incomplete"));
       }
+      renderEpisodePolicies(row);
     }
 
     function renderPolicies(summary) {

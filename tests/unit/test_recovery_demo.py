@@ -1,4 +1,6 @@
+import gzip
 import json
+from hashlib import sha256
 from pathlib import Path
 
 import pytest
@@ -25,10 +27,13 @@ def evidence():
 
 
 def test_page_and_case_catalog(client, evidence):
+    from app.main import DATA_PATH
+
     page = client.get("/")
     assert page.status_code == 200
     assert page.headers["content-type"].startswith("text/html")
     assert "Cached Qwen 7B retry" in page.text
+    assert "Cached Qwen 14B fallback" in page.text
     response = client.get("/api/cases")
     assert response.status_code == 200
     catalog = response.json()
@@ -40,6 +45,9 @@ def test_page_and_case_catalog(client, evidence):
     assert catalog["provenance"]["transient_summary_sha256"] == (
         evidence["transient_summary_sha256"]
     )
+    assert catalog["provenance"]["snapshot_json_sha256"] == sha256(
+        gzip.decompress(DATA_PATH.read_bytes())
+    ).hexdigest()
 
 
 def test_episode_replays_optional_and_no_referral(client, evidence):
@@ -58,6 +66,13 @@ def test_episode_replays_optional_and_no_referral(client, evidence):
     assert (original["referral"], original["route"]) == ("optional", "fallback")
     assert structured["retry"]["mean_token_nll"] < structured["frozen_cutoff"]
     assert (structured["referral"], structured["route"]) == ("none", "small")
+    assert original["fallback"]["action"] == {"tool_name": "ls", "args": {"a": False}}
+    assert '"ls"' in original["fallback"]["content"]
+    assert original["fallback"]["outcome"] == original["outcome"]
+    assert original["policy_successes"] == dict.fromkeys(
+        ("small", "fallback", "gate", "repair", "hybrid"), True
+    )
+    assert structured["fallback"] is not None
 
 
 def test_episode_replays_mandatory_referral(client):
@@ -82,7 +97,10 @@ def test_terminal_and_unexposed_episodes(client):
     assert unexposed["exposure"] == "unparsed"
     assert unexposed["outcome"] is None
     for row in (terminal, unexposed):
-        assert all(row[key] is None for key in ("retry", "referral", "frozen_cutoff"))
+        assert all(
+            row[key] is None
+            for key in ("retry", "fallback", "referral", "frozen_cutoff", "policy_successes")
+        )
 
 
 @pytest.mark.parametrize("arm", ("original", "structured"))
@@ -99,9 +117,14 @@ def test_policy_totals_match_the_evidence(client, evidence, arm):
     assert sum(row["route"] == "unexposed" for row in arm_rows) == 10
     gate = response.json()["policies"]["gate"]
     assert len(recoverable) == response.json()["exposed"]
-    assert sum(row["outcome"]["primary_success"] for row in recoverable) == (
-        gate["primary_successes"]
-    )
+    for name in ("small", "fallback", "gate", "repair", "hybrid"):
+        totals = response.json()["policies"][name]
+        assert sum(row["policy_successes"][name] for row in recoverable) == (
+            totals["primary_successes"]
+        )
+    for row in recoverable:
+        assert row["fallback"]["outcome"]["primary_success"] == row["policy_successes"]["fallback"]
+        assert row["outcome"]["primary_success"] == row["policy_successes"]["gate"]
     assert sum(row["outcome"]["full_conversation_success"] for row in recoverable) == (
         gate["full_conversation_successes"]
     )
@@ -127,4 +150,31 @@ def test_snapshot_rejects_a_changed_payload(tmp_path):
     assert len(load_snapshot(copy)["episodes"]) == 780
     copy.write_bytes(payload + b"0")
     with pytest.raises(ValueError, match="snapshot SHA-256"):
+        load_snapshot(copy)
+
+
+def test_json_checksum_survives_recompression_and_detects_changed_content(tmp_path):
+    pytest.importorskip("fastapi")
+    from app.main import DATA_PATH, load_snapshot
+
+    copy = tmp_path / DATA_PATH.name
+    sidecar = copy.with_suffix(".gz.sha256")
+    contents = gzip.decompress(DATA_PATH.read_bytes())
+    json_digest = sha256(contents).hexdigest()
+    recompressed = gzip.compress(contents, compresslevel=1, mtime=1)
+    assert recompressed != DATA_PATH.read_bytes()
+    copy.write_bytes(recompressed)
+    sidecar.write_text(
+        f"{sha256(recompressed).hexdigest()}  {copy.name}\n{json_digest}  {copy.stem}\n",
+        encoding="ascii",
+    )
+    assert load_snapshot(copy)["provenance"]["snapshot_json_sha256"] == json_digest
+
+    edited = gzip.compress(contents + b" ")
+    copy.write_bytes(edited)
+    sidecar.write_text(
+        f"{sha256(edited).hexdigest()}  {copy.name}\n{json_digest}  {copy.stem}\n",
+        encoding="ascii",
+    )
+    with pytest.raises(ValueError, match="snapshot JSON SHA-256"):
         load_snapshot(copy)
