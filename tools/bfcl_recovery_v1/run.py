@@ -30,9 +30,9 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def archive(output, destination):
+def archive(output, destination, name=ARCHIVE):
     destination.mkdir(parents=True, exist_ok=True)
-    path = destination / ARCHIVE
+    path = destination / name
     tmp = path.with_suffix(".tmp")
     with ZipFile(tmp, "w", compression=ZIP_DEFLATED) as stream:
         for file in sorted(output.rglob("*")):
@@ -132,6 +132,9 @@ class Development:
                   for gate, policy in (("gate", "standard"), ("hybrid", "hybrid"))}
             for arm in ARMS
         }
+        return self.score_frozen(setting, initials, small, fallback, cutoffs)
+
+    def score_frozen(self, setting, initials, small, fallback, cutoffs):
         rows = []
         for case in self.cases:
             case_id = case.case_id
@@ -248,7 +251,7 @@ def summarize(rows, cutoffs, bootstrap):
             "paired_primary_intervals": development_intervals(rows, bootstrap)}
 
 
-def preflight(cases):
+def preflight(cases, split="development"):
     for case in cases:
         left, right = Simulator(case), Simulator(case)
         if len(case.turns) != len(case.references):
@@ -258,7 +261,7 @@ def preflight(cases):
             expected = reference_turn(right, expressions)
             if expressions and not matches_turn(left, right, actual, expected):
                 raise ValueError(f"Pinned reference execution mismatch for {case.case_id}")
-    print(f"CPU preflight passed for all {len(cases)} frozen development reference trajectories.")
+    print(f"CPU preflight passed for all {len(cases)} frozen {split} reference trajectories.")
 
 
 def check_runtime():

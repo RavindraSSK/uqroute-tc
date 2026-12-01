@@ -27,6 +27,30 @@ def canonical(value):
     return json.dumps(value, allow_nan=False, sort_keys=True, ensure_ascii=False)
 
 
+def normalize_result(value):
+    # BFCL MathAPI returns mpf objects; preserve the exact binary value as
+    # a decimal string, independent of the mutable mpmath display precision.
+    if type(value).__module__.startswith("mpmath."):
+        from mpmath import mpf
+        if isinstance(value, mpf):
+            from decimal import Decimal, localcontext
+            numerator, denominator = value.as_integer_ratio() if hasattr(value, "as_integer_ratio") else (None, None)
+            if numerator is None:
+                sign, mantissa, exponent, bits = value._mpf_
+                if bits < 0:
+                    raise ValueError("Nonfinite math result")
+                numerator = (-1 if sign else 1) * mantissa * (2 ** max(exponent, 0))
+                denominator = 2 ** max(-exponent, 0)
+            with localcontext() as ctx:
+                ctx.prec = len(str(abs(numerator))) + len(str(denominator)) * 4 + 10
+                return {"bfcl_mpf_exact": str(Decimal(numerator) / Decimal(denominator))}
+    if isinstance(value, dict):
+        return {k: normalize_result(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [normalize_result(v) for v in value]
+    return value
+
+
 def advertised(schemas, action):
     if not (isinstance(action, dict) and isinstance(action.get("tool_name"), str)
             and action["tool_name"] in schemas and isinstance(action.get("args"), dict)):
@@ -79,7 +103,7 @@ class Simulator:
             bound = signature(method).bind(**action["args"])
             result = method(**deepcopy(bound.arguments))
             # Freeze returned values before a later tool call can mutate them.
-            result = json.loads(canonical(result))
+            result = json.loads(canonical(normalize_result(result)))
             if isinstance(result, dict) and ("error" in result or result.get("success") is False):
                 return {"error": {"code": "simulator_rejected_call", "details": result}}
             return {"result": result}
@@ -126,6 +150,12 @@ def reference_action(sim, expression):
 
 
 def load_dev(panel_path, wheel_path, expected_panel_sha):
+    return load_panel(panel_path, wheel_path, expected_panel_sha, "development")
+
+
+def load_panel(panel_path, wheel_path, expected_panel_sha, split):
+    if split not in ("development", "evaluation"):
+        raise ValueError("Invalid split")
     panel_bytes = panel_path.read_bytes()
     if digest(panel_bytes) != expected_panel_sha:
         raise ValueError("Panel SHA-256 differs from the pre-registration.")
@@ -146,12 +176,12 @@ def load_dev(panel_path, wheel_path, expected_panel_sha):
         references = archive.read(DATA + "possible_answer/" + BASE)
         if digest(questions) != pins["bfcl_base_sha256"] or digest(references) != pins["bfcl_base_reference_sha256"]:
             raise ValueError("BFCL question or reference digest mismatch.")
-        ids = panel["split"]["frozen_development_case_ids"]
-        if set(ids) & set(panel["split"]["frozen_evaluation_case_ids"]):
+        ids = panel["split"][f"frozen_{split}_case_ids"]
+        if set(panel["split"]["frozen_development_case_ids"]) & set(panel["split"]["frozen_evaluation_case_ids"]):
             raise ValueError("A development ID appears in the evaluation partition.")
         lookup = {row["id"]: row for row in map(json.loads, questions.splitlines()) if row["id"] in ids}
         refs = {row["id"]: row["ground_truth"] for row in map(json.loads, references.splitlines()) if row["id"] in ids}
-        groups = {case_id: group["group_id"] for group in panel["split"]["frozen_development_groups"]
+        groups = {case_id: group["group_id"] for group in panel["split"][f"frozen_{split}_groups"]
                   for case_id in group["case_ids"]}
         cases = []
         for case_id in ids:

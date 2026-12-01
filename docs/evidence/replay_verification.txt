@@ -1,0 +1,31 @@
+BFCL development archive: independent CPU replay record (Claude)
+
+Archive:             uqroute_bfcl_development.zip
+Archive SHA-256:     10a215d2444d6e0edc7227c2790d544ce748b1cf339f951e53c81fddeee36692
+Sidecar SHA-256:     10a215d2444d6e0edc7227c2790d544ce748b1cf339f951e53c81fddeee36692 (match)
+Archive entries:     491, ZIP integrity OK
+
+Code:                uqroute-tc @ f088271ab7802099e77963c01b9f6bf46164023d (detached checkout)
+BFCL wheel:          bfcl_eval-2026.3.23-py3-none-any.whl (hash validated by load_dev)
+Python:              3.13; pydantic 2.13.4; mpmath installed
+
+Command:
+  PYTHONPATH=src python -m tools.bfcl_recovery_v1.run \
+    --wheel bfcl_eval-2026.3.23-py3-none-any.whl \
+    --out <extracted archive> --archive-dir <separate empty dir> --mode replay
+
+Output:
+  CPU preflight passed for all 20 frozen development reference trajectories.
+  replay: development_complete
+
+Meaning: replay mode recomputes transient-rows.json, transient-summary.json and
+decision.json from the saved model responses and raises an error on any
+divergence. No divergence occurred. diff -rq of the checkpoint before/after
+replay: identical.
+
+Test suite at f088271: 126 passed, 1 skipped; with BFCL_DEV_WHEEL set,
+tests/unit/test_bfcl_recovery_v1.py 16/16 passed.
+
+Model revisions (Kaggle __huggingface_repos__.json):
+  Qwen/Qwen2.5-7B-Instruct        a09a35458c702b33eeacc393d103063234e8bc28
+  Qwen/Qwen2.5-14B-Instruct-AWQ   539535859b135b0244c91f3e59816150c8056698

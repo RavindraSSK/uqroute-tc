@@ -231,3 +231,19 @@ The notebook preserves every saved model response across restarts and
 exports a ZIP with a SHA-256 sidecar. CPU replay reconstructs prompts,
 parsed actions, aligned NLLs, cutoffs, policy outcomes, and the saturation
 decision from the saved choices.
+## Amendment 1b: hardware profile and implementation clarification
+
+Decided before the development run, committed after the run began; the run used T4 x2 FP16 as specified (reported hardware profile).
+
+BFCL development, evaluation and live hybrid use Kaggle T4 x2, vLLM 0.30.0 (the ToolMisuseBench v1 version), and dtype float16. Never freeze on one hardware profile and evaluate on another. The second fallback family may run on NRP A100; only the fallback changes, and Qwen 7B scores remain on T4. Record the fallback hardware separately. Notebooks must be resumable using batch checkpoints and SHA-256 archives.
+
+Deterministic repair casts cover integer, number and boolean types. Schema-drift aliases use the `legacy_` prefix. This records existing implementation behavior rather than changing the recovery rules.
+
+## Evaluation CPU preflight implementation note (before model evaluation)
+
+The frozen evaluation reference trajectory for `multi_turn_base_49` contains a
+MathAPI logarithm returning an mpmath `mpf`, which ordinary JSON cannot serialize.
+The adapter now preserves such values as tagged exact decimal strings, without
+rounding or weakening state/result equality. No case is removed. The terminal
+control is dispatched once per case and reported in both arms (78 shared
+controls, 156 arm-level records); no additional model or tool calls are implied.

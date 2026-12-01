@@ -220,3 +220,74 @@ def test_pinned_panel_full_fake_collection_and_replay(tmp_path, monkeypatch):
     context.clear()
     monkeypatch.setattr("sys.argv", [*arguments, "replay"])
     main()
+
+
+def test_evaluation_fake_collection_and_replay(tmp_path, monkeypatch):
+    wheel = os.environ.get("BFCL_DEV_WHEEL")
+    if wheel is None:
+        pytest.skip("Set BFCL_DEV_WHEEL to run the pinned wheel CPU integration test.")
+    manifest = ROOT / "config/bfcl_multiturn_panel_v1.json"
+    panel, cases = simulator.load_panel(manifest, Path(wheel), PANEL_SHA, "evaluation")
+    assert len(cases) == 78
+    assert [case.case_id for case in cases] == panel["split"]["frozen_evaluation_case_ids"]
+    assert not set(c.case_id for c in cases) & set(panel["split"]["frozen_development_case_ids"])
+    context = {}
+
+    def fake_ask(self, key, role, messages, infer=None):
+        case_id = next(part for part in key.split("/") if part.startswith("multi_turn_base_"))
+        case = next(case for case in self.cases if case.case_id == case_id)
+        action = simulator.reference_action(simulator.Simulator(case), case.references[0][0])
+        if "/continuation/" in key:
+            step = key.split("/")[-1]
+            if step == "1-0":
+                context[key.rsplit("/", 1)[0]] = simulator.Simulator(case)
+                reference_turn(context[key.rsplit("/", 1)[0]], case.references[0])
+            turn, index = map(int, step.split("-"))
+            state = context[key.rsplit("/", 1)[0]]
+            action = simulator.reference_action(state, case.references[turn][index])
+            state.execute(action)
+        payload = reply(action, (int(case_id.rsplit("_", 1)[1]) % 13) / 10)
+        return self.ledger.request(key, self.profiles[role]["model_id"], messages, (lambda _: payload) if infer else None)
+
+    from contextlib import nullcontext
+    from tools.bfcl_recovery_v1 import run, evaluate
+    monkeypatch.setattr(run, "fit_cutoff", lambda *a: pytest.fail("Evaluation attempted refit"))
+
+    monkeypatch.setattr(run, "check_runtime", lambda: None)
+    monkeypatch.setattr(Development, "model", lambda *args: nullcontext(True))
+    monkeypatch.setattr(Development, "ask", fake_ask)
+    monkeypatch.setattr(run, "BATCH", 5000)
+    arguments = ["bfcl-development", "--wheel", wheel, "--out", str(tmp_path / "run"),
+                 "--archive-dir", str(tmp_path / "archive"), "--mode"]
+    monkeypatch.setattr("sys.argv", [*arguments, "collect"])
+    evaluate.main()
+    decision = json.loads((tmp_path / "run" / "decision.json").read_text())
+    assert decision["evaluation_executed"]
+    rows = json.loads((tmp_path / "run" / "transient-rows.json").read_text())
+    assert sum(r["fault"] != TERMINAL for r in rows) == 624
+    assert sum(r["fault"] == TERMINAL for r in rows) == 156
+    summary = json.loads((tmp_path / "run" / "transient-summary.json").read_text())
+    assert summary["cutoffs"] == evaluate.frozen(panel, ROOT / "docs/evidence/bfcl_development_v1.json")
+    assert all(set(r["policies"]) == set(POLICIES) for r in rows if r["fault"] != TERMINAL)
+    context.clear()
+    monkeypatch.setattr("sys.argv", [*arguments, "replay"])
+    evaluate.main()
+
+
+def test_evaluation_evidence_tamper_and_exact_math(tmp_path):
+    from tools.bfcl_recovery_v1 import evaluate
+    from mpmath import mp, mpf
+    panel = json.loads((ROOT / 'config/bfcl_multiturn_panel_v1.json').read_text())
+    source = ROOT / 'docs/evidence/bfcl_development_v1.json'
+    evidence = json.loads(source.read_text())
+    evidence['cutoffs']['original']['gate']['cutoff'] += 0.1
+    changed = tmp_path / 'changed.json'
+    changed.write_text(json.dumps(evidence))
+    with pytest.raises(ValueError, match='evidence changed'):
+        evaluate.frozen(panel, changed)
+    with mp.workdps(2):
+        value = mpf('1.3')
+        exact = simulator.normalize_result(value)
+    with mp.workdps(50):
+        assert simulator.normalize_result(value) == exact
+        assert simulator.normalize_result(mpf('1.3')) != exact
