@@ -78,6 +78,8 @@ cutoff, the recovery gate's referral and route, and the recorded outcome.
 The Featured examples menu opens two original-prompt episodes. The default
 schema-drift example shows a failed 7B retry rescued by 14B. The adversarial
 error example shows the gate keeping a successful 7B retry when 14B fails.
+Use **Play decision** to highlight the recorded path from the tool error
+through the retry, cutoff check, chosen route, and outcome.
 The episode also shows the cached Qwen 14B response evaluated under
 always-fallback and the recorded recovery outcome for each of the five
 episode policies.

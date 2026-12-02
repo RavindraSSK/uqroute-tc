@@ -57,6 +57,83 @@
     :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
     #status { min-height: 1.45rem; margin-bottom: .65rem; }
     .note { color: var(--muted); font-size: .88rem; }
+    .pipeline-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-bottom: .9rem;
+    }
+    .pipeline-heading button {
+      border: 1px solid var(--blue);
+      border-radius: .35rem;
+      padding: .4rem .75rem;
+      background: var(--paper);
+      color: var(--blue);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .pipeline-heading button:hover { background: #e7f1f8; }
+    .pipeline-heading button:disabled { opacity: .55; cursor: default; }
+    .pipeline-steps {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1.1fr .95fr 1.1fr;
+      align-items: stretch;
+      gap: 1.25rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .pipeline-step {
+      position: relative;
+      min-width: 0;
+      border: 1px solid var(--line);
+      border-radius: .55rem;
+      background: #f7f9fb;
+      padding: .6rem .65rem;
+      overflow-wrap: anywhere;
+    }
+    .pipeline-arrow {
+      position: absolute;
+      left: calc(100% + .25rem);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--blue);
+      font-weight: 700;
+      line-height: 1;
+    }
+    .pipeline-step h3 { font-size: .86rem; }
+    .pipeline-value { font-size: .91rem; font-weight: 650; }
+    #flow-score { font-size: .87rem; font-variant-numeric: tabular-nums; }
+    .flow-choice {
+      border: 1px solid var(--line);
+      border-radius: .3rem;
+      background: var(--paper);
+      color: var(--muted);
+      font-size: .84rem;
+      padding: .2rem .3rem;
+      margin-top: .25rem;
+    }
+    .flow-choice[data-selected="true"] {
+      border-color: var(--blue);
+      background: #e7f1f8;
+      color: var(--navy);
+      font-weight: 700;
+    }
+    #flow-result[data-success="true"] { color: var(--green); }
+    #flow-result[data-success="false"] { color: #8d3226; }
+    .pipeline-steps.is-playing .pipeline-step {
+      animation: follow-step .9s ease-out both;
+      animation-delay: calc(var(--step) * .62s);
+    }
+    @keyframes follow-step {
+      35%, 65% { background: #dceefa; border-color: var(--blue); box-shadow: 0 0 0 3px #c4e2f4; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pipeline-steps.is-playing .pipeline-step { animation: none; }
+    }
     .detail { grid-template-columns: 1fr 1.4fr; margin-top: 1rem; }
     .detail[hidden] { display: none; }
     .decision { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); padding: .9rem 0; }
@@ -86,6 +163,14 @@
     thead { background: var(--wash); font-size: .87rem; }
     tbody tr[data-policy="gate"] { background: #e7f1f8; color: var(--navy); font-weight: 700; }
     footer a { color: var(--blue); }
+    @media (max-width: 53rem) {
+      .pipeline-steps { grid-template-columns: 1fr; }
+      .pipeline-arrow {
+        left: 50%;
+        top: calc(100% + .12rem);
+        transform: translateX(-50%) rotate(90deg);
+      }
+    }
     @media (max-width: 46rem) {
       .detail { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; }
@@ -118,6 +203,45 @@
       <div><label for="arm">Prompt arm</label><select id="arm" disabled></select></div>
     </section>
     <p id="status" class="note" role="status">Loading cached evaluation…</p>
+    <section class="panel" aria-labelledby="pipeline-heading">
+      <div class="pipeline-heading">
+        <h2 id="pipeline-heading">Follow the decision</h2>
+        <button id="play-decision" type="button" disabled>Play decision</button>
+      </div>
+      <ol class="pipeline-steps" id="pipeline-steps">
+        <li class="pipeline-step" style="--step: 0">
+          <h3>Tool response</h3>
+          <p id="flow-fault" class="pipeline-value">—</p>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="pipeline-step" style="--step: 1">
+          <h3>7B retry</h3>
+          <p id="flow-action" class="pipeline-value">—</p>
+          <p id="flow-args" class="note"></p>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="pipeline-step" style="--step: 2">
+          <h3>Score vs. frozen cutoff</h3>
+          <p id="flow-score" class="pipeline-value">—</p>
+          <p id="flow-reason" class="note"></p>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="pipeline-step" style="--step: 3">
+          <h3>Gate route</h3>
+          <div id="flow-choices">
+            <p id="flow-small" class="flow-choice">Keep 7B</p>
+            <p id="flow-fallback" class="flow-choice">Call 14B</p>
+          </div>
+          <p id="flow-stop" class="pipeline-value" hidden></p>
+          <span class="pipeline-arrow" aria-hidden="true">→</span>
+        </li>
+        <li class="pipeline-step" style="--step: 4">
+          <h3>Recorded outcome</h3>
+          <p id="flow-result" class="pipeline-value">—</p>
+          <p id="flow-result-detail" class="note"></p>
+        </li>
+      </ol>
+    </section>
     <section class="panel" aria-labelledby="episode-heading">
       <h2 id="episode-heading">Episode decision</h2>
       <dl class="decision">
@@ -181,6 +305,9 @@
     const show = (id, value) => { element(id).textContent = value; };
     const controls = ["case-id", "fault", "arm"].map(element);
     const featured = element("featured");
+    const flow = element("pipeline-steps");
+    const playDecision = element("play-decision");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const selection = option => [option.dataset.caseId, option.dataset.fault, option.dataset.arm];
     const policyNames = {
       small: "7B retry", fallback: "Always 14B", gate: "Recovery gate",
@@ -241,6 +368,55 @@
           : "Recovery policies were not evaluated because the fault was not reached.");
     }
 
+    function playPipeline() {
+      flow.classList.remove("is-playing");
+      if (reducedMotion.matches) return;
+      void flow.offsetWidth;
+      flow.classList.add("is-playing");
+    }
+
+    function renderPipeline(row) {
+      const action = row.retry?.action;
+      const score = row.retry?.mean_token_nll;
+      const cutoff = row.frozen_cutoff;
+      const stopped = row.route === "terminal" || row.route === "unexposed";
+      const hasComparison = score != null && cutoff != null;
+      const success = row.outcome?.primary_success;
+
+      show("flow-fault", row.exposed ? title(row.fault) : "Fault not reached");
+      show("flow-action", action?.tool_name ?? (row.retry ? "No parsed call" : "Retry skipped"));
+      show("flow-args", action
+        ? Object.entries(action.args).map(([key, value]) => key + ": " + JSON.stringify(value)).join(", ")
+        : "");
+      if (hasComparison) {
+        const sign = score > cutoff ? ">" : score < cutoff ? "<" : "=";
+        const roundedScoresTie = score !== cutoff && score.toFixed(5) === cutoff.toFixed(5);
+        const formatted = value => roundedScoresTie ? String(value) : value.toFixed(5);
+        show("flow-score", formatted(score) + " " + sign + " " + formatted(cutoff));
+      } else {
+        show("flow-score", stopped ? "Check skipped" : "Score unavailable");
+      }
+      show("flow-reason", row.referral === "mandatory" ? "Mandatory referral" : "");
+
+      element("flow-choices").hidden = stopped;
+      element("flow-stop").hidden = !stopped;
+      show("flow-stop", stopped ? routeNames[row.route] : "");
+      for (const [route, label] of [["small", "Keep 7B"], ["fallback", "Call 14B"]]) {
+        const selected = row.route === route;
+        element("flow-" + route).dataset.selected = String(selected);
+        show("flow-" + route, label + (selected ? " · selected" : ""));
+      }
+
+      element("flow-result").dataset.success = String(success);
+      show("flow-result", success == null
+        ? (row.route === "terminal" ? "Stopped safely" : "Not evaluated")
+        : (success ? "Faulted turn recovered" : "Faulted turn failed"));
+      show("flow-result-detail", success == null ? "" :
+        "Full conversation " + (row.outcome.full_conversation_success ? "completed" : "incomplete"));
+      playDecision.disabled = reducedMotion.matches;
+      playPipeline();
+    }
+
     function renderEpisode(row) {
       const score = row.retry?.mean_token_nll;
       const cutoff = row.frozen_cutoff;
@@ -281,6 +457,7 @@
           "Full conversation " + (row.outcome.full_conversation_success ? "completed" : "incomplete"));
       }
       renderEpisodePolicies(row);
+      renderPipeline(row);
     }
 
     function renderPolicies(summary) {
@@ -310,6 +487,7 @@
       currentRequest = request;
       const [caseId, fault, arm] = controls.map(control => encodeURIComponent(control.value));
       show("status", "Loading episode…");
+      playDecision.disabled = true;
       try {
         const [episode, policies] = await Promise.all([
           read("/api/cases/" + caseId + "/episodes/" + fault + "?arm=" + arm, request.signal),
@@ -338,6 +516,7 @@
       }
     }
 
+    playDecision.addEventListener("click", playPipeline);
     initialize();
   </script>
 </body>

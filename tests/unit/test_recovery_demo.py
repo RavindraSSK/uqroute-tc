@@ -35,6 +35,8 @@ def test_page_and_case_catalog(client, evidence):
     assert "Cached Qwen 7B retry" in page.text
     assert "Cached Qwen 14B fallback" in page.text
     assert "Featured examples" in page.text
+    assert "Follow the decision" in page.text
+    assert "Play decision" in page.text
     response = client.get("/api/cases")
     assert response.status_code == 200
     catalog = response.json()
