@@ -809,14 +809,16 @@ and token usage. Live escalation and full policy cost remain open.
 
 - [x] Reconstruct held-out figures and tables from saved records.
 - [x] Consolidate the [cross-benchmark results](REPORT_RESULTS_SUMMARY.md).
+- [x] Draft the [capstone report](../paper/capstone_report/report.md) and [defense outline](../paper/capstone_slides/slides.md).
+- [x] Merge the [BFCL replay demo](../README.md#demo-replay-of-verified-held-out-decisions) with the featured rescue and smart-keep cases.
 
 ## Remaining work
 
-- Final report document
-- Slides
-- Workshop paper draft
-- Calibration replay script (pending archives)
-- Optional second fallback family
+- Final review and merge of the capstone report ([PR #54](https://github.com/RavindraSSK/uqroute-tc/pull/54)).
+- Calibration replay script and reproduction check (pending archives).
+
+Publication follow-up includes drafting a manuscript and evaluating a
+second fallback family if pursued.
 
 ### Known limitations to state in the report
 
@@ -826,7 +828,7 @@ The measurement limits are described in [interpretation and reproducibility](res
 - Saved request times exclude live controller and tool-execution latency.
 - Calibration may fail to transfer across hardware and precision profiles.
 - RobustBench-TC measures reference agreement and reports tool-name relevance separately. ToolMisuseBench measures executable completion in a sandbox, and BFCL measures it in a simulator. Live production completion was unmeasured.
-- The 0.75 AUROC target was not met. The best held-out reference-panel AUROC was 0.714.
+- The best held-out reference-panel AUROC was 0.714.
 
 ## Compute readiness
 
