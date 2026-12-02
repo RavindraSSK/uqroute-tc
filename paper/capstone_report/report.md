@@ -128,6 +128,11 @@ applies uncertainty deferral to the retry after an observed tool fault.
 Holding fallback volume fixed tests whether selecting the right episodes
 matters beyond that volume.
 
+StepGate scores proposed tool actions before execution and selectively
+hands them off to a larger model [@younesi2026stepgate]. UQRoute-TC
+evaluates a later decision in the tool-use sequence, using the uncertainty
+of a retry after an observed fault.
+
 UCCI maps token-level uncertainty to an estimated error probability with
 isotonic regression and chooses an escalation threshold through constrained
 cost optimization [@kotte2026ucci]. Here the isotonic analysis diagnoses
@@ -479,6 +484,10 @@ as many successes in the observed samples. The RobustBench-TC success
 interval is above zero, and the BFCL interval includes zero. The
 ToolMisuseBench comparison is descriptive because its interval was not
 pre-registered.
+
+Across the three rows in this table, the gate used 297 fallback calls
+versus 658 for always-fallback. This is 361 fewer calls (54.9%). The
+aggregate counts calls across settings with different success endpoints.
 
 #### BFCL decision breakdown
 
