@@ -1,5 +1,9 @@
 services:
   replay:
     build: ./app
+    environment:
+      - UQROUTE_WEATHER_7B_URL
+      - UQROUTE_WEATHER_14B_URL
+      - UQROUTE_WEATHER_CUTOFF
     ports:
       - "127.0.0.1:8000:8000"

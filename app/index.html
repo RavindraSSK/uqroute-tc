@@ -4,201 +4,533 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Recovery replay · UQRoute-TC</title>
+  <link rel="icon" href="data:,">
   <style>
     :root {
-      color-scheme: light;
-      --navy: #142b45;
-      --ink: #192d40;
-      --muted: #506477;
-      --line: #d8e1e8;
-      --paper: #fff;
-      --wash: #eef3f7;
-      --blue: #075b89;
-      --green: #13634c;
+      color-scheme: dark;
+      --bg: #08111f;
+      --panel: #0f1b2f;
+      --panel-2: #13223a;
+      --line: #22334f;
+      --wire: #2a3d5c;
+      --text: #eaf0f8;
+      --muted: #9db0c9;
+      --blue: #5aa9ff;
+      --teal: #2fd3bd;
+      --amber: #ffb547;
+      --red: #ff6b6b;
+      --green: #3ddc84;
+      --radius: 18px;
     }
     * { box-sizing: border-box; }
+    html, body { margin: 0; }
     body {
-      margin: 0;
-      background: var(--wash);
-      color: var(--ink);
-      font: 1rem/1.55 system-ui, sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(1200px 600px at 15% -10%, #16305a 0%, transparent 60%),
+        radial-gradient(900px 500px at 100% 0%, #2a1e44 0%, transparent 55%),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.5 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
     }
-    .wrap { width: min(100% - 2rem, 68rem); margin-inline: auto; }
-    header { background: var(--navy); color: white; padding: 2.2rem 0 2.65rem; }
-    .project { color: #b8d5e9; font-size: .85rem; font-weight: 700; }
     h1, h2, h3, p { margin: 0; }
-    h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.1; margin: .3rem 0 .6rem; }
-    h2 { font-size: 1.3rem; }
-    h3 { font-size: 1rem; margin-bottom: .45rem; }
-    header p:last-child { color: #dae7f1; }
-    main { padding-block: 1.4rem 2.5rem; }
-    .panel {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: .75rem;
-      margin-bottom: 1rem;
-      padding: clamp(1rem, 3vw, 1.5rem);
+    code, pre, .mono { font-family: "Cascadia Code", Consolas, ui-monospace, monospace; }
+    .wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+    :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    /* Header */
+    .top { padding: 1.6rem 0 1.2rem; display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: .9rem; }
+    .logo { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--teal), var(--blue) 55%, var(--amber)); box-shadow: 0 8px 30px #5aa9ff44; }
+    .logo svg { width: 26px; height: 26px; }
+    .eyebrow { color: var(--teal); font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.1; letter-spacing: -.01em; }
+    .sub { color: var(--muted); font-size: .95rem; }
+    .chip { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .75rem; border-radius: 999px;
+      border: 1px solid var(--line); background: #0c1729; color: var(--muted); font-size: .85rem; white-space: nowrap; }
+    .chip b { color: var(--text); font-variant-numeric: tabular-nums; }
+    .demo-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+    .demo-nav a { color: var(--text); text-decoration: none; }
+    .demo-nav a:hover { border-color: var(--blue); }
+    .dot-live { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+
+    /* Picker */
+    .picker { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; align-items: stretch; margin-bottom: 1rem; }
+    .picker-label { grid-column: 1 / -1; color: var(--muted); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .case-btn { text-align: left; cursor: pointer; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--panel-2), var(--panel)); color: var(--text); padding: 1rem 1.15rem;
+      font: inherit; display: grid; gap: .2rem; transition: border-color .25s, box-shadow .25s, transform .25s; }
+    .case-btn:hover { transform: translateY(-2px); border-color: #3a5277; }
+    .case-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 10px 40px -10px var(--accent); }
+    .case-btn[data-kind="rescue"] { --accent: var(--amber); }
+    .case-btn[data-kind="keep"] { --accent: var(--teal); }
+    .case-tag { justify-self: start; font-size: .74rem; font-weight: 700; letter-spacing: .06em;
+      padding: .15rem .55rem; border-radius: 999px; color: #0a1324; background: var(--accent); }
+    .case-title { font-size: 1.25rem; font-weight: 700; }
+    .case-meta { color: var(--muted); font-size: .9rem; }
+    details.explore { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: .9rem 1rem; min-width: 14rem; }
+    details.explore summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+    details.explore[open] { grid-column: 1 / -1; }
+    .filters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-top: .8rem; }
+    .filters label { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
+    select { width: 100%; margin-top: .25rem; padding: .5rem .6rem; border-radius: 10px; border: 1px solid #355074;
+      background: #0b1628; color: var(--text); font: inherit; }
+
+    /* Stage */
+    .stage { position: relative; border: 1px solid var(--line); border-radius: 24px; padding: 1.3rem 1.3rem 1.1rem;
+      background: linear-gradient(180deg, #0f1c31ee, #0b1527ee); box-shadow: 0 30px 80px -40px #000; }
+    .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .4rem; }
+    .stage-head h2 { font-size: 1.3rem; }
+    .stage-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+    .sound-toggle { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); cursor: pointer;
+      font-size: .85rem; font-weight: 600; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 999px; }
+    .sound-toggle input { margin: 0; accent-color: var(--blue); }
+    .request { color: var(--muted); font-size: .98rem; max-width: 60rem; margin-bottom: 1rem; }
+    .request b { color: var(--text); font-weight: 600; }
+    .request[hidden] { display: none; }
+    .play { display: inline-flex; align-items: center; gap: .55rem; cursor: pointer; border: 0; border-radius: 999px;
+      padding: .7rem 1.25rem; font: inherit; font-weight: 700; color: #06101e;
+      background: linear-gradient(90deg, var(--teal), var(--blue)); box-shadow: 0 8px 30px -8px var(--blue); }
+    .play:hover { filter: brightness(1.08); }
+    .play:disabled { opacity: .5; cursor: default; }
+    .play svg { width: 16px; height: 16px; }
+
+    .flow { position: relative; display: grid; grid-template-columns: 1.15fr 1.15fr 1.45fr 1fr 1.05fr; gap: 2.2rem; align-items: center; padding: .6rem 0 .4rem; }
+    #wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 0; }
+    #wires path { fill: none; stroke-linecap: round; }
+    #wires .base { stroke: var(--wire); stroke-width: 3; }
+    #wires .lit { stroke-width: 4; filter: drop-shadow(0 0 6px currentColor); }
+    #wires .off { opacity: .25; }
+    #wires circle { fill: #fff; filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px currentColor); }
+    .node { position: relative; z-index: 1; min-width: 0; border-radius: var(--radius); padding: .95rem 1rem 1rem;
+      background: linear-gradient(180deg, #13233c, #0f1c31); border: 1px solid var(--line);
+      opacity: .38; transform: scale(.98); transition: opacity .24s, transform .24s, border-color .24s, box-shadow .24s, filter .24s; }
+    .node.on, .node.done { opacity: 1; transform: none; }
+    .flow:not(.preview) .node:not(.on):not(.done):not(.dim) { visibility: hidden; }
+    .flow.preview .node > :not(.node-head):not(.gauge) { visibility: hidden; }
+    .node.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 36px -6px var(--accent); }
+    .node.done { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+    .node.dim { opacity: .22; filter: grayscale(1); transform: scale(.96); }
+    .node-head { display: flex; align-items: center; gap: .5rem; margin-bottom: .45rem; color: var(--muted);
+      font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .num { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem;
+      color: #07111f; background: var(--accent); letter-spacing: 0; }
+    .node.on .num { animation: step-arrival .42s ease-out; }
+    @keyframes step-arrival {
+      0% { box-shadow: 0 0 0 0 var(--accent); transform: scale(.86); }
+      45% { transform: scale(1.12); }
+      100% { box-shadow: 0 0 0 9px transparent; transform: scale(1); }
     }
-    .filters, .detail, .decision { display: grid; gap: 1rem; }
-    .filters { grid-template-columns: 2fr 1.7fr 1.25fr 1fr; }
-    .filters > div { min-width: 0; }
-    label, dt { font-size: .84rem; font-weight: 650; color: var(--muted); }
-    select {
-      display: block;
-      width: 100%;
-      padding: .5rem .6rem;
-      margin-top: .25rem;
-      border: 1px solid #95a8b7;
-      border-radius: .35rem;
-      background: white;
-      color: var(--ink);
-      font: inherit;
-    }
-    :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-    #status { min-height: 1.45rem; margin-bottom: .65rem; }
-    .note { color: var(--muted); font-size: .88rem; }
-    .detail { grid-template-columns: 1fr 1.4fr; margin-top: 1rem; }
-    .detail[hidden] { display: none; }
-    .decision { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); padding: .9rem 0; }
-    dl { margin-block: 1rem; border-block: 1px solid var(--line); }
-    dd { margin: .2rem 0 0; font-weight: 650; }
-    #score, #cutoff { font-size: .95rem; font-variant-numeric: tabular-nums; }
-    #route { color: var(--blue); }
-    #outcome[data-success="true"] { color: var(--green); }
-    #fallback { max-height: 11rem; overflow: auto; }
-    .episode-policies { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .8rem; }
-    code, pre { font-family: ui-monospace, monospace; }
-    pre {
-      margin: 0;
-      border: 1px solid var(--line);
-      border-radius: .4rem;
-      padding: .6rem .75rem;
-      background: #f7f9fb;
-      font-size: .86rem;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-    #fault-message { margin: .25rem 0 .55rem; }
-    .table-wrap { overflow-x: auto; margin-block: .6rem; }
+    .big { font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
+    .small { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+    .mono.big { font-size: .9rem; letter-spacing: -.01em; }
+    #flow-fault-msg { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    #n-error { --accent: var(--red); }
+    #n-retry { --accent: var(--teal); }
+    #n-gate { --accent: var(--blue); }
+    #n-keep { --accent: var(--teal); }
+    #n-call { --accent: var(--amber); }
+    #n-out { --accent: var(--green); }
+    #n-out.fail { --accent: var(--red); }
+    #n-out.neutral { --accent: var(--muted); }
+    .fork { display: grid; gap: 1.6rem; position: relative; z-index: 1; }
+    .fork .node { padding: .8rem .9rem; }
+    .fork .node-head { white-space: nowrap; }
+    .fork .num { flex: none; }
+    .choice-cost { display: inline-block; margin-top: .3rem; font-size: .78rem; font-weight: 700; padding: .1rem .5rem; border-radius: 999px;
+      background: #0a1426; border: 1px solid var(--line); color: var(--muted); }
+    .node.on .choice-cost, .node.done .choice-cost { color: var(--accent); border-color: var(--accent); }
+    .picked { display: block; visibility: hidden; width: max-content; margin-top: .4rem; font-size: .7rem; font-weight: 700;
+      color: #07111f; background: var(--accent); padding: .05rem .45rem; border-radius: 999px; }
+    .node.chosen .picked { visibility: visible; }
+
+    /* Gauge */
+    .readout { display: flex; align-items: baseline; gap: .45rem; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+    .readout .score { font-size: 1.35rem; font-weight: 800; }
+    .readout .op { font-size: 1.2rem; font-weight: 800; color: var(--muted); }
+    .readout .cut { font-size: 1rem; color: var(--muted); }
+    .gauge { position: relative; height: 16px; border-radius: 999px; margin: 2.1rem 0 1.45rem; background: #0a1426; border: 1px solid var(--line); }
+    .chip[hidden], .gauge[hidden], .zone-labels[hidden], .flow[hidden], .narration-bar[hidden] { display: none; }
+    .zone { position: absolute; top: 0; bottom: 0; }
+    .zone.keep { left: 0; border-radius: 999px 0 0 999px; background: linear-gradient(90deg, #2fd3bd22, #2fd3bd55); }
+    .zone.esc { right: 0; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, #ffb54755, #ffb54722); }
+    .cutline { position: absolute; top: -9px; bottom: -9px; width: 2px; background: var(--text); border-radius: 2px; }
+    .cutlabel { position: absolute; top: -1.45rem; transform: translateX(-50%); font-size: .72rem; color: var(--text); white-space: nowrap; }
+    .marker { position: absolute; top: 50%; left: 0%; width: 22px; height: 22px; border-radius: 50%; transform: translate(-50%, -50%);
+      background: #fff; border: 4px solid var(--blue); box-shadow: 0 0 16px var(--blue); opacity: 0; transition: left .48s cubic-bezier(.2,.8,.2,1), opacity .18s, border-color .18s, box-shadow .18s; }
+    .marker.show { opacity: 1; }
+    .marker.hi { border-color: var(--amber); box-shadow: 0 0 18px var(--amber); }
+    .marker.lo { border-color: var(--teal); box-shadow: 0 0 18px var(--teal); }
+    .zone-labels { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); margin-top: -.9rem; }
+    .verdict { margin-top: .55rem; display: inline-block; font-weight: 700; font-size: .88rem; padding: .2rem .65rem; border-radius: 999px;
+      background: #0a1426; border: 1px solid var(--line); opacity: 0; transition: opacity .35s; }
+    .verdict.show { opacity: 1; }
+    .verdict.hi { color: var(--amber); border-color: var(--amber); }
+    .verdict.lo { color: var(--teal); border-color: var(--teal); }
+    .verdict.stop { color: var(--muted); }
+
+    /* Outcome */
+    .out-row { display: flex; align-items: center; gap: .6rem; }
+    .check { width: 38px; height: 38px; flex: none; }
+    .check circle { fill: none; stroke: var(--accent); stroke-width: 3; opacity: .35; }
+    .check path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; }
+    .node.on .check path, .node.done .check path { transition: stroke-dashoffset .33s .06s ease-out; stroke-dashoffset: 0; }
+    .scope { margin-top: .45rem; font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .4rem; }
+    .scope b { color: var(--text); font-weight: 600; }
+
+    /* Narration */
+    .narration-bar { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: .85rem 1rem; border-radius: 14px;
+      background: #0a1426; border: 1px solid var(--line); }
+    .steps-dots { display: flex; gap: .4rem; flex: none; }
+    .steps-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--wire); transition: background .3s, box-shadow .3s; }
+    .steps-dots i.on { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+    .steps-dots i.current { background: var(--text); box-shadow: 0 0 0 3px #5aa9ff45, 0 0 12px var(--blue); }
+    #narration { font-size: 1.08rem; font-weight: 600; min-height: 1.6em; }
+    #narration .k { color: var(--amber); }
+    #narration .t { color: var(--teal); }
+    #narration .g { color: var(--green); }
+
+    /* What-if */
+    .section { margin-top: 1.1rem; border: 1px solid var(--line); border-radius: 22px; padding: 1.15rem 1.2rem; background: #0d192cdd; }
+    .section h2 { font-size: 1.15rem; margin-bottom: .2rem; }
+    .section .lead { color: var(--muted); font-size: .92rem; margin-bottom: .9rem; }
+    .whatif { display: grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+    .wi { border-radius: 16px; padding: .9rem 1rem; border: 1px solid var(--line); background: var(--panel); opacity: .35; transform: translateY(8px);
+      transition: opacity .45s, transform .45s, border-color .45s; }
+    .wi.show { opacity: 1; transform: none; }
+    .wi.ok { border-color: #3ddc8466; }
+    .wi.bad { border-color: #ff6b6b66; }
+    .wi.me { box-shadow: 0 0 0 1px var(--blue), 0 0 30px -8px var(--blue); }
+    .wi-name { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .wi-res { font-size: 1.25rem; font-weight: 800; margin-top: .2rem; }
+    .wi.ok .wi-res { color: var(--green); }
+    .wi.bad .wi-res { color: var(--red); }
+    .wi-sub { color: var(--muted); font-size: .85rem; }
+    #wi-verdict { margin-top: .9rem; font-weight: 600; font-size: 1.02rem; opacity: 0; transition: opacity .45s; }
+    #wi-verdict.show { opacity: 1; }
+
+    /* Details */
+    .detail { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .9rem; }
+    .detail h3 { font-size: .8rem; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-bottom: .4rem; }
+    pre { margin: 0; padding: .7rem .8rem; border-radius: 12px; background: #081222; border: 1px solid var(--line);
+      font-size: .84rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 13rem; overflow: auto; color: #cfe0f5; }
+    dl.facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; margin: 0 0 1rem; }
+    dl.facts div { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .6rem .75rem; }
+    dt { color: var(--muted); font-size: .76rem; font-weight: 600; }
+    dd { margin: .15rem 0 0; font-weight: 700; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+
+    /* Policy table */
+    .table-scroll { overflow-x: auto; }
+    .cost-rates { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; margin: .85rem 0; }
+    .cost-rates label { display: flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .85rem; }
+    .cost-rates input { width: 6rem; padding: .35rem .5rem; border: 1px solid #355074; border-radius: .4rem;
+      background: #0b1628; color: var(--text); font: inherit; font-variant-numeric: tabular-nums; }
+    .cost-takeaway { font-weight: 700; margin: .65rem 0; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-    th, td { text-align: right; padding: .55rem .65rem; border-bottom: 1px solid var(--line); }
-    th:first-child { text-align: left; }
-    thead { background: var(--wash); font-size: .87rem; }
-    tbody tr[data-policy="gate"] { background: #e7f1f8; color: var(--navy); font-weight: 700; }
+    th, td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    thead th { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    td.barcell { width: 42%; }
+    .bar { position: relative; height: 22px; border-radius: 6px; background: #0a1426; overflow: hidden; }
+    .bar span { position: absolute; inset: 0 auto 0 0; border-radius: 6px; background: linear-gradient(90deg, #2a4a74, #3c6aa3); transition: width .9s cubic-bezier(.2,.8,.2,1); }
+    .bar em { position: absolute; right: .5rem; top: 50%; transform: translateY(-50%); font-style: normal; font-size: .82rem; font-weight: 700; }
+    tr[data-policy="gate"] th { color: var(--blue); }
+    tr[data-policy="gate"] .bar span { background: linear-gradient(90deg, #2b6fd0, var(--blue)); }
+    tr[data-policy="hybrid"] .bar span { background: linear-gradient(90deg, #1f9c88, var(--teal)); }
+    .note { color: var(--muted); font-size: .85rem; }
+    footer { padding: 1rem 0 2rem; }
     footer a { color: var(--blue); }
-    @media (max-width: 46rem) {
-      .detail { grid-template-columns: 1fr; }
+    #status { margin: .4rem 0 0; }
+
+    @media (max-width: 62rem) {
+      .flow { grid-template-columns: 1fr; gap: 2.2rem; }
+      .fork { grid-template-columns: 1fr 1fr; gap: 1rem; }
+      .detail, .whatif { grid-template-columns: 1fr; }
+      dl.facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .picker { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; }
-      th, td { padding: .35rem; }
+      .bar { background: none; height: auto; }
+      .bar span { display: none; }
+      .bar em { position: static; transform: none; }
+    }
+    @media (max-width: 35rem) {
+      .fork .node { padding-inline: .6rem; }
+      .fork .node-head { gap: .3rem; letter-spacing: .02em; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: .01ms !important; }
+      .node.on .num { animation: none; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <p class="project">UQRoute-TC</p>
-      <h1>Recovery replay</h1>
-      <p>Inspect verified BFCL held-out decisions from the cached evaluation.</p>
-    </div>
-  </header>
-  <main class="wrap">
-    <section class="panel filters" aria-label="Episode selection">
-      <div>
-        <label for="featured">Featured examples</label>
-        <select id="featured" disabled>
-          <option value="" disabled>Custom episode</option>
-          <option value="rescue" data-case-id="multi_turn_base_107" data-fault="schema_drift"
-            data-arm="original" selected>Rescue · Schema drift</option>
-          <option value="keep" data-case-id="multi_turn_base_100" data-fault="adversarial_error"
-            data-arm="original">Smart keep · Adversarial error</option>
-        </select>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#07111f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12h6l3-6M12 6l3 6h6M12 6v12"/></svg>
+        </div>
+        <div>
+          <p class="eyebrow">UQRoute-TC · Recovery replay</p>
+          <h1>Watch the gate decide</h1>
+          <p class="sub">Verified BFCL held-out decisions, replayed from cached outcomes. No live inference.</p>
+        </div>
       </div>
-      <div><label for="case-id">Case</label><select id="case-id" disabled></select></div>
-      <div><label for="fault">Fault</label><select id="fault" disabled></select></div>
-      <div><label for="arm">Prompt arm</label><select id="arm" disabled></select></div>
+      <div class="demo-nav">
+        <a class="chip" href="/try">Try a question →</a>
+        <span class="chip" hidden><span class="dot-live"></span>Frozen cutoff <b id="cutoff-chip">—</b></span>
+      </div>
+    </header>
+
+    <section class="picker" aria-label="Episode selection">
+      <p class="picker-label">Featured examples</p>
+      <button class="case-btn" type="button" data-kind="rescue" data-preset="rescue" aria-pressed="true">
+        <span class="case-tag">Rescue · call 14B</span>
+        <span class="case-title">Zeta Corp stock lookup</span>
+        <span class="case-meta">Schema drift</span>
+      </button>
+      <button class="case-btn" type="button" data-kind="keep" data-preset="keep" aria-pressed="false">
+        <span class="case-tag">Smart keep · stay on 7B</span>
+        <span class="case-title">NVIDIA stock price</span>
+        <span class="case-meta">Adversarial error</span>
+      </button>
+      <details class="explore">
+        <summary>Explore any episode</summary>
+        <div class="filters">
+          <div>
+            <label for="featured">Preset</label>
+            <select id="featured" disabled>
+              <option value="" disabled>Custom episode</option>
+              <option value="rescue" data-case-id="multi_turn_base_107" data-fault="schema_drift"
+                data-arm="original" selected>Zeta Corp · Schema drift</option>
+              <option value="keep" data-case-id="multi_turn_base_100" data-fault="adversarial_error"
+                data-arm="original">NVIDIA · Adversarial error</option>
+            </select>
+          </div>
+          <div><label for="case-id">Case</label><select id="case-id" disabled></select></div>
+          <div><label for="fault">Fault</label><select id="fault" disabled></select></div>
+          <div><label for="arm">Prompt arm</label><select id="arm" disabled></select></div>
+        </div>
+      </details>
     </section>
-    <p id="status" class="note" role="status">Loading cached evaluation…</p>
-    <section class="panel" aria-labelledby="episode-heading">
-      <h2 id="episode-heading">Episode decision</h2>
-      <dl class="decision">
+
+    <section class="stage" aria-labelledby="pipeline-heading">
+      <div class="stage-head">
+        <h2 id="pipeline-heading">Follow the decision</h2>
+        <div class="stage-controls">
+          <label class="sound-toggle"><input id="replay-sound" type="checkbox" checked> Sound effects</label>
+          <button id="play-decision" class="play" type="button" disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            Play decision
+          </button>
+        </div>
+      </div>
+      <p id="request" class="request" hidden></p>
+
+      <div class="flow" id="flow" hidden>
+        <svg id="wires" aria-hidden="true"></svg>
+        <div class="node" id="n-error">
+          <div class="node-head"><span class="num">1</span>Tool error</div>
+          <p class="mono big" id="flow-fault">—</p>
+          <p class="small" id="flow-fault-msg"></p>
+        </div>
+        <div class="node" id="n-retry">
+          <div class="node-head"><span class="num">2</span>Qwen 7B retry</div>
+          <p class="mono big" id="flow-action">—</p>
+          <p class="small mono" id="flow-args"></p>
+        </div>
+        <div class="node" id="n-gate">
+          <div class="node-head"><span class="num">3</span>Uncertainty gate</div>
+          <div class="readout"><span class="score" id="flow-score">—</span><span class="op" id="flow-op"></span><span class="cut" id="flow-cut"></span></div>
+          <div class="gauge" id="gauge" aria-hidden="true">
+            <div class="zone keep" id="zone-keep"></div>
+            <div class="zone esc" id="zone-esc"></div>
+            <div class="cutline" id="cutline"><span class="cutlabel">frozen cutoff</span></div>
+            <div class="marker" id="marker"></div>
+          </div>
+          <div class="zone-labels" id="gauge-labels"><span>At or below · keep 7B</span><span>Above · call 14B</span></div>
+          <span class="verdict" id="verdict"></span>
+        </div>
+        <div class="fork">
+          <div class="node" id="n-keep">
+            <div class="node-head"><span class="num">4a</span>Keep 7B</div>
+            <p class="small">Use the small model's retry</p>
+            <span class="choice-cost">0 large-model calls</span>
+            <span class="picked">chosen</span>
+          </div>
+          <div class="node" id="n-call">
+            <div class="node-head"><span class="num">4b</span>Call 14B</div>
+            <p class="small">Ask Qwen 14B for the call</p>
+            <span class="choice-cost">1 large-model call</span>
+            <span class="picked">chosen</span>
+          </div>
+        </div>
+        <div class="node" id="n-out">
+          <div class="node-head"><span class="num">5</span>Recorded outcome</div>
+          <div class="out-row">
+            <svg class="check" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><path id="out-mark" d="M12 21l6 6 11-13"/></svg>
+            <p class="big" id="flow-result">—</p>
+          </div>
+          <p class="scope" id="flow-result-detail"></p>
+        </div>
+      </div>
+
+      <div class="narration-bar" id="narration-bar" hidden>
+        <div class="steps-dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p id="narration" aria-live="polite">Press Play to follow the decision.</p>
+      </div>
+      <p id="status" class="note" role="status">Loading cached evaluation…</p>
+    </section>
+
+    <section class="section" id="whatif-panel" aria-labelledby="whatif-heading" hidden>
+      <h2 id="whatif-heading">Would the other choice have worked?</h2>
+      <p class="lead">Both models' answers to this exact fault are cached, so we can check the road not taken.</p>
+      <div class="whatif">
+        <div class="wi" id="wi-small"><p class="wi-name">Qwen 7B retry alone</p><p class="wi-res">—</p><p class="wi-sub">0 large-model calls</p></div>
+        <div class="wi" id="wi-fallback"><p class="wi-name">Always Qwen 14B</p><p class="wi-res">—</p><p class="wi-sub">1 large-model call</p></div>
+        <div class="wi" id="wi-gate"><p class="wi-name">UQRoute-TC gate</p><p class="wi-res">—</p><p class="wi-sub" id="wi-gate-sub">—</p></div>
+      </div>
+      <p id="wi-verdict"></p>
+    </section>
+
+    <section class="section" id="cost-panel" aria-labelledby="cost-heading" hidden>
+      <h2 id="cost-heading">Recovery cost comparison</h2>
+      <p id="cost-population" class="lead"></p>
+      <p id="cost-episode"></p>
+      <p id="cost-calls" class="cost-takeaway"></p>
+      <div class="cost-rates" role="group" aria-label="Illustrative prices per model request">
+        <label for="rate-7b">USD per 7B retry
+          <input id="rate-7b" type="number" min="0" step="any" value="0.002" required>
+        </label>
+        <label for="rate-14b">USD per 14B call
+          <input id="rate-14b" type="number" min="0" step="any" value="0.010" required>
+        </label>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Recovery cost table">
+        <table aria-describedby="cost-population cost-method">
+          <thead><tr><th scope="col">Policy</th><th scope="col">7B retries</th><th scope="col">14B calls</th><th scope="col">Turns recovered</th><th scope="col">Est. model cost</th><th scope="col">Est. cost per recovery</th></tr></thead>
+          <tbody id="cost-policies"></tbody>
+        </table>
+      </div>
+      <p id="cost-estimate" class="cost-takeaway" aria-live="polite"></p>
+      <p id="cost-method" class="note">Illustrative post-fault model-request costs. Each estimate multiplies the recorded 7B retries and 14B calls by the prices above. Initial generation, tool execution, and hosting are excluded.</p>
+    </section>
+
+    <section class="section" id="episode-panel" aria-labelledby="episode-heading" hidden>
+      <h2 id="episode-heading">Episode details</h2>
+      <p class="lead">"Recovered" means the faulted turn executed and matched the reference result and state. Full-conversation completion is reported separately.</p>
+      <dl class="facts">
         <div><dt>Mean token NLL</dt><dd id="score">—</dd></div>
         <div><dt>Frozen cutoff</dt><dd id="cutoff">—</dd></div>
         <div><dt>Referral</dt><dd id="referral">—</dd></div>
         <div><dt>Chosen route</dt><dd id="route">—</dd></div>
-        <div><dt>Recovery outcome</dt><dd id="outcome">—</dd></div>
+        <div><dt>Faulted turn</dt><dd id="outcome">—</dd></div>
       </dl>
-      <p id="comparison" class="note"></p>
       <div class="detail">
         <div>
           <h3>Fault response</h3>
-          <code id="fault-code"></code>
-          <p id="fault-message"></p>
-          <pre id="fault-details" hidden></pre>
+          <pre id="fault-details">—</pre>
         </div>
         <div>
           <h3>Cached Qwen 7B retry</h3>
           <pre id="retry">—</pre>
           <p id="conversation" class="note"></p>
         </div>
-      </div>
-      <div id="fallback-view" class="detail" hidden>
-        <div>
-          <h3>Always-14B outcome</h3>
-          <p id="fallback-outcome"></p>
-        </div>
         <div>
           <h3>Cached Qwen 14B fallback</h3>
-          <pre id="fallback" tabindex="0" aria-label="Cached Qwen 14B response"></pre>
+          <pre id="fallback" tabindex="0" aria-label="Cached Qwen 14B response">—</pre>
+          <p id="fallback-outcome" class="note"></p>
         </div>
       </div>
-      <div class="episode-policies">
-        <h3>Recovery success by policy</h3>
-        <p id="episode-policies"></p>
-      </div>
     </section>
-    <section class="panel" aria-labelledby="policy-heading">
-      <h2 id="policy-heading">Policy summary</h2>
-      <p id="population" class="note"></p>
-      <div class="table-wrap">
+
+    <section class="section" id="policy-panel" aria-labelledby="policy-heading" hidden>
+      <h2 id="policy-heading">All held-out episodes</h2>
+      <p id="population" class="lead"></p>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Policy results table">
         <table aria-describedby="population policy-note">
-          <thead>
-            <tr>
-              <th scope="col">Policy</th>
-              <th scope="col">Recovered</th>
-              <th scope="col">Full conversation</th>
-              <th scope="col">Fallback calls</th>
-            </tr>
-          </thead>
+          <thead><tr><th scope="col">Policy</th><th scope="col">Faulted turns recovered</th><th scope="col">Full conversation</th><th scope="col">14B calls</th></tr></thead>
           <tbody id="policies"></tbody>
         </table>
       </div>
-      <p id="policy-note" class="note">Matched random shows expected counts. Oracle is a reference policy.</p>
+      <p id="policy-note" class="note" style="margin-top:.6rem">Matched random shows expected counts at the gate's 14B budget. Oracle picks the better of 7B and 14B per episode (reference only).</p>
     </section>
+
     <footer class="note"><a href="/openapi.json">API schema</a> · <a href="/api/cases">Archive provenance</a></footer>
-  </main>
+  </div>
+
   <script>
-    const element = id => document.getElementById(id);
-    const show = (id, value) => { element(id).textContent = value; };
-    const controls = ["case-id", "fault", "arm"].map(element);
-    const featured = element("featured");
+    const $ = id => document.getElementById(id);
+    const show = (id, value) => { $(id).textContent = value; };
+    const controls = ["case-id", "fault", "arm"].map($);
+    const featured = $("featured");
+    const playButton = $("play-decision");
+    const soundToggle = $("replay-sound");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const presetButtons = Array.from(document.querySelectorAll(".case-btn"));
+    const nodes = ["n-error", "n-retry", "n-gate", "n-keep", "n-call", "n-out"].map($);
+    const resultPanels = ["whatif-panel", "cost-panel", "episode-panel", "policy-panel"].map($);
+    const costRates = ["rate-7b", "rate-14b"].map($);
+    const dots = Array.from($("dots").children);
     const selection = option => [option.dataset.caseId, option.dataset.fault, option.dataset.arm];
+    const REQUESTS = {
+      "multi_turn_base_107": "Before purchasing shares in Zeta Corp, I am curious about their recent stock performance. Could you provide their stock symbol and detail their market activity?",
+      "multi_turn_base_100": "I'm contemplating enhancing my investment portfolio with some tech industry assets, and I've got my eye on Nvidia. I'm keen to know its current stock price, and would appreciate if you could source this information for me.",
+    };
     const policyNames = {
-      small: "7B retry", fallback: "Always 14B", gate: "Recovery gate",
+      small: "7B retry", fallback: "Always 14B", gate: "UQRoute-TC gate",
       matched_random: "Matched random", repair: "Deterministic repair",
-      hybrid: "Live hybrid", oracle: "Oracle",
+      hybrid: "Repair-first hybrid", oracle: "Oracle (reference)",
     };
-    const routeNames = {
-      small: "Qwen 7B retry", fallback: "Qwen 14B fallback",
-      terminal: "Terminate", unexposed: "Fault not reached",
-    };
+    const routeNames = { small: "Keep Qwen 7B", fallback: "Call Qwen 14B", terminal: "Terminate", unexposed: "Fault not reached" };
     const referralNames = { none: "No referral", optional: "Optional", mandatory: "Mandatory" };
-    const episodePolicyNames = {
-      small: "7B retry", fallback: "Always 14B", gate: "Gate", repair: "Repair", hybrid: "Hybrid",
-    };
-    const title = value => value.replace(/_/g, " ").replace(/^./, char => char.toUpperCase());
+    const title = v => v.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
     const count = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
-    let currentRequest;
-    let metadata;
+    const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const singleCost = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", minimumFractionDigits: 3, maximumFractionDigits: 4,
+    });
+    const fmtArgs = args => Object.entries(args || {}).map(([k, v]) => k + "=" + JSON.stringify(v)).join(", ");
+    const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    let metadata, row, policySummary, currentRequest, episodeStatus, runId = 0, wires = {};
+    let audio, replayGain;
+
+    // Short local tones. Sound starts only from an explicit Play action.
+    const cueNotes = {
+      fault: [330, 247], retry: [523], gate: [660, 784],
+      keep: [587, 784], escalate: [440, 659, 880],
+      recovered: [659, 880, 1047], failed: [392, 294], stopped: [392],
+    };
+    function startSound() {
+      if (!soundToggle.checked || !window.AudioContext) return;
+      try {
+        audio ??= new AudioContext();
+        replayGain = audio.createGain();
+        replayGain.gain.value = .2;
+        replayGain.connect(audio.destination);
+        if (audio.state !== "running") audio.resume().catch(() => {});
+      } catch { /* visual playback still works without audio */ }
+    }
+    function playCue(cue) {
+      if (!replayGain || !soundToggle.checked) return;
+      cueNotes[cue].forEach((frequency, index) => {
+        const start = audio.currentTime + .012 + index * .07;
+        const tone = audio.createOscillator();
+        const envelope = audio.createGain();
+        tone.type = "sine";
+        tone.frequency.value = frequency;
+        envelope.gain.setValueAtTime(0, start);
+        envelope.gain.linearRampToValueAtTime(.25, start + .012);
+        envelope.gain.linearRampToValueAtTime(0, start + .12);
+        tone.connect(envelope).connect(replayGain);
+        tone.onended = () => { tone.disconnect(); envelope.disconnect(); };
+        tone.start(start);
+        tone.stop(start + .12);
+      });
+    }
 
     async function read(url, signal) {
       const response = await fetch(url, { signal });
@@ -206,119 +538,430 @@
       return response.json();
     }
 
+    /* ---------- Wires ---------- */
+    const SVGNS = "http://www.w3.org/2000/svg";
+    const WIRE_DEFS = [
+      ["e1", "n-error", "n-retry", "var(--blue)"],
+      ["e2", "n-retry", "n-gate", "var(--blue)"],
+      ["ek", "n-gate", "n-keep", "var(--teal)"],
+      ["ec", "n-gate", "n-call", "var(--amber)"],
+      ["eko", "n-keep", "n-out", "var(--teal)"],
+      ["eco", "n-call", "n-out", "var(--amber)"],
+    ];
+    function anchor(rect, box, side) {
+      const x = rect.left - box.left, y = rect.top - box.top;
+      if (side === "r") return [x + rect.width, y + rect.height / 2];
+      if (side === "l") return [x, y + rect.height / 2];
+      if (side === "b") return [x + rect.width / 2, y + rect.height];
+      return [x + rect.width / 2, y];
+    }
+    function layoutWires() {
+      const svg = $("wires"), box = $("flow").getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      const state = {};
+      for (const [id] of WIRE_DEFS) if (wires[id]) state[id] = wires[id].lit.getAttribute("class");
+      svg.replaceChildren();
+      wires = {};
+      for (const [id, from, to, color] of WIRE_DEFS) {
+        const a = $(from).getBoundingClientRect(), b = $(to).getBoundingClientRect();
+        const vertical = b.top >= a.bottom - 4;
+        const [x1, y1] = anchor(a, box, vertical ? "b" : "r");
+        const [x2, y2] = anchor(b, box, vertical ? "t" : "l");
+        const d = vertical
+          ? `M${x1},${y1} C${x1},${(y1 + y2) / 2} ${x2},${(y1 + y2) / 2} ${x2},${y2}`
+          : `M${x1},${y1} C${(x1 + x2) / 2},${y1} ${(x1 + x2) / 2},${y2} ${x2},${y2}`;
+        const base = document.createElementNS(SVGNS, "path");
+        base.setAttribute("d", d); base.setAttribute("class", "base");
+        const lit = document.createElementNS(SVGNS, "path");
+        lit.setAttribute("d", d); lit.style.color = color; lit.style.stroke = color;
+        const len = lit.getTotalLength();
+        lit.style.strokeDasharray = len; lit.setAttribute("class", state[id] || "lit");
+        lit.style.strokeDashoffset = (state[id] || "").includes("full") ? 0 : len;
+        svg.append(base, lit);
+        wires[id] = { base, lit, len };
+      }
+    }
+    new ResizeObserver(() => layoutWires()).observe($("flow"));
+
+    /* ---------- Animation helpers ---------- */
+    const sleep = (ms, id) => new Promise((resolve, reject) =>
+      setTimeout(() => (id === runId ? resolve() : reject("cancelled")), ms));
+    function lightWire(key) {
+      const w = wires[key];
+      w.lit.style.strokeDashoffset = 0;
+      w.lit.setAttribute("class", "lit full");
+    }
+    function pulse(key, id) {
+      const w = wires[key];
+      if (reducedMotion.matches) { lightWire(key); return sleep(100, id); }
+      const duration = 400;
+      const dot = document.createElementNS(SVGNS, "circle");
+      dot.style.color = w.lit.style.color;
+      $("wires").append(dot);
+      return new Promise((resolve, reject) => {
+        const start = performance.now();
+        function frame(now) {
+          if (id !== runId) { dot.remove(); return reject("cancelled"); }
+          const t = Math.min(1, (now - start) / duration);
+          const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+          const current = wires[key];
+          const p = current.lit.getPointAtLength(current.len * e);
+          if (!dot.isConnected) $("wires").append(dot);
+          dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+          dot.setAttribute("r", 5 + 3 * Math.sin(Math.PI * t));
+          current.lit.style.strokeDashoffset = current.len * (1 - e);
+          if (t < 1) requestAnimationFrame(frame);
+          else { dot.remove(); lightWire(key); resolve(); }
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+    function setNode(node, state) {
+      node.classList.remove("on", "done", "dim");
+      if (state) node.classList.add(state);
+    }
+    function setDot(i) {
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("on", index <= i);
+        dot.classList.toggle("current", index === i);
+      });
+    }
+    function narrate(html) { $("narration").innerHTML = html; }
+
+    function resetStage() {
+      runId += 1;
+      replayGain?.disconnect();
+      replayGain = null;
+      $("flow").hidden = true;
+      $("flow").classList.remove("preview");
+      $("narration-bar").hidden = true;
+      $("cutoff-chip").closest(".chip").hidden = true;
+      resultPanels.forEach(panel => { panel.hidden = true; });
+      nodes.forEach(n => { setNode(n, null); n.classList.remove("chosen"); });
+      for (const key in wires) {
+        wires[key].lit.setAttribute("class", "lit");
+        wires[key].lit.style.strokeDashoffset = wires[key].len;
+        wires[key].base.classList.remove("off");
+      }
+      $("wires").querySelectorAll("circle").forEach(c => c.remove());
+      const marker = $("marker");
+      marker.className = "marker"; marker.style.left = "0%";
+      $("verdict").className = "verdict";
+      setDot(-1);
+      document.querySelectorAll(".wi").forEach(w => w.classList.remove("show"));
+      $("wi-verdict").classList.remove("show");
+      return runId;
+    }
+
+    /* ---------- Story for one episode ---------- */
+    function story(r) {
+      const action = r.retry?.action;
+      const score = r.retry?.mean_token_nll, cutoff = r.frozen_cutoff;
+      const stopped = r.route === "terminal" || r.route === "unexposed";
+      const hasScore = score != null && cutoff != null && !stopped && r.referral !== "mandatory";
+      const success = r.outcome?.primary_success;
+      const fmt = v => v.toFixed(5);
+      const s = {};
+      s.error = r.exposed
+        ? `The tool rejected the call: <span class="k">${escapeHtml(r.error?.code ?? title(r.fault))}</span>.`
+        : "The initial call was unparsed, so the fault was never reached.";
+      s.retry = action
+        ? `Qwen 7B retries with <span class="t">${escapeHtml(action.tool_name)}(${escapeHtml(fmtArgs(action.args))})</span>.`
+        : r.retry ? "Qwen 7B's retry has no usable tool call." : "No retry was recorded.";
+      if (r.route === "terminal") s.gate = "Authorization denial: the gate stops recovery before scoring.";
+      else if (r.route === "unexposed") s.gate = "Nothing to score: the fault was not reached.";
+      else if (r.referral === "mandatory") s.gate = "The retry is unusable, so referral to 14B is <span class=\"k\">mandatory</span>.";
+      else if (hasScore) s.gate = score > cutoff
+        ? `The retry score <span class="k">${fmt(score)}</span> is above the frozen cutoff ${fmt(cutoff)}.`
+        : `The retry score <span class="t">${fmt(score)}</span> is ${score === cutoff ? "at" : "below"} the frozen cutoff ${fmt(cutoff)}.`;
+      else s.gate = "No score was available for this retry.";
+      s.route = r.route === "fallback" ? "So the gate <span class=\"k\">calls Qwen 14B</span>: one large-model call."
+        : r.route === "small" ? "So the gate <span class=\"t\">keeps the 7B retry</span>: no large-model call."
+        : r.route === "terminal" ? "Episode terminated safely. No retry, no referral." : "No route was taken.";
+      s.out = success == null
+        ? (r.route === "terminal" ? "Recorded outcome: stopped safely, state unchanged." : "Recorded outcome: not evaluated.")
+        : `Recorded outcome: faulted turn <span class="${success ? "g" : "k"}">${success ? "recovered" : "failed"}</span>.`
+          + ` Full conversation ${r.outcome.full_conversation_success ? "completed" : "incomplete"}.`;
+      return { s, score, cutoff, hasScore, stopped, success };
+    }
+
+    function renderStatic(r) {
+      const { score, cutoff, hasScore, stopped, success } = story(r);
+      const action = r.retry?.action;
+      show("cutoff-chip", hasScore ? cutoff.toFixed(5) : "—");
+      $("gauge").hidden = !hasScore;
+      $("gauge-labels").hidden = !hasScore;
+      const req = REQUESTS[r.case_id];
+      $("request").hidden = !req;
+      $("request").innerHTML = req ? `<b>User:</b> “${escapeHtml(req)}”` : "";
+
+      show("flow-fault", r.exposed ? (r.error?.code ?? title(r.fault)) : "Fault not reached");
+      show("flow-fault-msg", r.exposed ? `${title(r.fault)} · ${r.error?.message ?? ""}` : "Initial call was unparsed");
+      show("flow-action", action?.tool_name ?? (r.retry ? "No parsed call" : "Retry skipped"));
+      show("flow-args", action ? fmtArgs(action.args) : "");
+
+      if (hasScore) {
+        const tie = score !== cutoff && score.toFixed(5) === cutoff.toFixed(5);
+        const f = v => tie ? String(v) : v.toFixed(5);
+        show("flow-score", f(score)); show("flow-op", score > cutoff ? ">" : score < cutoff ? "<" : "=");
+        show("flow-cut", "cutoff " + f(cutoff));
+        const max = Math.max(cutoff * 2.4, score * 1.2);
+        const cutPct = cutoff / max * 100;
+        $("cutline").style.left = cutPct + "%";
+        $("zone-keep").style.width = cutPct + "%";
+        $("zone-esc").style.width = (100 - cutPct) + "%";
+        $("gauge").dataset.target = Math.min(score / max * 100, 98);
+      } else {
+        show("flow-score", stopped ? "Skipped" : r.referral === "mandatory" ? "Unusable retry" : "No score");
+        show("flow-op", ""); show("flow-cut", "");
+        const cutPct = 100 / 2.4;
+        $("cutline").style.left = cutPct + "%";
+        $("zone-keep").style.width = cutPct + "%"; $("zone-esc").style.width = (100 - cutPct) + "%";
+        $("gauge").dataset.target = "";
+      }
+      const v = $("verdict");
+      v.textContent = r.route === "fallback" ? (r.referral === "mandatory" ? "Mandatory referral → 14B" : "Above cutoff → escalate")
+        : r.route === "small" ? (score === cutoff ? "At cutoff → keep 7B" : "Below cutoff → keep 7B")
+          : r.route === "terminal" ? "Stop: no recovery allowed" : "Not scored";
+      v.dataset.kind = r.route === "fallback" ? "hi" : r.route === "small" ? "lo" : "stop";
+
+      const out = $("n-out");
+      out.classList.remove("fail", "neutral");
+      if (success === false) out.classList.add("fail");
+      if (success == null) out.classList.add("neutral");
+      $("out-mark").setAttribute("d", success === false ? "M13 13l14 14M27 13L13 27" : success == null ? "M12 20h16" : "M12 21l6 6 11-13");
+      show("flow-result", success == null ? (r.route === "terminal" ? "Stopped safely" : "Not evaluated")
+        : success ? "Faulted turn recovered" : "Faulted turn failed");
+      $("flow-result-detail").innerHTML = success == null ? "" :
+        `Whole conversation: <b>${r.outcome.full_conversation_success ? "completed" : "incomplete"}</b>`;
+
+      // What-if cards
+      const ps = r.policy_successes;
+      const setWi = (id, ok) => {
+        const el = $(id);
+        el.classList.remove("ok", "bad", "me");
+        el.querySelector(".wi-res").textContent = ok == null ? "—" : ok ? "Recovered ✓" : "Failed ✗";
+        if (ok != null) el.classList.add(ok ? "ok" : "bad");
+      };
+      setWi("wi-small", ps?.small); setWi("wi-fallback", ps?.fallback); setWi("wi-gate", ps?.gate);
+      $("wi-gate").classList.add("me");
+      show("wi-gate-sub", r.route === "fallback" ? "Chose 14B · 1 large-model call" : r.route === "small" ? "Kept 7B · 0 large-model calls" : "No route");
+      let verdict = "Recovery policies were not evaluated for this episode.";
+      if (ps) {
+        if (r.route === "fallback" && !ps.small && ps.fallback) verdict = "This turn recovered with 14B. The 7B retry alone would have failed.";
+        else if (r.route === "small" && ps.small && !ps.fallback) verdict = "Keeping 7B was right: the 14B alternative failed, and no large-model call was spent.";
+        else if (r.route === "small" && ps.small) verdict = "Keeping 7B worked and saved a large-model call.";
+        else if (r.route === "fallback" && ps.small && ps.fallback) verdict = "Both would have worked: this referral was unnecessary in hindsight.";
+        else if (!ps.gate) verdict = "The gate's choice did not recover this turn.";
+        else verdict = "The gate's choice recovered this turn.";
+      }
+      show("wi-verdict", verdict);
+
+      // Details
+      show("score", score == null ? "—" : score.toPrecision(9));
+      show("cutoff", cutoff == null ? "—" : cutoff.toPrecision(9));
+      show("referral", referralNames[r.referral] ?? "—");
+      show("route", routeNames[r.route] ?? "—");
+      show("outcome", success == null ? (r.route === "terminal" ? "Terminated" : "Not evaluated") : success ? "Recovered" : "Failed");
+      show("fault-details", r.error ? JSON.stringify(r.error, null, 2) : "The initial call was unparsed. The fault was not reached.");
+      show("retry", action ? JSON.stringify(action, null, 2) : r.retry ? "No parsed tool call" : "No retry recorded");
+      show("conversation", r.route === "terminal"
+        ? `Recovery calls ${r.outcome.recovery_calls}${r.outcome.state_unchanged ? " · State unchanged" : ""}`
+        : success == null ? "" : "Full conversation " + (r.outcome.full_conversation_success ? "completed" : "incomplete"));
+      const fb = r.fallback;
+      show("fallback", fb ? (fb.content || (fb.action ? JSON.stringify(fb.action, null, 2) : "Empty response")) : "No fallback response cached");
+      show("fallback-outcome", fb?.outcome ? (fb.outcome.primary_success ? "Recovered" : "Failed")
+        + " · Full conversation " + (fb.outcome.full_conversation_success ? "completed" : "incomplete") : "");
+    }
+
+    function showMarker() {
+      const marker = $("marker"), target = $("gauge").dataset.target;
+      if (target === "" || target == null) { $("verdict").className = "verdict show " + $("verdict").dataset.kind; return; }
+      $("cutoff-chip").closest(".chip").hidden = false;
+      marker.classList.add("show", row.route === "fallback" ? "hi" : "lo");
+      marker.style.left = target + "%";
+      $("verdict").className = "verdict show " + $("verdict").dataset.kind;
+    }
+
+    async function play(instant = false) {
+      if (!row || playButton.disabled) return;
+      const id = resetStage();
+      const r = row, { s, stopped, success } = story(r);
+      const pause = ms => instant ? Promise.resolve() : sleep(ms, id);
+      const connect = key => instant ? lightWire(key) : pulse(key, id);
+      if (!instant) startSound();
+      try {
+        show("status", episodeStatus);
+        $("flow").hidden = false;
+        $("narration-bar").hidden = false;
+        layoutWires();
+        setDot(0); setNode($("n-error"), "on"); narrate(s.error);
+        playCue("fault");
+        await pause(440);
+        setNode($("n-error"), "done");
+        await connect("e1");
+        setDot(1); setNode($("n-retry"), "on"); narrate(s.retry);
+        playCue("retry");
+        await pause(500);
+        setNode($("n-retry"), "done");
+        await connect("e2");
+        setDot(2); setNode($("n-gate"), "on"); narrate(s.gate);
+        playCue("gate");
+        await pause(100);
+        showMarker();
+        await pause(750);
+        setNode($("n-gate"), "done");
+        if (stopped) {
+          setNode($("n-keep"), "dim"); setNode($("n-call"), "dim");
+          ["ek", "ec", "eko", "eco"].forEach(k => wires[k].base.classList.add("off"));
+          setDot(3); narrate(s.route);
+          playCue("stopped");
+          await pause(520);
+        } else {
+          const chosen = r.route === "fallback" ? "c" : "k", other = chosen === "c" ? "k" : "c";
+          const chosenNode = $(chosen === "c" ? "n-call" : "n-keep"), otherNode = $(other === "c" ? "n-call" : "n-keep");
+          setNode(otherNode, "dim");
+          wires["e" + other].base.classList.add("off"); wires["e" + other + "o"].base.classList.add("off");
+          await connect("e" + chosen);
+          setDot(3); setNode(chosenNode, "on"); chosenNode.classList.add("chosen"); narrate(s.route);
+          playCue(chosen === "c" ? "escalate" : "keep");
+          await pause(520);
+          setNode(chosenNode, "done");
+          await connect("e" + chosen + "o");
+        }
+        setDot(4); setNode($("n-out"), "on"); narrate(s.out);
+        if (!stopped) playCue(success ? "recovered" : "failed");
+        await pause(400);
+        resultPanels.forEach(panel => { panel.hidden = false; });
+        renderCostComparison();
+        renderPolicies(policySummary);
+        for (const w of ["wi-small", "wi-fallback", "wi-gate"]) { $(w).classList.add("show"); await pause(140); }
+        $("wi-verdict").classList.add("show");
+      } catch (e) { /* cancelled by a newer run */ }
+    }
+
+    /* ---------- Data loading ---------- */
+    function syncPresetButtons() {
+      presetButtons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.preset === featured.value)));
+    }
     function options(control, values, label) {
       for (const value of values) control.add(new Option(label(value), value));
       control.disabled = false;
       control.addEventListener("change", () => {
-        const match = Array.from(featured.options).find(option =>
-          selection(option).every((value, i) => controls[i].value === value));
+        const match = Array.from(featured.options).find(o => o.value && selection(o).every((v, i) => controls[i].value === v));
         featured.value = match?.value ?? "";
+        syncPresetButtons();
         update();
       });
     }
-
     function applyFeatured() {
-      selection(featured.selectedOptions[0]).forEach((value, i) => {
-        controls[i].value = value;
-      });
+      selection(featured.selectedOptions[0]).forEach((v, i) => { controls[i].value = v; });
+      syncPresetButtons();
       return update();
     }
 
-    function renderEpisodePolicies(row) {
-      const fallback = row.fallback;
-      element("fallback-view").hidden = fallback == null;
-      if (fallback) {
-        const outcome = fallback.outcome;
-        show("fallback", fallback.content || (fallback.action
-          ? JSON.stringify(fallback.action, null, 2) : "Empty response"));
-        show("fallback-outcome", (outcome.primary_success ? "Recovered" : "Failed")
-          + " · Full conversation " + (outcome.full_conversation_success ? "completed" : "incomplete"));
-      }
-      show("episode-policies", row.policy_successes
-        ? Object.entries(episodePolicyNames).map(([key, label]) =>
-          label + (row.policy_successes[key] ? " yes" : " no")).join(" · ")
-        : row.route === "terminal" ? "Authorization control terminated without recovery."
-          : "Recovery policies were not evaluated because the fault was not reached.");
-    }
+    function renderCostComparison() {
+      const { gate, fallback } = policySummary.policies;
+      const [retryRate, fallbackRate] = costRates.map(input => input.valueAsNumber);
+      const estimate = policy => policy.small_retry_calls * retryRate + policy.fallback_calls * fallbackRate;
+      const gateCost = estimate(gate), fallbackCost = estimate(fallback);
+      const validRates = costRates.every(input => input.validity.valid)
+        && Number.isFinite(gateCost) && Number.isFinite(fallbackCost);
+      const avoidedCalls = fallback.fallback_calls - gate.fallback_calls;
+      const avoidedShare = avoidedCalls / fallback.fallback_calls * 100;
+      show("cost-population", `${title(policySummary.arm)} prompt · ${policySummary.exposed} exposed recoverable episodes`);
+      show("cost-calls", `The gate used ${avoidedCalls} fewer 14B calls (${avoidedShare.toFixed(1)}%) than Always 14B.`);
 
-    function renderEpisode(row) {
-      const score = row.retry?.mean_token_nll;
-      const cutoff = row.frozen_cutoff;
-      show("episode-heading", title(row.fault) + " decision");
-      for (const [id, value] of [["score", score], ["cutoff", cutoff]]) {
-        show(id, value == null ? "—" : value.toPrecision(9));
-        element(id).title = value == null ? "" : String(value);
-      }
-      show("referral", referralNames[row.referral] ?? "—");
-      show("route", routeNames[row.route]);
-
-      let comparison = "";
-      if (score != null && cutoff != null) {
-        const relation = score > cutoff ? "above" : score < cutoff ? "below" : "at";
-        comparison = "The NLL is " + relation + " the frozen cutoff.";
-      }
-      if (row.referral === "mandatory") {
-        comparison += (comparison ? " " : "") + "The gate requires referral for an unusable retry.";
-      }
-      show("comparison", comparison);
-
-      show("fault-code", row.error?.code ?? "");
-      show("fault-message", row.error?.message ?? (row.exposed ? "" : "The initial call was unparsed. The fault was not reached."));
-      element("fault-details").hidden = row.error?.details == null;
-      show("fault-details", JSON.stringify(row.error?.details ?? {}, null, 2));
-      show("retry", row.retry?.action ? JSON.stringify(row.retry.action, null, 2)
-        : row.retry ? "No parsed tool call" : "No retry recorded");
-
-      const success = row.outcome?.primary_success;
-      element("outcome").dataset.success = String(success);
-      if (row.route === "terminal") {
-        show("outcome", "Terminated");
-        const state = row.outcome.state_unchanged ? " · State unchanged" : "";
-        show("conversation", "Recovery calls " + row.outcome.recovery_calls + state);
+      if (row.retry) {
+        const calls = Number(row.route === "fallback");
+        const cost = validRates ? " · est. " + singleCost.format(retryRate + calls * fallbackRate) : "";
+        show("cost-episode", `This episode · Gate used 1 7B retry and ${calls} 14B call${calls === 1 ? "" : "s"}${cost}.`);
       } else {
-        show("outcome", success == null ? "Not evaluated" : success ? "Recovered" : "Failed");
-        show("conversation", success == null ? "" :
-          "Full conversation " + (row.outcome.full_conversation_success ? "completed" : "incomplete"));
+        show("cost-episode", "This episode used no recovery model requests.");
       }
-      renderEpisodePolicies(row);
+
+      const rows = [];
+      for (const [policy, stats, cost] of [["gate", gate, gateCost], ["fallback", fallback, fallbackCost]]) {
+        const tr = document.createElement("tr");
+        tr.dataset.policy = policy;
+        const name = document.createElement("th");
+        name.scope = "row";
+        name.textContent = policyNames[policy];
+        tr.append(name);
+        const cells = [
+          stats.small_retry_calls, stats.fallback_calls, stats.primary_successes,
+          validRates ? dollars.format(cost) : "—",
+          validRates && stats.primary_successes ? singleCost.format(cost / stats.primary_successes) : "—",
+        ];
+        for (const value of cells) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          tr.append(cell);
+        }
+        rows.push(tr);
+      }
+      $("cost-policies").replaceChildren(...rows);
+
+      let note = "Enter a nonnegative price for each model request.";
+      if (validRates) {
+        note = `Estimated gate cost ${dollars.format(gateCost)} vs. ${dollars.format(fallbackCost)} for Always 14B.`;
+        if (fallbackCost > 0 && gateCost !== fallbackCost) {
+          const percent = Math.abs(1 - gateCost / fallbackCost) * 100;
+          note += ` That is ${percent.toFixed(1)}% ${gateCost < fallbackCost ? "lower" : "higher"}.`;
+        }
+      }
+      show("cost-estimate", note);
     }
 
     function renderPolicies(summary) {
-      show("population", title(summary.arm) + " prompt · " + summary.exposed + " exposed recoverable episodes");
+      show("population", `${title(summary.arm)} prompt · ${summary.exposed} exposed recoverable episodes`);
       const rows = [];
       for (const [policy, label] of Object.entries(policyNames)) {
         const result = summary.policies[policy];
-        const row = document.createElement("tr");
-        row.dataset.policy = policy;
-        const name = document.createElement("th");
-        name.scope = "row";
-        name.textContent = label;
-        row.append(name);
-        for (const value of [result.primary_successes, result.full_conversation_successes, result.fallback_calls]) {
-          const cell = document.createElement("td");
-          cell.textContent = value == null ? "—" : count.format(value);
-          row.append(cell);
+        if (!result) continue;
+        const tr = document.createElement("tr");
+        tr.dataset.policy = policy;
+        const th = document.createElement("th"); th.scope = "row"; th.textContent = label; tr.append(th);
+        const barCell = document.createElement("td"); barCell.className = "barcell";
+        const pct = result.primary_successes / summary.exposed * 100;
+        barCell.innerHTML = `<div class="bar"><span style="width:0%"></span><em>${count.format(result.primary_successes)} / ${summary.exposed}</em></div>`;
+        requestAnimationFrame(() => requestAnimationFrame(() => { barCell.querySelector("span").style.width = pct + "%"; }));
+        tr.append(barCell);
+        for (const value of [result.full_conversation_successes, result.fallback_calls]) {
+          const td = document.createElement("td"); td.textContent = value == null ? "—" : count.format(value); tr.append(td);
         }
-        rows.push(row);
+        rows.push(tr);
       }
-      element("policies").replaceChildren(...rows);
+      $("policies").replaceChildren(...rows);
     }
 
     async function update() {
       currentRequest?.abort();
       const request = new AbortController();
       currentRequest = request;
-      const [caseId, fault, arm] = controls.map(control => encodeURIComponent(control.value));
+      resetStage();
+      const [caseId, fault, arm] = controls.map(c => encodeURIComponent(c.value));
       show("status", "Loading episode…");
+      playButton.disabled = true;
       try {
         const [episode, policies] = await Promise.all([
-          read("/api/cases/" + caseId + "/episodes/" + fault + "?arm=" + arm, request.signal),
-          read("/api/policies/" + arm, request.signal),
+          read(`/api/cases/${caseId}/episodes/${fault}?arm=${arm}`, request.signal),
+          read(`/api/policies/${arm}`, request.signal),
         ]);
         if (request.signal.aborted) return;
-        renderEpisode(episode);
-        renderPolicies(policies);
-        show("status", metadata.case_ids.length + " held-out cases · " + metadata.episode_count + " episode records");
+        row = episode;
+        policySummary = policies;
+        renderStatic(episode);
+        playButton.disabled = false;
+        episodeStatus = `${caseId} · ${title(decodeURIComponent(fault))} · ${title(arm)} prompt`;
+        if (reducedMotion.matches) {
+          await play(true);
+        } else {
+          $("flow").classList.add("preview");
+          $("flow").hidden = false;
+          show("status", episodeStatus + " · Press Play decision.");
+        }
       } catch (error) {
         if (!request.signal.aborted) show("status", error.message);
       }
@@ -327,17 +970,31 @@
     async function initialize() {
       try {
         metadata = await read("/api/cases");
-        options(controls[0], metadata.case_ids, value => value);
+        options(controls[0], metadata.case_ids, v => v);
         options(controls[1], metadata.faults, title);
         options(controls[2], metadata.arms, title);
         featured.addEventListener("change", applyFeatured);
         featured.disabled = false;
+        presetButtons.forEach(b => b.addEventListener("click", () => { featured.value = b.dataset.preset; applyFeatured(); }));
         await applyFeatured();
       } catch (error) {
         show("status", error.message);
       }
     }
 
+    playButton.addEventListener("click", () => play());
+    soundToggle.addEventListener("change", () => {
+      replayGain?.gain.setTargetAtTime(soundToggle.checked ? .2 : 0, audio.currentTime, .01);
+    });
+    costRates.forEach(input => input.addEventListener("input", renderCostComparison));
+    document.addEventListener("keydown", e => {
+      if (e.ctrlKey || e.altKey || e.metaKey || document.activeElement?.closest("input, select, textarea, [contenteditable]")) return;
+      if (e.key.toLowerCase() === "p") play();
+      if ((e.key === "1" || e.key === "2") && !featured.disabled) {
+        featured.value = e.key === "1" ? "rescue" : "keep";
+        applyFeatured();
+      }
+    });
     initialize();
   </script>
 </body>
