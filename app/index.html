@@ -78,10 +78,11 @@
     .pipeline-heading button:hover { background: #e7f1f8; }
     .pipeline-heading button:disabled { opacity: .55; cursor: default; }
     .pipeline-steps {
+      --connector-width: 1.75rem;
       display: grid;
-      grid-template-columns: 1fr 1.1fr 1.1fr .95fr 1.1fr;
+      grid-template-columns: .85fr 1.1fr 1.1fr 1.1fr 1.1fr;
       align-items: stretch;
-      gap: 1.25rem;
+      gap: 2.15rem;
       list-style: none;
       padding: 0;
       margin: 0;
@@ -97,17 +98,56 @@
     }
     .pipeline-arrow {
       position: absolute;
-      left: calc(100% + .25rem);
+      left: calc(100% + .18rem);
       top: 50%;
       transform: translateY(-50%);
-      color: var(--blue);
-      font-weight: 700;
-      line-height: 1;
+      width: var(--connector-width);
+      height: .85rem;
+      color: #8297a9;
+    }
+    .pipeline-arrow::before, .pipeline-arrow::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+    }
+    .pipeline-arrow::before {
+      left: 0;
+      right: .16rem;
+      height: 3px;
+      border-radius: 3px;
+      background: currentColor;
+      transform: translateY(-50%);
+    }
+    .pipeline-arrow::after {
+      right: .12rem;
+      width: .5rem;
+      height: .5rem;
+      border-top: 3px solid currentColor;
+      border-right: 3px solid currentColor;
+      transform: translateY(-50%) rotate(45deg);
+    }
+    .pipeline-arrow span {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: .52rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 0 2px var(--blue), 0 0 0 5px #badff4;
+      transform: translateY(-50%);
+      opacity: 0;
     }
     .pipeline-step h3 { font-size: .86rem; }
     .pipeline-value { font-size: .91rem; font-weight: 650; }
     #flow-score { font-size: .87rem; font-variant-numeric: tabular-nums; }
+    #flow-choices {
+      border-left: 2px solid #aebecb;
+      padding-left: .6rem;
+      margin-left: .12rem;
+    }
     .flow-choice {
+      position: relative;
       border: 1px solid var(--line);
       border-radius: .3rem;
       background: var(--paper);
@@ -116,21 +156,48 @@
       padding: .2rem .3rem;
       margin-top: .25rem;
     }
+    .flow-choice::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 100%;
+      width: .66rem;
+      border-top: 2px solid #aebecb;
+    }
     .flow-choice[data-selected="true"] {
       border-color: var(--blue);
       background: #e7f1f8;
       color: var(--navy);
       font-weight: 700;
     }
+    .flow-choice[data-selected="true"]::before { border-color: var(--blue); }
     #flow-result[data-success="true"] { color: var(--green); }
     #flow-result[data-success="false"] { color: #8d3226; }
+    .pipeline-step[data-visited] {
+      background: #f0f7fc;
+      border-color: #a4c2d7;
+    }
+    .pipeline-step[data-visited] .pipeline-arrow { color: var(--blue); }
     .pipeline-step[aria-current="step"] {
-      background: #dceefa;
+      background: #d5edf9;
       border-color: var(--blue);
       box-shadow: 0 0 0 2px var(--blue);
     }
+    .pipeline-step[aria-current="step"]:has(#flow-result[data-success="true"]) {
+      background: #e3f5eb;
+      border-color: var(--green);
+      box-shadow: 0 0 0 2px var(--green);
+    }
     @media (prefers-reduced-motion: no-preference) {
-      .pipeline-step { transition: background-color .15s, box-shadow .15s; }
+      .pipeline-step { transition: background-color .18s, border-color .18s, box-shadow .18s; }
+      .pipeline-step[aria-current="step"] .pipeline-arrow span {
+        animation: forward-pulse .63s ease-in-out .14s both;
+      }
+    }
+    @keyframes forward-pulse {
+      0% { left: 0; opacity: 0; }
+      16%, 82% { opacity: 1; }
+      100% { left: calc(100% - .52rem); opacity: 0; }
     }
     #flow-progress { min-height: 1.4em; margin-top: .7rem; font-weight: 650; }
     .detail { grid-template-columns: 1fr 1.4fr; margin-top: 1rem; }
@@ -166,7 +233,7 @@
       .pipeline-steps { grid-template-columns: 1fr; }
       .pipeline-arrow {
         left: 50%;
-        top: calc(100% + .12rem);
+        top: calc(100% + .65rem);
         transform: translateX(-50%) rotate(90deg);
       }
     }
@@ -211,19 +278,19 @@
         <li class="pipeline-step">
           <h3>Tool response</h3>
           <p id="flow-fault" class="pipeline-value">—</p>
-          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <span class="pipeline-arrow" aria-hidden="true"><span></span></span>
         </li>
         <li class="pipeline-step">
           <h3>7B retry</h3>
           <p id="flow-action" class="pipeline-value">—</p>
           <p id="flow-args" class="note"></p>
-          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <span class="pipeline-arrow" aria-hidden="true"><span></span></span>
         </li>
         <li class="pipeline-step">
           <h3>Score vs. frozen cutoff</h3>
           <p id="flow-score" class="pipeline-value">—</p>
           <p id="flow-reason" class="note"></p>
-          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <span class="pipeline-arrow" aria-hidden="true"><span></span></span>
         </li>
         <li class="pipeline-step">
           <h3>Gate route</h3>
@@ -232,7 +299,7 @@
             <p id="flow-fallback" class="flow-choice">Call 14B</p>
           </div>
           <p id="flow-stop" class="pipeline-value" hidden></p>
-          <span class="pipeline-arrow" aria-hidden="true">→</span>
+          <span class="pipeline-arrow" aria-hidden="true"><span></span></span>
         </li>
         <li class="pipeline-step">
           <h3>Recorded outcome</h3>
@@ -371,7 +438,10 @@
 
     function resetPipeline() {
       clearInterval(pipelineTimer);
-      pipelineSteps.find(step => step.hasAttribute("aria-current"))?.removeAttribute("aria-current");
+      for (const step of pipelineSteps) {
+        step.removeAttribute("aria-current");
+        step.removeAttribute("data-visited");
+      }
       show("flow-progress", "");
     }
 
@@ -381,6 +451,7 @@
       function nextStep() {
         pipelineSteps[index - 1]?.removeAttribute("aria-current");
         const step = pipelineSteps[index];
+        step.setAttribute("data-visited", "");
         step.setAttribute("aria-current", "step");
         const label = step.querySelector("h3").textContent;
         index += 1;
