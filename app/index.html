@@ -124,16 +124,15 @@
     }
     #flow-result[data-success="true"] { color: var(--green); }
     #flow-result[data-success="false"] { color: #8d3226; }
-    .pipeline-steps.is-playing .pipeline-step {
-      animation: follow-step .9s ease-out both;
-      animation-delay: calc(var(--step) * .62s);
+    .pipeline-step[aria-current="step"] {
+      background: #dceefa;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px var(--blue);
     }
-    @keyframes follow-step {
-      35%, 65% { background: #dceefa; border-color: var(--blue); box-shadow: 0 0 0 3px #c4e2f4; }
+    @media (prefers-reduced-motion: no-preference) {
+      .pipeline-step { transition: background-color .15s, box-shadow .15s; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      .pipeline-steps.is-playing .pipeline-step { animation: none; }
-    }
+    #flow-progress { min-height: 1.4em; margin-top: .7rem; font-weight: 650; }
     .detail { grid-template-columns: 1fr 1.4fr; margin-top: 1rem; }
     .detail[hidden] { display: none; }
     .decision { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); padding: .9rem 0; }
@@ -209,24 +208,24 @@
         <button id="play-decision" type="button" disabled>Play decision</button>
       </div>
       <ol class="pipeline-steps" id="pipeline-steps">
-        <li class="pipeline-step" style="--step: 0">
+        <li class="pipeline-step">
           <h3>Tool response</h3>
           <p id="flow-fault" class="pipeline-value">—</p>
           <span class="pipeline-arrow" aria-hidden="true">→</span>
         </li>
-        <li class="pipeline-step" style="--step: 1">
+        <li class="pipeline-step">
           <h3>7B retry</h3>
           <p id="flow-action" class="pipeline-value">—</p>
           <p id="flow-args" class="note"></p>
           <span class="pipeline-arrow" aria-hidden="true">→</span>
         </li>
-        <li class="pipeline-step" style="--step: 2">
+        <li class="pipeline-step">
           <h3>Score vs. frozen cutoff</h3>
           <p id="flow-score" class="pipeline-value">—</p>
           <p id="flow-reason" class="note"></p>
           <span class="pipeline-arrow" aria-hidden="true">→</span>
         </li>
-        <li class="pipeline-step" style="--step: 3">
+        <li class="pipeline-step">
           <h3>Gate route</h3>
           <div id="flow-choices">
             <p id="flow-small" class="flow-choice">Keep 7B</p>
@@ -235,12 +234,13 @@
           <p id="flow-stop" class="pipeline-value" hidden></p>
           <span class="pipeline-arrow" aria-hidden="true">→</span>
         </li>
-        <li class="pipeline-step" style="--step: 4">
+        <li class="pipeline-step">
           <h3>Recorded outcome</h3>
           <p id="flow-result" class="pipeline-value">—</p>
           <p id="flow-result-detail" class="note"></p>
         </li>
       </ol>
+      <p id="flow-progress" class="note"></p>
     </section>
     <section class="panel" aria-labelledby="episode-heading">
       <h2 id="episode-heading">Episode decision</h2>
@@ -305,7 +305,7 @@
     const show = (id, value) => { element(id).textContent = value; };
     const controls = ["case-id", "fault", "arm"].map(element);
     const featured = element("featured");
-    const flow = element("pipeline-steps");
+    const pipelineSteps = Array.from(element("pipeline-steps").children);
     const playDecision = element("play-decision");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const selection = option => [option.dataset.caseId, option.dataset.fault, option.dataset.arm];
@@ -326,6 +326,7 @@
     const count = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
     let currentRequest;
     let metadata;
+    let pipelineTimer;
 
     async function read(url, signal) {
       const response = await fetch(url, { signal });
@@ -368,11 +369,26 @@
           : "Recovery policies were not evaluated because the fault was not reached.");
     }
 
+    function resetPipeline() {
+      clearInterval(pipelineTimer);
+      pipelineSteps.find(step => step.hasAttribute("aria-current"))?.removeAttribute("aria-current");
+      show("flow-progress", "");
+    }
+
     function playPipeline() {
-      flow.classList.remove("is-playing");
-      if (reducedMotion.matches) return;
-      void flow.offsetWidth;
-      flow.classList.add("is-playing");
+      resetPipeline();
+      let index = 0;
+      function nextStep() {
+        pipelineSteps[index - 1]?.removeAttribute("aria-current");
+        const step = pipelineSteps[index];
+        step.setAttribute("aria-current", "step");
+        const label = step.querySelector("h3").textContent;
+        index += 1;
+        show("flow-progress", "Step " + index + " of " + pipelineSteps.length + " · " + label);
+        if (index === pipelineSteps.length) clearInterval(pipelineTimer);
+      }
+      nextStep();
+      pipelineTimer = setInterval(nextStep, 900);
     }
 
     function renderPipeline(row) {
@@ -413,8 +429,8 @@
         : (success ? "Faulted turn recovered" : "Faulted turn failed"));
       show("flow-result-detail", success == null ? "" :
         "Full conversation " + (row.outcome.full_conversation_success ? "completed" : "incomplete"));
-      playDecision.disabled = reducedMotion.matches;
-      playPipeline();
+      playDecision.disabled = false;
+      if (!reducedMotion.matches) playPipeline();
     }
 
     function renderEpisode(row) {
@@ -488,6 +504,7 @@
       const [caseId, fault, arm] = controls.map(control => encodeURIComponent(control.value));
       show("status", "Loading episode…");
       playDecision.disabled = true;
+      resetPipeline();
       try {
         const [episode, policies] = await Promise.all([
           read("/api/cases/" + caseId + "/episodes/" + fault + "?arm=" + arm, request.signal),
