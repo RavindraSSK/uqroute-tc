@@ -87,11 +87,31 @@ The policy table compares recoveries, full-conversation completions, and
 fallback calls for the selected arm. The page reads cached decisions without
 model weights, GPUs, API keys, or paid services.
 
+### Try a weather question
+
+Open **Try a question** from the replay page or go to
+[http://localhost:8000/try](http://localhost:8000/try). Type
+“What's the weather tomorrow in St. Louis?” and run it with **Simulate a
+tool error** off, then on. Sample mode uses a fictional forecast and an
+illustrative retry score. It supports weather for today or tomorrow in
+St. Louis, MO.
+
+Live weather mode requires two reachable, OpenAI-compatible model servers
+serving `Qwen/Qwen2.5-7B-Instruct` and `Qwen/Qwen2.5-14B-Instruct-AWQ`.
+Set `UQROUTE_WEATHER_7B_URL` and `UQROUTE_WEATHER_14B_URL` to the servers'
+full `/v1/chat/completions` URLs. Set `UQROUTE_WEATHER_CUTOFF` to a cutoff
+selected for this weather prompt and serving setup. The 7B server must
+return generated-token log probabilities for the retry. The Docker
+container uses the National Weather Service for forecast data. Sample
+and live weather runs are separate from the cached BFCL evaluation.
+
 | Endpoint | Returns |
 |---|---|
 | `GET /api/cases` | Case IDs, faults, prompt arms, and archive provenance |
 | `GET /api/cases/{case_id}/episodes/{fault}?arm=original` | Cached model responses, the gate decision, and episode policy outcomes |
 | `GET /api/policies/{arm}` | The recorded totals for each policy in the selected arm |
+| `GET /api/try` | Whether live weather mode is configured |
+| `POST /api/try` | Weather question trace and forecast or error |
 
 The [snapshot](app/data/bfcl_replay.json.gz) covers all 78 held-out cases
 and both arms, including authorization controls and records in which the initial

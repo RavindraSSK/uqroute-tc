@@ -157,6 +157,77 @@ def test_invalid_episode_and_arm(client):
     assert client.get("/api/cases/unknown/episodes/schema_drift").status_code == 404
     assert client.get("/api/cases/multi_turn_base_1/episodes/unknown").status_code == 404
     assert client.get(SCHEMA_DRIFT, params={"arm": "unknown"}).status_code == 422
+
+
+def test_try_weather_sample_and_simulated_error(client, monkeypatch):
+    from app import weather
+
+    def unexpected_request(*args, **kwargs):
+        pytest.fail("Sample mode should never make an outbound request")
+
+    monkeypatch.setattr(weather, "request_json", unexpected_request)
+    assert "Try a question" in client.get("/").text
+    assert "Simulate a tool error" in client.get("/try").text
+    question = {"question": "What’s the weather tomorrow in St. Louis?"}
+    for simulate_fault in (False, True):
+        response = client.post("/api/try", json={**question, "simulate_fault": simulate_fault})
+        assert response.status_code == 200
+        result = response.json()
+        assert result["mode"] == "sample"
+        assert "Fictional data" in result["answer"]
+        assert result["error"] is None
+        titles = [step["title"] for step in result["steps"]]
+        assert ("Recovery gate" in titles) is simulate_fault
+        assert ("14B replacement" in titles) is simulate_fault
+    assert client.post("/api/try", json={"question": "Weather tomorrow in Seattle"}).status_code == 422
+    assert client.post("/api/try", json={"question": "Will it rain tomorrow?"}).status_code == 200
+
+
+def test_live_weather_requires_configuration(client, monkeypatch):
+    monkeypatch.delenv("UQROUTE_WEATHER_7B_URL", raising=False)
+    assert client.get("/api/try").json() == {"live_configured": False}
+    response = client.post("/api/try", json={"question": "Weather tomorrow", "mode": "live"})
+    assert response.status_code == 503
+
+
+@pytest.mark.parametrize("retry_score", [0.01, 0.03, None])
+def test_live_weather_routes_using_retry_score(client, monkeypatch, retry_score):
+    from app import weather
+
+    small_url = "http://small.test/v1/chat/completions"
+    fallback_url = "http://fallback.test/v1/chat/completions"
+    monkeypatch.setenv("UQROUTE_WEATHER_7B_URL", small_url)
+    monkeypatch.setenv("UQROUTE_WEATHER_14B_URL", fallback_url)
+    monkeypatch.setenv("UQROUTE_WEATHER_CUTOFF", "0.02")
+    requests = []
+    action = '{"tool":"get_forecast","day":"tomorrow"}'
+
+    def fake_request(url, *, payload, timeout):
+        requests.append((url, payload))
+        if payload["logprobs"] and retry_score is not None:
+            logprobs = {"content": [{"token": action, "logprob": -retry_score}]}
+        else:
+            logprobs = None
+        return {"choices": [{"message": {"content": action}, "logprobs": logprobs}]}
+
+    def fake_forecast(call):
+        assert call.day == "tomorrow"
+        return "Mocked National Weather Service result"
+
+    monkeypatch.setattr(weather, "request_json", fake_request)
+    monkeypatch.setattr(weather, "forecast", fake_forecast)
+    assert client.get("/api/try").json() == {"live_configured": True}
+    response = client.post("/api/try", json={
+        "question": "Weather tomorrow", "mode": "live", "simulate_fault": True,
+    })
+    assert response.status_code == 200
+    result = response.json()
+    assert result["answer"] == "Mocked National Weather Service result"
+    used_fallback = retry_score is None or retry_score > .02
+    expected = [small_url, small_url] + ([fallback_url] if used_fallback else [])
+    assert [url for url, _ in requests] == expected
+    assert requests[1][1]["logprobs"] is True
+    assert "Simulated tool timeout" in requests[1][1]["messages"][-1]["content"]
     assert client.get("/api/policies/unknown").status_code == 422
 
 

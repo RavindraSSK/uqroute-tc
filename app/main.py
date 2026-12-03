@@ -9,6 +9,8 @@ from typing import Literal
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 
+from .weather import WeatherQuestion, live_config, run_weather
+
 APP_DIR = Path(__file__).resolve().parent
 DATA_PATH = APP_DIR / "data" / "bfcl_replay.json.gz"
 Arm = Literal["original", "structured"]
@@ -45,6 +47,24 @@ app = FastAPI(title="UQRoute-TC Recovery Replay", docs_url=None, redoc_url=None)
 @app.get("/", include_in_schema=False)
 def index():
     return FileResponse(APP_DIR / "index.html", media_type="text/html")
+
+
+@app.get("/try", include_in_schema=False)
+def try_page():
+    return FileResponse(APP_DIR / "weather.html", media_type="text/html")
+
+
+@app.get("/api/try")
+def try_modes():
+    return {"live_configured": live_config() is not None}
+
+
+@app.post("/api/try")
+def try_question(question: WeatherQuestion):
+    config = live_config()
+    if question.mode == "live" and config is None:
+        raise HTTPException(status_code=503, detail="Live weather mode is not configured.")
+    return run_weather(question, config)
 
 
 @app.get("/api/cases")
