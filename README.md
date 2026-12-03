@@ -72,14 +72,11 @@ Run the CPU-only demo locally with Docker Compose.
 docker-compose up --build
 ```
 
-Open [http://localhost:8000](http://localhost:8000). Select a case, fault, and
-prompt arm to inspect the saved Qwen 7B retry, its mean token NLL and frozen
-cutoff, the recovery gate's referral and route, and the recorded outcome.
-The Featured examples menu opens two original-prompt episodes. The default
-schema-drift example shows a failed 7B retry rescued by 14B. The adversarial
-error example shows the gate keeping a successful 7B retry when 14B fails.
-Use **Play decision** to highlight the recorded path from the tool error
-through the retry, cutoff check, chosen route, and outcome.
+Open [http://localhost:8000](http://localhost:8000). Pick a featured example
+or choose a case, fault, and prompt arm under **Explore any episode**. Press
+**Play decision** to reveal the tool error, saved Qwen 7B retry, cutoff check,
+chosen route, and outcome in order. Changing the selection clears the
+displayed decision. The episode details and policy table appear after playback.
 The episode also shows the cached Qwen 14B response evaluated under
 always-fallback and the recorded recovery outcome for each of the five
 episode policies.

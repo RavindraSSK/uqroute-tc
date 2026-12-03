@@ -65,8 +65,6 @@
     .case-btn[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 10px 40px -10px var(--accent); }
     .case-btn[data-kind="rescue"] { --accent: var(--amber); }
     .case-btn[data-kind="keep"] { --accent: var(--teal); }
-    .case-tag { justify-self: start; font-size: .74rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-      padding: .15rem .55rem; border-radius: 999px; color: #0a1324; background: var(--accent); }
     .case-title { font-size: 1.25rem; font-weight: 700; }
     .case-meta { color: var(--muted); font-size: .9rem; }
     details.explore { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: .9rem 1rem; min-width: 14rem; }
@@ -103,6 +101,7 @@
       background: linear-gradient(180deg, #13233c, #0f1c31); border: 1px solid var(--line);
       opacity: .38; transform: scale(.98); transition: opacity .45s, transform .45s, border-color .45s, box-shadow .45s, filter .45s; }
     .node.on, .node.done { opacity: 1; transform: none; }
+    .node:not(.on):not(.done):not(.dim) { visibility: hidden; }
     .node.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 36px -6px var(--accent); }
     .node.done { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
     .node.dim { opacity: .22; filter: grayscale(1); transform: scale(.96); }
@@ -137,7 +136,7 @@
     .readout .op { font-size: 1.2rem; font-weight: 800; color: var(--muted); }
     .readout .cut { font-size: 1rem; color: var(--muted); }
     .gauge { position: relative; height: 16px; border-radius: 999px; margin: 2.1rem 0 1.45rem; background: #0a1426; border: 1px solid var(--line); }
-    .chip[hidden], .gauge[hidden], .zone-labels[hidden] { display: none; }
+    .chip[hidden], .gauge[hidden], .zone-labels[hidden], .flow[hidden], .narration-bar[hidden] { display: none; }
     .zone { position: absolute; top: 0; bottom: 0; }
     .zone.keep { left: 0; border-radius: 999px 0 0 999px; background: linear-gradient(90deg, #2fd3bd22, #2fd3bd55); }
     .zone.esc { right: 0; border-radius: 0 999px 999px 0; background: linear-gradient(90deg, #ffb54755, #ffb54722); }
@@ -255,21 +254,19 @@
       </div>
       <div class="demo-nav">
         <a class="chip" href="/try">Try a question →</a>
-        <span class="chip"><span class="dot-live"></span>Frozen cutoff <b id="cutoff-chip">—</b></span>
+        <span class="chip" hidden><span class="dot-live"></span>Frozen cutoff <b id="cutoff-chip">—</b></span>
       </div>
     </header>
 
     <section class="picker" aria-label="Episode selection">
       <p class="picker-label">Featured examples</p>
       <button class="case-btn" type="button" data-kind="rescue" data-preset="rescue" aria-pressed="true">
-        <span class="case-tag">Rescue · call 14B</span>
         <span class="case-title">Zeta Corp stock lookup</span>
-        <span class="case-meta">Schema drift · retry score above cutoff</span>
+        <span class="case-meta">Schema drift</span>
       </button>
       <button class="case-btn" type="button" data-kind="keep" data-preset="keep" aria-pressed="false">
-        <span class="case-tag">Smart keep · stay on 7B</span>
         <span class="case-title">NVIDIA stock price</span>
-        <span class="case-meta">Adversarial error · retry score below cutoff</span>
+        <span class="case-meta">Adversarial error</span>
       </button>
       <details class="explore">
         <summary>Explore any episode</summary>
@@ -279,9 +276,9 @@
             <select id="featured" disabled>
               <option value="" disabled>Custom episode</option>
               <option value="rescue" data-case-id="multi_turn_base_107" data-fault="schema_drift"
-                data-arm="original" selected>Rescue · Schema drift</option>
+                data-arm="original" selected>Zeta Corp · Schema drift</option>
               <option value="keep" data-case-id="multi_turn_base_100" data-fault="adversarial_error"
-                data-arm="original">Smart keep · Adversarial error</option>
+                data-arm="original">NVIDIA · Adversarial error</option>
             </select>
           </div>
           <div><label for="case-id">Case</label><select id="case-id" disabled></select></div>
@@ -301,7 +298,7 @@
       </div>
       <p id="request" class="request" hidden></p>
 
-      <div class="flow" id="flow">
+      <div class="flow" id="flow" hidden>
         <svg id="wires" aria-hidden="true"></svg>
         <div class="node" id="n-error">
           <div class="node-head"><span class="num">1</span>Tool error</div>
@@ -347,14 +344,14 @@
         </div>
       </div>
 
-      <div class="narration-bar">
+      <div class="narration-bar" id="narration-bar" hidden>
         <div class="steps-dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
         <p id="narration" aria-live="polite">Press Play to follow the decision.</p>
       </div>
       <p id="status" class="note" role="status">Loading cached evaluation…</p>
     </section>
 
-    <section class="section" aria-labelledby="whatif-heading">
+    <section class="section" id="whatif-panel" aria-labelledby="whatif-heading" hidden>
       <h2 id="whatif-heading">Would the other choice have worked?</h2>
       <p class="lead">Both models' answers to this exact fault are cached, so we can check the road not taken.</p>
       <div class="whatif">
@@ -365,7 +362,7 @@
       <p id="wi-verdict"></p>
     </section>
 
-    <section class="section" aria-labelledby="episode-heading">
+    <section class="section" id="episode-panel" aria-labelledby="episode-heading" hidden>
       <h2 id="episode-heading">Episode details</h2>
       <p class="lead">"Recovered" means the faulted turn executed and matched the reference result and state. Full-conversation completion is reported separately.</p>
       <dl class="facts">
@@ -393,7 +390,7 @@
       </div>
     </section>
 
-    <section class="section" aria-labelledby="policy-heading">
+    <section class="section" id="policy-panel" aria-labelledby="policy-heading" hidden>
       <h2 id="policy-heading">All held-out episodes</h2>
       <p id="population" class="lead"></p>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Policy results table">
@@ -417,6 +414,7 @@
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const presetButtons = Array.from(document.querySelectorAll(".case-btn"));
     const nodes = ["n-error", "n-retry", "n-gate", "n-keep", "n-call", "n-out"].map($);
+    const resultPanels = ["whatif-panel", "episode-panel", "policy-panel"].map($);
     const dots = Array.from($("dots").children);
     const selection = option => [option.dataset.caseId, option.dataset.fault, option.dataset.arm];
     const REQUESTS = {
@@ -435,7 +433,7 @@
     const fmtArgs = args => Object.entries(args || {}).map(([k, v]) => k + "=" + JSON.stringify(v)).join(", ");
     const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-    let metadata, row, currentRequest, runId = 0, wires = {};
+    let metadata, row, policySummary, currentRequest, runId = 0, wires = {};
 
     async function read(url, signal) {
       const response = await fetch(url, { signal });
@@ -462,6 +460,7 @@
     }
     function layoutWires() {
       const svg = $("wires"), box = $("flow").getBoundingClientRect();
+      if (!box.width || !box.height) return;
       svg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
       const state = {};
       for (const [id] of WIRE_DEFS) if (wires[id]) state[id] = wires[id].lit.getAttribute("class");
@@ -528,6 +527,10 @@
 
     function resetStage() {
       runId += 1;
+      $("flow").hidden = true;
+      $("narration-bar").hidden = true;
+      $("cutoff-chip").closest(".chip").hidden = true;
+      resultPanels.forEach(panel => { panel.hidden = true; });
       nodes.forEach(n => { setNode(n, null); n.classList.remove("chosen"); });
       for (const key in wires) {
         wires[key].lit.setAttribute("class", "lit");
@@ -579,7 +582,6 @@
     function renderStatic(r) {
       const { score, cutoff, hasScore, stopped, success } = story(r);
       const action = r.retry?.action;
-      $("cutoff-chip").closest(".chip").hidden = !hasScore;
       show("cutoff-chip", hasScore ? cutoff.toFixed(5) : "—");
       $("gauge").hidden = !hasScore;
       $("gauge-labels").hidden = !hasScore;
@@ -666,31 +668,10 @@
         + " · Full conversation " + (fb.outcome.full_conversation_success ? "completed" : "incomplete") : "");
     }
 
-    function finalState() {
-      const r = row, { s, stopped } = story(r);
-      resetStage();
-      ["n-error", "n-retry", "n-gate"].forEach(id => setNode($(id), "done"));
-      lightWire("e1"); lightWire("e2");
-      if (!stopped) {
-        const chosen = r.route === "fallback" ? "c" : "k", other = chosen === "c" ? "k" : "c";
-        setNode($(chosen === "c" ? "n-call" : "n-keep"), "done"); $(chosen === "c" ? "n-call" : "n-keep").classList.add("chosen");
-        setNode($(other === "c" ? "n-call" : "n-keep"), "dim");
-        lightWire("e" + chosen); lightWire("e" + chosen + "o");
-        wires["e" + other].base.classList.add("off"); wires["e" + other + "o"].base.classList.add("off");
-      } else {
-        setNode($("n-keep"), "dim"); setNode($("n-call"), "dim");
-        ["ek", "ec", "eko", "eco"].forEach(k => wires[k].base.classList.add("off"));
-      }
-      setNode($("n-out"), "done");
-      showMarker();
-      setDot(4); narrate(s.out);
-      document.querySelectorAll(".wi").forEach(w => w.classList.add("show"));
-      $("wi-verdict").classList.add("show");
-    }
-
     function showMarker() {
       const marker = $("marker"), target = $("gauge").dataset.target;
       if (target === "" || target == null) { $("verdict").className = "verdict show " + $("verdict").dataset.kind; return; }
+      $("cutoff-chip").closest(".chip").hidden = false;
       marker.classList.add("show", row.route === "fallback" ? "hi" : "lo");
       marker.style.left = target + "%";
       $("verdict").className = "verdict show " + $("verdict").dataset.kind;
@@ -702,6 +683,9 @@
       const r = row, { s, stopped } = story(r);
       const step = reducedMotion.matches ? 700 : 1000;
       try {
+        $("flow").hidden = false;
+        $("narration-bar").hidden = false;
+        layoutWires();
         setDot(0); setNode($("n-error"), "on"); narrate(s.error);
         await sleep(step, id);
         setNode($("n-error"), "done");
@@ -733,6 +717,8 @@
         }
         setDot(4); setNode($("n-out"), "on"); narrate(s.out);
         await sleep(step, id);
+        resultPanels.forEach(panel => { panel.hidden = false; });
+        renderPolicies(policySummary);
         for (const w of ["wi-small", "wi-fallback", "wi-gate"]) { $(w).classList.add("show"); await sleep(260, id); }
         $("wi-verdict").classList.add("show");
       } catch (e) { /* cancelled by a newer run */ }
@@ -795,12 +781,10 @@
         ]);
         if (request.signal.aborted) return;
         row = episode;
+        policySummary = policies;
         renderStatic(episode);
-        renderPolicies(policies);
-        layoutWires();
         playButton.disabled = false;
-        show("status", `${metadata.case_ids.length} held-out cases · ${metadata.episode_count} episode records · ${caseId} · ${title(decodeURIComponent(fault))} · ${title(arm)} prompt`);
-        if (reducedMotion.matches) finalState(); else play();
+        show("status", `${caseId} · ${title(decodeURIComponent(fault))} · ${title(arm)} prompt · Press Play decision.`);
       } catch (error) {
         if (!request.signal.aborted) show("status", error.message);
       }
