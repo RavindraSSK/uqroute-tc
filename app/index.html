@@ -82,6 +82,10 @@
       background: linear-gradient(180deg, #0f1c31ee, #0b1527ee); box-shadow: 0 30px 80px -40px #000; }
     .stage-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .4rem; }
     .stage-head h2 { font-size: 1.3rem; }
+    .stage-controls { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; }
+    .sound-toggle { display: inline-flex; align-items: center; gap: .4rem; color: var(--muted); cursor: pointer;
+      font-size: .85rem; font-weight: 600; padding: .35rem .65rem; border: 1px solid var(--line); border-radius: 999px; }
+    .sound-toggle input { margin: 0; accent-color: var(--blue); }
     .request { color: var(--muted); font-size: .98rem; max-width: 60rem; margin-bottom: 1rem; }
     .request b { color: var(--text); font-weight: 600; }
     .request[hidden] { display: none; }
@@ -101,7 +105,7 @@
     #wires circle { fill: #fff; filter: drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px currentColor); }
     .node { position: relative; z-index: 1; min-width: 0; border-radius: var(--radius); padding: .95rem 1rem 1rem;
       background: linear-gradient(180deg, #13233c, #0f1c31); border: 1px solid var(--line);
-      opacity: .38; transform: scale(.98); transition: opacity .45s, transform .45s, border-color .45s, box-shadow .45s, filter .45s; }
+      opacity: .38; transform: scale(.98); transition: opacity .24s, transform .24s, border-color .24s, box-shadow .24s, filter .24s; }
     .node.on, .node.done { opacity: 1; transform: none; }
     .flow:not(.preview) .node:not(.on):not(.done):not(.dim) { visibility: hidden; }
     .flow.preview .node > :not(.node-head):not(.gauge) { visibility: hidden; }
@@ -112,6 +116,12 @@
       font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
     .num { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem;
       color: #07111f; background: var(--accent); letter-spacing: 0; }
+    .node.on .num { animation: step-arrival .42s ease-out; }
+    @keyframes step-arrival {
+      0% { box-shadow: 0 0 0 0 var(--accent); transform: scale(.86); }
+      45% { transform: scale(1.12); }
+      100% { box-shadow: 0 0 0 9px transparent; transform: scale(1); }
+    }
     .big { font-size: 1.05rem; font-weight: 700; overflow-wrap: anywhere; }
     .small { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
     .mono.big { font-size: .9rem; letter-spacing: -.01em; }
@@ -148,7 +158,7 @@
     .cutline { position: absolute; top: -9px; bottom: -9px; width: 2px; background: var(--text); border-radius: 2px; }
     .cutlabel { position: absolute; top: -1.45rem; transform: translateX(-50%); font-size: .72rem; color: var(--text); white-space: nowrap; }
     .marker { position: absolute; top: 50%; left: 0%; width: 22px; height: 22px; border-radius: 50%; transform: translate(-50%, -50%);
-      background: #fff; border: 4px solid var(--blue); box-shadow: 0 0 16px var(--blue); opacity: 0; transition: left 1.1s cubic-bezier(.2,.8,.2,1), opacity .3s, border-color .3s, box-shadow .3s; }
+      background: #fff; border: 4px solid var(--blue); box-shadow: 0 0 16px var(--blue); opacity: 0; transition: left .48s cubic-bezier(.2,.8,.2,1), opacity .18s, border-color .18s, box-shadow .18s; }
     .marker.show { opacity: 1; }
     .marker.hi { border-color: var(--amber); box-shadow: 0 0 18px var(--amber); }
     .marker.lo { border-color: var(--teal); box-shadow: 0 0 18px var(--teal); }
@@ -165,7 +175,7 @@
     .check { width: 38px; height: 38px; flex: none; }
     .check circle { fill: none; stroke: var(--accent); stroke-width: 3; opacity: .35; }
     .check path { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; }
-    .node.on .check path, .node.done .check path { transition: stroke-dashoffset .6s .15s ease-out; stroke-dashoffset: 0; }
+    .node.on .check path, .node.done .check path { transition: stroke-dashoffset .33s .06s ease-out; stroke-dashoffset: 0; }
     .scope { margin-top: .45rem; font-size: .8rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: .4rem; }
     .scope b { color: var(--text); font-weight: 600; }
 
@@ -175,6 +185,7 @@
     .steps-dots { display: flex; gap: .4rem; flex: none; }
     .steps-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--wire); transition: background .3s, box-shadow .3s; }
     .steps-dots i.on { background: var(--blue); box-shadow: 0 0 10px var(--blue); }
+    .steps-dots i.current { background: var(--text); box-shadow: 0 0 0 3px #5aa9ff45, 0 0 12px var(--blue); }
     #narration { font-size: 1.08rem; font-weight: 600; min-height: 1.6em; }
     #narration .k { color: var(--amber); }
     #narration .t { color: var(--teal); }
@@ -249,6 +260,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { transition-duration: .01ms !important; }
+      .node.on .num { animation: none; }
     }
   </style>
 </head>
@@ -307,10 +319,13 @@
     <section class="stage" aria-labelledby="pipeline-heading">
       <div class="stage-head">
         <h2 id="pipeline-heading">Follow the decision</h2>
-        <button id="play-decision" class="play" type="button" disabled>
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
-          Play decision
-        </button>
+        <div class="stage-controls">
+          <label class="sound-toggle"><input id="replay-sound" type="checkbox" checked> Sound effects</label>
+          <button id="play-decision" class="play" type="button" disabled>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            Play decision
+          </button>
+        </div>
       </div>
       <p id="request" class="request" hidden></p>
 
@@ -452,6 +467,7 @@
     const controls = ["case-id", "fault", "arm"].map($);
     const featured = $("featured");
     const playButton = $("play-decision");
+    const soundToggle = $("replay-sound");
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const presetButtons = Array.from(document.querySelectorAll(".case-btn"));
     const nodes = ["n-error", "n-retry", "n-gate", "n-keep", "n-call", "n-out"].map($);
@@ -480,6 +496,41 @@
     const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
     let metadata, row, policySummary, currentRequest, episodeStatus, runId = 0, wires = {};
+    let audio, replayGain;
+
+    // Short local tones. Sound starts only from an explicit Play action.
+    const cueNotes = {
+      fault: [330, 247], retry: [523], gate: [660, 784],
+      keep: [587, 784], escalate: [440, 659, 880],
+      recovered: [659, 880, 1047], failed: [392, 294], stopped: [392],
+    };
+    function startSound() {
+      if (!soundToggle.checked || !window.AudioContext) return;
+      try {
+        audio ??= new AudioContext();
+        replayGain = audio.createGain();
+        replayGain.gain.value = .2;
+        replayGain.connect(audio.destination);
+        if (audio.state !== "running") audio.resume().catch(() => {});
+      } catch { /* visual playback still works without audio */ }
+    }
+    function playCue(cue) {
+      if (!replayGain || !soundToggle.checked) return;
+      cueNotes[cue].forEach((frequency, index) => {
+        const start = audio.currentTime + .012 + index * .07;
+        const tone = audio.createOscillator();
+        const envelope = audio.createGain();
+        tone.type = "sine";
+        tone.frequency.value = frequency;
+        envelope.gain.setValueAtTime(0, start);
+        envelope.gain.linearRampToValueAtTime(.25, start + .012);
+        envelope.gain.linearRampToValueAtTime(0, start + .12);
+        tone.connect(envelope).connect(replayGain);
+        tone.onended = () => { tone.disconnect(); envelope.disconnect(); };
+        tone.start(start);
+        tone.stop(start + .12);
+      });
+    }
 
     async function read(url, signal) {
       const response = await fetch(url, { signal });
@@ -536,17 +587,17 @@
     /* ---------- Animation helpers ---------- */
     const sleep = (ms, id) => new Promise((resolve, reject) =>
       setTimeout(() => (id === runId ? resolve() : reject("cancelled")), ms));
-    function lightWire(key, instant) {
+    function lightWire(key) {
       const w = wires[key];
       w.lit.style.strokeDashoffset = 0;
       w.lit.setAttribute("class", "lit full");
-      if (instant) return;
     }
-    function pulse(key, id, duration = 750) {
+    function pulse(key, id) {
       const w = wires[key];
-      if (reducedMotion.matches) { lightWire(key); return sleep(220, id); }
+      if (reducedMotion.matches) { lightWire(key); return sleep(100, id); }
+      const duration = 400;
       const dot = document.createElementNS(SVGNS, "circle");
-      dot.setAttribute("r", 6); dot.style.color = w.lit.style.color;
+      dot.style.color = w.lit.style.color;
       $("wires").append(dot);
       return new Promise((resolve, reject) => {
         const start = performance.now();
@@ -556,7 +607,9 @@
           const e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
           const current = wires[key];
           const p = current.lit.getPointAtLength(current.len * e);
+          if (!dot.isConnected) $("wires").append(dot);
           dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y);
+          dot.setAttribute("r", 5 + 3 * Math.sin(Math.PI * t));
           current.lit.style.strokeDashoffset = current.len * (1 - e);
           if (t < 1) requestAnimationFrame(frame);
           else { dot.remove(); lightWire(key); resolve(); }
@@ -568,11 +621,18 @@
       node.classList.remove("on", "done", "dim");
       if (state) node.classList.add(state);
     }
-    function setDot(i) { dots.forEach((d, j) => d.classList.toggle("on", j <= i)); }
+    function setDot(i) {
+      dots.forEach((dot, index) => {
+        dot.classList.toggle("on", index <= i);
+        dot.classList.toggle("current", index === i);
+      });
+    }
     function narrate(html) { $("narration").innerHTML = html; }
 
     function resetStage() {
       runId += 1;
+      replayGain?.disconnect();
+      replayGain = null;
       $("flow").hidden = true;
       $("flow").classList.remove("preview");
       $("narration-bar").hidden = true;
@@ -727,33 +787,37 @@
     async function play(instant = false) {
       if (!row || playButton.disabled) return;
       const id = resetStage();
-      const r = row, { s, stopped } = story(r);
-      const step = reducedMotion.matches ? 700 : 1000;
+      const r = row, { s, stopped, success } = story(r);
       const pause = ms => instant ? Promise.resolve() : sleep(ms, id);
       const connect = key => instant ? lightWire(key) : pulse(key, id);
+      if (!instant) startSound();
       try {
         show("status", episodeStatus);
         $("flow").hidden = false;
         $("narration-bar").hidden = false;
         layoutWires();
         setDot(0); setNode($("n-error"), "on"); narrate(s.error);
-        await pause(step);
+        playCue("fault");
+        await pause(440);
         setNode($("n-error"), "done");
         await connect("e1");
         setDot(1); setNode($("n-retry"), "on"); narrate(s.retry);
-        await pause(step);
+        playCue("retry");
+        await pause(500);
         setNode($("n-retry"), "done");
         await connect("e2");
         setDot(2); setNode($("n-gate"), "on"); narrate(s.gate);
-        await pause(250);
+        playCue("gate");
+        await pause(100);
         showMarker();
-        await pause(step + 600);
+        await pause(750);
         setNode($("n-gate"), "done");
         if (stopped) {
           setNode($("n-keep"), "dim"); setNode($("n-call"), "dim");
           ["ek", "ec", "eko", "eco"].forEach(k => wires[k].base.classList.add("off"));
           setDot(3); narrate(s.route);
-          await pause(step);
+          playCue("stopped");
+          await pause(520);
         } else {
           const chosen = r.route === "fallback" ? "c" : "k", other = chosen === "c" ? "k" : "c";
           const chosenNode = $(chosen === "c" ? "n-call" : "n-keep"), otherNode = $(other === "c" ? "n-call" : "n-keep");
@@ -761,16 +825,18 @@
           wires["e" + other].base.classList.add("off"); wires["e" + other + "o"].base.classList.add("off");
           await connect("e" + chosen);
           setDot(3); setNode(chosenNode, "on"); chosenNode.classList.add("chosen"); narrate(s.route);
-          await pause(step);
+          playCue(chosen === "c" ? "escalate" : "keep");
+          await pause(520);
           setNode(chosenNode, "done");
           await connect("e" + chosen + "o");
         }
         setDot(4); setNode($("n-out"), "on"); narrate(s.out);
-        await pause(step);
+        if (!stopped) playCue(success ? "recovered" : "failed");
+        await pause(400);
         resultPanels.forEach(panel => { panel.hidden = false; });
         renderCostComparison();
         renderPolicies(policySummary);
-        for (const w of ["wi-small", "wi-fallback", "wi-gate"]) { $(w).classList.add("show"); await pause(260); }
+        for (const w of ["wi-small", "wi-fallback", "wi-gate"]) { $(w).classList.add("show"); await pause(140); }
         $("wi-verdict").classList.add("show");
       } catch (e) { /* cancelled by a newer run */ }
     }
@@ -917,6 +983,9 @@
     }
 
     playButton.addEventListener("click", () => play());
+    soundToggle.addEventListener("change", () => {
+      replayGain?.gain.setTargetAtTime(soundToggle.checked ? .2 : 0, audio.currentTime, .01);
+    });
     costRates.forEach(input => input.addEventListener("input", renderCostComparison));
     document.addEventListener("keydown", e => {
       if (e.ctrlKey || e.altKey || e.metaKey || document.activeElement?.closest("input, select, textarea, [contenteditable]")) return;
