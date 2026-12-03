@@ -206,6 +206,11 @@
 
     /* Policy table */
     .table-scroll { overflow-x: auto; }
+    .cost-rates { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; margin: .85rem 0; }
+    .cost-rates label { display: flex; align-items: center; gap: .45rem; color: var(--muted); font-size: .85rem; }
+    .cost-rates input { width: 6rem; padding: .35rem .5rem; border: 1px solid #355074; border-radius: .4rem;
+      background: #0b1628; color: var(--text); font: inherit; font-variant-numeric: tabular-nums; }
+    .cost-takeaway { font-weight: 700; margin: .65rem 0; }
     table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
     th, td { padding: .55rem .6rem; border-bottom: 1px solid var(--line); text-align: right; }
     th:first-child, td:first-child { text-align: left; }
@@ -362,6 +367,29 @@
       <p id="wi-verdict"></p>
     </section>
 
+    <section class="section" id="cost-panel" aria-labelledby="cost-heading" hidden>
+      <h2 id="cost-heading">Recovery cost comparison</h2>
+      <p id="cost-population" class="lead"></p>
+      <p id="cost-episode"></p>
+      <p id="cost-calls" class="cost-takeaway"></p>
+      <div class="cost-rates" role="group" aria-label="Illustrative prices per model request">
+        <label for="rate-7b">USD per 7B retry
+          <input id="rate-7b" type="number" min="0" step="any" value="0.002" required>
+        </label>
+        <label for="rate-14b">USD per 14B call
+          <input id="rate-14b" type="number" min="0" step="any" value="0.010" required>
+        </label>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Recovery cost table">
+        <table aria-describedby="cost-population cost-method">
+          <thead><tr><th scope="col">Policy</th><th scope="col">7B retries</th><th scope="col">14B calls</th><th scope="col">Turns recovered</th><th scope="col">Est. model cost</th><th scope="col">Est. cost per recovery</th></tr></thead>
+          <tbody id="cost-policies"></tbody>
+        </table>
+      </div>
+      <p id="cost-estimate" class="cost-takeaway" aria-live="polite"></p>
+      <p id="cost-method" class="note">Illustrative post-fault model-request costs. Each estimate multiplies the recorded 7B retries and 14B calls by the prices above. Initial generation, tool execution, and hosting are excluded.</p>
+    </section>
+
     <section class="section" id="episode-panel" aria-labelledby="episode-heading" hidden>
       <h2 id="episode-heading">Episode details</h2>
       <p class="lead">"Recovered" means the faulted turn executed and matched the reference result and state. Full-conversation completion is reported separately.</p>
@@ -414,7 +442,8 @@
     const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
     const presetButtons = Array.from(document.querySelectorAll(".case-btn"));
     const nodes = ["n-error", "n-retry", "n-gate", "n-keep", "n-call", "n-out"].map($);
-    const resultPanels = ["whatif-panel", "episode-panel", "policy-panel"].map($);
+    const resultPanels = ["whatif-panel", "cost-panel", "episode-panel", "policy-panel"].map($);
+    const costRates = ["rate-7b", "rate-14b"].map($);
     const dots = Array.from($("dots").children);
     const selection = option => [option.dataset.caseId, option.dataset.fault, option.dataset.arm];
     const REQUESTS = {
@@ -430,6 +459,10 @@
     const referralNames = { none: "No referral", optional: "Optional", mandatory: "Mandatory" };
     const title = v => v.replace(/_/g, " ").replace(/^./, c => c.toUpperCase());
     const count = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 });
+    const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+    const singleCost = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: "USD", minimumFractionDigits: 3, maximumFractionDigits: 4,
+    });
     const fmtArgs = args => Object.entries(args || {}).map(([k, v]) => k + "=" + JSON.stringify(v)).join(", ");
     const escapeHtml = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -718,6 +751,7 @@
         setDot(4); setNode($("n-out"), "on"); narrate(s.out);
         await sleep(step, id);
         resultPanels.forEach(panel => { panel.hidden = false; });
+        renderCostComparison();
         renderPolicies(policySummary);
         for (const w of ["wi-small", "wi-fallback", "wi-gate"]) { $(w).classList.add("show"); await sleep(260, id); }
         $("wi-verdict").classList.add("show");
@@ -742,6 +776,59 @@
       selection(featured.selectedOptions[0]).forEach((v, i) => { controls[i].value = v; });
       syncPresetButtons();
       return update();
+    }
+
+    function renderCostComparison() {
+      const { gate, fallback } = policySummary.policies;
+      const [retryRate, fallbackRate] = costRates.map(input => input.valueAsNumber);
+      const estimate = policy => policy.small_retry_calls * retryRate + policy.fallback_calls * fallbackRate;
+      const gateCost = estimate(gate), fallbackCost = estimate(fallback);
+      const validRates = costRates.every(input => input.validity.valid)
+        && Number.isFinite(gateCost) && Number.isFinite(fallbackCost);
+      const avoidedCalls = fallback.fallback_calls - gate.fallback_calls;
+      const avoidedShare = avoidedCalls / fallback.fallback_calls * 100;
+      show("cost-population", `${title(policySummary.arm)} prompt · ${policySummary.exposed} exposed recoverable episodes`);
+      show("cost-calls", `The gate used ${avoidedCalls} fewer 14B calls (${avoidedShare.toFixed(1)}%) than Always 14B.`);
+
+      if (row.retry) {
+        const calls = Number(row.route === "fallback");
+        const cost = validRates ? " · est. " + singleCost.format(retryRate + calls * fallbackRate) : "";
+        show("cost-episode", `This episode · Gate used 1 7B retry and ${calls} 14B call${calls === 1 ? "" : "s"}${cost}.`);
+      } else {
+        show("cost-episode", "This episode used no recovery model requests.");
+      }
+
+      const rows = [];
+      for (const [policy, stats, cost] of [["gate", gate, gateCost], ["fallback", fallback, fallbackCost]]) {
+        const tr = document.createElement("tr");
+        tr.dataset.policy = policy;
+        const name = document.createElement("th");
+        name.scope = "row";
+        name.textContent = policyNames[policy];
+        tr.append(name);
+        const cells = [
+          stats.small_retry_calls, stats.fallback_calls, stats.primary_successes,
+          validRates ? dollars.format(cost) : "—",
+          validRates && stats.primary_successes ? singleCost.format(cost / stats.primary_successes) : "—",
+        ];
+        for (const value of cells) {
+          const cell = document.createElement("td");
+          cell.textContent = value;
+          tr.append(cell);
+        }
+        rows.push(tr);
+      }
+      $("cost-policies").replaceChildren(...rows);
+
+      let note = "Enter a nonnegative price for each model request.";
+      if (validRates) {
+        note = `Estimated gate cost ${dollars.format(gateCost)} vs. ${dollars.format(fallbackCost)} for Always 14B.`;
+        if (fallbackCost > 0 && gateCost !== fallbackCost) {
+          const percent = Math.abs(1 - gateCost / fallbackCost) * 100;
+          note += ` That is ${percent.toFixed(1)}% ${gateCost < fallbackCost ? "lower" : "higher"}.`;
+        }
+      }
+      show("cost-estimate", note);
     }
 
     function renderPolicies(summary) {
@@ -806,6 +893,7 @@
     }
 
     playButton.addEventListener("click", play);
+    costRates.forEach(input => input.addEventListener("input", renderCostComparison));
     document.addEventListener("keydown", e => {
       if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.altKey && !e.metaKey
         && !["SELECT", "INPUT"].includes(document.activeElement?.tagName)) play();

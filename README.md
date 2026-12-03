@@ -76,7 +76,10 @@ Open [http://localhost:8000](http://localhost:8000). Pick a featured example
 or choose a case, fault, and prompt arm under **Explore any episode**. Press
 **Play decision** to reveal the tool error, saved Qwen 7B retry, cutoff check,
 chosen route, and outcome in order. Changing the selection clears the
-displayed decision. The episode details and policy table appear after playback.
+displayed decision. The cost comparison, episode details, and policy table appear
+after playback. **Recovery cost comparison** uses the selected arm's verified
+7B retry and 14B call counts. Adjust the illustrative per-request prices to see
+estimated post-fault model cost and cost per recovered turn.
 The episode also shows the cached Qwen 14B response evaluated under
 always-fallback and the recorded recovery outcome for each of the five
 episode policies.
