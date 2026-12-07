@@ -1,16 +1,16 @@
 """Run and checkpoint serving probes for a preregistered Amendment 2 profile."""
 
 import argparse
-import ast
 import json
 import os
 import signal
 import subprocess
 import threading
 import time
+from datetime import datetime, timezone
 from functools import partial
 from importlib.metadata import version
-from math import isfinite
+from math import ceil, isfinite
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import Request, urlopen
@@ -18,9 +18,10 @@ from urllib.request import Request, urlopen
 from tools.held_out_evaluation_v1.serve import launch_args
 from uqroute_tc.inference.pilot import _atomic_json, token_evidence
 
+from .amendment2_catalog import development_ids, validate_catalog
 from .client import SYSTEM, tool_action
 from .run import ROOT, read
-from .simulator import canonical, digest
+from .simulator import PHASES, RECOVERABLE, canonical, digest
 
 MODELS = {
     "qwen8b": ("Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218", ("T4",)),
@@ -31,6 +32,13 @@ MODELS = {
     "gemma12b": ("google/gemma-3-12b-it", "96b6f1eccf38110c56df3a15bffe176da04bfd80", ("T4",)),
 }
 ENGINE = "0.30.0"
+KAGGLE_SESSION_SECONDS = 12 * 60 * 60
+REGISTERED_ARMS = {
+    "A.BFCL.original": ("A", "bfcl", "original"),
+    "A.BFCL.structured": ("A", "bfcl", "structured"),
+    "A.ToolMisuseBench.original": ("A", "toolmisusebench", "original"),
+    "B.BFCL.original": ("B", "bfcl", "original"),
+}
 SYNTHETIC = [
     {"role": "system", "content": SYSTEM},
     {"role": "user", "content": 'Tool: ping, no arguments. Return {"name":"ping","parameters":{}}.'},
@@ -52,6 +60,7 @@ def check_access(model):
 
     model_id, revision, _ = MODELS[model]
     if model.startswith("qwen"):
+        HfApi().model_info(model_id, revision=revision, token=False)
         return
     token = os.environ.get("HF_TOKEN")
     if not token:
@@ -62,35 +71,6 @@ def check_access(model):
         raise ValueError("No weight shard listed at the pinned revision.")
     for name in ("tokenizer.json", shard):
         get_hf_file_metadata(hf_hub_url(model_id, name, revision=revision), token=token)
-
-
-def development_ids():
-    bfcl = read(ROOT / "config/bfcl_multiturn_panel_v1.json")["split"]
-    notebook = read(ROOT / "notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb")
-    source = next(cell["source"] for cell in notebook["cells"] if cell["id"] == "frozen-inputs")
-    syntax = ast.parse("".join(source))
-    assignment = next(node for node in syntax.body if isinstance(node, ast.Assign)
-                      and any(isinstance(t, ast.Name) and t.id == "SOURCES" for t in node.targets))
-    toolmisuse = json.loads(ast.literal_eval(assignment.value)["panels.json"])
-    return {
-        "bfcl": set(bfcl["frozen_development_case_ids"]),
-        "toolmisusebench": {row["task_id"] for row in toolmisuse["development"]},
-    }
-
-
-def validate_catalog(catalog):
-    ids = development_ids()
-    if catalog.keys() != ids.keys():
-        raise ValueError("The catalog must contain BFCL and ToolMisuseBench development prompts.")
-    for benchmark, rows in catalog.items():
-        keys = {(row["case_id"], row["prompt_id"]) for row in rows}
-        if len(keys) != len(rows) or {case for case, _ in keys} != ids[benchmark]:
-            raise ValueError(f"{benchmark} catalog must cover exactly the frozen development IDs.")
-        if any(not row["messages"] or any(
-            msg.get("role") not in {"system", "user", "assistant"} or
-            not isinstance(msg.get("content"), str) for msg in row["messages"]
-        ) for row in rows):
-            raise ValueError(f"Invalid chat messages in {benchmark}.")
 
 
 def longest(rows, tokenize):
@@ -174,8 +154,70 @@ def probe(send, fields, messages, strict):
     }
 
 
+def registered_requests(model, catalog):
+    pair = "B" if model.startswith(("llama", "gemma")) else "A"
+    small = model in {"qwen8b", "llama8b"}
+    panel = read(ROOT / "config/bfcl_multiturn_panel_v1.json")["split"]
+    bfcl_cases = len(panel["frozen_development_case_ids"]) * len(PHASES) + len(
+        panel["frozen_evaluation_case_ids"])
+    toolmisuse_development = len(development_ids()["toolmisusebench"])
+    toolmisuse_evaluation = 120  # Registered panel size; evaluation prompts are not read.
+    continuation_counts = {}
+    for row in catalog["bfcl"]:
+        if "/continuation/" in row["prompt_id"]:
+            case = row["case_id"]
+            continuation_counts[case] = continuation_counts.get(case, 0) + 1
+    continuation_allowance = max(continuation_counts.values(), default=0)
+    count = 0
+    benchmarks = set()
+    for arm_pair, benchmark, _ in REGISTERED_ARMS.values():
+        if arm_pair != pair:
+            continue
+        if benchmark == "bfcl":
+            count += bfcl_cases * (len(RECOVERABLE) * 2 + (continuation_allowance if small else 0))
+            if small and benchmark not in benchmarks:
+                count += bfcl_cases
+        elif small:
+            count += 2 * (toolmisuse_development + toolmisuse_evaluation)
+        else:
+            count += toolmisuse_evaluation
+        benchmarks.add(benchmark)
+    return count
+
+
+def project_seconds(startup, runtime, gpu):
+    sessions = max(1, ceil(runtime / KAGGLE_SESSION_SECONDS)) if gpu == "T4" else 1
+    return runtime + startup * sessions
+
+
+def apply_quota(saved, count, gpu, elapsed):
+    runtime = max(p["wall_seconds"] for p in saved["probes"].values()) * count
+    saved["projected_seconds"] = project_seconds(saved["startup_seconds"], runtime, gpu)
+    attempt = saved["attempts"][-1]
+    attempt["elapsed_seconds"] = elapsed
+    attempt["projected_remaining_seconds"] = saved["projected_seconds"]
+    saved["quota_pass"] = gpu != "T4" or (
+        elapsed + saved["projected_seconds"] <= attempt["remaining_quota_seconds"])
+    failure = next((name for name, p in saved["probes"].items() if p["status"] != "pass"), None)
+    if failure or not saved["quota_pass"]:
+        saved.update(status="fail", failure_stage=f"{failure}_completion" if failure else "quota")
+    else:
+        saved["status"] = "pass"
+        saved.pop("failure_stage", None)
+
+
+def runtime_versions():
+    import torch
+
+    return {"vllm": version("vllm"), "torch": version("torch"),
+            "transformers": version("transformers"), "cuda": torch.version.cuda}
+
+
 def run(args, catalog):
     profile = profile_for(args.model, args.gpu)
+    count = registered_requests(args.model, catalog)
+    if args.registered_requests is not None and args.registered_requests != count:
+        raise ValueError(f"--registered-requests must match the registered count ({count}).")
     config = read(ROOT / "docs/config/task1_single_sample_v1.json")["single_sample"]
     command = launch_args(profile, config, args.gpu, 2 if args.gpu == "T4" else 1)
     command[command.index("--port") + 1] = str(args.port)
@@ -185,15 +227,27 @@ def run(args, catalog):
     template = {"chat_template_kwargs": {"enable_thinking": False}} if args.model.startswith("qwen") else {}
     binding = {
         "profile": profile, "gpu": args.gpu, "fields": fields | template, "command": command,
-        "catalog_sha256": digest(canonical(catalog).encode()),
+        "catalog_sha256": digest(args.development_prompts.read_bytes()),
         "code_sha256": digest(Path(__file__).read_bytes()),
-        "registered_requests": args.registered_requests, "remaining_quota_seconds": args.remaining_quota_seconds,
+        "registered_requests": count,
         "container_or_lock": args.runtime_id,
     }
     saved = read(args.output) if args.output.exists() else {"binding": binding, "probes": {}}
     if saved["binding"] != binding:
         raise ValueError("Output checkpoint belongs to a different smoke configuration.")
-    if saved.get("status") in {"pass", "fail"}:
+    if saved.get("status") == "fail" and saved.get("failure_stage") != "quota":
+        return saved
+    attempt_started = time.monotonic()
+    saved.setdefault("attempts", []).append({
+        "started_utc": datetime.now(timezone.utc).isoformat(),
+        "remaining_quota_seconds": args.remaining_quota_seconds,
+        "unfinished_probes": [
+            name for name in ("synthetic", "bfcl", "toolmisusebench") if name not in saved["probes"]
+        ],
+    })
+    if not saved["attempts"][-1]["unfinished_probes"]:
+        apply_quota(saved, count, args.gpu, 0)
+        _atomic_json(args.output, saved)
         return saved
     _atomic_json(args.output, saved)
     send = partial(request, args.port)
@@ -211,7 +265,12 @@ def run(args, catalog):
             raise ValueError("Selected smoke port is already serving requests.")
         if "hardware" in saved and saved["hardware"] != [list(device) for device in hardware]:
             raise ValueError("Visible GPU models, memory, or driver differ from the checkpoint.")
+        software = runtime_versions()
+        if "software" in saved and saved["software"] != software:
+            raise ValueError("Runtime software versions differ from the checkpoint.")
+        saved["software"] = software
         saved["hardware"] = hardware
+        saved["driver_versions"] = sorted({driver for _, _, driver in hardware})
         _atomic_json(args.output, saved)
         stage = "model_load"
         started = time.monotonic()
@@ -228,6 +287,7 @@ def run(args, catalog):
         else:
             raise RuntimeError("Model failed to start. See the local server log.")
         saved["startup_seconds"] = time.monotonic() - started
+        _atomic_json(args.output, saved)
 
         def tokenize(messages):
             return send("/tokenize", {"model": profile["model_id"], "messages": messages,
@@ -247,11 +307,7 @@ def run(args, catalog):
                 "prompt_sha256": digest(canonical(row["messages"]).encode()),
             }
             _atomic_json(args.output, saved)
-        slowest = max(p["wall_seconds"] for p in saved["probes"].values())
-        saved["projected_seconds"] = saved["startup_seconds"] + slowest * args.registered_requests
-        saved["quota_pass"] = args.gpu != "T4" or saved["projected_seconds"] <= args.remaining_quota_seconds
-        saved["status"] = "pass" if saved["quota_pass"] and all(
-            result["status"] == "pass" for result in saved["probes"].values()) else "fail"
+        apply_quota(saved, count, args.gpu, time.monotonic() - attempt_started)
     except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as error:
         saved.update(status="fail", failure_stage=stage, error_type=type(error).__name__)
     finally:
@@ -282,9 +338,8 @@ def main():
         check_access(args.model)
         print(f"Access check passed for {args.model} at {MODELS[args.model][1]}.")
         return
-    if not all((args.gpu, args.development_prompts, args.output, args.registered_requests,
-                args.runtime_id)) or args.registered_requests < 1:
-        parser.error("Supply a GPU, development prompt catalog, output, runtime ID and positive request count.")
+    if not all((args.gpu, args.development_prompts, args.output, args.runtime_id)):
+        parser.error("Supply a GPU, development prompt catalog, output and runtime ID.")
     if args.gpu == "T4" and (args.remaining_quota_seconds is None or args.remaining_quota_seconds < 0):
         parser.error("Supply the remaining Kaggle quota in seconds.")
     catalog = read(args.development_prompts)
