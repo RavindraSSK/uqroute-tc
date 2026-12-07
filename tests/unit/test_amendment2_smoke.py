@@ -1,0 +1,199 @@
+import pytest
+
+from tools.bfcl_recovery_v1 import amendment2_smoke as smoke
+
+
+def test_registered_hardware_and_precision():
+    assert smoke.profile_for("qwen32b", "T4")["dtype"] == "float16"
+    assert smoke.profile_for("qwen32b", "A100")["dtype"] == "float16"
+    assert smoke.profile_for("gemma27b", "A100")["dtype"] == "bfloat16"
+    assert smoke.profile_for("gemma12b", "T4")["dtype"] == "float16"
+    with pytest.raises(ValueError, match="not registered"):
+        smoke.profile_for("gemma27b", "T4")
+
+
+def test_catalog_rejects_non_development_case():
+    ids = smoke.development_ids()
+    assert {name: len(cases) for name, cases in ids.items()} == {"bfcl": 20, "toolmisusebench": 60}
+    catalog = {
+        name: [{"case_id": key, "prompt_id": "initial", "messages": smoke.SYNTHETIC} for key in cases]
+        for name, cases in ids.items()
+    }
+    smoke.validate_catalog(catalog)
+    catalog["bfcl"][0]["case_id"] = "unknown"
+    with pytest.raises(ValueError, match="exactly the frozen development IDs"):
+        smoke.validate_catalog(catalog)
+
+
+def test_longest_uses_rendered_length_and_deterministic_ties():
+    rows = [
+        {"case_id": "b", "prompt_id": "retry", "messages": "xxxx"},
+        {"case_id": "a", "prompt_id": "retry", "messages": "yyyy"},
+        {"case_id": "0", "prompt_id": "initial", "messages": "z"},
+    ]
+    count, row = smoke.longest(rows, len)
+    assert count == 4
+    assert row["case_id"] == "a"
+
+
+@pytest.mark.parametrize(("message", "alternative", "expected"), [
+    ('{"name":"ping","parameters":{}}', -1.0, "pass"),
+    ("plain text", -1.0, "fail"),
+    ('{"name":"ping","parameters":{}}', float("nan"), "fail"),
+])
+def test_strict_probe_checks_object_and_logprobs(monkeypatch, message, alternative, expected):
+    monkeypatch.setattr(smoke, "gpu_report", lambda fields: [("1234",)])
+    choice = {
+        "finish_reason": "stop", "message": {"content": message},
+        "logprobs": {"content": [{
+            "bytes": list(message.encode()), "logprob": -0.1,
+            "top_logprobs": [{"logprob": alternative}],
+        }]},
+    }
+
+    def send(endpoint, payload):
+        assert endpoint == "/v1/chat/completions"
+        assert payload["max_tokens"] == 256
+        return {"choices": [choice], "usage": {"completion_tokens": 1}}
+
+    report = smoke.probe(send, {"max_tokens": 256}, smoke.SYNTHETIC, strict=True)
+    assert report["status"] == expected
+    assert report["peak_sampled_gpu_memory_mib"] == [1234]
+
+
+def test_resume_skips_probes_and_uses_new_quota(tmp_path, monkeypatch):
+    from argparse import Namespace
+    from types import SimpleNamespace
+    from urllib.error import URLError
+
+    calls = []
+    serving = False
+    interrupted = False
+    messages = '{"name":"ping","parameters":{}}'
+    model = smoke.MODELS["qwen8b"][0]
+    choice = {"message": {"content": messages}, "finish_reason": "stop",
+              "logprobs": {"content": [{"bytes": list(messages.encode()), "logprob": -1.0}]}}
+
+    def request(port, endpoint, payload=None, timeout=180):
+        nonlocal interrupted
+        if endpoint == "/v1/models":
+            if not serving:
+                raise URLError("no server")
+            return {"data": [{"id": model}]}
+        if endpoint == "/tokenize":
+            return {"count": 10}
+        prompt = payload["messages"][-1]["content"]
+        calls.append(prompt)
+        if prompt == "BFCL" and not interrupted:
+            interrupted = True
+            raise KeyboardInterrupt
+        return {"choices": [choice], "usage": {"completion_tokens": 1}}
+
+    def start(*args, **kwargs):
+        nonlocal serving
+        serving = True
+        return SimpleNamespace(pid=123, poll=lambda: None, wait=lambda timeout: None)
+
+    def stop(*args):
+        nonlocal serving
+        serving = False
+
+    def gpu_report(fields):
+        return [("T4", "15000", "driver")] * 2 if fields.startswith("name,") else [("100",)] * 2
+
+    monkeypatch.setattr(smoke, "request", request)
+    monkeypatch.setattr(smoke, "gpu_report", gpu_report)
+    monkeypatch.setattr(smoke, "version", lambda package: smoke.ENGINE)
+    monkeypatch.setattr(smoke, "check_access", lambda model: None)
+    monkeypatch.setattr(smoke, "runtime_versions", lambda: {"torch": "fake", "cuda": "fake"})
+    monkeypatch.setattr(smoke.subprocess, "Popen", start)
+    monkeypatch.setattr(smoke.os, "killpg", stop)
+    catalog = {key: [{"case_id": key, "prompt_id": "initial",
+                      "messages": [{"role": "user", "content": prompt}]}]
+               for key, prompt in (("bfcl", "BFCL"), ("toolmisusebench", "ToolMisuseBench"))}
+    catalog_path = tmp_path / "catalog.json"
+    catalog_path.write_text("{}")
+    args = Namespace(model="qwen8b", gpu="T4", port=8792, output=tmp_path / "out.json",
+                     registered_requests=None, remaining_quota_seconds=1,
+                     development_prompts=catalog_path, runtime_id="fake")
+    with pytest.raises(KeyboardInterrupt):
+        smoke.run(args, catalog)
+    args.remaining_quota_seconds = 100000
+    report = smoke.run(args, catalog)
+    assert report["status"] == "pass"
+    assert calls == [smoke.SYNTHETIC[-1]["content"], "BFCL", "BFCL", "ToolMisuseBench"]
+    assert [a["remaining_quota_seconds"] for a in report["attempts"]] == [1, 100000]
+    assert report["attempts"][1]["unfinished_probes"] == ["bfcl", "toolmisusebench"]
+    args.remaining_quota_seconds = 0
+    report = smoke.run(args, catalog)
+    assert (report["status"], report["failure_stage"]) == ("fail", "quota")
+    assert len(calls) == 4
+    args.runtime_id = "different"
+    with pytest.raises(ValueError, match="different smoke configuration"):
+        smoke.run(args, catalog)
+
+
+def test_quota_includes_kaggle_restarts():
+    assert smoke.project_seconds(20, 86401, "T4") == 86461
+    assert smoke.project_seconds(20, 86401, "A100") == 86421
+
+
+def test_catalog_export_is_deterministic_and_rejects_eval(tmp_path, monkeypatch):
+    import json
+    from zipfile import ZipFile
+
+    from tools.bfcl_recovery_v1 import amendment2_catalog as catalog
+
+    bfcl, toolmisuse = tmp_path / "b.zip", tmp_path / "t.zip"
+    approved = {"bfcl": {"dev-b"}, "toolmisusebench": {"dev-t"}}
+    monkeypatch.setattr(catalog, "development_ids", lambda: approved)
+    data = json.dumps({"messages": smoke.SYNTHETIC})
+    with ZipFile(bfcl, "w") as out:
+        out.writestr("calls/initial/dev-b.json", data)
+        out.writestr("calls/transient/small/dev-b/schema_drift/original/standard.json", data)
+    with ZipFile(toolmisuse, "w") as out:
+        out.writestr("development_initial/dev-t.json", data)
+        out.writestr("evaluation_initial/eval-t.json", "unreadable evaluation record")
+
+    def evidence(path):
+        if path.name.startswith("bfcl"):
+            return {"archive_sha256": catalog.digest(bfcl.read_bytes())}
+        return {"archive": {"sha256": catalog.digest(toolmisuse.read_bytes())}}
+
+    monkeypatch.setattr(catalog, "read", evidence)
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    assert catalog.export_catalog(bfcl, toolmisuse, a) == catalog.export_catalog(bfcl, toolmisuse, b)
+    assert a.read_bytes() == b.read_bytes()
+    assert len(json.loads(a.read_bytes())["bfcl"]) == 2
+    with ZipFile(bfcl, "a") as out:
+        out.writestr("calls/initial/eval-b.json", "must reject the case ID before reading")
+    with pytest.raises(ValueError, match="non-development case ID"):
+        catalog.export_catalog(bfcl, toolmisuse, a)
+
+
+@pytest.mark.parametrize(
+    ("a100", "large", "fallback_a", "fallback_b"),
+    [(True, False, "qwen32b", "gemma12b"), (False, False, "qwen14b", "gemma12b"),
+     (True, True, "qwen32b", "gemma27b")],
+)
+def test_manifest_follows_fallback_order(a100, large, fallback_a, fallback_b):
+    from tools.bfcl_recovery_v1.amendment2_manifest import build_manifest
+
+    reports = {}
+    for key in (("qwen8b", "T4"), ("llama8b", "T4"), ("qwen32b", "T4"),
+                ("qwen32b", "A100"), ("qwen14b", "T4"), ("gemma12b", "T4"), ("gemma27b", "A100")):
+        fail = key == ("qwen32b", "T4")
+        reports[key] = {"status": "fail" if fail else "pass", "projected_seconds": 15,
+                        "failure_stage": "quota" if fail else None, "sha256": "-".join(key),
+                        "binding": {"catalog_sha256": "catalog"}}
+    manifest = build_manifest(reports, {"nrp_a100": a100, "nrp_a100_80gb": large,
+                                        "kaggle_remaining_quota_seconds": 90,
+                                        "availability_evidence": "mock allocations"})
+    arms = manifest["arms"]
+    assert arms["A.BFCL.original"]["fallback_attempts"][0]["failure_stage"] == "quota"
+    for arm, model in (("A.BFCL.original", fallback_a), ("B.BFCL.original", fallback_b)):
+        assert arms[arm]["chosen_profile"]["fallback"]["profile"] == smoke.profile_for(
+            model, "A100" if model in {"qwen32b", "gemma27b"} else "T4")
+    assert manifest["ready_for_collection"]
+    assert manifest["kaggle_budget"]["projected_seconds"] == (
+        30 + (15 if fallback_a == "qwen14b" else 0) + (15 if fallback_b == "gemma12b" else 0))
