@@ -2,7 +2,16 @@
 
 ## Question and scope
 
-Does development-frozen mean-token-NLL routing improve executable faulted-turn recovery over matched-random referral for a newer model pair? The primary comparison is Pair A on BFCL with the original prompt. The structured arm and Pair B are secondary and may be omitted if compute is unavailable. Record which arms and pairs will run before generating their evaluation outputs. Report every attempted arm, including stopped or incomplete runs.
+Does development-frozen mean-token-NLL routing improve executable faulted-turn recovery over matched-random referral for a newer model pair?
+
+| Registration | Pair | Benchmark and prompt arm |
+| --- | --- | --- |
+| Primary | A | BFCL original |
+| Secondary | A | BFCL structured |
+| Secondary | A | ToolMisuseBench v0.2 original |
+| Secondary | B | BFCL original |
+
+This table fixes the pairs and arms before any development run. Freeze the selected serving profiles and record any dropped run before benchmark collection. Drop an arm or pair only for documented compute or execution-access failure, such as quota, GPU availability, or denied checkpoint access. Never drop or switch an arm based on recovery outcomes, effect estimates, or intervals. Preserve the original development feasibility rules and report any protocol stop as such. Report every registered arm, including omissions and incomplete runs.
 
 Reuse the [BFCL panel](../../config/bfcl_multiturn_panel_v1.json) and the [original preregistration](BFCL_MULTITURN_RECOVERY_PREREGISTRATION.md), including Amendment 1a. Its 20 development cases and 78 evaluation cases are disjoint. This is a model-pair replication on the same panel. Additional model outputs from the same tasks do not increase the number of independent evaluation groups. The published comparison with the prior Qwen pair is descriptive, especially if the sets of exposed episodes differ.
 
@@ -10,15 +19,29 @@ Reuse the [BFCL panel](../../config/bfcl_multiturn_panel_v1.json) and the [origi
 
 Use the same revision for model weights and tokenizer in each row.
 
-| Pair | Role | Model | Hugging Face revision |
+| Pair | Role and serving profile | Model | Hugging Face revision |
 | --- | --- | --- | --- |
-| A | Initial call, retry, continuation | [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) | `b968826d9c46dd6066d109eabc6255188de91218` |
-| A and B | Fallback | [Qwen3-32B-AWQ](https://huggingface.co/Qwen/Qwen3-32B-AWQ/tree/0499c3ac83fdef8810b907a23894ba91e95eddd8) | `0499c3ac83fdef8810b907a23894ba91e95eddd8` |
-| B | Initial call, retry, continuation | [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/tree/0e9e39f249a16976918f6564b8830bc894c89659) | `0e9e39f249a16976918f6564b8830bc894c89659` |
+| A | Initial call, retry, continuation · Kaggle T4 ×2 | [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218) | `b968826d9c46dd6066d109eabc6255188de91218` |
+| A | First fallback choice · Kaggle T4 ×2 or NRP A100 | [Qwen3-32B-AWQ](https://huggingface.co/Qwen/Qwen3-32B-AWQ/tree/0499c3ac83fdef8810b907a23894ba91e95eddd8) | `0499c3ac83fdef8810b907a23894ba91e95eddd8` |
+| A | Contingency fallback · Kaggle T4 ×2 | [Qwen3-14B-AWQ](https://huggingface.co/Qwen/Qwen3-14B-AWQ/tree/31c69efc29464b6bb0aee1398b5a7b50a99340c3) | `31c69efc29464b6bb0aee1398b5a7b50a99340c3` |
+| B | Initial call, retry, continuation · Kaggle T4 ×2 | [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/tree/0e9e39f249a16976918f6564b8830bc894c89659) | `0e9e39f249a16976918f6564b8830bc894c89659` |
+| B | First fallback choice · NRP A100 | [Gemma-3-27B-it](https://huggingface.co/google/gemma-3-27b-it/tree/005ad3404e59d6023443cb575daa05336842228a) | `005ad3404e59d6023443cb575daa05336842228a` |
+| B | Contingency fallback · Kaggle T4 ×2 | [Gemma-3-12B-it](https://huggingface.co/google/gemma-3-12b-it/tree/96b6f1eccf38110c56df3a15bffe176da04bfd80) | `96b6f1eccf38110c56df3a15bffe176da04bfd80` |
 
-Use Kaggle GPU T4 ×2 with sequential vLLM 0.30.0 serving, FP16 dtype and tensor parallel size 2 for every model, including the fallback. Use the checkpoint's native AWQ quantization for fallback. Use the same serving profile for development and evaluation for each model. Pin the container or package lock, exact GPU, driver, model and tokenizer revisions, request settings and code hashes in the run manifest. The CPU preflight verifies the pinned BFCL wheel and trajectories. A GPU smoke test uses a synthetic schema and verifies model load, the one-object response contract, visible response log-probabilities, token alignment, and the effective request settings before benchmark collection. If either model fails the T4 ×2 smoke test, stop and record the failure before any benchmark request.
+Use sequential vLLM 0.30.0 serving with FP16 dtype. Use tensor parallel size 2 on Kaggle T4 ×2 and size 1 on a single NRP A100. Use native AWQ for the Qwen fallback checkpoints and unquantized weights for Gemma. Plan for a single 80 GB A100 for Gemma 27B.
 
-Pass `chat_template_kwargs.enable_thinking=false` for every Qwen3 request. Reuse the BFCL prompt-based JSON contract, parser and aligned NLL scorer. Use temperature 0.01, top-p 0.8, top-k 20, repetition penalty 1.05, request seed 42, 256 generated tokens and five top log-probabilities. Record the effective settings. Calibrate each small model independently because tokenization and score distributions can differ. A runtime or request-profile change after the first benchmark request requires a recorded amendment and a fresh development freeze for that profile.
+1. **Pair A.** Smoke-test Qwen3-32B-AWQ on Kaggle T4 ×2. If it fails to load, runs out of memory at the maximum real development context, lacks usable log probabilities, or projects beyond the remaining Kaggle quota, use the same revision on an NRP A100 in namespace `trace-ai` and smoke-test it there. If an eligible A100 allocation is unavailable, smoke-test and use Qwen3-14B-AWQ on Kaggle T4 ×2. If the selected contingency fails, record the failure and stop affected arms before collection.
+2. **Pair B.** Use Gemma-3-27B-it on an NRP A100 in namespace `trace-ai`. If an eligible A100 allocation is unavailable, smoke-test and use Gemma-3-12B-it on Kaggle T4 ×2. If the selected fallback fails preflight or smoke, record the failure and stop affected arms before collection.
+
+Pin the chosen models and serving profiles before the first benchmark collection request. Record the smoke results, remaining quota, availability or failure evidence, and contingency decision in the preflight manifest. When the fallback runs on NRP, record its hardware and precision separately as allowed by the original preregistration. Keep the small model and its NLL scores on Kaggle T4 ×2. Keep each role on its selected hardware, precision, and serving profile across development and evaluation, with separate checkpoint bindings. Record the exact GPU, driver, container or package lock, model and tokenizer revisions, request settings, and code hashes.
+
+## Preflight and smoke tests
+
+- Verify the pinned BFCL wheel and trajectories on CPU. Before requesting GPU time, verify authenticated download access to the pinned Llama and Gemma revisions needed by Pair B, including the tokenizer and a gated weight shard or its download authorization. Use `HF_TOKEN` from the environment. Record access status and the revision only.
+- For every model and hardware profile attempted, smoke-test a synthetic tool schema, then the single longest BFCL development prompt and the single longest ToolMisuseBench development prompt. Determine length by the model's pinned chat template and tokenizer, using prompt inputs only and a deterministic case-ID tie break. Use the frozen development panels. Reserve 256 generated tokens on each request and record actual output length if generation ends early. These requests measure serving feasibility and are excluded from cutoff fitting and benchmark outcomes.
+- Record model load, rendered prompt length, peak GPU memory per device, generated tokens per second, wall time, log-probability availability and token-to-output alignment, effective request settings, and the synthetic one-object response check. Estimate required Kaggle accelerator time from measured throughput, request counts and startup overhead for the registered runs, and compare it with the quota remaining at preflight. Treat missing log probabilities or failed token alignment as a smoke failure. Do not collect benchmark data until the selected profiles pass.
+
+Pass `chat_template_kwargs.enable_thinking=false` for every Qwen3 request. Reuse the BFCL prompt-based JSON contract, parser and aligned NLL scorer. Use temperature 0.01, top-p 0.8, top-k 20, repetition penalty 1.05, request seed 42, 256 generated tokens and five top log-probabilities. Record the effective settings. Calibrate each small model independently because tokenization and score distributions can differ. A runtime or request-profile change after the first benchmark collection request requires a recorded amendment and a fresh development freeze for that profile.
 
 ## Development and evaluation
 
