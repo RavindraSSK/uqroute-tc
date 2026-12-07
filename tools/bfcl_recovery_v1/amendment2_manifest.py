@@ -7,9 +7,34 @@ from pathlib import Path
 
 from uqroute_tc.inference.pilot import _atomic_json
 
-from .amendment2_smoke import MODELS, REGISTERED_ARMS, profile_for
+from .amendment2_smoke import MODELS, REGISTERED_ARMS, count_requests, profile_for, project_seconds
 from .run import read
 from .simulator import digest
+
+
+PRIMARY_ARM = "A.BFCL.original"
+QUOTA_DROP_ORDER = ("A.BFCL.structured", "A.ToolMisuseBench.original", "B.BFCL.original")
+REQUIRED_PROBES = {"synthetic", "bfcl", "toolmisusebench"}
+
+
+def passed_probes(report):
+    probes = report.get("probes", {})
+    return set(probes) == REQUIRED_PROBES and all(p["status"] == "pass" for p in probes.values())
+
+
+def kaggle_projection(arms, profiles, reports):
+    active = {}
+    for arm in arms:
+        for key in profiles[arm]:
+            if key[1] == "T4":
+                active.setdefault(key, set()).add(arm)
+    seconds = 0
+    for key, retained in sorted(active.items()):
+        report = reports[key]
+        remaining_requests = count_requests(report["binding"]["request_plan"], retained)
+        runtime = max(probe["wall_seconds"] for probe in report["probes"].values()) * remaining_requests
+        seconds += project_seconds(report["startup_seconds"], runtime, "T4")
+    return seconds, active
 
 
 def load_reports(paths):
@@ -33,8 +58,7 @@ def load_reports(paths):
         if report["status"] == "pass" and (
                 not report["quota_pass"] or not isfinite(report["projected_seconds"])
                 or report["projected_seconds"] < 0
-                or set(report["probes"]) != {"synthetic", "bfcl", "toolmisusebench"}
-                or any(probe["status"] != "pass" for probe in report["probes"].values())):
+                or not passed_probes(report)):
             raise ValueError(f"Smoke report {path.name} has inconsistent pass status.")
         reports[key] = report | {"sha256": digest(data)}
     return reports
@@ -59,8 +83,11 @@ def build_manifest(reports, allocation):
         row = {"profile": profile_for(model, gpu), "gpu": gpu}
         if report is None:
             return row | {"status": "pending"}
+        quota_only = report.get("failure_stage") == "quota" and passed_probes(report)
+        eligible = quota_only and key != ("qwen32b", "T4")
         return row | {
-            "status": report["status"], "failure_stage": report.get("failure_stage"),
+            "status": "pass" if eligible else report["status"],
+            "smoke_status": report["status"], "failure_stage": report.get("failure_stage"),
             "report_sha256": report["sha256"],
         }
 
@@ -72,7 +99,7 @@ def build_manifest(reports, allocation):
         return tries
 
     selections = {}
-    active_kaggle = set()
+    profiles = {}
     for arm, (pair, _, _) in REGISTERED_ARMS.items():
         small_key = ("qwen8b" if pair == "A" else "llama8b", "T4")
         small = attempt(small_key)
@@ -89,17 +116,34 @@ def build_manifest(reports, allocation):
             "chosen_profile": {"small": small, "fallback": fallback} if passed else None,
         }
         if passed:
-            active_kaggle.update(key for key in (small_key, keys[-1]) if key[1] == "T4")
-    projection = sum(reports[key]["projected_seconds"] for key in sorted(active_kaggle))
+            profiles[arm] = (small_key, keys[-1])
+    retained = set(profiles)
+    projection, active_kaggle = kaggle_projection(retained, profiles, reports)
+    before_drops = projection
+    dropped = []
+    for arm in QUOTA_DROP_ORDER:
+        if projection <= quota:
+            break
+        if arm not in retained:
+            continue
+        previous = projection
+        retained.remove(arm)
+        projection, active_kaggle = kaggle_projection(retained, profiles, reports)
+        record = {"arm": arm, "reason": "aggregate_kaggle_quota",
+                  "projected_before_seconds": previous, "projected_after_seconds": projection,
+                  "remaining_quota_seconds": quota}
+        dropped.append(record)
+        selections[arm].update(status="dropped", chosen_profile=None, drop_reason=record["reason"])
     return {
         "catalog_sha256": next(iter(catalogs)),
-        "allocation": allocation, "arms": selections,
+        "allocation": allocation, "arms": selections, "dropped_arms": dropped,
         "report_sha256s": {"/".join(key): report["sha256"] for key, report in sorted(reports.items())},
-        "kaggle_budget": {"projected_seconds": projection, "remaining_seconds": quota,
+        "kaggle_budget": {"projected_before_drops_seconds": before_drops,
+                          "projected_seconds": projection, "remaining_seconds": quota,
                           "within_quota": projection <= quota,
                           "profiles": ["/".join(key) for key in sorted(active_kaggle)]},
         "ready_for_collection": (
-            projection <= quota and selections["A.BFCL.original"]["status"] == "pass"
+            projection <= quota and selections[PRIMARY_ARM]["status"] == "pass"
             and all(arm["status"] != "pending" for arm in selections.values())),
     }
 
