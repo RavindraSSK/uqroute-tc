@@ -43,6 +43,25 @@ Pin the chosen models and serving profiles before the first benchmark collection
 
 Pass `chat_template_kwargs.enable_thinking=false` for every Qwen3 request. Reuse the BFCL prompt-based JSON contract, parser and aligned NLL scorer. Use temperature 0.01, top-p 0.8, top-k 20, repetition penalty 1.05, request seed 42, 256 generated tokens and five top log-probabilities. Record the effective settings. Calibrate each small model independently because tokenization and score distributions can differ. A runtime or request-profile change after the first benchmark collection request requires a recorded amendment and a fresh development freeze for that profile.
 
+## Quota-only arm drop order
+
+Before any smoke run, register this order for aggregate Kaggle quota shortfalls.
+Resolve the registered serving contingencies first. If the manifest's aggregate
+Kaggle projection exceeds the remaining quota, drop the first eligible arm in
+this order, recompute the projection for the remaining arms, and repeat only
+while the projection exceeds quota.
+
+1. `A.BFCL.structured`
+2. `A.ToolMisuseBench.original`
+3. `B.BFCL.original`
+
+Always retain `A.BFCL.original`. If the primary arm alone exceeds quota, the
+manifest remains unready for collection. Count shared initial BFCL requests
+once per small-model profile for the retained BFCL arms, and recompute startup
+overhead for the retained workload. Record the dropped arm, the quota-only
+reason, and the projections before and after each drop. Recovery outcomes
+play no role in this decision.
+
 ## Development and evaluation
 
 - Run only frozen development cases first. Preserve the original recoverable faults, authorization stop, exposure accounting and development-only transient-to-persistent selection rule. Apply saturation and feasibility checks to the registered arms only. Report terminal stops, unexposed cases, transport failures and persistent reachability separately.

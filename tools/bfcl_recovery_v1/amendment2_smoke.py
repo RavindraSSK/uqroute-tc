@@ -154,7 +154,7 @@ def probe(send, fields, messages, strict):
     }
 
 
-def registered_requests(model, catalog):
+def registered_request_plan(model, catalog):
     pair = "B" if model.startswith(("llama", "gemma")) else "A"
     small = model in {"qwen8b", "llama8b"}
     panel = read(ROOT / "config/bfcl_multiturn_panel_v1.json")["split"]
@@ -168,21 +168,27 @@ def registered_requests(model, catalog):
             case = row["case_id"]
             continuation_counts[case] = continuation_counts.get(case, 0) + 1
     continuation_allowance = max(continuation_counts.values(), default=0)
-    count = 0
-    benchmarks = set()
-    for arm_pair, benchmark, _ in REGISTERED_ARMS.values():
+    arms = {}
+    for name, (arm_pair, benchmark, _) in REGISTERED_ARMS.items():
         if arm_pair != pair:
             continue
         if benchmark == "bfcl":
-            count += bfcl_cases * (len(RECOVERABLE) * 2 + (continuation_allowance if small else 0))
-            if small and benchmark not in benchmarks:
-                count += bfcl_cases
+            arms[name] = bfcl_cases * (len(RECOVERABLE) * 2 + (continuation_allowance if small else 0))
         elif small:
-            count += 2 * (toolmisuse_development + toolmisuse_evaluation)
+            arms[name] = 2 * (toolmisuse_development + toolmisuse_evaluation)
         else:
-            count += toolmisuse_evaluation
-        benchmarks.add(benchmark)
-    return count
+            arms[name] = toolmisuse_evaluation
+    return {"arm_requests": arms, "shared_bfcl_initial_requests": bfcl_cases if small else 0}
+
+
+def count_requests(plan, retained_arms):
+    counts = {arm: n for arm, n in plan["arm_requests"].items() if arm in retained_arms}
+    shared = plan["shared_bfcl_initial_requests"] if any(".BFCL." in arm for arm in counts) else 0
+    return sum(counts.values()) + shared
+
+
+def registered_requests(model, catalog):
+    return count_requests(registered_request_plan(model, catalog), REGISTERED_ARMS)
 
 
 def project_seconds(startup, runtime, gpu):
@@ -215,7 +221,8 @@ def runtime_versions():
 
 def run(args, catalog):
     profile = profile_for(args.model, args.gpu)
-    count = registered_requests(args.model, catalog)
+    plan = registered_request_plan(args.model, catalog)
+    count = count_requests(plan, REGISTERED_ARMS)
     if args.registered_requests is not None and args.registered_requests != count:
         raise ValueError(f"--registered-requests must match the registered count ({count}).")
     config = read(ROOT / "docs/config/task1_single_sample_v1.json")["single_sample"]
@@ -229,7 +236,7 @@ def run(args, catalog):
         "profile": profile, "gpu": args.gpu, "fields": fields | template, "command": command,
         "catalog_sha256": digest(args.development_prompts.read_bytes()),
         "code_sha256": digest(Path(__file__).read_bytes()),
-        "registered_requests": count,
+        "registered_requests": count, "request_plan": plan,
         "container_or_lock": args.runtime_id,
     }
     saved = read(args.output) if args.output.exists() else {"binding": binding, "probes": {}}

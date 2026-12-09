@@ -183,9 +183,16 @@ def test_manifest_follows_fallback_order(a100, large, fallback_a, fallback_b):
     for key in (("qwen8b", "T4"), ("llama8b", "T4"), ("qwen32b", "T4"),
                 ("qwen32b", "A100"), ("qwen14b", "T4"), ("gemma12b", "T4"), ("gemma27b", "A100")):
         fail = key == ("qwen32b", "T4")
+        pair = "B" if key[0].startswith(("llama", "gemma")) else "A"
+        counts = {arm: 0 for arm in smoke.REGISTERED_ARMS if arm.startswith(pair + ".")}
         reports[key] = {"status": "fail" if fail else "pass", "projected_seconds": 15,
                         "failure_stage": "quota" if fail else None, "sha256": "-".join(key),
-                        "binding": {"catalog_sha256": "catalog"}}
+                        "startup_seconds": 15,
+                        "probes": {name: {"status": "pass", "wall_seconds": 1}
+                                   for name in ("synthetic", "bfcl", "toolmisusebench")},
+                        "binding": {"catalog_sha256": "catalog", "request_plan": {
+                            "arm_requests": counts, "shared_bfcl_initial_requests": 0,
+                        }}}
     manifest = build_manifest(reports, {"nrp_a100": a100, "nrp_a100_80gb": large,
                                         "kaggle_remaining_quota_seconds": 90,
                                         "availability_evidence": "mock allocations"})
@@ -197,3 +204,36 @@ def test_manifest_follows_fallback_order(a100, large, fallback_a, fallback_b):
     assert manifest["ready_for_collection"]
     assert manifest["kaggle_budget"]["projected_seconds"] == (
         30 + (15 if fallback_a == "qwen14b" else 0) + (15 if fallback_b == "gemma12b" else 0))
+
+
+@pytest.mark.parametrize(("quota", "expected_drops", "ready"), [
+    (40, [], True),
+    (35, ["A.BFCL.structured"], True),
+    (25, ["A.BFCL.structured", "A.ToolMisuseBench.original"], True),
+    (15, ["A.BFCL.structured", "A.ToolMisuseBench.original", "B.BFCL.original"], True),
+    (9, ["A.BFCL.structured", "A.ToolMisuseBench.original", "B.BFCL.original"], False),
+])
+def test_manifest_drops_arms_only_to_fit_aggregate_quota(quota, expected_drops, ready):
+    from tools.bfcl_recovery_v1.amendment2_manifest import build_manifest
+
+    reports = {}
+    for model, gpu in (("qwen8b", "T4"), ("qwen32b", "T4"),
+                       ("llama8b", "T4"), ("gemma12b", "T4")):
+        pair = "B" if model.startswith(("llama", "gemma")) else "A"
+        counts = {arm: 4 for arm in smoke.REGISTERED_ARMS if arm.startswith(pair + ".")}
+        reports[model, gpu] = {
+            "status": "pass", "startup_seconds": 2, "sha256": model,
+            "probes": {name: {"status": "pass", "wall_seconds": 1}
+                       for name in ("synthetic", "bfcl", "toolmisusebench")},
+            "binding": {"catalog_sha256": "catalog", "request_plan": {
+                "arm_requests": counts, "shared_bfcl_initial_requests": 0,
+            }},
+        }
+    manifest = build_manifest(reports, {"nrp_a100": False, "nrp_a100_80gb": False,
+                                        "kaggle_remaining_quota_seconds": quota,
+                                        "availability_evidence": "mock allocations"})
+    assert manifest["kaggle_budget"]["projected_before_drops_seconds"] == 40
+    assert [drop["arm"] for drop in manifest["dropped_arms"]] == expected_drops
+    assert all(drop["reason"] == "aggregate_kaggle_quota" for drop in manifest["dropped_arms"])
+    assert manifest["arms"]["A.BFCL.original"]["status"] == "pass"
+    assert manifest["ready_for_collection"] is ready
