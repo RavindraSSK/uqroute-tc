@@ -23,14 +23,14 @@ spec:
               catalog=/workspace/inputs/development-prompts.json
               expected=72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4
               printf '%s  %s\n' "$expected" "$catalog" | sha256sum --check --strict -
-              python -c "import tools.bfcl_recovery_v1.amendment2_smoke"
+              python3 -c "import tools.bfcl_recovery_v1.amendment2_smoke"
               mkdir -p "$HF_HOME" /workspace/outputs/amendment3
               output="/workspace/outputs/amendment3/${SMOKE_MODEL}-a10-smoke.json"
               lock="/workspace/outputs/amendment3/${SMOKE_MODEL}-pip-freeze.txt"
-              python -m pip freeze --all > "$lock.tmp"
+              python3 -m pip freeze --all > "$lock.tmp"
               mv "$lock.tmp" "$lock"
               runtime_id="pip-freeze-sha256:$(sha256sum "$lock" | cut -d ' ' -f 1)"
-              exec python -m tools.bfcl_recovery_v1.amendment2_smoke \
+              exec python3 -m tools.bfcl_recovery_v1.amendment2_smoke \
                 --model "$SMOKE_MODEL" --gpu A10 \
                 --development-prompts "$catalog" \
                 --runtime-id "$runtime_id" --output "$output"
