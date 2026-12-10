@@ -64,11 +64,16 @@ def load_reports(paths):
     return reports
 
 
-def build_manifest(reports, allocation):
+def build_manifest(reports, allocation, *, amendment3=False):
     a100, a100_80gb = allocation["nrp_a100"], allocation["nrp_a100_80gb"]
     quota = allocation["kaggle_remaining_quota_seconds"]
     if type(a100) is not bool or type(a100_80gb) is not bool or (a100_80gb and not a100):
         raise ValueError("Report consistent boolean A100 and 80 GB A100 availability.")
+    if amendment3:
+        if a100 or a100_80gb or type(allocation.get("nrp_a100_quota")) is not int or allocation["nrp_a100_quota"] != 0:
+            raise ValueError("Amendment 3 requires the recorded zero NRP A100 quota.")
+    elif any(gpu == "A10" for _, gpu in reports):
+        raise ValueError("Use --amendment-3 for NVIDIA A10 reports.")
     if type(quota) is not int or quota < 0:
         raise ValueError("Report nonnegative remaining Kaggle quota in seconds.")
     if not isinstance(allocation.get("availability_evidence"), str) or not allocation["availability_evidence"].strip():
@@ -98,21 +103,30 @@ def build_manifest(reports, allocation):
             tries.append(("qwen32b", "A100") if a100 else ("qwen14b", "T4"))
         return tries
 
+    def choose_small(model):
+        keys = [(model, "A10" if amendment3 else "T4")]
+        if amendment3 and attempt(keys[0])["status"] == "fail":
+            keys.append((model, "T4"))
+        return keys[-1], [attempt(key) for key in keys]
+
     selections = {}
     profiles = {}
     for arm, (pair, _, _) in REGISTERED_ARMS.items():
-        small_key = ("qwen8b" if pair == "A" else "llama8b", "T4")
-        small = attempt(small_key)
+        small_key, small_attempts = choose_small("qwen8b" if pair == "A" else "llama8b")
+        small = small_attempts[-1]
+        small_evidence = {"small": small}
+        if amendment3:
+            small_evidence["small_attempts"] = small_attempts
         if small["status"] != "pass":
             selections[arm] = {
-                "status": small["status"], "small": small, "fallback_attempts": [], "chosen_profile": None,
+                "status": small["status"], **small_evidence, "fallback_attempts": [], "chosen_profile": None,
             }
             continue
         keys = fallback_a() if pair == "A" else [("gemma27b", "A100") if a100_80gb else ("gemma12b", "T4")]
         fallback = attempt(keys[-1])
         passed = fallback["status"] == "pass"
         selections[arm] = {
-            "status": fallback["status"], "small": small, "fallback_attempts": [attempt(key) for key in keys],
+            "status": fallback["status"], **small_evidence, "fallback_attempts": [attempt(key) for key in keys],
             "chosen_profile": {"small": small, "fallback": fallback} if passed else None,
         }
         if passed:
@@ -136,6 +150,7 @@ def build_manifest(reports, allocation):
         selections[arm].update(status="dropped", chosen_profile=None, drop_reason=record["reason"])
     return {
         "catalog_sha256": next(iter(catalogs)),
+        **({"amendment": 3} if amendment3 else {}),
         "allocation": allocation, "arms": selections, "dropped_arms": dropped,
         "report_sha256s": {"/".join(key): report["sha256"] for key, report in sorted(reports.items())},
         "kaggle_budget": {"projected_before_drops_seconds": before_drops,
@@ -152,16 +167,18 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allocation", type=Path, required=True)
     parser.add_argument("--report", type=Path, action="append", required=True)
-    parser.add_argument("--output", type=Path,
-                        default=Path("docs/evidence/amendment2_preflight_manifest.json"))
+    parser.add_argument("--amendment-3", action="store_true")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    manifest = build_manifest(load_reports(args.report), read(args.allocation))
-    _atomic_json(args.output, manifest)
-    checksum = digest(args.output.read_bytes())
-    args.output.with_suffix(args.output.suffix + ".sha256").write_text(
-        f"{checksum}  {args.output.name}\n", encoding="utf-8",
+    number = 3 if args.amendment_3 else 2
+    output = args.output or Path(f"docs/evidence/amendment{number}_preflight_manifest.json")
+    manifest = build_manifest(load_reports(args.report), read(args.allocation), amendment3=args.amendment_3)
+    _atomic_json(output, manifest)
+    checksum = digest(output.read_bytes())
+    output.with_suffix(output.suffix + ".sha256").write_text(
+        f"{checksum}  {output.name}\n", encoding="utf-8",
     )
-    print(f"{checksum}  {args.output}")
+    print(f"{checksum}  {output}")
 
 
 if __name__ == "__main__":
