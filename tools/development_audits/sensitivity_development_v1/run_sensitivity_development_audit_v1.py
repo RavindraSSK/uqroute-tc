@@ -172,7 +172,7 @@ def run(repo, benchmark):
             '--expected-attestation-sha256', digest, '--output', audit)
         report = summarize(audit, groups, digest)
         verify_code(repo)
-        (stage / 'summary.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n', encoding='utf-8')
+        (stage / 'summary.json').write_text(json.dumps(report,indent=2,sort_keys=True)+'\n', encoding='utf-8', newline="\n")
         if out.exists() or out.is_symlink():
             raise ValueError('Output appeared during the audit; preserve it')
         stage.rename(out)

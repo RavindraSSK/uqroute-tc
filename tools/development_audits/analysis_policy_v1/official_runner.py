@@ -1569,7 +1569,7 @@ def main():
     (output_dir / "_run_summary.json").write_text(
         json.dumps({"model": args.model_name, "files": summary,
                     "elapsed_sec": elapsed}, indent=2),
-        encoding="utf-8",
+        encoding="utf-8", newline="\n",
     )
 
 

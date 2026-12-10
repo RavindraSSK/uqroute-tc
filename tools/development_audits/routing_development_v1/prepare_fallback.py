@@ -143,7 +143,7 @@ def run(repo):
                 "Grouped development objective and threshold selection",
             ],
         }
-        (stage / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
+        (stage / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
         # copytree atomically claims a fresh directory; a partial interrupted copy
         # remains evidence to inspect, never permission to overwrite or dispatch.
         shutil.copytree(stage, output)

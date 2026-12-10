@@ -66,8 +66,8 @@ def run(repo,output):
         report+=['','## Reference-panel paired changes','','Changes are perturbed minus clean reference compliance. Negative values indicate lower compliance on perturbed variants.','Groups are resampled within benchmark, retaining all pairs and all models; repeated clean anchors are dependent.','Pair-weighted and equal-group estimates are separate. Pairwise model differences use the same draws.','','| Metric | Point | 95% interval or reason |','|---|---:|---|']
         for key,value in intervals['official_reference_compliance']['metrics'].items():report.append(f"| {key} | {value['point']} | {value['interval_95_percentile'] or value['interval_unavailable_reason']} |")
         report+=['','Intervals: 2000 draws, percentile 95%, minimum 10 groups, minimum 90% valid draws; exploratory, no multiplicity correction.','ToolEyes panel and benchmark are duplicate views, not independent evidence.','No causal, executable-success, model-superiority or deployment-confidence guarantee.','Repeated sampling, sensitivity extension, final protocol decisions, held-out evaluation and Task 4 remain unresolved.']
-        for name,value in {'summary.json':summary,'calibration.json':calibrated,'paired_intervals.json':intervals,'provenance.json':{'policy':policy,'input_sha256':{p.relative_to(repo).as_posix():h for p,h in ledger.items()},'held_out_access_enabled':False}}.items():(temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8')
-        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
+        for name,value in {'summary.json':summary,'calibration.json':calibrated,'paired_intervals.json':intervals,'provenance.json':{'policy':policy,'input_sha256':{p.relative_to(repo).as_posix():h for p,h in ledger.items()},'held_out_access_enabled':False}}.items():(temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8', newline="\n")
+        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8', newline="\n")
         engine.publish(temp,output)
     print(json.dumps(summary,indent=2));print('Report:',output/'REPORT.md')
 

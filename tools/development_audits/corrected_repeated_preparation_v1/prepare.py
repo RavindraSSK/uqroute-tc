@@ -60,8 +60,8 @@ def run(repo,output):
         for path,wanted in ledger.items():
             if selection.sha(path.read_bytes())!=wanted:raise ValueError('Input changed')
         summary={'version':policy['version'],'cases_per_model':30,'pairs_per_model':15,'groups_per_model':15,'requests_per_model':300,'total_proposed_requests':900,'transfers':transfers,'held_out_access_enabled':False,'main_experiment_ready':False,'dispatch_authorized':False,'generation_requests_sent':0,'prior_outputs_modified':False,'selection_case_keys':keys}
-        (temp/'summary.json').write_text(selection.canonical(summary)+'\n',encoding='utf-8')
-        (temp/'provenance.json').write_text(selection.canonical({'policy':policy,'input_sha256':{p.relative_to(repo).as_posix():h for p,h in ledger.items()}})+'\n',encoding='utf-8')
+        (temp/'summary.json').write_text(selection.canonical(summary)+'\n',encoding='utf-8', newline="\n")
+        (temp/'provenance.json').write_text(selection.canonical({'policy':policy,'input_sha256':{p.relative_to(repo).as_posix():h for p,h in ledger.items()}})+'\n',encoding='utf-8', newline="\n")
         # Same no-replace publication helper used by the existing analysis tools.
         core=repo/'tools/development_audits/three_model_uncertainty_v1';sys.path.insert(0,str(core));import engine
         engine.publish(temp,output)

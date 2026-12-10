@@ -97,8 +97,8 @@ def run(repo,output):
         values={'summary.json':summary,'matched_comparison.json':matched,'paired_summaries.json':paired_summaries,
                 **{m+'_analysis.json':a for m,a in analyses.items()},**{m+'_paired_rows.json':v for m,v in paired.items()},
                 'provenance.json':{'policy':policy,'input_sha256':{p.relative_to(repo).as_posix():h for p,h in hashes.items()},'network_requests':0,'held_out_access_enabled':False}}
-        for name,value in values.items():(temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8')
-        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
+        for name,value in values.items():(temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8', newline="\n")
+        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8', newline="\n")
         for p,h in hashes.items():
             if engine.sha(engine.regular(p))!=h:raise ValueError('Input changed during analysis')
         engine.publish(temp,output)

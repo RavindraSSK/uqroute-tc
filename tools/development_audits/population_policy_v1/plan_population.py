@@ -236,7 +236,7 @@ def run(repo, audit, expected_summary, expected_inventory, output):
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent, prefix='population-plan-') as tmp:
         for name, data in [('denominators.json', report), ('case_index.json', index), ('construction_pairs.json', pairs)]:
-            (Path(tmp) / name).write_text(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8')
+            (Path(tmp) / name).write_text(json.dumps(data, indent=2, ensure_ascii=False, allow_nan=False) + '\n', encoding='utf-8', newline="\n")
         if output.exists():
             raise ValueError('Output appeared during planning')
         Path(tmp).rename(output)

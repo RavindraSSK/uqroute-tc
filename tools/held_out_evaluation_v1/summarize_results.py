@@ -286,7 +286,7 @@ def main():
             if len(rows) != summary["episodes"]:
                 raise ValueError(f"Missing injected episodes for {model}: {panel}")
             summary.update(recovery_comparators(rows, protocol))
-    with args.output.open("w", encoding="utf-8") as destination:
+    with args.output.open("w", encoding="utf-8", newline="\n") as destination:
         json.dump(result, destination, indent=2, allow_nan=False)
         destination.write("\n")
 

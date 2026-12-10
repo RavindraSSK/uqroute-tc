@@ -106,7 +106,7 @@ def run(repo, output):
                     result = st.bootstrap(rows, lambda draw:evaluate(draw,measure,metrics), policy['replicates'], st.stable_seed(scope+'/'+cohort))
                     curves = {m:metrics.risk_coverage([r['models'][m]['error'] for r in rows], [r['models'][m][measure] for r in rows],len(keys))['points'] for m in models}
                     results[label] = {'original_rows':len(keys), 'shared_eligible_rows':len(rows), 'case_keys':selected, 'metrics':result, 'risk_coverage':curves}
-                    (temporary/(label.replace('/','__')+'.svg')).write_text(svg(curves,label), encoding='utf-8')
+                    (temporary/(label.replace('/','__')+'.svg')).write_text(svg(curves,label), encoding='utf-8', newline="\n")
         report = ['# Development cluster-bootstrap diagnostics', '',
                   'Exploratory 95% percentile intervals conditional on the selected development cases.',
                   'Benchmarks are fixed strata; canonical groups are resampled with replacement within benchmark.',
@@ -123,12 +123,12 @@ def run(repo, output):
                    'Differences are first model minus second; lower tie-block area is better. AP differences also reflect model-specific error prevalence.',
                    'Plots show discrete attainable tie-block risks, without interpolation, bootstrap bands or threshold selection.',
                    'ToolEyes relevance is separate from reference compliance. No calibration, routing evaluation, held-out access or model inference occurs.']
-        (temporary/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
-        (temporary/'statistics.json').write_text(engine.canonical({'policy':policy,'results':results,'held_out_access_enabled':False,'main_experiment_ready':False,'prior_files_modified':False})+'\n',encoding='utf-8')
+        (temporary/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8', newline="\n")
+        (temporary/'statistics.json').write_text(engine.canonical({'policy':policy,'results':results,'held_out_access_enabled':False,'main_experiment_ready':False,'prior_files_modified':False})+'\n',encoding='utf-8', newline="\n")
         for model,path in paths.items():
             if analysis.hash_file(path) != input_hashes[model]:
                 raise ValueError('Saved scores changed during statistics')
-        (temporary/'provenance.json').write_text(engine.canonical({'statistics_source_sha256_lf':policy['source_sha256_lf'], 'scored_input_sha256':input_hashes, 'prior_workflow_policy_sha256':analysis.POLICY_SHA, 'network_requests':0, 'held_out_access_enabled':False, 'main_experiment_ready':False})+'\n',encoding='utf-8')
+        (temporary/'provenance.json').write_text(engine.canonical({'statistics_source_sha256_lf':policy['source_sha256_lf'], 'scored_input_sha256':input_hashes, 'prior_workflow_policy_sha256':analysis.POLICY_SHA, 'network_requests':0, 'held_out_access_enabled':False, 'main_experiment_ready':False})+'\n',encoding='utf-8', newline="\n")
         engine.publish(temporary,output)
     print('Development statistics complete:',output)
     return results

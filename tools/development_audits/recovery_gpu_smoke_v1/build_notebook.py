@@ -115,12 +115,12 @@ if not quota_note:
     raise RuntimeError('A quota note is required; nothing started.')
 TASK.mkdir(exist_ok=False)
 (TASK / 'transfer.zip').write_bytes(raw)
-(TASK / 'quota_note.txt').write_text(quota_note, encoding='utf-8')
+(TASK / 'quota_note.txt').write_text(quota_note, encoding='utf-8', newline='\\n')
 """
     setup += "\nCLIENT_SOURCE = " + repr((HERE / "client.py").read_text()) + "\n"
     setup += "RUNNER_SOURCE = " + repr((HERE / "runner.py").read_text()) + "\n"
-    setup += """(TASK / 'client.py').write_text(CLIENT_SOURCE, encoding='utf-8')
-(TASK / 'runner.py').write_text(RUNNER_SOURCE, encoding='utf-8')
+    setup += """(TASK / 'client.py').write_text(CLIENT_SOURCE, encoding='utf-8', newline='\\n')
+(TASK / 'runner.py').write_text(RUNNER_SOURCE, encoding='utf-8', newline='\\n')
 execution, install = None, None
 try:
     ENV = TASK / 'venv'
@@ -178,7 +178,7 @@ finally:
         (meta / 'outer_salvage.txt').write_text(
             'Partial/setup evidence only. '
             'Server shutdown and dispatch completion may be unknown.\\n',
-            encoding='utf-8')
+            encoding='utf-8', newline='\\n')
         sys.path.insert(0, str(TASK))
         spec = importlib.util.spec_from_file_location('_smoke_export_only', TASK / 'runner.py')
         exporter = importlib.util.module_from_spec(spec)

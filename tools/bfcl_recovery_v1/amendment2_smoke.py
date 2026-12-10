@@ -397,7 +397,7 @@ def main():
     output_hash = digest(args.output.read_bytes())
     sidecar = args.output.with_suffix(args.output.suffix + ".sha256")
     temporary = sidecar.with_suffix(".tmp")
-    temporary.write_text(f"{output_hash}  {args.output.name}\n", encoding="utf-8")
+    temporary.write_text(f"{output_hash}  {args.output.name}\n", encoding="utf-8", newline="\n")
     temporary.replace(sidecar)
     print(json.dumps(result, indent=2, allow_nan=False))
     if result["status"] != "pass":

@@ -71,7 +71,7 @@ def write_checksum(report):
     checksum = registered.digest(report.read_bytes())
     sidecar = report.with_suffix(".json.sha256")
     temporary = sidecar.with_suffix(".tmp")
-    temporary.write_text(f"{checksum}  {report.name}\n", encoding="utf-8")
+    temporary.write_text(f"{checksum}  {report.name}\n", encoding="utf-8", newline="\n")
     temporary.replace(sidecar)
 
 
@@ -92,7 +92,7 @@ def archive_failed_smoke(output):
     if sidecar.exists():
         # Preserve the recorded digest and make the renamed sidecar verifiable.
         contents = sidecar.read_text(encoding="utf-8")
-        sidecar.write_text(contents.replace(output.name, archived[0].name), encoding="utf-8")
+        sidecar.write_text(contents.replace(output.name, archived[0].name), encoding="utf-8", newline="\n")
 
 
 def smoke(model):
@@ -144,7 +144,7 @@ def smoke(model):
                 "probes": {}, "hardware": hardware, "software": software,
                 "driver_versions": sorted({row[2] for row in hardware if len(row) == 3}),
             })
-            with log.open("a", encoding="utf-8") as stream:
+            with log.open("a", encoding="utf-8", newline="\n") as stream:
                 stream.write(f"Preflight failed at {stage} ({type(error).__name__}).\n")
             write_checksum(output)
             raise RuntimeError(f"{model} failed at {stage}. See {output}.") from None

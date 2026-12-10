@@ -127,7 +127,7 @@ def main():
     report['source_audit_sha256'] = hashlib.sha256(raw).hexdigest()
     report['adapter_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline="\n")
     print(json.dumps({'readiness': report['readiness'], 'summary': report['summary']}, indent=2))
 
 

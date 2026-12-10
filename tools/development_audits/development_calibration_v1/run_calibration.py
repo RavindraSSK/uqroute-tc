@@ -72,12 +72,12 @@ def run(repo,output):
         value = {'version':policy['version'],'policy':policy,'results':results,
                  'fold_assignment':[{'benchmark':b,'canonical_base_id':g,'fold':f} for (b,g),f in sorted(assignment.items())],
                  'held_out_access_enabled':False,'main_experiment_ready':False,'prior_files_modified':False}
-        (temp/'calibration.json').write_text(engine.canonical(value)+'\n',encoding='utf-8')
-        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
+        (temp/'calibration.json').write_text(engine.canonical(value)+'\n',encoding='utf-8', newline="\n")
+        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8', newline="\n")
         for model,path in paths.items():
             if analysis.hash_file(path)!=hashes[model]:raise ValueError('Input changed during calibration')
         (temp/'provenance.json').write_text(engine.canonical({'input_score_sha256':hashes,'source_sha256_lf':policy['source_sha256_lf'],
-             'prior_policy_sha256':analysis.POLICY_SHA,'network_requests':0,'held_out_access_enabled':False})+'\n',encoding='utf-8')
+             'prior_policy_sha256':analysis.POLICY_SHA,'network_requests':0,'held_out_access_enabled':False})+'\n',encoding='utf-8', newline="\n")
         engine.publish(temp,output)
     print('Calibration subtask complete:',output/'REPORT.md')
     return value

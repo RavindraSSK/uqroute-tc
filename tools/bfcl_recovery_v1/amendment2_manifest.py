@@ -237,11 +237,10 @@ def main():
         load_reports(args.report), read(args.allocation),
         amendment3=args.amendment_3, amendment4=args.amendment_4, amendment6=args.amendment_6,
     )
-    newline = "\n" if args.amendment_6 else None
-    _atomic_json(output, manifest, newline=newline)
+    _atomic_json(output, manifest)
     checksum = digest(output.read_bytes())
     output.with_suffix(output.suffix + ".sha256").write_text(
-        f"{checksum}  {output.name}\n", encoding="utf-8", newline=newline,
+        f"{checksum}  {output.name}\n", encoding="utf-8", newline="\n",
     )
     print(f"{checksum}  {output}")
 

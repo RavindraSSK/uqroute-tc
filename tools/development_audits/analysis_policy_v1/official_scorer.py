@@ -455,12 +455,12 @@ def main():
     out_path = Path(args.output)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(summary, indent=2, ensure_ascii=False),
-                        encoding="utf-8")
+                        encoding="utf-8", newline="\n")
 
     if args.per_sample_output:
         psp = Path(args.per_sample_output)
         psp.parent.mkdir(parents=True, exist_ok=True)
-        with open(psp, "w", encoding="utf-8") as f:
+        with open(psp, "w", encoding="utf-8", newline="\n") as f:
             for rec in all_scored:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 

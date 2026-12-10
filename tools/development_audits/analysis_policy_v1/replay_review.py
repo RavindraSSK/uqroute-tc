@@ -72,5 +72,5 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--archive',type=Path,required=True);p.add_argument('--audit',type=Path,required=True);p.add_argument('--output',type=Path,required=True);args=p.parse_args()
     if args.output.resolve() in (args.archive.resolve(),args.audit.resolve()):raise ValueError('Do not overwrite input evidence')
     result=replay(args.archive,args.audit)
-    args.output.write_text(json.dumps(result,indent=2)+'\n')
+    args.output.write_text(json.dumps(result,indent=2)+'\n', encoding="utf-8", newline="\n")
     print(json.dumps({k:result[k] for k in ['scored_records','official_correct','response_status_counts','finish_reason_counts','freeze_status']},indent=2))

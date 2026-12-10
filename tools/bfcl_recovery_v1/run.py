@@ -42,7 +42,7 @@ def archive(output, destination, name=ARCHIVE):
     tmp.replace(path)
     sidecar = path.with_suffix(".zip.sha256")
     temp_hash = sidecar.with_suffix(".tmp")
-    temp_hash.write_text(f"{digest(path.read_bytes())}  {path.name}\n", encoding="utf-8")
+    temp_hash.write_text(f"{digest(path.read_bytes())}  {path.name}\n", encoding="utf-8", newline="\n")
     temp_hash.replace(sidecar)
     return path
 

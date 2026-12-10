@@ -152,5 +152,5 @@ if __name__=='__main__':
     candidate_data=json.loads(c)
     if candidate_data.get('source_audit_sha256')!=AUDIT_HASH:raise ValueError('Candidate source provenance mismatch')
     result=analyze(json.loads(a),candidate_data);result['provenance']={'audit_sha256':sha(a),'candidates_sha256':sha(c),'implementation_sha256':sha(Path(__file__).read_bytes())}
-    args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    args.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n', encoding="utf-8", newline="\n")
     print(json.dumps({k:result[k] for k in ['summary','reward_cells','by_benchmark']},indent=2))

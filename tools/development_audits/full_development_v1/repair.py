@@ -152,7 +152,7 @@ if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--input',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
     if a.input.resolve()==a.output.resolve():raise ValueError('Do not overwrite the source audit')
     raw=a.input.read_bytes();report=prepare(json.loads(raw));report['source_audit_sha256']=hashlib.sha256(raw).hexdigest()
-    a.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n')
+    a.output.write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n', encoding="utf-8", newline="\n")
     print(report['summary'])
     for r in report['cases']:
         if r['status']=='blocked':print(r['case_key'],r['reason'])

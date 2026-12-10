@@ -87,8 +87,8 @@ def run(repo,output):
                    '- Full-population construction blocks are outside this 69-response selection; no blocked case is repaired or newly generated.']
         for name,value in {'summary.json':summary,'taxonomy.json':list(tax.values()),'category_results.json':results,'matched_comparison.json':matched,
                            'provenance.json':{'policy':policy,'scored_input_sha256':hashes,'prior_policy_sha256':analysis.POLICY_SHA,'raw_benchmark_or_split_opened':False,'network_requests':0}}.items():
-            (temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8')
-        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
+            (temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8', newline="\n")
+        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8', newline="\n")
         if analysis.hash_file(sample_path)!=policy['development_samples_sha256'] or analysis.hash_file(request_path)!=policy['prepared_requests_sha256']:
             raise ValueError('Development inputs changed during analysis')
         for model,path in paths.items():

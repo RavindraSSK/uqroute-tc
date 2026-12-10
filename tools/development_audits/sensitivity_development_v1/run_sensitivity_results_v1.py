@@ -276,7 +276,7 @@ def run(repo,archive):
      scores.append(score)
     scores_by_model[model]=scores
     results[model]=summarize(scores,metrics,session)
-    (stage/model/'scores.json').write_text(sc.canonical(scores)+'\n',encoding='utf-8')
+    (stage/model/'scores.json').write_text(sc.canonical(scores)+'\n',encoding='utf-8', newline="\n")
   finally:
    w.load_plan=original_loader
   index={m:sc.unique_index(r) for m,r in scores_by_model.items()}
@@ -304,8 +304,8 @@ def run(repo,archive):
               'development_inputs_sha256':{p.relative_to(repo).as_posix():v for p,v in ledger.items()},
               'imported_and_generated_evidence_sha256':hashes,'analysis_source_sha256':sha(Path(__file__).read_bytes())}
   for name,value in [('summary.json',summary),('provenance.json',provenance)]:
-   (stage/name).write_text(sc.canonical(value)+'\n',encoding='utf-8')
-  (stage/'REPORT.md').write_text(make_report(summary),encoding='utf-8')
+   (stage/name).write_text(sc.canonical(value)+'\n',encoding='utf-8', newline="\n")
+  (stage/'REPORT.md').write_text(make_report(summary),encoding='utf-8', newline="\n")
   shutil.copyfile(Path(__file__),stage/'analysis_source.py')
   sc.publish_directory(stage,out)
  print(json.dumps({m:{k:v for k,v in r.items() if k!='available_case_metrics'} for m,r in results.items()},indent=2))

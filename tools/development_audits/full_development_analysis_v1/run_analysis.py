@@ -62,8 +62,8 @@ def run(repo,output):
                  'Reference flags remain separate and never exclude cases. Changed references and schemas can affect comparisons.',
                  'No bootstrap, calibrated probability fitting, threshold selection, routing or held-out evaluation occurs.']
         for name,value in {'analysis.json':analysis,'paired_rows.json':pair_rows,'paired_summary.json':summary,'provenance.json':{'policy':policy,'prior_scoring_sha256':hashes,'held_out_access_enabled':False,'network_requests':0}}.items():
-            (temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8')
-        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
+            (temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8', newline="\n")
+        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8', newline="\n")
         for name,wanted in hashes.items():
             if engine.sha(engine.regular(prior/name))!=wanted:raise ValueError('Input changed')
         engine.publish(temp,output)

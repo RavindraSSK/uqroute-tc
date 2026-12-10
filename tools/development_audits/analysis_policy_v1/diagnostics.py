@@ -197,5 +197,5 @@ if __name__=='__main__':
     protected=[a.archive,a.audit,a.config,a.annotations,Path(__file__),Path(__file__).with_name('official_runner.py'),Path(__file__).with_name('official_scorer.py'),Path(__file__).with_name('replay_review.py')]
     if a.output.resolve() in [x.resolve() for x in protected]:raise ValueError('Output would overwrite source evidence or implementation')
     result=run(a.archive,a.audit,a.config,a.annotations)
-    a.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n')
+    a.output.write_text(json.dumps(result,indent=2,ensure_ascii=False)+'\n', encoding="utf-8", newline="\n")
     print(json.dumps({k:result[k] for k in ['official_labels_unchanged','primary_reference_compliance','separate_tooleyes_name_relevance','supplementary_all_benchmark_official_matches','counts']},indent=2))

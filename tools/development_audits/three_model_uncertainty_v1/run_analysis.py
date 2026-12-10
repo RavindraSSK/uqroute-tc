@@ -194,8 +194,8 @@ def run(repo,output):
                     'network_requests':0,'raw_benchmark_or_split_opened':False,'held_out_access_enabled':False}
         values={'summary.json':summary,'matched_comparison.json':comparison,'provenance.json':provenance,
                 **{key+'_analysis.json':analysis for key,analysis in analyses.items()}}
-        for n,v in values.items():(temp/n).write_text(e.canonical(v)+'\n',encoding='utf-8')
-        (temp/'REPORT.md').write_text(render_report(analyses,comparison),encoding='utf-8')
+        for n,v in values.items():(temp/n).write_text(e.canonical(v)+'\n',encoding='utf-8', newline="\n")
+        (temp/'REPORT.md').write_text(render_report(analyses,comparison),encoding='utf-8', newline="\n")
         e.publish(temp,output)
     compact={'models':{key:{p:{'correct':v['official_correct'],'rows':v['original_rows'],
                   'whole_output_eligible':v['available_case_analysis']['mean_token_nll']['discrimination']['eligible_rows'],

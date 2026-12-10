@@ -87,7 +87,7 @@ def run(repo,output):
                     result=statistics.bootstrap(selected,evaluate,policy['replicates'],statistics.stable_seed('full-development/'+scope+'/'+cohort))
                     curves={m:metrics.risk_coverage([r['models'][m]['error'] for r in selected],[r['models'][m][measure] for r in selected],total)['points'] for m in models}
                     intervals[label]={'original_rows':total,'shared_eligible_rows':len(selected),'case_keys':[r['case_key'] for r in selected],'metrics':result,'risk_coverage':curves}
-                    (temp/(label.replace('/','__')+'.svg')).write_text(graphics.svg(curves,label),encoding='utf-8');plot_count+=1
+                    (temp/(label.replace('/','__')+'.svg')).write_text(graphics.svg(curves,label),encoding='utf-8', newline="\n");plot_count+=1
         index={m:{r['case_key']:r for r in rows} for m,rows in models.items()};failures=[]
         for label,value in bands.items():
             model,scope=label.split('/',1)
@@ -121,8 +121,8 @@ def run(repo,output):
                  'This package does not supply paired-change confidence intervals, simultaneous bands, or a final semantic adjudication of the catalogue.']
         values={'summary.json':summary,'bootstrap.json':intervals,'calibration.json':calibrated,'category_results.json':category_results,'failure_bands.json':bands,'failure_catalogue.json':failures,'taxonomy.json':tax,
                 'provenance.json':{'policy':policy,'prior_analysis_sha256':{p.relative_to(repo).as_posix():h for p,h in ledger.items()},'network_requests':0,'held_out_access_enabled':False}}
-        for name,value in values.items():(temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8')
-        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8')
+        for name,value in values.items():(temp/name).write_text(engine.canonical(value)+'\n',encoding='utf-8', newline="\n")
+        (temp/'REPORT.md').write_text('\n'.join(report)+'\n',encoding='utf-8', newline="\n")
         if engine.sha(engine.regular(sample_path))!=policy['development_samples_sha256']:raise ValueError('Samples changed')
         for p,h in ledger.items():
             if engine.sha(engine.regular(p))!=h:raise ValueError('Prior analysis changed')

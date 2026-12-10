@@ -16,10 +16,10 @@ from typing import Any
 from uqroute_tc.data.split import BENCHMARK_REVISION
 
 
-def _atomic_json(path: Path, value: dict[str, Any], *, newline: str | None = None) -> None:
+def _atomic_json(path: Path, value: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
-    with temporary.open("w", encoding="utf-8", newline=newline) as stream:
+    with temporary.open("w", encoding="utf-8", newline="\n") as stream:
         json.dump(value, stream, ensure_ascii=False, indent=2)
         stream.write("\n")
         stream.flush()
@@ -218,7 +218,7 @@ def run_cases(
 
     predictions = output_dir / "pilot.predictions.jsonl"
     temporary = predictions.with_name(predictions.name + ".tmp")
-    with temporary.open("w", encoding="utf-8") as stream:
+    with temporary.open("w", encoding="utf-8", newline="\n") as stream:
         for sample in samples:
             record = json.loads(_record_path(output_dir, str(sample["id"])).read_text())
             stream.write(json.dumps(record, ensure_ascii=False) + "\n")

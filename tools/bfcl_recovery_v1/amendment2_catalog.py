@@ -92,7 +92,7 @@ def export_catalog(bfcl, toolmisusebench, output):
     output.write_bytes(content)
     checksum = digest(content)
     output.with_suffix(output.suffix + ".sha256").write_text(
-        f"{checksum}  {output.name}\n", encoding="utf-8",
+        f"{checksum}  {output.name}\n", encoding="utf-8", newline="\n",
     )
     return checksum
 

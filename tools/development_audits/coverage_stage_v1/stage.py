@@ -140,8 +140,8 @@ def prepare(repo, audit, denominators, output):
             for name in ('manifest.json','requests.json'):
                 archive.writestr(name, regular(prepared / name))
         report['transfer_zip_sha256'] = sha(regular(transfer))
-        (temp/'coverage_report.json').write_text(canonical(report)+'\n', encoding='utf-8')
-        (temp/'MANIFEST_SHA256.txt').write_text(manifest_hash+'\n', encoding='utf-8')
+        (temp/'coverage_report.json').write_text(canonical(report)+'\n', encoding='utf-8', newline="\n")
+        (temp/'MANIFEST_SHA256.txt').write_text(manifest_hash+'\n', encoding='utf-8', newline="\n")
         for p,h in ledger.items():
             if sha(regular(p)) != h: raise ValueError('Input changed during preparation')
         if output.exists(): raise ValueError('Output appeared during preparation')

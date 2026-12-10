@@ -395,9 +395,9 @@ def main():
         figure.savefig(args.output / f"{name}.png", dpi=300)
         plt.close(figure)
     (args.output / "README.md").write_text(
-        captions(args.metrics.name, sha256(data).hexdigest()), encoding="utf-8",
+        captions(args.metrics.name, sha256(data).hexdigest()), encoding="utf-8", newline="\n",
     )
-    (args.output / "UQRoute_TC_Final_Tables.md").write_text(tables(metrics), encoding="utf-8")
+    (args.output / "UQRoute_TC_Final_Tables.md").write_text(tables(metrics), encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

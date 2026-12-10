@@ -205,7 +205,7 @@ def run(repo):
         stage.mkdir()
         for filename, value in [('summary.json', summary), ('slots.json', slots),
                                 ('cases.json', cases), ('provenance.json', provenance)]:
-            (stage / filename).write_text(sc.canonical(value) + '\n', encoding='utf-8')
+            (stage / filename).write_text(sc.canonical(value) + '\n', encoding='utf-8', newline="\n")
         shutil.copyfile(Path(__file__), stage / 'analysis_source.py')
         sc.publish_directory(stage, out)
     for panel, data in summary['panels'].items():

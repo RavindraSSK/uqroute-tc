@@ -138,7 +138,7 @@ def run(repo,output):
                     'llama_verification':'Full evidence-bound scorer rerun; original scores and summary compared structurally without modification.',
                     'network_requests':0,'raw_benchmark_or_split_opened':False,'held_out_access_enabled':False}
         values={'summary.json':compact,'qwen_analysis.json':qa,'llama_analysis.json':la,'matched_comparison.json':paired,'provenance.json':provenance}
-        for name,value in values.items():(temp/name).write_text(e.canonical(value)+'\n',encoding='utf-8')
+        for name,value in values.items():(temp/name).write_text(e.canonical(value)+'\n',encoding='utf-8', newline="\n")
         lines=['# Qwen and Llama development uncertainty comparison','','Retrospective selected development diagnostics; no population or routing claims.','',
                '| Model/panel | Correct/rows | Measure | Eligible | AUROC | AP |','|---|---:|---|---:|---:|---:|']
         for model,analysis in [('Qwen',qa),('Llama',la)]:
@@ -160,7 +160,7 @@ def run(repo,output):
                 'Equal reference totals do not mean identical case outcomes. Empty and one-class AUROC are undefined.',
                 'Risk curves retain entire exact-score tie blocks; zero-acceptance risk is undefined.',
                 'No calibration, confidence interval, threshold selection or final protocol freeze is performed.']
-        (temp/'REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+        (temp/'REPORT.md').write_text('\n'.join(lines)+'\n',encoding='utf-8', newline="\n")
         e.publish(temp,output)
     print(json.dumps(compact,indent=2))
     print('Report:',output/'REPORT.md')

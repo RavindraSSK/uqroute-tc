@@ -435,8 +435,8 @@ def run(repo, archive):
         for filename, value in [('summary.json', summary), ('slots.json', slots),
                                 ('cases.json', cases), ('provenance.json', provenance),
                                 ('three_model_comparison.json', joint)]:
-            (stage / filename).write_text(sc.canonical(value) + '\n', encoding='utf-8')
-        (stage / 'THREE_MODEL_REPORT.md').write_text(report(joint), encoding='utf-8')
+            (stage / filename).write_text(sc.canonical(value) + '\n', encoding='utf-8', newline="\n")
+        (stage / 'THREE_MODEL_REPORT.md').write_text(report(joint), encoding='utf-8', newline="\n")
         shutil.copyfile(Path(__file__), stage / 'analysis_source.py')
         sc.publish_directory(stage, out)
     for panel, data in summary['panels'].items():
