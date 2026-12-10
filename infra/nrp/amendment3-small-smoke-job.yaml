@@ -1,0 +1,55 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: uqroute-amendment3-qwen8b-smoke
+  namespace: trace-ai
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-A10
+      containers:
+        - name: smoke
+          image: vllm/vllm-openai:v0.30.0
+          workingDir: /workspace/uqroute-tc
+          command:
+            - /bin/bash
+            - -euc
+            - |
+              export PYTHONPATH="$PWD:$PWD/src"
+              mkdir -p "$HF_HOME" /workspace/outputs/amendment3
+              output="/workspace/outputs/amendment3/${SMOKE_MODEL}-a10-smoke.json"
+              runtime_id="pip-freeze-sha256:$(python -m pip freeze --all | sha256sum | cut -d ' ' -f 1)"
+              exec python -m tools.bfcl_recovery_v1.amendment2_smoke \
+                --model "$SMOKE_MODEL" --gpu A10 \
+                --development-prompts /workspace/inputs/development-prompts.json \
+                --runtime-id "$runtime_id" --output "$output"
+          env:
+            - name: SMOKE_MODEL
+              value: qwen8b
+            - name: HF_HOME
+              value: /workspace/hf-cache
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: uqroute-hf-token
+                  key: HF_TOKEN
+                  optional: true
+          resources:
+            requests:
+              cpu: "4"
+              memory: 24Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "4"
+              memory: 24Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: uqroute-amendment3

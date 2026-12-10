@@ -237,3 +237,74 @@ def test_manifest_drops_arms_only_to_fit_aggregate_quota(quota, expected_drops, 
     assert all(drop["reason"] == "aggregate_kaggle_quota" for drop in manifest["dropped_arms"])
     assert manifest["arms"]["A.BFCL.original"]["status"] == "pass"
     assert manifest["ready_for_collection"] is ready
+
+
+@pytest.mark.parametrize("model", ["qwen8b", "llama8b"])
+def test_amendment3_requires_an_exact_a10(monkeypatch, model):
+    assert smoke.profile_for(model, "A10")["dtype"] == "float16"
+    monkeypatch.setattr(smoke, "version", lambda package: smoke.ENGINE)
+    monkeypatch.setattr(smoke, "gpu_report", lambda fields: [("NVIDIA A10", "23028", "driver")])
+    assert smoke.check_runtime(model, "A10")[0][0] == "NVIDIA A10"
+    monkeypatch.setattr(smoke, "gpu_report", lambda fields: [("NVIDIA A10G", "23028", "driver")])
+    with pytest.raises(ValueError, match="requires one NVIDIA A10"):
+        smoke.check_runtime(model, "A10")
+    with pytest.raises(ValueError, match="not registered"):
+        smoke.profile_for("qwen32b", "A10")
+
+
+def test_amendment3_small_backups_follow_a10_failure():
+    from tools.bfcl_recovery_v1.amendment2_manifest import build_manifest
+
+    quota = {"nrp_a100": False, "nrp_a100_80gb": False, "nrp_a100_quota": 0,
+             "kaggle_remaining_quota_seconds": 1000, "availability_evidence": "quota fixture"}
+
+    def report(status="pass"):
+        return {"status": status, "failure_stage": "runtime" if status == "fail" else None,
+                "startup_seconds": 2, "sha256": "fixture",
+                "probes": {name: {"status": "pass", "wall_seconds": 1}
+                           for name in ("synthetic", "bfcl", "toolmisusebench")},
+                "binding": {"catalog_sha256": "fixture", "request_plan": {
+                    "arm_requests": dict.fromkeys(smoke.REGISTERED_ARMS, 4),
+                    "shared_bfcl_initial_requests": 0,
+                }}}
+
+    reports = {
+        ("qwen8b", "T4"): report(),
+        ("llama8b", "A10"): report("fail"),
+        ("llama8b", "T4"): report(),
+        ("qwen32b", "T4"): report("fail"),
+        ("qwen14b", "T4"): report(),
+        ("gemma12b", "T4"): report(),
+    }
+    pending = build_manifest(reports, quota, amendment3=True)
+    assert pending["arms"]["A.BFCL.original"]["status"] == "pending"
+    assert not pending["ready_for_collection"]
+
+    reports["qwen8b", "A10"] = report()
+    manifest = build_manifest(reports, quota, amendment3=True)
+    assert manifest["ready_for_collection"]
+    a = manifest["arms"]["A.BFCL.original"]
+    b = manifest["arms"]["B.BFCL.original"]
+    assert a["chosen_profile"]["small"]["gpu"] == "A10"
+    assert [r["gpu"] for r in a["fallback_attempts"]] == ["T4", "T4"]
+    assert [r["gpu"] for r in b["small_attempts"]] == ["A10", "T4"]
+    assert b["chosen_profile"]["fallback"]["profile"]["model_id"] == "google/gemma-3-12b-it"
+    assert "qwen8b/T4" not in manifest["kaggle_budget"]["profiles"]
+    with pytest.raises(ValueError, match="zero NRP A100 quota"):
+        build_manifest(reports, quota | {"nrp_a100_quota": 1}, amendment3=True)
+
+
+def test_amendment3_job_requests_only_one_a10():
+    import yaml
+
+    job = yaml.safe_load((smoke.ROOT / "infra/nrp/amendment3-small-smoke-job.yaml").read_text())
+    spec = job["spec"]["template"]["spec"]
+    container, = spec["containers"]
+    assert job["metadata"]["namespace"] == "trace-ai"
+    assert spec["nodeSelector"] == {"nvidia.com/gpu.product": "NVIDIA-A10"}
+    assert "priorityClassName" not in spec
+    for bucket in ("requests", "limits"):
+        assert container["resources"][bucket]["nvidia.com/gpu"] == 1
+    env = {entry["name"]: entry for entry in container["env"]}
+    assert env["HF_TOKEN"]["valueFrom"]["secretKeyRef"]["key"] == "HF_TOKEN"
+    assert spec["volumes"][0]["persistentVolumeClaim"]["claimName"] == "uqroute-amendment3"

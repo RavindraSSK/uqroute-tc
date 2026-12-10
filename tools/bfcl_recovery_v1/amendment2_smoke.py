@@ -1,4 +1,4 @@
-"""Run and checkpoint serving probes for a preregistered Amendment 2 profile."""
+"""Run and checkpoint serving probes for a preregistered model profile."""
 
 import argparse
 import json
@@ -24,10 +24,10 @@ from .run import ROOT, read
 from .simulator import PHASES, RECOVERABLE, canonical, digest
 
 MODELS = {
-    "qwen8b": ("Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218", ("T4",)),
+    "qwen8b": ("Qwen/Qwen3-8B", "b968826d9c46dd6066d109eabc6255188de91218", ("T4", "A10")),
     "qwen32b": ("Qwen/Qwen3-32B-AWQ", "0499c3ac83fdef8810b907a23894ba91e95eddd8", ("T4", "A100")),
     "qwen14b": ("Qwen/Qwen3-14B-AWQ", "31c69efc29464b6bb0aee1398b5a7b50a99340c3", ("T4",)),
-    "llama8b": ("meta-llama/Llama-3.1-8B-Instruct", "0e9e39f249a16976918f6564b8830bc894c89659", ("T4",)),
+    "llama8b": ("meta-llama/Llama-3.1-8B-Instruct", "0e9e39f249a16976918f6564b8830bc894c89659", ("T4", "A10")),
     "gemma27b": ("google/gemma-3-27b-it", "005ad3404e59d6023443cb575daa05336842228a", ("A100",)),
     "gemma12b": ("google/gemma-3-12b-it", "96b6f1eccf38110c56df3a15bffe176da04bfd80", ("T4",)),
 }
@@ -104,6 +104,10 @@ def check_runtime(model, gpu):
             gpu not in name or (model == "gemma27b" and int(memory) < 75000)
             for name, memory, _ in hardware):
         raise ValueError(f"Visible GPUs do not match the registered {model}/{gpu} profile.")
+    if gpu == "A10":
+        name, memory, _ = hardware[0]
+        if name.replace(" ", "-") != "NVIDIA-A10" or int(memory) < 22000:
+            raise ValueError("Amendment 3 requires one NVIDIA A10 24 GB, excluding A10G.")
     if version("vllm") != ENGINE:
         raise ValueError(f"Use vLLM {ENGINE}.")
     return hardware
@@ -228,6 +232,8 @@ def run(args, catalog):
     config = read(ROOT / "docs/config/task1_single_sample_v1.json")["single_sample"]
     command = launch_args(profile, config, args.gpu, 2 if args.gpu == "T4" else 1)
     command[command.index("--port") + 1] = str(args.port)
+    if args.gpu == "A10":
+        command.extend(("--tensor-parallel-size", "1"))
     fields = {"model": profile["model_id"], "temperature": 0.01, "top_p": 0.8, "top_k": 20,
               "repetition_penalty": 1.05, "seed": 42, "max_tokens": 256, "logprobs": True,
               "top_logprobs": 5}
@@ -333,7 +339,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=MODELS, required=True)
     parser.add_argument("--access-only", action="store_true")
-    parser.add_argument("--gpu", choices=("T4", "A100"))
+    parser.add_argument("--gpu", choices=("T4", "A100", "A10"))
     parser.add_argument("--development-prompts", type=Path)
     parser.add_argument("--output", type=Path)
     parser.add_argument("--registered-requests", type=int)
