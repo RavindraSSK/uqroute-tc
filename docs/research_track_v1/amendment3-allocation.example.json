@@ -1,0 +1,7 @@
+{
+  "nrp_a100": false,
+  "nrp_a100_80gb": false,
+  "nrp_a100_quota": 0,
+  "kaggle_remaining_quota_seconds": 0,
+  "availability_evidence": "Reported 2026-12-10 kubectl resource quota evidence for trace-ai: nvidia.com/a100 quota was 0. Replace the example Kaggle quota with the measured remaining seconds before building the manifest."
+}

@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: uqroute-amendment3-llama8b-smoke
+  namespace: trace-ai
+spec:
+  backoffLimit: 1
+  template:
+    spec:
+      restartPolicy: Never
+      nodeSelector:
+        nvidia.com/gpu.product: NVIDIA-A10
+      containers:
+        - name: smoke
+          image: vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90
+          workingDir: /workspace/uqroute-tc
+          command:
+            - /bin/bash
+            - -euc
+            - |
+              set -o pipefail
+              export PYTHONPATH="$PWD:$PWD/src"
+              catalog=/workspace/inputs/development-prompts.json
+              expected=72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4
+              printf '%s  %s\n' "$expected" "$catalog" | sha256sum --check --strict -
+              python -c "import tools.bfcl_recovery_v1.amendment2_smoke"
+              mkdir -p "$HF_HOME" /workspace/outputs/amendment3
+              output="/workspace/outputs/amendment3/${SMOKE_MODEL}-a10-smoke.json"
+              lock="/workspace/outputs/amendment3/${SMOKE_MODEL}-pip-freeze.txt"
+              python -m pip freeze --all > "$lock.tmp"
+              mv "$lock.tmp" "$lock"
+              runtime_id="pip-freeze-sha256:$(sha256sum "$lock" | cut -d ' ' -f 1)"
+              exec python -m tools.bfcl_recovery_v1.amendment2_smoke \
+                --model "$SMOKE_MODEL" --gpu A10 \
+                --development-prompts "$catalog" \
+                --runtime-id "$runtime_id" --output "$output"
+          env:
+            - name: SMOKE_MODEL
+              value: llama8b
+            - name: HF_HOME
+              value: /workspace/hf-cache
+            - name: HF_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: uqroute-hf-token
+                  key: HF_TOKEN
+                  optional: false
+          resources:
+            requests:
+              cpu: "4"
+              memory: 32Gi
+              nvidia.com/gpu: 1
+            limits:
+              cpu: "4"
+              memory: 32Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: workspace
+              mountPath: /workspace
+      volumes:
+        - name: workspace
+          persistentVolumeClaim:
+            claimName: uqroute-amendment3

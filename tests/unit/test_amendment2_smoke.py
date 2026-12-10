@@ -248,6 +248,9 @@ def test_amendment3_requires_an_exact_a10(monkeypatch, model):
     monkeypatch.setattr(smoke, "gpu_report", lambda fields: [("NVIDIA A10G", "23028", "driver")])
     with pytest.raises(ValueError, match="requires one NVIDIA A10"):
         smoke.check_runtime(model, "A10")
+    monkeypatch.setattr(smoke, "gpu_report", lambda fields: [("NVIDIA A100 80GB", "81920", "driver")])
+    with pytest.raises(ValueError, match="requires one NVIDIA A10"):
+        smoke.check_runtime(model, "A10")
     with pytest.raises(ValueError, match="not registered"):
         smoke.profile_for("qwen32b", "A10")
 
@@ -294,10 +297,14 @@ def test_amendment3_small_backups_follow_a10_failure():
         build_manifest(reports, quota | {"nrp_a100_quota": 1}, amendment3=True)
 
 
-def test_amendment3_job_requests_only_one_a10():
+@pytest.mark.parametrize(("filename", "model", "optional_secret"), [
+    ("amendment3-small-smoke-job.yaml", "qwen8b", True),
+    ("amendment3-llama8b-smoke-job.yaml", "llama8b", False),
+])
+def test_amendment3_job_requests_only_one_a10(filename, model, optional_secret):
     import yaml
 
-    job = yaml.safe_load((smoke.ROOT / "infra/nrp/amendment3-small-smoke-job.yaml").read_text())
+    job = yaml.safe_load((smoke.ROOT / "infra/nrp" / filename).read_text())
     spec = job["spec"]["template"]["spec"]
     container, = spec["containers"]
     assert job["metadata"]["namespace"] == "trace-ai"
@@ -305,6 +312,34 @@ def test_amendment3_job_requests_only_one_a10():
     assert "priorityClassName" not in spec
     for bucket in ("requests", "limits"):
         assert container["resources"][bucket]["nvidia.com/gpu"] == 1
+        assert container["resources"][bucket]["memory"] == "32Gi"
+    assert container["image"].startswith("vllm/vllm-openai@sha256:")
+    script = container["command"][-1]
+    assert "72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4" in script
+    preflight = script.index("sha256sum --check --strict")
+    import_check = script.index('python -c "import tools.bfcl_recovery_v1.amendment2_smoke"')
+    freeze = script.index("python -m pip freeze --all")
+    smoke_start = script.index("exec python -m tools.bfcl_recovery_v1.amendment2_smoke")
+    assert preflight < import_check < freeze < smoke_start
     env = {entry["name"]: entry for entry in container["env"]}
+    assert env["SMOKE_MODEL"]["value"] == model
     assert env["HF_TOKEN"]["valueFrom"]["secretKeyRef"]["key"] == "HF_TOKEN"
+    assert env["HF_TOKEN"]["valueFrom"]["secretKeyRef"]["optional"] is optional_secret
     assert spec["volumes"][0]["persistentVolumeClaim"]["claimName"] == "uqroute-amendment3"
+
+
+
+def test_amendment3_staging_uses_the_shared_rwo_pvc():
+    import yaml
+
+    folder = smoke.ROOT / "infra/nrp"
+    pvc = yaml.safe_load((folder / "amendment3-pvc.yaml").read_text())
+    pod = yaml.safe_load((folder / "amendment3-stage-pod.yaml").read_text())
+    assert pod["metadata"]["namespace"] == pvc["metadata"]["namespace"] == "trace-ai"
+    assert pvc["metadata"]["name"] == "uqroute-amendment3"
+    assert pvc["spec"] == {
+        "storageClassName": "rook-ceph-block", "accessModes": ["ReadWriteOnce"],
+        "resources": {"requests": {"storage": "60Gi"}},
+    }
+    assert pod["spec"]["volumes"][0]["persistentVolumeClaim"]["claimName"] == pvc["metadata"]["name"]
+    assert pod["spec"]["containers"][0]["volumeMounts"][0]["mountPath"] == "/workspace"
