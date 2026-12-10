@@ -1,0 +1,4 @@
+{
+  "modal_remaining_quota_seconds": 29000,
+  "availability_evidence": "Modal workspace rmedicharla, Starter plan, Usage & billing page on 2026-12-10: $1.48 used of $30.00 included credits ($28.52 left); spend limit $0, so workloads stop when credits run out. Planning rate ~$3.39 per A100-80GB container-hour (8 CPU, 64 GiB, per tools/modal_runner/README.md). ($28.52 - $1.00 reserved for CPU downloads and storage) / $3.39 per hour = 8.1 h = 29,000 s."
+}
