@@ -61,6 +61,32 @@ def test_strict_probe_checks_object_and_logprobs(monkeypatch, message, alternati
     assert report["peak_sampled_gpu_memory_mib"] == [1234]
 
 
+@pytest.mark.parametrize("valid", [True, False])
+def test_probe_reports_preview_and_last_tokens_on_alignment_failure(monkeypatch, valid):
+    monkeypatch.setattr(smoke, "gpu_report", lambda fields: [("1234",)])
+    tokens = ["é" * 300, "a", "b", "<end_of_turn>" if valid else "extra"]
+    content = "".join(tokens[:-1])
+    choice = {
+        "finish_reason": "stop", "message": {"content": content},
+        "logprobs": {"content": [
+            {"token": token, "bytes": list(token.encode()), "logprob": -0.1}
+            for token in tokens
+        ]},
+    }
+
+    def send(endpoint, payload):
+        return {"choices": [choice], "usage": {"completion_tokens": len(tokens)}}
+
+    report = smoke.probe(send, {}, smoke.SYNTHETIC, strict=False)
+    assert report["alignment_valid"] is valid
+    assert report["content_preview"] == content[:300]
+    assert not report["parsed"]
+    if valid:
+        assert "last_tokens" not in report
+    else:
+        assert report["last_tokens"] == tokens[-3:]
+
+
 def test_resume_skips_probes_and_uses_new_quota(tmp_path, monkeypatch):
     from argparse import Namespace
     from types import SimpleNamespace

@@ -63,3 +63,20 @@ The frozen splits, faults, endpoint definitions, probe selection rule,
 Gemma-3-12B validity checks, metrics, and reporting rules are unchanged.
 Smoke uses the synthetic schema and the longest rendered prompts from the
 two frozen development panels. No held-out prompts are used during smoke.
+
+## Addendum: Gemma end-of-turn token
+
+In the Modal A100-80GB smoke rerun after role merging, before any
+development or held-out collection, BFCL tokenization succeeded and all
+three Gemma-3-27B probes returned completions. All three failed chosen-token
+UTF-8 alignment. The synthetic and ToolMisuseBench outputs parsed, the
+BFCL output did not, and all three had finite log-probabilities. The
+synthetic probe in the first attempt had the same alignment failure.
+
+The validator now recognizes Gemma's terminal `<end_of_turn>` and `<eos>`
+tokens. It can exclude only one final recognized token and only when
+the full bytes differ and removing that token yields an exact match with
+the visible UTF-8 output. It records the exclusion in
+`excluded_trailing_token` as before. This is a validator-only change.
+The routing gate still uses the small model's (Qwen or Llama) retry
+scores, whose behavior is unchanged.

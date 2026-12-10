@@ -55,7 +55,9 @@ def token_evidence(choice: dict[str, Any]) -> dict[str, Any]:
     visible = tokens
     output = raw.encode("utf-8")
     rebuilt = b"".join(bytes(token["bytes"]) for token in visible)
-    if rebuilt != output and tokens[-1].get("token") in {"<|im_end|>", "<|eot_id|>"}:
+    if rebuilt != output and tokens[-1].get("token") in {
+        "<|im_end|>", "<|eot_id|>", "<end_of_turn>", "<eos>",
+    }:
         visible = tokens[:-1]
         rebuilt = b"".join(bytes(token["bytes"]) for token in visible)
         if rebuilt == output:

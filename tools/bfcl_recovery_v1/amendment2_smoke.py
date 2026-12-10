@@ -163,7 +163,7 @@ def probe(send, fields, messages, strict):
     )
     parsed = tool_action(choice) is not None
     generated = reply["usage"]["completion_tokens"]
-    return {
+    report = {
         "status": "pass" if evidence["valid"] and not sampling_errors and (
             not strict or (content.strip() and parsed and finite_logprobs)) else "fail",
         "alignment_valid": evidence["valid"], "alignment_reason": evidence["reason"],
@@ -171,7 +171,11 @@ def probe(send, fields, messages, strict):
         "generated_tokens": generated, "wall_seconds": elapsed,
         "generated_tokens_per_second": generated / elapsed, "peak_sampled_gpu_memory_mib": peak,
         "sampling_errors": sampling_errors,
+        "content_preview": content[:300],
     }
+    if not evidence["valid"]:
+        report["last_tokens"] = [token.get("token") for token in token_rows[-3:]]
+    return report
 
 
 def registered_request_plan(model, catalog):

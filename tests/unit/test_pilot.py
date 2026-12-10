@@ -58,6 +58,50 @@ class PilotTests(unittest.TestCase):
         choice["logprobs"]["content"][0] = _token("x")
         self.assertFalse(token_evidence(choice)["valid"])
 
+    def test_qwen_and_llama_serialized_evidence_is_unchanged(self):
+        for stop in ("<|im_end|>", "<|eot_id|>"):
+            with self.subTest(stop=stop):
+                choice = {
+                    "message": {"content": "aé"},
+                    "logprobs": {"content": [
+                        _token("a", -0.125), _token("é", -0.375), _token(stop, -8.0),
+                    ]},
+                    "finish_reason": "stop",
+                }
+                expected = (
+                    b'{"valid":true,"reason":null,"excluded_trailing_token":"'
+                    + stop.encode()
+                    + b'","visible_token_spans":[[0,1],[1,3]],"visible_token_count":2,'
+                      b'"sequence_nll":0.5,"mean_token_nll":0.25,"max_token_surprisal":0.375}'
+                )
+                self.assertEqual(json.dumps(token_evidence(choice), separators=(",", ":")).encode(), expected)
+
+    def test_gemma_excludes_only_one_hidden_terminal_token(self):
+        for stop in ("<end_of_turn>", "<eos>"):
+            with self.subTest(stop=stop):
+                choice = {
+                    "message": {"content": "aé"},
+                    "logprobs": {"content": [_token("a"), _token("é"), _token(stop)]},
+                    "finish_reason": "stop",
+                }
+                evidence = token_evidence(choice)
+                self.assertTrue(evidence["valid"])
+                self.assertEqual(evidence["excluded_trailing_token"], stop)
+                self.assertEqual(evidence["visible_token_spans"], [[0, 1], [1, 3]])
+
+                choice["logprobs"]["content"].append(_token(stop))
+                self.assertFalse(token_evidence(choice)["valid"])
+
+                choice["logprobs"]["content"] = [_token("a"), _token(stop), _token("é")]
+                self.assertFalse(token_evidence(choice)["valid"])
+
+                choice["logprobs"]["content"] = [_token("a"), _token("é"), _token(stop)]
+                choice["message"]["content"] += stop
+                evidence = token_evidence(choice)
+                self.assertTrue(evidence["valid"])
+                self.assertIsNone(evidence["excluded_trailing_token"])
+                self.assertEqual(evidence["visible_token_count"], 3)
+
     def test_selection_does_not_take_held_out_case(self):
         samples = [{"id": key} for key in ("test", "dev1", "dev2")]
         split = {"assignments": {
