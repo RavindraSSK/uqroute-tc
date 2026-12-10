@@ -46,7 +46,11 @@ Pass `chat_template_kwargs.enable_thinking=false` for every Qwen3 request. Reuse
 ## Quota-only arm drop order
 
 Before any smoke run, register this order for aggregate Kaggle quota shortfalls.
-Resolve the registered serving contingencies first. If the manifest's aggregate
+Resolve the registered serving contingencies first.
+A profile whose smoke report fails only at the quota stage, with all probes passing,
+counts as usable for this drop-order step, except Qwen3-32B-AWQ on Kaggle T4 ×2, whose
+quota failure triggers the registered NRP A100 contingency.
+If the manifest's aggregate
 Kaggle projection exceeds the remaining quota, drop the first eligible arm in
 this order, recompute the projection for the remaining arms, and repeat only
 while the projection exceeds quota.
