@@ -161,7 +161,7 @@ if modal is not None:
     image = (
         modal.Image.from_registry(IMAGE)
         .entrypoint([])
-        .env({"HF_HOME": str(CACHE), "PYTHONPATH": f"{remote}:{remote}/src:/root"})
+        .env({"HF_HOME": CACHE.as_posix(), "PYTHONPATH": f"{remote}:{remote}/src:/root"})
         .add_local_dir(repo / "src", f"{remote}/src")
         .add_local_dir(repo / "tools", f"{remote}/tools")
         .add_local_file(repo / "config/bfcl_multiturn_panel_v1.json",
@@ -172,11 +172,11 @@ if modal is not None:
                         f"{remote}/notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb")
     )
     download_weights = app.function(
-        image=image, volumes={str(VOLUME_ROOT): volume}, secrets=[secret],
+        image=image, volumes={VOLUME_ROOT.as_posix(): volume}, secrets=[secret],
         timeout=3600, max_containers=1,
     )(download_weights)
     smoke = app.function(
-        image=image, volumes={str(VOLUME_ROOT): volume}, gpu=GPU, cpu=8, memory=65536,
+        image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=3600, max_containers=1,
     )(smoke)
     main = app.local_entrypoint()(main)

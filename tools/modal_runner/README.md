@@ -3,6 +3,8 @@
 From the repository root, install the package and Modal CLI in the same
 environment, then authenticate to the intended Modal workspace.
 
+On Windows Git Bash, run from the repo root with `python -m modal run ...`.
+
 ```bash
 python -m pip install -e . modal
 modal setup
