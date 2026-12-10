@@ -93,7 +93,7 @@ def collect_development(plan, inputs, output, *, image, revision, commit, verify
             "development_ids": sorted(partitions["toolmisusebench"][0]),
         } if toolmisuse_arm in plan["arms"] else None,
     }
-    budget = DevBudget(output / "gpu-budget.json", sum(plan["projected_seconds"].values()), commit,
+    budget = DevBudget(output / "gpu-budget.json", sum(plan["dev_projected_seconds"].values()), commit,
                        started=started)
     ledger = DevLedger(output, budget, binding, partitions)
     binding_sha = verified_digest(output / "manifest.json")
@@ -152,6 +152,10 @@ def collect_development(plan, inputs, output, *, image, revision, commit, verify
             "saved_requests": sum(1 for _ in (output / "calls").rglob("*.json")),
             "saved_transport_failures": sum(1 for _ in (output / "infrastructure_failures").rglob("*.json")),
             "gpu_seconds_cumulative": budget.seconds, "budget_limit_seconds": budget.limit,
+            "dev_planned_requests": plan["dev_planned_requests"],
+            "dev_server_starts": plan["dev_server_starts"],
+            "dev_projected_seconds": plan["dev_projected_seconds"],
+            "total_projected_seconds": plan["projected_seconds"],
             "collection_seconds_this_invocation": monotonic() - started_collection,
             "software": software, "image": image, "project_revision": revision,
             "failures": failures, "arm_record_sha256s": arm_hashes,

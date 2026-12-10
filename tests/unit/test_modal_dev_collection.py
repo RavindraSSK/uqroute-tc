@@ -57,18 +57,38 @@ def test_budget_stop_is_persisted_without_sending_request(tmp_path, monkeypatch)
     (tmp_path / dev_collection.WHEEL_NAME).write_bytes(b"fixture")
     monkeypatch.setattr(dev_collection, "load_dev", lambda *args: (panel, cases))
     output = tmp_path / "dev/B"
+    dev_projection = sum(plan["dev_projected_seconds"].values())
+    total_projection = sum(plan["projected_seconds"].values())
+    assert dev_projection < total_projection
+    # Under the previous guard this elapsed time would still permit inference.
+    elapsed = 1.25 * (dev_projection + total_projection) / 2
     dev = lambda: dev_collection.collect_development(
         plan, tmp_path, output, image="fixture", revision="fixture", commit=Mock(),
-        verify_weights=Mock(), started=dev_collection.monotonic() - 1e6,
+        verify_weights=Mock(), started=dev_collection.monotonic() - elapsed,
     )
     infer = Mock()
     monkeypatch.setattr(dev_collection, "serving", infer)
     result = dev()
     assert result["status"] == "budget_stop"
     assert result["saved_requests"] == 0
+    assert result["budget_limit_seconds"] == pytest.approx(1.25 * dev_projection)
+    assert result["budget_limit_seconds"] < 1.25 * total_projection
+    assert result["dev_projected_seconds"] == plan["dev_projected_seconds"]
+    assert result["total_projected_seconds"] == plan["projected_seconds"]
     assert run.read(output / "gpu-budget.json")["status"] == "budget_stop"
     dev_plan.verified_digest(output / "gpu-budget.json")
     infer.assert_not_called()
+
+
+@pytest.mark.parametrize(("pair", "small", "fallback", "seconds"), [
+    ("A", 1260, 640, 4330.49),
+    ("B", 580, 320, 5025.36),
+])
+def test_registered_dev_estimate_charges_each_possible_server_start(pair, small, fallback, seconds):
+    plan = dev_plan.load_pair(pair)
+    assert plan["dev_planned_requests"] == {"small": small, "fallback": fallback}
+    assert plan["dev_server_starts"] == {"small": 4, "fallback": 2}
+    assert sum(plan["dev_projected_seconds"].values()) == pytest.approx(seconds, abs=0.01)
 
 
 def test_budget_resumes_cumulative_seconds(tmp_path):

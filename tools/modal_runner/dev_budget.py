@@ -15,13 +15,13 @@ class CollectionStopped(Exception):
 
 
 class DevBudget:
-    def __init__(self, path, projected_seconds, commit, *, started=None, clock=time.monotonic):
+    def __init__(self, path, dev_projected_seconds, commit, *, started=None, clock=time.monotonic):
         self.path = path
         self.commit = commit
         self.clock = clock
         self.started = clock() if started is None else started
         self.last_commit = self.started
-        self.limit = 1.25 * projected_seconds
+        self.limit = 1.25 * dev_projected_seconds
         self.previous = read(path)["cumulative_gpu_seconds"] if path.exists() else 0.0
 
     @property

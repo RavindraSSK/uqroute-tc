@@ -112,8 +112,11 @@ A run commits its volume about every five minutes and on handled exits.
 The function timeout is four hours. The runner pauses early enough to
 shut down the server and save the ledger. `gpu-budget.json` tracks
 cumulative GPU wall time for the pair. `budget_stop` means the pair's
-1.25× limit has been reached. The saved run reports that stop and stays
-incomplete. A repeat command preserves the accumulated budget. Use one
+1.25× development-only limit has been reached. The projection charges four
+small-model and two fallback starts for the possible transient and persistent
+BFCL phases. The run summary records the development projection and the
+combined development-and-evaluation projection separately. The saved run
+reports the budget stop and stays incomplete. A repeat command preserves the accumulated budget. Use one
 invocation per pair at a time to avoid competing writes to its volume
 directory.
 
