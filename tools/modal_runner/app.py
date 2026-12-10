@@ -1,0 +1,182 @@
+"""Run Amendment 4 smoke probes on Modal after staging pinned weights on CPU."""
+
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+
+try:
+    import modal
+except ModuleNotFoundError as error:
+    if error.name != "modal":
+        raise
+    modal = None
+
+from tools.bfcl_recovery_v1 import amendment2_smoke as registered
+
+IMAGE = (
+    "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
+)
+GPU = registered.MODAL_GPU
+VLLM_VERSION = registered.ENGINE
+SAMPLING = registered.SAMPLING
+CATALOG_SHA256 = registered.DEVELOPMENT_CATALOG_SHA256
+MAX_MODEL_LEN = 8192
+VOLUME_ROOT = Path("/vol")
+CACHE = VOLUME_ROOT / "hf"
+CATALOG = VOLUME_ROOT / "inputs/development-prompts.json"
+OUTPUTS = VOLUME_ROOT / "outputs/amendment4"
+MODELS = tuple(registered.MODELS)
+
+
+def model_profile(model):
+    if model not in MODELS:
+        raise ValueError(f"Unknown model {model!r}. Choose from {', '.join(MODELS)}.")
+    return registered.profile_for(model, GPU)
+
+
+def download_weights(model):
+    from huggingface_hub import snapshot_download
+
+    profile = model_profile(model)
+    # Public checkpoints do not need credentials. Keep gated access failures
+    # actionable without logging Hub request details or exception contents.
+    token = False if model.startswith("qwen") else os.environ.get("HF_TOKEN")
+    if token is None:
+        raise RuntimeError("Set HF_TOKEN in the uqroute-hf-token Modal secret.")
+    try:
+        snapshot_download(
+            repo_id=profile["model_id"], revision=profile["model_revision"], token=token,
+            cache_dir=CACHE / "hub",
+        )
+    except Exception as error:
+        raise RuntimeError(
+            f"Pinned weight download failed for {model} ({type(error).__name__})."
+        ) from None
+    volume.commit()
+
+
+def verify_cached_weights(model):
+    from huggingface_hub import snapshot_download
+
+    profile = model_profile(model)
+    snapshot_download(
+        repo_id=profile["model_id"], revision=profile["model_revision"],
+        cache_dir=CACHE / "hub", token=False, local_files_only=True,
+    )
+
+
+def write_checksum(report):
+    checksum = registered.digest(report.read_bytes())
+    sidecar = report.with_suffix(".json.sha256")
+    temporary = sidecar.with_suffix(".tmp")
+    temporary.write_text(f"{checksum}  {report.name}\n", encoding="utf-8")
+    temporary.replace(sidecar)
+
+
+def smoke(model):
+    profile = model_profile(model)
+    # Hugging Face imports happen after this is set, including in the server.
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    volume.reload()
+    OUTPUTS.mkdir(parents=True, exist_ok=True)
+    output = OUTPUTS / f"{model}-smoke.json"
+    log = output.with_suffix(".log")
+    log.touch(exist_ok=True)
+    hardware = []
+    software = {}
+    stage = "gpu_check"
+    try:
+        try:
+            hardware = registered.gpu_report("name,memory.total,driver_version")
+            registered.check_hardware(model, GPU, hardware)
+            stage = "runtime"
+            software = registered.runtime_versions()
+            config = registered.read(
+                registered.ROOT / "docs/config/task1_single_sample_v1.json"
+            )["single_sample"]
+            if software["vllm"] != VLLM_VERSION or config["server"]["max_model_len"] != MAX_MODEL_LEN:
+                raise ValueError("Runtime does not match the registered engine and context length.")
+            stage = "catalog_check"
+            data = CATALOG.read_bytes()
+            if registered.digest(data) != CATALOG_SHA256:
+                raise ValueError("Development catalog SHA-256 mismatch.")
+            catalog = json.loads(data)
+            registered.validate_catalog(catalog)
+        except (OSError, ValueError, KeyError, ImportError, subprocess.SubprocessError) as error:
+            if output.exists():
+                output = output.with_suffix(".preflight-failure.json")
+            registered._atomic_json(output, {
+                "binding": {"profile": profile, "gpu": GPU, "catalog_sha256": CATALOG_SHA256,
+                            "container_or_lock": IMAGE},
+                "status": "fail", "failure_stage": stage, "error_type": type(error).__name__,
+                "probes": {}, "hardware": hardware, "software": software,
+                "driver_versions": sorted({row[2] for row in hardware if len(row) == 3}),
+            })
+            with log.open("a", encoding="utf-8") as stream:
+                stream.write(f"Preflight failed at {stage} ({type(error).__name__}).\n")
+            write_checksum(output)
+            raise RuntimeError(f"{model} failed at {stage}. See {output}.") from None
+
+        args = argparse.Namespace(
+            model=model, gpu=GPU, port=8792, output=output, registered_requests=None,
+            remaining_quota_seconds=None, development_prompts=CATALOG, runtime_id=IMAGE,
+        )
+        report = registered.run(args, catalog, verify_checkpoint=verify_cached_weights, server_log=log)
+        write_checksum(output)
+        if report["status"] != "pass":
+            raise RuntimeError(f"{model} failed at {report['failure_stage']}. See {output}.")
+    finally:
+        volume.commit()
+
+
+def dev(model):
+    raise NotImplementedError("Amendment 4 development collection is not implemented.")
+
+
+def eval(model):
+    raise NotImplementedError("Amendment 4 held-out collection is not implemented.")
+
+
+def main(model: str, step: str = "smoke"):
+    model_profile(model)
+    if step == "dev":
+        dev(model)
+    elif step == "eval":
+        eval(model)
+    elif step == "smoke":
+        download_weights.remote(model)
+        smoke.remote(model)
+    else:
+        raise ValueError("Choose one of: smoke, dev, eval.")
+
+
+if modal is not None:
+    app = modal.App("uqroute-tc")
+    volume = modal.Volume.from_name("uqroute", create_if_missing=True)
+    secret = modal.Secret.from_name("uqroute-hf-token")
+    repo = registered.ROOT
+    remote = "/root/uqroute-tc"
+    image = (
+        modal.Image.from_registry(IMAGE)
+        .entrypoint([])
+        .env({"HF_HOME": str(CACHE), "PYTHONPATH": f"{remote}:{remote}/src:/root"})
+        .add_local_dir(repo / "src", f"{remote}/src")
+        .add_local_dir(repo / "tools", f"{remote}/tools")
+        .add_local_file(repo / "config/bfcl_multiturn_panel_v1.json",
+                        f"{remote}/config/bfcl_multiturn_panel_v1.json")
+        .add_local_file(repo / "docs/config/task1_single_sample_v1.json",
+                        f"{remote}/docs/config/task1_single_sample_v1.json")
+        .add_local_file(repo / "notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb",
+                        f"{remote}/notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb")
+    )
+    download_weights = app.function(
+        image=image, volumes={str(VOLUME_ROOT): volume}, secrets=[secret],
+        timeout=3600, max_containers=1,
+    )(download_weights)
+    smoke = app.function(
+        image=image, volumes={str(VOLUME_ROOT): volume}, gpu=GPU, cpu=8, memory=65536,
+        timeout=3600, max_containers=1,
+    )(smoke)
+    main = app.local_entrypoint()(main)

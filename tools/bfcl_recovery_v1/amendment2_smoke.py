@@ -32,6 +32,12 @@ MODELS = {
     "gemma12b": ("google/gemma-3-12b-it", "96b6f1eccf38110c56df3a15bffe176da04bfd80", ("T4",)),
 }
 ENGINE = "0.30.0"
+MODAL_GPU = "A100-80GB"
+DEVELOPMENT_CATALOG_SHA256 = "72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4"
+SAMPLING = {
+    "temperature": 0.01, "top_p": 0.8, "top_k": 20, "repetition_penalty": 1.05,
+    "seed": 42, "max_tokens": 256, "logprobs": True, "top_logprobs": 5,
+}
 KAGGLE_SESSION_SECONDS = 12 * 60 * 60
 REGISTERED_ARMS = {
     "A.BFCL.original": ("A", "bfcl", "original"),
@@ -47,7 +53,9 @@ SYNTHETIC = [
 
 def profile_for(model, gpu):
     model_id, revision, allowed = MODELS[model]
-    if gpu not in allowed:
+    # Amendment 4 uses the existing A100 settings where available and preserves
+    # the registered revision and dtype for roles newly served on A100.
+    if gpu not in allowed and gpu != MODAL_GPU:
         raise ValueError(f"{model} is not registered on {gpu}")
     return {
         "model_id": model_id, "model_revision": revision, "tokenizer_revision": revision,
@@ -98,16 +106,22 @@ def gpu_report(fields):
     return [tuple(field.strip() for field in row.split(",")) for row in output.splitlines()]
 
 
-def check_runtime(model, gpu):
-    hardware = gpu_report("name,memory.total,driver_version")
+def check_hardware(model, gpu, hardware):
+    gpu_name = "A100" if gpu == MODAL_GPU else gpu
+    requires_80gb = gpu == MODAL_GPU or model == "gemma27b"
     if len(hardware) != (2 if gpu == "T4" else 1) or any(
-            gpu not in name or (model == "gemma27b" and int(memory) < 75000)
+            gpu_name not in name or (requires_80gb and int(memory) < 75000)
             for name, memory, _ in hardware):
         raise ValueError(f"Visible GPUs do not match the registered {model}/{gpu} profile.")
     if gpu == "A10":
         name, memory, _ = hardware[0]
         if name.replace(" ", "-") != "NVIDIA-A10" or int(memory) < 22000:
             raise ValueError("Amendment 3 requires one NVIDIA A10 24 GB, excluding A10G.")
+
+
+def check_runtime(model, gpu):
+    hardware = gpu_report("name,memory.total,driver_version")
+    check_hardware(model, gpu, hardware)
     if version("vllm") != ENGINE:
         raise ValueError(f"Use vLLM {ENGINE}.")
     return hardware
@@ -223,7 +237,7 @@ def runtime_versions():
             "transformers": version("transformers"), "cuda": torch.version.cuda}
 
 
-def run(args, catalog):
+def run(args, catalog, *, verify_checkpoint=None, server_log=None):
     profile = profile_for(args.model, args.gpu)
     plan = registered_request_plan(args.model, catalog)
     count = count_requests(plan, REGISTERED_ARMS)
@@ -232,11 +246,9 @@ def run(args, catalog):
     config = read(ROOT / "docs/config/task1_single_sample_v1.json")["single_sample"]
     command = launch_args(profile, config, args.gpu, 2 if args.gpu == "T4" else 1)
     command[command.index("--port") + 1] = str(args.port)
-    if args.gpu == "A10":
+    if args.gpu in {"A10", MODAL_GPU}:
         command.extend(("--tensor-parallel-size", "1"))
-    fields = {"model": profile["model_id"], "temperature": 0.01, "top_p": 0.8, "top_k": 20,
-              "repetition_penalty": 1.05, "seed": 42, "max_tokens": 256, "logprobs": True,
-              "top_logprobs": 5}
+    fields = {"model": profile["model_id"]} | SAMPLING
     template = {"chat_template_kwargs": {"enable_thinking": False}} if args.model.startswith("qwen") else {}
     binding = {
         "profile": profile, "gpu": args.gpu, "fields": fields | template, "command": command,
@@ -267,7 +279,7 @@ def run(args, catalog):
     process = None
     stage = "checkpoint_access"
     try:
-        check_access(args.model)
+        (verify_checkpoint or check_access)(args.model)
         stage = "runtime"
         hardware = check_runtime(args.model, args.gpu)
         try:
@@ -287,7 +299,8 @@ def run(args, catalog):
         _atomic_json(args.output, saved)
         stage = "model_load"
         started = time.monotonic()
-        with args.output.with_suffix(".server.log").open("a") as log:
+        log_path = server_log if server_log is not None else args.output.with_suffix(".server.log")
+        with log_path.open("a") as log:
             process = subprocess.Popen(command, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
         deadline = started + 1200
         while time.monotonic() < deadline and process.poll() is None:
@@ -311,12 +324,12 @@ def run(args, catalog):
             if benchmark in saved["probes"]:
                 continue
             stage = f"{benchmark}_tokenization"
-            count, row = longest(rows, tokenize)
+            prompt_tokens, row = longest(rows, tokenize)
             stage = f"{benchmark}_completion"
             result = probe(send, fields | template, row["messages"],
                            benchmark == "synthetic" or args.model == "gemma12b")
             saved["probes"][benchmark] = result | {
-                "case_id": row["case_id"], "prompt_id": row["prompt_id"], "prompt_tokens": count,
+                "case_id": row["case_id"], "prompt_id": row["prompt_id"], "prompt_tokens": prompt_tokens,
                 "prompt_sha256": digest(canonical(row["messages"]).encode()),
             }
             _atomic_json(args.output, saved)

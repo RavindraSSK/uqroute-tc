@@ -317,9 +317,9 @@ def test_amendment3_job_requests_only_one_a10(filename, model, optional_secret):
     script = container["command"][-1]
     assert "72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4" in script
     preflight = script.index("sha256sum --check --strict")
-    import_check = script.index('python -c "import tools.bfcl_recovery_v1.amendment2_smoke"')
-    freeze = script.index("python -m pip freeze --all")
-    smoke_start = script.index("exec python -m tools.bfcl_recovery_v1.amendment2_smoke")
+    import_check = script.index('python3 -c "import tools.bfcl_recovery_v1.amendment2_smoke"')
+    freeze = script.index("python3 -m pip freeze --all")
+    smoke_start = script.index("exec python3 -m tools.bfcl_recovery_v1.amendment2_smoke")
     assert preflight < import_check < freeze < smoke_start
     env = {entry["name"]: entry for entry in container["env"]}
     assert env["SMOKE_MODEL"]["value"] == model
