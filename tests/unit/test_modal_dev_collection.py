@@ -203,3 +203,56 @@ def test_tiny_development_cutoff_is_deterministic_and_keeps_ties():
     assert first["gate"]["optional_realized"] == 0
     with pytest.raises(ValueError, match="development"):
         fit_dev_cutoffs.arm_cutoffs(record | {"split": "evaluation"})
+
+
+@pytest.mark.parametrize("saved_kind", [None, "calls", "infrastructure_failures"])
+def test_development_rebinding_preserves_prior_attempt(tmp_path, monkeypatch, saved_kind):
+    plan = dev_plan.load_pair("B")
+    panel = run.read(dev_collection.PANEL)
+    cases = [SimpleNamespace(case_id=i) for i in panel["split"]["frozen_development_case_ids"]]
+    (tmp_path / dev_collection.WHEEL_NAME).write_bytes(b"fixture")
+    monkeypatch.setattr(dev_collection, "load_dev", lambda *args: (panel, cases))
+    monkeypatch.setattr(dev_collection.run, "preflight", Mock())
+    monkeypatch.setattr(dev_collection.smoke, "check_runtime", lambda *args: [])
+    monkeypatch.setattr(dev_collection.smoke, "runtime_versions", lambda: {"vllm": "0.30.0"})
+    git = Mock(return_value="git version 2.43.0\n")
+    monkeypatch.setattr(dev_collection, "check_output", git)
+    collect_phases = Mock(return_value=("transient", "stop_no_exposure", {"original": {}}, None))
+    monkeypatch.setattr(dev_collection, "collect_phases", collect_phases)
+
+    output = tmp_path / "dev/B"
+    previous = output.with_name("B.attempt1")
+    previous.mkdir(parents=True)
+    old_binding = {"split": "development", "project_revision": "old", "image": "pinned"}
+    run.write_evidence(output / "manifest.json", old_binding)
+    run.write_evidence(output / "gpu-budget.json", {"cumulative_gpu_seconds": 99999})
+    run.write_evidence(output / "run-summary.json", {"status": "failed"})
+    (output / "calls/initial").mkdir(parents=True)
+    if saved_kind is not None:
+        run.write_evidence(output / saved_kind / "initial/dev1.json", {"record": "preserve"})
+
+    def collect():
+        return dev_collection.collect_development(
+            plan, tmp_path, output, image="pinned", revision="new", commit=Mock(),
+            verify_weights=Mock(), started=dev_collection.monotonic(),
+        )
+
+    if saved_kind is None:
+        result = collect()
+        archived = output.with_name("B.attempt2")
+        assert run.read(archived / "manifest.json") == old_binding
+        assert run.read(archived / "run-summary.json") == {"status": "failed"}
+        assert run.read(archived / "gpu-budget.json")["cumulative_gpu_seconds"] == 99999
+        dev_plan.verified_digest(archived / "manifest.json")
+        assert run.read(output / "manifest.json")["project_revision"] == "new"
+        assert result["gpu_seconds_cumulative"] < result["budget_limit_seconds"]
+        assert result["software"]["git"] == "git version 2.43.0"
+        git.assert_called_once_with(["git", "--version"], text=True)
+    else:
+        with pytest.raises(ValueError, match="bound to a different code revision or panel"):
+            collect()
+        assert not output.with_name("B.attempt2").exists()
+        assert run.read(output / "manifest.json") == old_binding
+        assert run.read(output / saved_kind / "initial/dev1.json") == {"record": "preserve"}
+        collect_phases.assert_not_called()
+        git.assert_not_called()

@@ -72,7 +72,8 @@ checkout for the original run and resumes. The runner validates the checked-in
 Amendment 6 manifest and its sidecar, then checks the selected profiles against
 the saved smoke reports. It uses the frozen BFCL development wheel for both
 pairs. Pair A also uses the pinned ToolMisuseBench evaluator and development
-dataset. Stage these inputs once. If the volume already contains a verified
+dataset. The Modal image includes Git to unpack the pinned ToolMisuseBench
+bundle, and the run summary records its version. Stage these inputs once. If the volume already contains a verified
 input at the listed path, skip its upload.
 
 ```bash
@@ -93,7 +94,10 @@ MSYS_NO_PATHCONV=1 python -m modal volume put uqroute \
 ```
 
 Start one pair at a time. The same command resumes a partial run and skips
-saved request keys after verifying their bindings and evidence. Each pair
+saved request keys after verifying their bindings and evidence. On a binding
+change, an earlier attempt with no saved calls or infrastructure failures is
+archived to `<pair>.attempt<N>/` and a fresh run starts. Attempts with saved
+calls or infrastructure failures require their original binding. Each pair
 uses one A100-80GB container. Each BFCL phase serves the small model, then
 the fallback, then the small model for continuation after successful
 recovery. Only one server is active at a time. ToolMisuseBench original

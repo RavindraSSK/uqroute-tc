@@ -33,6 +33,27 @@ def validate_request_key(key, partitions):
     validate_case_ids([case_id], *partitions[benchmark])
 
 
+def archive_empty_incompatible_attempt(output, binding):
+    """Preserve a prior pre-request attempt before changing its binding."""
+    manifest = output / "manifest.json"
+    if not manifest.is_file() or run.read(manifest) == binding:
+        return
+    for name in ("calls", "infrastructure_failures"):
+        records = output / name
+        if records.is_symlink() or (records.exists() and not records.is_dir()):
+            return
+        if any(entry.is_symlink() or not entry.is_dir() for entry in records.rglob("*")):
+            return
+
+    attempt = 1
+    while True:
+        archived = output.with_name(f"{output.name}.attempt{attempt}")
+        if not archived.exists() and not archived.is_symlink():
+            output.rename(archived)
+            return
+        attempt += 1
+
+
 class DevLedger(run.Ledger):
     def __init__(self, output, budget, binding, partitions):
         super().__init__(output, lambda _: budget.checkpoint(), binding, include_evidence=True)

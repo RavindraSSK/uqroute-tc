@@ -1,6 +1,7 @@
 """Orchestrate development using the registered BFCL and ToolMisuseBench pipelines."""
 
 from contextlib import ExitStack, contextmanager
+from subprocess import check_output
 from time import monotonic
 
 from tools.bfcl_recovery_v1 import amendment2_smoke as smoke, run
@@ -10,7 +11,7 @@ from tools.bfcl_recovery_v1.simulator import digest, load_dev
 
 from .dev_budget import CollectionStopped, DevBudget
 from .dev_plan import verified_digest
-from .dev_records import DevLedger, validate_case_ids
+from .dev_records import DevLedger, archive_empty_incompatible_attempt, validate_case_ids
 from .toolmisuse_dev import (
     EVALUATOR_REVISION, NOTEBOOK_SHA256, collect_original, development_tasks, toolmisuse_ids,
 )
@@ -93,6 +94,7 @@ def collect_development(plan, inputs, output, *, image, revision, commit, verify
             "development_ids": sorted(partitions["toolmisusebench"][0]),
         } if toolmisuse_arm in plan["arms"] else None,
     }
+    archive_empty_incompatible_attempt(output, binding)
     budget = DevBudget(output / "gpu-budget.json", sum(plan["dev_projected_seconds"].values()), commit,
                        started=started)
     ledger = DevLedger(output, budget, binding, partitions)
@@ -110,6 +112,7 @@ def collect_development(plan, inputs, output, *, image, revision, commit, verify
         budget.check()
         hardware = smoke.check_runtime(plan["models"]["small"], smoke.MODAL_GPU)
         software = smoke.runtime_versions() | {"hardware": hardware}
+        software["git"] = check_output(["git", "--version"], text=True).strip()
         run.preflight(cases)
         with ExitStack() as stack:
             toolmisuse = (stack.enter_context(development_tasks(inputs))

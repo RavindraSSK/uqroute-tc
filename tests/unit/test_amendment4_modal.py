@@ -4,7 +4,7 @@ import re
 import runpy
 import sys
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, call
 
 import pytest
 
@@ -16,7 +16,10 @@ from tools.modal_runner import app as runner
 def test_modal_image_registration_from_windows(monkeypatch):
     sdk = Mock()
     image = sdk.Image.from_registry.return_value
-    for method in (image.entrypoint, image.run_commands, image.env, image.add_local_dir, image.add_local_file):
+    for method in (
+        image.entrypoint, image.run_commands, image.apt_install, image.env,
+        image.add_local_dir, image.add_local_file,
+    ):
         method.return_value = image
 
     windows_repo = pathlib.PureWindowsPath("C:/src/uqroute-tc")
@@ -26,7 +29,12 @@ def test_modal_image_registration_from_windows(monkeypatch):
         windows.setattr(registered, "ROOT", windows_repo)
         runpy.run_path(runner.__file__)
 
-    commands = image.run_commands.call_args.args
+    sdk.Image.from_registry.assert_called_once_with(runner.IMAGE)
+    commands = image.run_commands.call_args_list[0].args
+    assert image.method_calls[:4] == [
+        call.entrypoint([]), call.run_commands(*commands), call.apt_install("git"),
+        call.run_commands("git --version"),
+    ]
     assert any('exec python3 "$@"' in command for command in commands)
     assert any('exec python3 -m pip "$@"' in command for command in commands)
     assert any(f"assert version('vllm') == '{runner.VLLM_VERSION}'" in command for command in commands)
@@ -36,10 +44,10 @@ def test_modal_image_registration_from_windows(monkeypatch):
     assert env["PYTHONPATH"].split(":") == ["/root/uqroute-tc", "/root/uqroute-tc/src", "/root"]
     mounts = sdk.App.return_value.function.call_args_list
     assert len(mounts) == 3
-    for call in mounts:
-        assert list(call.kwargs["volumes"]) == ["/vol"]
-    for call in [*image.add_local_dir.call_args_list, *image.add_local_file.call_args_list]:
-        local, remote = call.args
+    for mount in mounts:
+        assert list(mount.kwargs["volumes"]) == ["/vol"]
+    for mount in [*image.add_local_dir.call_args_list, *image.add_local_file.call_args_list]:
+        local, remote = mount.args
         assert local.is_relative_to(windows_repo)
         assert remote.startswith("/root/uqroute-tc/") and "\\" not in remote
 

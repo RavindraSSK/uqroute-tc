@@ -217,6 +217,8 @@ if modal is not None:
             'python -c "from importlib.metadata import version; '
             f"assert version('vllm') == '{VLLM_VERSION}'\"",
         )
+        .apt_install("git")
+        .run_commands("git --version")
         .env({"HF_HOME": CACHE.as_posix(), "PYTHONPATH": f"{remote}:{remote}/src:/root"})
         .add_local_dir(repo / "src", f"{remote}/src")
         .add_local_dir(repo / "tools", f"{remote}/tools")
