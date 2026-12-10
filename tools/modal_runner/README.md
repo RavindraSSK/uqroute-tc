@@ -36,10 +36,16 @@ before inference.
 Each smoke writes `<model>-smoke.json`, `<model>-smoke.json.sha256`, and
 `<model>-smoke.log` in `/vol/outputs/amendment4/`. Re-run an interrupted
 smoke with the same checkout and inputs to resume from the checkpoint.
-Archive the report, checksum and log before re-attempting a completed
-failure after fixing an infrastructure or input issue. If a failed
-preflight finds an existing checkpoint, it preserves it and writes
-`<model>-smoke.preflight-failure.json` separately.
+A rerun of a failed smoke archives the prior report, checksum, and log as
+`<model>-smoke.attempt<N>.*` before starting over. A passing report is
+preserved. If a failed preflight finds an incomplete checkpoint, it
+preserves it and writes `<model>-smoke.preflight-failure.json` separately.
+
+Under [Amendment 5](../../docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_5_GEMMA_ROLE_MERGE.md),
+rerun `gemma27b` with role merging after the Amendment 4 template error.
+Keep the archived report as evidence and use the fresh smoke report to
+resolve Pair B. The archived template error does not qualify for the
+`gemma12b` backup.
 
 Create a local `allocation.json` with integer
 `modal_remaining_quota_seconds` and non-empty `availability_evidence` that

@@ -11,11 +11,12 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 from uqroute_tc.inference.pilot import _atomic_json, token_evidence
 
-from .client import model_request, model_server, tool_action
+from .client import model_server, recovery_request, tool_action
 from .experiment import (
     ARMS, POLICIES, continue_conversation, development_intervals, first_messages, fit_cutoff, matched_random,
     persistent_reachability, recovery_results, replay_recovery, request_history, routing_candidate, saturation,
 )
+from .messages import request_messages
 from .simulator import PHASES, RECOVERABLE, TERMINAL, Simulator, canonical, digest, load_dev, matches_turn, reference_turn
 
 
@@ -62,7 +63,12 @@ class Ledger:
 
     def request(self, key, profile, messages, infer=None):
         path = self.output / "calls" / (key + ".json")
-        binding = {"key": key, "model": profile, "messages_sha256": digest(canonical(messages).encode())}
+        profile = {"model_id": profile} if isinstance(profile, str) else profile
+        original_hash = digest(canonical(messages).encode())
+        binding = {"key": key, "model": profile["model_id"], "messages_sha256": original_hash}
+        if profile.get("merge_consecutive_roles"):
+            binding["prompt_sha256"] = original_hash
+            binding["merged_prompt_sha256"] = digest(canonical(request_messages(profile, messages)).encode())
         if path.exists():
             row = read(path)
             if row["binding"] != binding or canonical(row["messages"]) != canonical(messages):
@@ -102,7 +108,7 @@ class Development:
         self.seed = panel["design"]["bootstrap"]["seed"]
 
     def ask(self, key, role, messages, infer=None):
-        return self.ledger.request(key, self.profiles[role]["model_id"], messages, infer)
+        return self.ledger.request(key, self.profiles[role], messages, infer)
 
     def initials(self, infer=None):
         return {case.case_id: self.ask(f"initial/{case.case_id}", "small", first_messages(case), infer)
@@ -200,7 +206,7 @@ class Development:
                     endpoint = stack.enter_context(model_server(
                         ROOT, self.ledger.output, stage, profile, self.generation,
                         2 if role == "small" else 1, PORT))
-                return model_request(endpoint, profile, messages, self.generation)
+                return recovery_request(endpoint, profile, messages, self.generation)
 
             yield request
 

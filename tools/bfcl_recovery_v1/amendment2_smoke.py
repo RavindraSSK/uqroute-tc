@@ -20,6 +20,7 @@ from uqroute_tc.inference.pilot import _atomic_json, token_evidence
 
 from .amendment2_catalog import development_ids, validate_catalog
 from .client import SYSTEM, tool_action
+from .messages import request_messages
 from .run import ROOT, read
 from .simulator import PHASES, RECOVERABLE, canonical, digest
 
@@ -60,6 +61,7 @@ def profile_for(model, gpu):
     return {
         "model_id": model_id, "model_revision": revision, "tokenizer_revision": revision,
         "dtype": "bfloat16" if model == "gemma27b" else "float16",
+        **({"merge_consecutive_roles": True} if model in {"gemma27b", "gemma12b"} else {}),
     }
 
 
@@ -316,7 +318,8 @@ def run(args, catalog, *, verify_checkpoint=None, server_log=None):
         _atomic_json(args.output, saved)
 
         def tokenize(messages):
-            return send("/tokenize", {"model": profile["model_id"], "messages": messages,
+            return send("/tokenize", {"model": profile["model_id"],
+                                      "messages": request_messages(profile, messages),
                                       "add_generation_prompt": True} | template)["count"]
 
         batches = {"synthetic": [{"case_id": "synthetic", "prompt_id": "schema", "messages": SYNTHETIC}]} | catalog
@@ -326,12 +329,15 @@ def run(args, catalog, *, verify_checkpoint=None, server_log=None):
             stage = f"{benchmark}_tokenization"
             prompt_tokens, row = longest(rows, tokenize)
             stage = f"{benchmark}_completion"
-            result = probe(send, fields | template, row["messages"],
+            prepared = request_messages(profile, row["messages"])
+            result = probe(send, fields | template, prepared,
                            benchmark == "synthetic" or args.model == "gemma12b")
             saved["probes"][benchmark] = result | {
                 "case_id": row["case_id"], "prompt_id": row["prompt_id"], "prompt_tokens": prompt_tokens,
                 "prompt_sha256": digest(canonical(row["messages"]).encode()),
             }
+            if profile.get("merge_consecutive_roles"):
+                saved["probes"][benchmark]["merged_prompt_sha256"] = digest(canonical(prepared).encode())
             _atomic_json(args.output, saved)
         apply_quota(saved, count, args.gpu, time.monotonic() - attempt_started)
     except (OSError, ValueError, RuntimeError, KeyError, subprocess.SubprocessError) as error:

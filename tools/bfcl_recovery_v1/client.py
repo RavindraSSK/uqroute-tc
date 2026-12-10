@@ -12,6 +12,8 @@ from urllib.request import Request, urlopen
 
 from uqroute_tc.inference.pilot import token_evidence
 
+from .messages import request_messages
+
 
 @dataclass
 class Action:
@@ -64,6 +66,10 @@ def model_request(base, profile, messages, generation):
         "usage": payload.get("usage"), "action": action.model_dump() if action else None,
         "nll": evidence.get("mean_token_nll") if evidence["valid"] else None,
     }
+
+
+def recovery_request(base, profile, messages, generation):
+    return model_request(base, profile, request_messages(profile, messages), generation)
 
 
 @contextmanager

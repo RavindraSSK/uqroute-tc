@@ -75,6 +75,26 @@ def write_checksum(report):
     temporary.replace(sidecar)
 
 
+def archive_failed_smoke(output):
+    suffixes = (".json", ".json.sha256", ".log")
+    artifacts = tuple(output.with_suffix(suffix) for suffix in suffixes)
+    attempt = 1
+    while True:
+        archived = tuple(output.with_name(f"{output.stem}.attempt{attempt}{suffix}")
+                         for suffix in suffixes)
+        if not any(path.exists() for path in archived):
+            break
+        attempt += 1
+    for original, destination in zip(artifacts, archived):
+        if original.exists():
+            original.rename(destination)
+    sidecar = archived[1]
+    if sidecar.exists():
+        # Preserve the recorded digest and make the renamed sidecar verifiable.
+        contents = sidecar.read_text(encoding="utf-8")
+        sidecar.write_text(contents.replace(output.name, archived[0].name), encoding="utf-8")
+
+
 def smoke(model):
     profile = model_profile(model)
     # Hugging Face imports happen after this is set, including in the server.
@@ -83,11 +103,21 @@ def smoke(model):
     OUTPUTS.mkdir(parents=True, exist_ok=True)
     output = OUTPUTS / f"{model}-smoke.json"
     log = output.with_suffix(".log")
-    log.touch(exist_ok=True)
     hardware = []
     software = {}
     stage = "gpu_check"
     try:
+        if output.exists():
+            saved = registered.read(output)
+            if saved.get("status") == "pass":
+                binding = saved["binding"]
+                if (binding["profile"], binding["catalog_sha256"]) != (profile, CATALOG_SHA256):
+                    raise ValueError(f"Existing pass belongs to a different smoke configuration: {output}")
+                return
+            if saved.get("status") == "fail":
+                archive_failed_smoke(output)
+                volume.commit()
+        log.touch(exist_ok=True)
         try:
             hardware = registered.gpu_report("name,memory.total,driver_version")
             registered.check_hardware(model, GPU, hardware)
