@@ -1,0 +1,34 @@
+{
+  "name": "n1_error_message_ablation_v1",
+  "registration": "docs/research_track_v1/N1_ERROR_MESSAGE_ABLATION_PREREG.md",
+  "pair": "A",
+  "benchmark": "bfcl",
+  "conditions": {
+    "original": {"source_arm": "A.BFCL.original", "new_requests": false},
+    "structured": {"source_arm": "A.BFCL.structured", "new_requests": false},
+    "stripped": {"source_arm": null, "new_requests": true}
+  },
+  "stripped_feedback": "Tool execution error. Propose one recovery call.",
+  "stripped_scope": "every failed-call feedback message, every fault, both settings, all recovery attempts",
+  "shared_initial_requests": true,
+  "cutoff": {
+    "rule": "registered 25% development cutoff",
+    "fit_on": "stripped development retries only",
+    "freeze_before": "any stripped held-out request"
+  },
+  "outcomes": ["gate_minus_matched_random_fault_macro_pp", "auroc_mean_retry_nll_for_retry_failure"],
+  "primary_contrast": "stripped_minus_original",
+  "secondary_contrasts": ["structured_minus_original", "structured_minus_stripped"],
+  "bootstrap": {"draws": 2000, "seed": 42, "resampling": "whole connected case groups, shared draws across faults and conditions"},
+  "hypothesis": "stripped_minus_original < 0",
+  "dependence_claim": "95% interval for the stripped minus original gate-gain difference lies wholly below zero",
+  "budget_estimate": {
+    "rule": "amendment_6",
+    "requests": {"qwen8b": 1652, "qwen32b": 944},
+    "development_requests": {"qwen8b": 560, "qwen32b": 320},
+    "runtime_seconds": 4487,
+    "server_start_seconds": {"development_max": 1160, "held_out": 581},
+    "total_seconds_estimate": 6230
+  },
+  "priority": "runs only if the recorded remaining Modal budget covers all pending registered work plus this estimate; never displaces a registered arm"
+}
