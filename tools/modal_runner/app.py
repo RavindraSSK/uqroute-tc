@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import subprocess
+from time import monotonic
 from pathlib import Path
 
 try:
@@ -14,6 +15,10 @@ except ModuleNotFoundError as error:
     modal = None
 
 from tools.bfcl_recovery_v1 import amendment2_smoke as registered
+from tools.bfcl_recovery_v1.run import write_checksum
+from tools.modal_runner.dev_budget import FUNCTION_TIMEOUT
+from tools.modal_runner.dev_collection import collect_development
+from tools.modal_runner.dev_plan import load_pair
 
 IMAGE = (
     "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
@@ -27,6 +32,7 @@ VOLUME_ROOT = Path("/vol")
 CACHE = VOLUME_ROOT / "hf"
 CATALOG = VOLUME_ROOT / "inputs/development-prompts.json"
 OUTPUTS = VOLUME_ROOT / "outputs/amendment4"
+DEV_OUTPUTS = VOLUME_ROOT / "outputs/amendment6/dev"
 MODELS = tuple(registered.MODELS)
 
 
@@ -65,14 +71,6 @@ def verify_cached_weights(model):
         repo_id=profile["model_id"], revision=profile["model_revision"],
         cache_dir=CACHE / "hub", token=False, local_files_only=True,
     )
-
-
-def write_checksum(report):
-    checksum = registered.digest(report.read_bytes())
-    sidecar = report.with_suffix(".json.sha256")
-    temporary = sidecar.with_suffix(".tmp")
-    temporary.write_text(f"{checksum}  {report.name}\n", encoding="utf-8", newline="\n")
-    temporary.replace(sidecar)
 
 
 def archive_failed_smoke(output):
@@ -161,21 +159,37 @@ def smoke(model):
         volume.commit()
 
 
-def dev(model):
-    raise NotImplementedError("Amendment 4 development collection is not implemented.")
+def dev(pair, revision):
+    started = monotonic()
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    volume.reload()
+    plan = load_pair(pair)
+    return collect_development(
+        plan, VOLUME_ROOT / "inputs", DEV_OUTPUTS / pair, image=IMAGE, revision=revision,
+        commit=volume.commit, verify_weights=verify_cached_weights, started=started,
+    )
 
 
 def eval(model):
     raise NotImplementedError("Amendment 4 held-out collection is not implemented.")
 
 
-def main(model: str, step: str = "smoke"):
-    model_profile(model)
+def main(model: str = "", step: str = "smoke", pair: str = ""):
     if step == "dev":
-        dev(model)
+        if model:
+            raise ValueError("Use --pair instead of --model for development.")
+        plan = load_pair(pair)
+        revision = subprocess.check_output(
+            ["git", "-C", str(registered.ROOT), "rev-parse", "HEAD"], text=True,
+        ).strip()
+        for name in plan["models"].values():
+            download_weights.remote(name)
+        result = dev.remote(pair, revision)
+        print(json.dumps(result, indent=2))
     elif step == "eval":
         eval(model)
     elif step == "smoke":
+        model_profile(model)
         download_weights.remote(model)
         smoke.remote(model)
     else:
@@ -188,6 +202,8 @@ if modal is not None:
     secret = modal.Secret.from_name("uqroute-hf-token")
     repo = registered.ROOT
     remote = "/root/uqroute-tc"
+    preflight = repo / "docs/evidence/amendment6_preflight_manifest.json"
+    smoke_reports = repo / "docs/evidence/amendment4/smoke"
     image = (
         modal.Image.from_registry(IMAGE)
         .entrypoint([])
@@ -210,6 +226,11 @@ if modal is not None:
                         f"{remote}/docs/config/task1_single_sample_v1.json")
         .add_local_file(repo / "notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb",
                         f"{remote}/notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb")
+        .add_local_file(preflight, f"{remote}/docs/evidence/{preflight.name}")
+        .add_local_file(preflight.with_suffix(".json.sha256"),
+                        f"{remote}/docs/evidence/{preflight.name}.sha256")
+        .add_local_dir(smoke_reports, f"{remote}/docs/evidence/amendment4/smoke",
+                       ignore=["*.log", "*.attempt*"])
     )
     download_weights = app.function(
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, secrets=[secret],
@@ -219,4 +240,8 @@ if modal is not None:
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=3600, max_containers=1,
     )(smoke)
+    dev = app.function(
+        image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
+        timeout=FUNCTION_TIMEOUT, max_containers=1,
+    )(dev)
     main = app.local_entrypoint()(main)

@@ -47,12 +47,13 @@ def tool_action(choice):
     return Action(tool_name=value["name"], args=value["parameters"])
 
 
-def model_request(base, profile, messages, generation):
+def model_request(base, profile, messages, generation, *, request_options=None):
     body = json.dumps({
         "model": profile["model_id"], "messages": messages,
         "temperature": generation["temperature"], "top_p": 0.8, "top_k": 20,
         "repetition_penalty": 1.05, "seed": SEED, "max_tokens": 256,
         "logprobs": True, "top_logprobs": 5, "stream": False,
+        **(request_options or {}),
     }).encode()
     request = Request(base + "/chat/completions", data=body, headers={"Content-Type": "application/json"})
     start = time.perf_counter()
@@ -68,15 +69,20 @@ def model_request(base, profile, messages, generation):
     }
 
 
-def recovery_request(base, profile, messages, generation):
-    return model_request(base, profile, request_messages(profile, messages), generation)
+def recovery_request(base, profile, messages, generation, *, request_options=None):
+    return model_request(
+        base, profile, request_messages(profile, messages), generation, request_options=request_options,
+    )
 
 
 @contextmanager
-def model_server(project, output, phase, profile, generation, ranks, port):
+def model_server(project, output, phase, profile, generation, ranks, port, *,
+                 gpu="T4", budget_check=None):
     from tools.held_out_evaluation_v1.serve import launch_args
 
-    command = launch_args(profile, generation, "T4", ranks)
+    command = launch_args(profile, generation, gpu, ranks)
+    if gpu == "A100-80GB":
+        command.extend(("--tensor-parallel-size", "1"))
     command[command.index("--port") + 1] = str(port)
     base = f"http://127.0.0.1:{port}/v1"
     output.mkdir(parents=True, exist_ok=True)
@@ -92,6 +98,8 @@ def model_server(project, output, phase, profile, generation, ranks, port):
         try:
             deadline = time.monotonic() + 1200
             while time.monotonic() < deadline and process.poll() is None:
+                if budget_check is not None:
+                    budget_check()
                 try:
                     with urlopen(base + "/models", timeout=2) as response:
                         models = json.load(response)["data"]

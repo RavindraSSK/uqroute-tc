@@ -158,7 +158,7 @@ def test_archive_and_checkpoint_avoid_repeat_requests(tmp_path):
     assert saved.with_suffix(".zip.sha256").read_text() == f"{sha}  {saved.name}\n"
 
 
-def test_frozen_request_function_is_identical_to_toolmisusebench_notebook():
+def test_frozen_client_defaults_match_toolmisusebench_notebook():
     import ast
     import inspect
 
@@ -172,8 +172,19 @@ def test_frozen_request_function_is_identical_to_toolmisusebench_notebook():
             break
     expected = {node.name: ast.get_source_segment(source, node) for node in ast.parse(source).body
                 if isinstance(node, ast.FunctionDef)}
-    for name in ("tool_action", "model_request", "model_server"):
-        assert inspect.getsource(getattr(client, name)).removeprefix("@contextmanager\n").strip() == expected[name]
+    assert inspect.getsource(client.tool_action).strip() == expected["tool_action"]
+    request_source = inspect.getsource(client.model_request).replace(
+        ", *, request_options=None", "",
+    ).replace("        **(request_options or {}),\n", "")
+    assert request_source.strip() == expected["model_request"]
+    server_source = inspect.getsource(client.model_server).removeprefix("@contextmanager\n")
+    server_source = server_source.replace(
+        ', *,\n                 gpu="T4", budget_check=None', "",
+    ).replace("launch_args(profile, generation, gpu, ranks)",
+              'launch_args(profile, generation, "T4", ranks)').replace(
+        '    if gpu == "A100-80GB":\n        command.extend(("--tensor-parallel-size", "1"))\n', "",
+    ).replace("                if budget_check is not None:\n                    budget_check()\n", "")
+    assert server_source.strip() == expected["model_server"]
 
 
 def test_pinned_panel_full_fake_collection_and_replay(tmp_path, monkeypatch):

@@ -1,4 +1,4 @@
-# Amendment 4 Modal smoke runner
+# Modal smoke and development runner
 
 From the repository root, install the package and Modal CLI in the same
 environment, then authenticate to the intended Modal workspace.
@@ -63,8 +63,81 @@ python -m tools.bfcl_recovery_v1.amendment2_manifest --amendment-4 \
 ```
 
 The default output is `docs/evidence/amendment4_preflight_manifest.json`
-with a SHA-256 sidecar. The runner currently implements smoke only.
-The development and evaluation steps are reserved for later implementation.
+with a SHA-256 sidecar.
+
+## Amendment 6 development collection
+
+Run from the repository root in Windows Git Bash using the same committed
+checkout for the original run and resumes. The runner validates the checked-in
+Amendment 6 manifest and its sidecar, then checks the selected profiles against
+the saved smoke reports. It uses the frozen BFCL development wheel for both
+pairs. Pair A also uses the pinned ToolMisuseBench evaluator and development
+dataset. Stage these inputs once. If the volume already contains a verified
+input at the listed path, skip its upload.
+
+```bash
+mkdir -p inputs/amendment6
+python -m pip download --no-deps --only-binary=:all: --dest inputs/amendment6 bfcl-eval==2026.3.23
+MSYS_NO_PATHCONV=1 python -m modal volume put uqroute \
+  inputs/amendment6/bfcl_eval-2026.3.23-py3-none-any.whl \
+  /inputs/bfcl_eval-2026.3.23-py3-none-any.whl
+
+git clone --no-checkout https://github.com/akgitrepos/toolmisusebench.git inputs/amendment6/evaluator
+git -C inputs/amendment6/evaluator branch uqroute-pinned b6ee3412f98d2058ee487e182a72b26c58046d51
+git -C inputs/amendment6/evaluator bundle create ../toolmisusebench.bundle refs/heads/uqroute-pinned
+curl -fL https://huggingface.co/datasets/sigdelakshey/ToolMisuseBench/resolve/98eb28718b0393e029088ce80604c48807216de4/data/v0_2_large/dev.jsonl -o inputs/amendment6/dev.jsonl
+MSYS_NO_PATHCONV=1 python -m modal volume put uqroute \
+  inputs/amendment6/toolmisusebench.bundle /inputs/toolmisusebench.bundle
+MSYS_NO_PATHCONV=1 python -m modal volume put uqroute \
+  inputs/amendment6/dev.jsonl /inputs/toolmisusebench-data/dev.jsonl
+```
+
+Start one pair at a time. The same command resumes a partial run and skips
+saved request keys after verifying their bindings and evidence. Each pair
+uses one A100-80GB container. Each BFCL phase serves the small model, then
+the fallback, then the small model for continuation after successful
+recovery. Only one server is active at a time. ToolMisuseBench original
+uses the small model for development initial calls and retries.
+
+```bash
+python -m modal run tools/modal_runner/app.py --step dev --pair A
+python -m modal run tools/modal_runner/app.py --step dev --pair B
+
+# Resume an interrupted or session-paused pair with its original command.
+python -m modal run tools/modal_runner/app.py --step dev --pair A
+# For Pair B, use --pair B.
+```
+
+A run commits its volume about every five minutes and on handled exits.
+The function timeout is four hours. The runner pauses early enough to
+shut down the server and save the ledger. `gpu-budget.json` tracks
+cumulative GPU wall time for the pair. `budget_stop` means the pair's
+1.25× limit has been reached. The saved run reports that stop and stays
+incomplete. A repeat command preserves the accumulated budget. Use one
+invocation per pair at a time to avoid competing writes to its volume
+directory.
+
+Download the pair output directories, including the raw calls, report,
+arm records, and SHA-256 sidecars. From the repo root:
+
+```bash
+mkdir -p outputs/amendment6/dev
+MSYS_NO_PATHCONV=1 python -m modal volume get uqroute /outputs/amendment6/dev/A ./outputs/amendment6/dev/A
+MSYS_NO_PATHCONV=1 python -m modal volume get uqroute /outputs/amendment6/dev/B ./outputs/amendment6/dev/B
+```
+
+Fit the registered 25% cutoffs locally on CPU. The command verifies the
+completed run and its saved request evidence, fits each retained arm from
+development-only inputs, and writes
+`docs/evidence/amendment6/cutoff/<arm>.json` and its SHA-256 sidecar.
+Protocol-stopped arms do not get a cutoff.
+
+```bash
+python -m tools.modal_runner.fit_dev_cutoffs --pair A --input outputs/amendment6/dev/A
+python -m tools.modal_runner.fit_dev_cutoffs --pair B --input outputs/amendment6/dev/B
+```
+
+The held-out evaluation step is still reserved for later implementation.
 
 ## Cost and spend
 

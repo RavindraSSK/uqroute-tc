@@ -31,6 +31,18 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def write_checksum(path):
+    sidecar = path.with_suffix(path.suffix + ".sha256")
+    temporary = sidecar.with_suffix(".tmp")
+    temporary.write_text(f"{digest(path.read_bytes())}  {path.name}\n", encoding="utf-8", newline="\n")
+    temporary.replace(sidecar)
+
+
+def write_evidence(path, value):
+    _atomic_json(path, value)
+    write_checksum(path)
+
+
 def archive(output, destination, name=ARCHIVE):
     destination.mkdir(parents=True, exist_ok=True)
     path = destination / name
@@ -48,10 +60,11 @@ def archive(output, destination, name=ARCHIVE):
 
 
 class Ledger:
-    def __init__(self, output, checkpoint, binding):
+    def __init__(self, output, checkpoint, binding, *, include_evidence=False):
         self.output = output
         self.checkpoint = checkpoint
         self.completed = 0
+        self.include_evidence = include_evidence
         path = output / "manifest.json"
         if path.exists():
             if read(path) != binding:
@@ -59,7 +72,10 @@ class Ledger:
         else:
             if output.exists() and any(output.iterdir()):
                 raise ValueError("Checkpoint has no binding manifest.")
-            _atomic_json(path, binding)
+            self.write(path, binding)
+
+    def write(self, path, value):
+        (_atomic_json if not self.include_evidence else write_evidence)(path, value)
 
     def request(self, key, profile, messages, infer=None):
         path = self.output / "calls" / (key + ".json")
@@ -76,6 +92,8 @@ class Ledger:
             response = row["response"]
             parsed = tool_action(response["choice"])
             evidence = token_evidence(response["choice"])
+            if self.include_evidence and row.get("token_evidence") != evidence:
+                raise ValueError(f"Checkpoint token evidence does not reproduce: {key}")
             if response["action"] != (parsed.model_dump() if parsed else None) or response["nll"] != (
                     evidence.get("mean_token_nll") if evidence["valid"] else None):
                 raise ValueError(f"Checkpoint model response does not reproduce: {key}")
@@ -86,10 +104,12 @@ class Ledger:
             response = infer(messages)
         except (URLError, TimeoutError, OSError, ValueError) as error:
             failure = self.output / "infrastructure_failures" / (key + ".json")
-            _atomic_json(failure, {"binding": binding, "error_type": type(error).__name__, "error": str(error)})
+            self.write(failure, {"binding": binding, "error_type": type(error).__name__, "error": str(error)})
             raise
         row = {"binding": binding, "messages": messages, "response": response}
-        _atomic_json(path, row)
+        if self.include_evidence:
+            row["token_evidence"] = token_evidence(response["choice"])
+        self.write(path, row)
         self.completed += 1
         if self.completed % BATCH == 0:
             self.checkpoint(self.output)
@@ -98,11 +118,12 @@ class Ledger:
 
 
 class Development:
-    def __init__(self, panel, cases, ledger, generation):
+    def __init__(self, panel, cases, ledger, generation, *, arms=ARMS):
         self.panel = panel
         self.cases = cases
         self.ledger = ledger
         self.generation = generation
+        self.arms = arms
         self.profiles = panel["models_and_requests"]["profiles"]
         self.fraction = panel["models_and_requests"]["per_arm_development_optional_referral_fraction"]
         self.seed = panel["design"]["bootstrap"]["seed"]
@@ -119,7 +140,7 @@ class Development:
         for case in self.cases:
             initial = initials[case.case_id]
             for fault in RECOVERABLE:
-                for arm in ARMS:
+                for arm in self.arms:
                     for hybrid in (False, True):
                         history = request_history(case, initial, fault, setting, arm, hybrid, self.seed)
                         if history is None:
@@ -129,14 +150,21 @@ class Development:
                         records[key] = self.ask(f"{setting}/{role}/" + "/".join(key), role, history, infer)
         return records
 
-    def score(self, setting, initials, small, fallback):
+    def cutoff_inputs(self, small):
         cases = {case.case_id: case for case in self.cases}
+        return {
+            arm: {gate: [
+                routing_candidate(cases[case_id], candidate)
+                for (case_id, _, which, kind), candidate in small.items()
+                if (which, kind) == (arm, policy)
+            ] for gate, policy in (("gate", "standard"), ("hybrid", "hybrid"))}
+            for arm in self.arms
+        }
+
+    def score(self, setting, initials, small, fallback):
         cutoffs = {
-            arm: {gate: fit_cutoff([routing_candidate(cases[case_id], candidate)
-                                    for (case_id, _, which, kind), candidate in small.items()
-                                    if (which, kind) == (arm, policy)], self.fraction)
-                  for gate, policy in (("gate", "standard"), ("hybrid", "hybrid"))}
-            for arm in ARMS
+            arm: {gate: fit_cutoff(candidates, self.fraction) for gate, candidates in gates.items()}
+            for arm, gates in self.cutoff_inputs(small).items()
         }
         return self.score_frozen(setting, initials, small, fallback, cutoffs)
 
@@ -145,7 +173,7 @@ class Development:
         for case in self.cases:
             case_id = case.case_id
             for fault in RECOVERABLE:
-                for arm in ARMS:
+                for arm in self.arms:
                     key = (case_id, fault, arm)
                     pair = {
                         "small": small.get((*key, "standard")), "fallback": fallback.get((*key, "standard")),
@@ -156,7 +184,7 @@ class Development:
                     if row["exposed"] and setting == "persistent" and arm == ARMS[0]:
                         # Look across both prompt arms for an actual single-attempt executable witness.
                         proposed = [source[(*key[:2], other_arm, "standard")]["action"]
-                                    for source in (small, fallback) for other_arm in ARMS]
+                                    for source in (small, fallback) for other_arm in self.arms]
                         row["one_attempt_reachability"] = persistent_reachability(
                             case, initials[case_id], fault, self.seed, proposed)
                     rows.append(row)
@@ -278,6 +306,18 @@ def check_runtime():
         raise RuntimeError("The frozen serving profile requires Kaggle T4 ×2 and vLLM 0.30.0.")
 
 
+def development_decision(setting, sats, cutoffs):
+    if any(value["denominator"] == 0 for value in sats.values()):
+        return "stop_no_exposure"
+    if any(value["trigger"] for value in sats.values()):
+        return "switch_to_persistent" if setting == "transient" else "stop_persistent_saturation"
+    if any(value["gate"]["cutoff"] is None or
+           (value["hybrid"]["eligible"] and value["hybrid"]["cutoff"] is None)
+           for value in cutoffs.values()):
+        return "stop_insufficient_scored_development"
+    return "development_complete"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--wheel", type=Path, required=True)
@@ -335,15 +375,7 @@ def main():
                     raise ValueError(f"CPU replay diverged: {path}")
                 if collect:
                     _atomic_json(path, value)
-            if any(value["denominator"] == 0 for value in sats.values()):
-                decision = "stop_no_exposure"
-            elif any(value["trigger"] for value in sats.values()):
-                decision = "switch_to_persistent" if setting == "transient" else "stop_persistent_saturation"
-            elif any(value["gate"]["cutoff"] is None or
-                     (value["hybrid"]["eligible"] and value["hybrid"]["cutoff"] is None) for value in cutoffs.values()):
-                decision = "stop_insufficient_scored_development"
-            else:
-                decision = "development_complete"
+            decision = development_decision(setting, sats, cutoffs)
             final = {"settings": settings, "decision": decision, "evaluation_executed": False}
             if collect:
                 _atomic_json(args.out / "decision.json", final)

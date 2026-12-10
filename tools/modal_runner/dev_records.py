@@ -1,0 +1,80 @@
+"""Development-only request bindings and evidence output."""
+
+from collections import Counter
+
+from tools.bfcl_recovery_v1 import run
+from tools.bfcl_recovery_v1.amendment2_smoke import REGISTERED_ARMS
+
+from .dev_plan import verified_digest
+
+
+def validate_case_ids(case_ids, allowed, held_out):
+    ids = set(case_ids)
+    if ids & held_out:
+        raise ValueError("A held-out case ID was supplied to development collection.")
+    if not ids <= allowed:
+        raise ValueError("A case ID is outside the registered development panel.")
+
+
+def validate_request_key(key, partitions):
+    parts = key.split("/")
+    if any(part in {"", ".", ".."} or "\\" in part for part in parts):
+        raise ValueError("Invalid development request key.")
+    if parts[0] == "toolmisusebench" and len(parts) == 3:
+        benchmark, case_id = parts[0], parts[1]
+    elif parts[0] == "initial" and len(parts) == 2:
+        benchmark, case_id = "bfcl", parts[1]
+    elif parts[0] in run.PHASES and len(parts) in {5, 6}:
+        benchmark, case_id = "bfcl", parts[2]
+    else:
+        raise ValueError("Unknown development request stage.")
+    if benchmark not in partitions:
+        raise ValueError("This benchmark is outside the retained development plan.")
+    validate_case_ids([case_id], *partitions[benchmark])
+
+
+class DevLedger(run.Ledger):
+    def __init__(self, output, budget, binding, partitions):
+        super().__init__(output, lambda _: budget.checkpoint(), binding, include_evidence=True)
+        self.partitions = partitions
+        self.budget = budget
+        self.counts = Counter()
+        self.call_paths = {}
+
+    def request(self, key, profile, messages, infer=None):
+        validate_request_key(key, self.partitions)
+        self.budget.check()
+        path = self.output / "calls" / (key + ".json")
+        exists = path.exists()
+        has_checksum = path.with_suffix(".json.sha256").is_file()
+        if exists and has_checksum:
+            verified_digest(path)
+        result = super().request(key, profile, messages, infer)
+        if exists and not has_checksum:
+            # An interrupted sidecar write does not require another model request.
+            run.write_checksum(path)
+        self.counts["reused" if exists else "new"] += 1
+        self.call_paths[key] = path
+        return result
+
+    def arm_records(self, arm, setting, cutoff_inputs, decision):
+        _, benchmark, prompt_arm = REGISTERED_ARMS[arm]
+        records = {}
+        for key, path in sorted(self.call_paths.items()):
+            parts = key.split("/")
+            if benchmark == "toolmisusebench":
+                relevant = parts[0] == benchmark
+            else:
+                relevant = parts[0] == "initial" or (
+                    parts[0] in run.PHASES and (parts[1] == "continuation" or parts[4] == prompt_arm)
+                )
+            if relevant:
+                records[path.relative_to(self.output).as_posix()] = verified_digest(path)
+        return {
+            "arm": arm, "split": "development", "fault_setting": setting, "decision": decision,
+            "request_sha256s": records,
+            "cutoff_inputs": {
+                gate: [{"action": item["action"], "nll": item["nll"]} for item in values if item is not None]
+                for gate, values in cutoff_inputs.items()
+            },
+        }

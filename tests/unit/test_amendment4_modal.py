@@ -35,7 +35,7 @@ def test_modal_image_registration_from_windows(monkeypatch):
     assert env["HF_HOME"] == "/vol/hf"
     assert env["PYTHONPATH"].split(":") == ["/root/uqroute-tc", "/root/uqroute-tc/src", "/root"]
     mounts = sdk.App.return_value.function.call_args_list
-    assert len(mounts) == 2
+    assert len(mounts) == 3
     for call in mounts:
         assert list(call.kwargs["volumes"]) == ["/vol"]
     for call in [*image.add_local_dir.call_args_list, *image.add_local_file.call_args_list]:
@@ -169,9 +169,10 @@ def test_modal_entrypoint_downloads_first(monkeypatch):
     ))
     runner.main("qwen8b")
     assert calls == [("download", "qwen8b"), ("smoke", "qwen8b")]
-    for step in ("dev", "eval"):
-        with pytest.raises(NotImplementedError, match="collection is not implemented"):
-            runner.main("qwen8b", step=step)
+    with pytest.raises(NotImplementedError, match="collection is not implemented"):
+        runner.main("qwen8b", step="eval")
+    with pytest.raises(ValueError, match="Use --pair"):
+        runner.main("qwen8b", step="dev")
     assert len(calls) == 2
 
 
