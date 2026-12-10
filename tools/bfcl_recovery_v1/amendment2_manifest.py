@@ -14,7 +14,7 @@ from .amendment2_smoke import (
     REGISTERED_ARMS,
     count_requests,
     profile_for,
-    project_seconds,
+    projected_seconds_for,
 )
 from .run import read
 from .simulator import digest
@@ -30,7 +30,7 @@ def passed_probes(report):
     return set(probes) == REQUIRED_PROBES and all(p["status"] == "pass" for p in probes.values())
 
 
-def budget_projection(arms, profiles, reports, gpu):
+def budget_projection(arms, profiles, reports, gpu, *, rule="registered_v4"):
     active = {}
     for arm in arms:
         for key in profiles[arm]:
@@ -40,8 +40,9 @@ def budget_projection(arms, profiles, reports, gpu):
     for key, retained in sorted(active.items()):
         report = reports[key]
         remaining_requests = count_requests(report["binding"]["request_plan"], retained)
-        runtime = max(probe["wall_seconds"] for probe in report["probes"].values()) * remaining_requests
-        seconds += project_seconds(report["startup_seconds"], runtime, gpu)
+        seconds += projected_seconds_for(
+            report["probes"], remaining_requests, report["startup_seconds"], gpu, rule=rule,
+        )
     return seconds, active
 
 
@@ -72,10 +73,28 @@ def load_reports(paths):
     return reports
 
 
-def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
-    if amendment3 and amendment4:
+def report_projections(reports):
+    result = {}
+    for (model, gpu), report in sorted(reports.items()):
+        row = {"projected_seconds_registered_v4": None, "projected_seconds_v6": None}
+        if report["status"] == "pass":
+            if not passed_probes(report):
+                raise ValueError(f"All smoke probes must pass for {model}/{gpu}.")
+            count = report["binding"]["registered_requests"]
+            for rule in ("registered_v4", "v6"):
+                row[f"projected_seconds_{rule}"] = projected_seconds_for(
+                    report["probes"], count, report["startup_seconds"], gpu, rule=rule,
+                )
+        result[f"{model}/{gpu}"] = row
+    return result
+
+
+def build_manifest(reports, allocation, *, amendment3=False, amendment4=False, amendment6=False):
+    if sum((amendment3, amendment4, amendment6)) > 1:
         raise ValueError("Choose only one amendment.")
-    budget_gpu, budget_provider = (MODAL_GPU, "modal") if amendment4 else ("T4", "kaggle")
+    modal = amendment4 or amendment6
+    rule = "v6" if amendment6 else "registered_v4"
+    budget_gpu, budget_provider = (MODAL_GPU, "modal") if modal else ("T4", "kaggle")
     quota = allocation[f"{budget_provider}_remaining_quota_seconds"]
     if type(quota) is not int or quota < 0:
         raise ValueError(f"Report nonnegative remaining {budget_provider} quota in seconds.")
@@ -84,16 +103,18 @@ def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
     catalogs = {report["binding"]["catalog_sha256"] for report in reports.values()}
     if len(catalogs) != 1:
         raise ValueError("The available smoke reports must bind to one development catalog.")
-    if amendment4:
+    if modal:
+        number = 6 if amendment6 else 4
         if any(gpu != MODAL_GPU for _, gpu in reports):
-            raise ValueError("Amendment 4 accepts only Modal A100-80GB smoke reports.")
+            raise ValueError(f"Amendment {number} accepts only Modal A100-80GB smoke reports.")
         if catalogs != {DEVELOPMENT_CATALOG_SHA256} or any(
             report.get("failure_stage") == "catalog_check" for report in reports.values()
         ):
-            raise ValueError("Amendment 4 requires the registered development catalog.")
+            raise ValueError(f"Amendment {number} requires the registered development catalog.")
         if any(report.get("failure_stage") == "quota" for report in reports.values()):
-            raise ValueError("Amendment 4 applies quota to the aggregate projection only.")
+            raise ValueError(f"Amendment {number} applies quota to the aggregate projection only.")
     else:
+        number = 3 if amendment3 else 2
         a100, a100_80gb = allocation["nrp_a100"], allocation["nrp_a100_80gb"]
         if type(a100) is not bool or type(a100_80gb) is not bool or (a100_80gb and not a100):
             raise ValueError("Report consistent boolean A100 and 80 GB A100 availability.")
@@ -104,6 +125,8 @@ def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
                 raise ValueError("Amendment 3 requires the recorded zero NRP A100 quota.")
         elif any(gpu == "A10" for _, gpu in reports):
             raise ValueError("Use --amendment-3 for NVIDIA A10 reports.")
+
+    comparison = report_projections(reports) if amendment6 else None
 
     def attempt(key):
         model, gpu = key
@@ -132,7 +155,7 @@ def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
         return [first, (backup, MODAL_GPU)] if attempt(first)["status"] == "fail" else [first]
 
     def choose_small(model):
-        gpu = MODAL_GPU if amendment4 else "A10" if amendment3 else "T4"
+        gpu = MODAL_GPU if modal else "A10" if amendment3 else "T4"
         keys = [(model, gpu)]
         if amendment3 and attempt(keys[0])["status"] == "fail":
             keys.append((model, "T4"))
@@ -151,7 +174,7 @@ def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
                 "status": small["status"], **small_evidence, "fallback_attempts": [], "chosen_profile": None,
             }
             continue
-        if amendment4:
+        if modal:
             keys = modal_fallback(pair)
         elif pair == "A":
             keys = fallback_a()
@@ -166,7 +189,7 @@ def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
         if passed:
             profiles[arm] = (small_key, keys[-1])
     retained = set(profiles)
-    projection, active_profiles = budget_projection(retained, profiles, reports, budget_gpu)
+    projection, active_profiles = budget_projection(retained, profiles, reports, budget_gpu, rule=rule)
     before_drops = projection
     dropped = []
     for arm in QUOTA_DROP_ORDER:
@@ -176,7 +199,7 @@ def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
             continue
         previous = projection
         retained.remove(arm)
-        projection, active_profiles = budget_projection(retained, profiles, reports, budget_gpu)
+        projection, active_profiles = budget_projection(retained, profiles, reports, budget_gpu, rule=rule)
         record = {"arm": arm, "reason": f"aggregate_{budget_provider}_quota",
                   "projected_before_seconds": previous, "projected_after_seconds": projection,
                   "remaining_quota_seconds": quota}
@@ -184,7 +207,8 @@ def build_manifest(reports, allocation, *, amendment3=False, amendment4=False):
         selections[arm].update(status="dropped", chosen_profile=None, drop_reason=record["reason"])
     return {
         "catalog_sha256": next(iter(catalogs)),
-        **({"amendment": 4} if amendment4 else {"amendment": 3} if amendment3 else {}),
+        **({"amendment": number} if number != 2 else {}),
+        **({"report_projections": comparison} if amendment6 else {}),
         "allocation": allocation, "arms": selections, "dropped_arms": dropped,
         "report_sha256s": {"/".join(key): report["sha256"] for key, report in sorted(reports.items())},
         f"{budget_provider}_budget": {"projected_before_drops_seconds": before_drops,
@@ -204,18 +228,20 @@ def main():
     amendment = parser.add_mutually_exclusive_group()
     amendment.add_argument("--amendment-3", action="store_true")
     amendment.add_argument("--amendment-4", action="store_true")
+    amendment.add_argument("--amendment-6", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    number = 4 if args.amendment_4 else 3 if args.amendment_3 else 2
+    number = 6 if args.amendment_6 else 4 if args.amendment_4 else 3 if args.amendment_3 else 2
     output = args.output or Path(f"docs/evidence/amendment{number}_preflight_manifest.json")
     manifest = build_manifest(
         load_reports(args.report), read(args.allocation),
-        amendment3=args.amendment_3, amendment4=args.amendment_4,
+        amendment3=args.amendment_3, amendment4=args.amendment_4, amendment6=args.amendment_6,
     )
-    _atomic_json(output, manifest)
+    newline = "\n" if args.amendment_6 else None
+    _atomic_json(output, manifest, newline=newline)
     checksum = digest(output.read_bytes())
     output.with_suffix(output.suffix + ".sha256").write_text(
-        f"{checksum}  {output.name}\n", encoding="utf-8",
+        f"{checksum}  {output.name}\n", encoding="utf-8", newline=newline,
     )
     print(f"{checksum}  {output}")
 

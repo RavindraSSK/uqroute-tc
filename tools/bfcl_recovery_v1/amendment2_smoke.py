@@ -220,9 +220,22 @@ def project_seconds(startup, runtime, gpu):
     return runtime + startup * sessions
 
 
+def projected_seconds_for(probes, count, startup, gpu, *, rule="registered_v4"):
+    """Project serving time from saved probe durations and the registered request count."""
+    if rule == "registered_v4":
+        timings = probes.values()
+    elif rule == "v6":
+        timings = (probes[name] for name in ("bfcl", "toolmisusebench"))
+    else:
+        raise ValueError(f"Unknown quota projection rule: {rule}")
+    runtime = max(probe["wall_seconds"] for probe in timings) * count
+    return project_seconds(startup, runtime, gpu)
+
+
 def apply_quota(saved, count, gpu, elapsed):
-    runtime = max(p["wall_seconds"] for p in saved["probes"].values()) * count
-    saved["projected_seconds"] = project_seconds(saved["startup_seconds"], runtime, gpu)
+    saved["projected_seconds"] = projected_seconds_for(
+        saved["probes"], count, saved["startup_seconds"], gpu,
+    )
     attempt = saved["attempts"][-1]
     attempt["elapsed_seconds"] = elapsed
     attempt["projected_remaining_seconds"] = saved["projected_seconds"]

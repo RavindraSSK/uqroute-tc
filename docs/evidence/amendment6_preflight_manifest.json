@@ -1,0 +1,286 @@
+{
+  "catalog_sha256": "72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4",
+  "amendment": 6,
+  "report_projections": {
+    "gemma27b/A100-80GB": {
+      "projected_seconds_registered_v4": 8387.894730936976,
+      "projected_seconds_v6": 6059.279227753006
+    },
+    "llama8b/A100-80GB": {
+      "projected_seconds_registered_v4": 13716.110754001005,
+      "projected_seconds_v6": 6268.547038681019
+    },
+    "qwen32b/A100-80GB": {
+      "projected_seconds_registered_v4": 16960.346383113,
+      "projected_seconds_v6": 6568.0549515929815
+    },
+    "qwen8b/A100-80GB": {
+      "projected_seconds_registered_v4": 30846.538204573928,
+      "projected_seconds_v6": 3624.90260380998
+    }
+  },
+  "allocation": {
+    "modal_remaining_quota_seconds": 29000,
+    "availability_evidence": "Modal workspace rmedicharla, Starter plan, Usage & billing page on 2026-12-10: $1.48 used of $30.00 included credits ($28.52 left); spend limit $0, so workloads stop when credits run out. Planning rate ~$3.39 per A100-80GB container-hour (8 CPU, 64 GiB, per tools/modal_runner/README.md). ($28.52 - $1.00 reserved for CPU downloads and storage) / $3.39 per hour = 8.1 h = 29,000 s."
+  },
+  "arms": {
+    "A.BFCL.original": {
+      "status": "pass",
+      "small": {
+        "profile": {
+          "model_id": "Qwen/Qwen3-8B",
+          "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "float16"
+        },
+        "gpu": "A100-80GB",
+        "status": "pass",
+        "smoke_status": "pass",
+        "failure_stage": null,
+        "report_sha256": "4320163dab9b8b760d487b44b72297a8321f1ebed15516fe3cefe752d1d53b71"
+      },
+      "fallback_attempts": [
+        {
+          "profile": {
+            "model_id": "Qwen/Qwen3-32B-AWQ",
+            "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "28440d1a752e3fa77366ab0b7e49b2424ed4e26ac33b1172d81dac7a77d10084"
+        }
+      ],
+      "chosen_profile": {
+        "small": {
+          "profile": {
+            "model_id": "Qwen/Qwen3-8B",
+            "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+            "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "4320163dab9b8b760d487b44b72297a8321f1ebed15516fe3cefe752d1d53b71"
+        },
+        "fallback": {
+          "profile": {
+            "model_id": "Qwen/Qwen3-32B-AWQ",
+            "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "28440d1a752e3fa77366ab0b7e49b2424ed4e26ac33b1172d81dac7a77d10084"
+        }
+      }
+    },
+    "A.BFCL.structured": {
+      "status": "pass",
+      "small": {
+        "profile": {
+          "model_id": "Qwen/Qwen3-8B",
+          "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "float16"
+        },
+        "gpu": "A100-80GB",
+        "status": "pass",
+        "smoke_status": "pass",
+        "failure_stage": null,
+        "report_sha256": "4320163dab9b8b760d487b44b72297a8321f1ebed15516fe3cefe752d1d53b71"
+      },
+      "fallback_attempts": [
+        {
+          "profile": {
+            "model_id": "Qwen/Qwen3-32B-AWQ",
+            "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "28440d1a752e3fa77366ab0b7e49b2424ed4e26ac33b1172d81dac7a77d10084"
+        }
+      ],
+      "chosen_profile": {
+        "small": {
+          "profile": {
+            "model_id": "Qwen/Qwen3-8B",
+            "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+            "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "4320163dab9b8b760d487b44b72297a8321f1ebed15516fe3cefe752d1d53b71"
+        },
+        "fallback": {
+          "profile": {
+            "model_id": "Qwen/Qwen3-32B-AWQ",
+            "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "28440d1a752e3fa77366ab0b7e49b2424ed4e26ac33b1172d81dac7a77d10084"
+        }
+      }
+    },
+    "A.ToolMisuseBench.original": {
+      "status": "pass",
+      "small": {
+        "profile": {
+          "model_id": "Qwen/Qwen3-8B",
+          "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+          "dtype": "float16"
+        },
+        "gpu": "A100-80GB",
+        "status": "pass",
+        "smoke_status": "pass",
+        "failure_stage": null,
+        "report_sha256": "4320163dab9b8b760d487b44b72297a8321f1ebed15516fe3cefe752d1d53b71"
+      },
+      "fallback_attempts": [
+        {
+          "profile": {
+            "model_id": "Qwen/Qwen3-32B-AWQ",
+            "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "28440d1a752e3fa77366ab0b7e49b2424ed4e26ac33b1172d81dac7a77d10084"
+        }
+      ],
+      "chosen_profile": {
+        "small": {
+          "profile": {
+            "model_id": "Qwen/Qwen3-8B",
+            "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+            "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "4320163dab9b8b760d487b44b72297a8321f1ebed15516fe3cefe752d1d53b71"
+        },
+        "fallback": {
+          "profile": {
+            "model_id": "Qwen/Qwen3-32B-AWQ",
+            "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "28440d1a752e3fa77366ab0b7e49b2424ed4e26ac33b1172d81dac7a77d10084"
+        }
+      }
+    },
+    "B.BFCL.original": {
+      "status": "pass",
+      "small": {
+        "profile": {
+          "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+          "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+          "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+          "dtype": "float16"
+        },
+        "gpu": "A100-80GB",
+        "status": "pass",
+        "smoke_status": "pass",
+        "failure_stage": null,
+        "report_sha256": "f9a26dcd013cd158acca570556a2335d41dc4006296912f5335d93c68b1a5302"
+      },
+      "fallback_attempts": [
+        {
+          "profile": {
+            "model_id": "google/gemma-3-27b-it",
+            "model_revision": "005ad3404e59d6023443cb575daa05336842228a",
+            "tokenizer_revision": "005ad3404e59d6023443cb575daa05336842228a",
+            "dtype": "bfloat16",
+            "merge_consecutive_roles": true
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "01898ca0c721299e6ab0e60ae36b0430775d16bc9e467879cac1fba8cba82fd1"
+        }
+      ],
+      "chosen_profile": {
+        "small": {
+          "profile": {
+            "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+            "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+            "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+            "dtype": "float16"
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "f9a26dcd013cd158acca570556a2335d41dc4006296912f5335d93c68b1a5302"
+        },
+        "fallback": {
+          "profile": {
+            "model_id": "google/gemma-3-27b-it",
+            "model_revision": "005ad3404e59d6023443cb575daa05336842228a",
+            "tokenizer_revision": "005ad3404e59d6023443cb575daa05336842228a",
+            "dtype": "bfloat16",
+            "merge_consecutive_roles": true
+          },
+          "gpu": "A100-80GB",
+          "status": "pass",
+          "smoke_status": "pass",
+          "failure_stage": null,
+          "report_sha256": "01898ca0c721299e6ab0e60ae36b0430775d16bc9e467879cac1fba8cba82fd1"
+        }
+      }
+    }
+  },
+  "dropped_arms": [],
+  "report_sha256s": {
+    "gemma27b/A100-80GB": "01898ca0c721299e6ab0e60ae36b0430775d16bc9e467879cac1fba8cba82fd1",
+    "llama8b/A100-80GB": "f9a26dcd013cd158acca570556a2335d41dc4006296912f5335d93c68b1a5302",
+    "qwen32b/A100-80GB": "28440d1a752e3fa77366ab0b7e49b2424ed4e26ac33b1172d81dac7a77d10084",
+    "qwen8b/A100-80GB": "4320163dab9b8b760d487b44b72297a8321f1ebed15516fe3cefe752d1d53b71"
+  },
+  "modal_budget": {
+    "projected_before_drops_seconds": 22520.783821836987,
+    "projected_seconds": 22520.783821836987,
+    "remaining_seconds": 29000,
+    "within_quota": true,
+    "profiles": [
+      "gemma27b/A100-80GB",
+      "llama8b/A100-80GB",
+      "qwen32b/A100-80GB",
+      "qwen8b/A100-80GB"
+    ]
+  },
+  "ready_for_collection": true
+}
