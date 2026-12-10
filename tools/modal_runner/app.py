@@ -161,6 +161,16 @@ if modal is not None:
     image = (
         modal.Image.from_registry(IMAGE)
         .entrypoint([])
+        # Modal discovers Python as "python". Keep the pinned image's
+        # interpreter and its installed vLLM stack.
+        .run_commands(
+            "printf '%s\\n' '#!/bin/sh' 'exec python3 \"$@\"' > /usr/local/bin/python",
+            "printf '%s\\n' '#!/bin/sh' 'exec python3 -m pip \"$@\"' > /usr/local/bin/pip",
+            "chmod +x /usr/local/bin/python /usr/local/bin/pip",
+            "python --version && pip --version",
+            'python -c "from importlib.metadata import version; '
+            f"assert version('vllm') == '{VLLM_VERSION}'\"",
+        )
         .env({"HF_HOME": CACHE.as_posix(), "PYTHONPATH": f"{remote}:{remote}/src:/root"})
         .add_local_dir(repo / "src", f"{remote}/src")
         .add_local_dir(repo / "tools", f"{remote}/tools")

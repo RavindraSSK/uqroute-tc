@@ -13,10 +13,10 @@ from tools.bfcl_recovery_v1 import amendment2_smoke as registered
 from tools.modal_runner import app as runner
 
 
-def test_modal_registration_uses_posix_container_paths_on_windows(monkeypatch):
+def test_modal_image_registration_from_windows(monkeypatch):
     sdk = Mock()
     image = sdk.Image.from_registry.return_value
-    for method in (image.entrypoint, image.env, image.add_local_dir, image.add_local_file):
+    for method in (image.entrypoint, image.run_commands, image.env, image.add_local_dir, image.add_local_file):
         method.return_value = image
 
     windows_repo = pathlib.PureWindowsPath("C:/src/uqroute-tc")
@@ -25,6 +25,11 @@ def test_modal_registration_uses_posix_container_paths_on_windows(monkeypatch):
         windows.setattr(pathlib, "Path", pathlib.PureWindowsPath)
         windows.setattr(registered, "ROOT", windows_repo)
         runpy.run_path(runner.__file__)
+
+    commands = image.run_commands.call_args.args
+    assert any('exec python3 "$@"' in command for command in commands)
+    assert any('exec python3 -m pip "$@"' in command for command in commands)
+    assert any(f"assert version('vllm') == '{runner.VLLM_VERSION}'" in command for command in commands)
 
     env, = image.env.call_args.args
     assert env["HF_HOME"] == "/vol/hf"
