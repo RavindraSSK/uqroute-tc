@@ -35,7 +35,8 @@ class FrozenEvaluation(run.Development):
             raise ValueError("BFCL evaluation cases differ from the frozen held-out panel.")
         if setting not in run.PHASES:
             raise ValueError("Unknown frozen BFCL fault setting.")
-        self.frozen = {arm: dict(cutoffs[arm]) for arm in arms}
+        # The registered scorer reads cutoffs as {arm: {gate: {"cutoff": value}}}.
+        self.frozen = {arm: {gate: {"cutoff": value} for gate, value in cutoffs[arm].items()} for arm in arms}
         self.setting = setting
 
     def score(self, setting, initials, small, fallback):
@@ -132,12 +133,23 @@ def collect_evaluation(plan, inputs, output, *, image, revision, commit, verify_
             "evaluation_ids": sorted(partitions["toolmisusebench"][0]),
         } if has_toolmisuse else None,
     }
+    resumed_from_revision = None
     if replay:
         if not (output / "manifest.json").is_file():
             raise ValueError("Replay requires a saved evaluation checkpoint.")
         saved = run.read(output / "manifest.json")
         binding = binding | {"project_revision": saved["project_revision"], "image": saved["image"]}
     else:
+        manifest_path = output / "manifest.json"
+        if manifest_path.is_file():
+            verified_digest(manifest_path)
+            saved = run.read(manifest_path)
+            # A runner fix may change only the code revision. Every saved request is still
+            # bound to its exact messages and model profile, so keep the original binding.
+            if saved != binding and {k: v for k, v in saved.items() if k != "project_revision"} == {
+                    k: v for k, v in binding.items() if k != "project_revision"}:
+                resumed_from_revision = saved["project_revision"]
+                binding = saved
         archive_empty_incompatible_attempt(output, binding)
     limit = sum(plan["eval_projected_seconds"].values())
     budget = DevBudget(output / "gpu-budget.json", limit, commit if not replay else (lambda: None),
@@ -227,6 +239,7 @@ def collect_evaluation(plan, inputs, output, *, image, revision, commit, verify_
                 "eval_projected_seconds": plan["eval_projected_seconds"],
                 "collection_seconds_this_invocation": monotonic() - started_collection,
                 "software": software, "image": image, "project_revision": revision,
+                "first_project_revision": resumed_from_revision or binding["project_revision"],
                 "freeze_tag": plan["freeze_tag"], "freeze_commit": freeze_commit,
                 "failures": failures,
                 "output_sha256s": {name: verified_digest(output / name) for name in outputs

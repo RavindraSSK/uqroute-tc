@@ -223,3 +223,51 @@ def test_evaluation_budget_stop_is_persisted_without_sending_request(tmp_path, m
     assert binding["cutoffs"] == plan["cutoffs"]
     assert binding["case_ids"] == panel["split"]["frozen_evaluation_case_ids"]
     serving.assert_not_called()
+
+
+def test_registered_scorer_receives_frozen_cutoff_values(monkeypatch):
+    seen = []
+
+    def recovery_results(case, initial, fault, setting, arm, pair, cutoffs, seed):
+        seen.append((fault, arm, cutoffs))
+        return {"fault": fault, "arm": arm, "exposed": False}
+
+    monkeypatch.setattr(run, "recovery_results", recovery_results)
+    evaluation = frozen_evaluation()
+    initials = {case.case_id: {} for case in evaluation.cases}
+    rows, _ = evaluation.score("transient", initials, {}, {})
+    recovery = [cutoffs for fault, arm, cutoffs in seen if arm == "original"]
+    assert recovery and all(cutoffs == {"gate": 0.1, "hybrid": 0.2} for cutoffs in recovery)
+    assert {row["arm"] for row in rows} == {"original"}
+
+
+def test_resume_after_runner_fix_keeps_saved_binding(tmp_path, monkeypatch):
+    plan = eval_plan.load_eval_pair("A")
+    panel = run.read(eval_collection.PANEL)
+    cases = [SimpleNamespace(case_id=i) for i in panel["split"]["frozen_evaluation_case_ids"]]
+    (tmp_path / eval_collection.WHEEL_NAME).write_bytes(b"fixture")
+    monkeypatch.setattr(eval_collection, "load_panel", lambda *args: (panel, cases))
+    monkeypatch.setattr(eval_collection, "serving", Mock())
+    limit = 1.25 * sum(plan["eval_projected_seconds"].values())
+    output = tmp_path / "eval/A"
+
+    def attempt(revision):
+        return eval_collection.collect_evaluation(
+            plan, tmp_path, output, image="fixture", revision=revision, commit=Mock(),
+            verify_weights=Mock(), started=eval_collection.monotonic() - limit - 1, freeze_commit="abc",
+        )
+
+    attempt("first")
+    saved = run.read(output / "manifest.json")
+    result = attempt("fixed")
+    assert run.read(output / "manifest.json") == saved
+    assert result["project_revision"] == "fixed"
+    assert result["first_project_revision"] == "first"
+    # Once a request is saved, any other binding change still refuses to mix runs.
+    (output / "calls/initial").mkdir(parents=True)
+    (output / "calls/initial/saved.json").write_text("{}\n")
+    with pytest.raises(ValueError):
+        eval_collection.collect_evaluation(
+            plan, tmp_path, output, image="other-image", revision="fixed", commit=Mock(),
+            verify_weights=Mock(), started=eval_collection.monotonic() - limit - 1, freeze_commit="abc",
+        )
