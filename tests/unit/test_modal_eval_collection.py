@@ -271,3 +271,11 @@ def test_resume_after_runner_fix_keeps_saved_binding(tmp_path, monkeypatch):
             plan, tmp_path, output, image="other-image", revision="fixed", commit=Mock(),
             verify_weights=Mock(), started=eval_collection.monotonic() - limit - 1, freeze_commit="abc",
         )
+
+
+def test_pinned_wheel_check_accepts_windows_zipimport_paths():
+    from tools.bfcl_recovery_v1.simulator import imported_from_wheel
+    wheel = r"C:\Users\ravin\uqroute-tc\inputs\amendment6\bfcl_eval-2026.3.23-py3-none-any.whl"
+    assert imported_from_wheel(wheel + r"\bfcl_eval\constants\executable_backend_config.py", wheel)
+    assert imported_from_wheel("/vol/inputs/w.whl/bfcl_eval/x.py", "/vol/inputs/w.whl")
+    assert not imported_from_wheel(r"C:\anaconda3\Lib\site-packages\bfcl_eval\x.py", wheel)

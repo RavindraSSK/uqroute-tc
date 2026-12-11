@@ -153,6 +153,11 @@ def load_dev(panel_path, wheel_path, expected_panel_sha):
     return load_panel(panel_path, wheel_path, expected_panel_sha, "development")
 
 
+def imported_from_wheel(module_file, wheel):
+    """zipimport reports paths with the platform separator (backslashes on Windows)."""
+    return module_file.replace("\\", "/").startswith(wheel.replace("\\", "/") + "/")
+
+
 def load_panel(panel_path, wheel_path, expected_panel_sha, split):
     if split not in ("development", "evaluation"):
         raise ValueError("Invalid split")
@@ -168,7 +173,7 @@ def load_panel(panel_path, wheel_path, expected_panel_sha, split):
     if wheel not in path:
         path.insert(0, wheel)
     backend = import_module("bfcl_eval.constants.executable_backend_config")
-    if not backend.__file__.startswith(wheel + "/"):
+    if not imported_from_wheel(backend.__file__, wheel):
         raise ValueError("BFCL simulator modules were not imported from the pinned wheel.")
 
     with ZipFile(wheel_path) as archive:
