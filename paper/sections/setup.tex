@@ -13,6 +13,8 @@ Pair A: Qwen3-8B (FP16) with Qwen3-32B-AWQ \citep{yang2025qwen3,lin2024awq}.
 Pair B: Llama-3.1-8B-Instruct (FP16) with Gemma-3-27B-it (BF16) \citep{grattafiori2024llama3,gemmateam2025gemma3}.
 All models run on one NVIDIA A100-80GB with vLLM 0.30.0 \citep{kwon2023vllm}, context 8,192, temperature 0.01, top-$p$ 0.8, top-$k$ 20, repetition penalty 1.05, seed 42, at most 256 new tokens, one request at a time.
 Qwen thinking is disabled.
+Model and tokenizer revisions are pinned by commit hash, and BFCL cases are executed and scored with the pinned \texttt{bfcl-eval} 2026.3.23 package.
+Each configuration is run once with near-greedy decoding and a fixed seed; all uncertainty is reported as bootstrap intervals over case groups, not over repeated runs.
 
 \paragraph{Registered arms.}
 \texttt{A.BFCL.original} is primary.
