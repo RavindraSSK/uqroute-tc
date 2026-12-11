@@ -1,0 +1,155 @@
+{
+  "binding": {
+    "profile": {
+      "model_id": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+      "model_revision": "698703eae6604af048a3d2f509995dc302088217",
+      "tokenizer_revision": "698703eae6604af048a3d2f509995dc302088217",
+      "dtype": "float16"
+    },
+    "gpu": "A100-80GB",
+    "fields": {
+      "model": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+      "temperature": 0.01,
+      "top_p": 0.8,
+      "top_k": 20,
+      "repetition_penalty": 1.05,
+      "seed": 42,
+      "max_tokens": 256,
+      "logprobs": true,
+      "top_logprobs": 5,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "vllm.entrypoints.openai.api_server",
+      "--model",
+      "Qwen/Qwen2.5-72B-Instruct-AWQ",
+      "--revision",
+      "698703eae6604af048a3d2f509995dc302088217",
+      "--tokenizer-revision",
+      "698703eae6604af048a3d2f509995dc302088217",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "8192",
+      "--gpu-memory-utilization",
+      "0.88",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8792",
+      "--tensor-parallel-size",
+      "1"
+    ],
+    "catalog_sha256": "72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4",
+    "code_sha256": "e9455fa9ba1b8716ca928406e8d9516a6d9a9e3dc2c3ae36c3a2018cb01f5637",
+    "registered_requests": 2008,
+    "request_plan": {
+      "arm_requests": {
+        "A.BFCL.original": 944,
+        "A.BFCL.structured": 944,
+        "A.ToolMisuseBench.original": 120
+      },
+      "shared_bfcl_initial_requests": 0
+    },
+    "container_or_lock": "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
+  },
+  "probes": {
+    "synthetic": {
+      "status": "pass",
+      "alignment_valid": true,
+      "alignment_reason": null,
+      "parsed": true,
+      "nonempty": true,
+      "finite_logprobs": true,
+      "generated_tokens": 10,
+      "wall_seconds": 8.092107865000003,
+      "generated_tokens_per_second": 1.2357719603877273,
+      "peak_sampled_gpu_memory_mib": [
+        69657
+      ],
+      "sampling_errors": [],
+      "content_preview": "{\"name\":\"ping\",\"parameters\":{}}",
+      "case_id": "synthetic",
+      "prompt_id": "schema",
+      "prompt_tokens": 99,
+      "prompt_sha256": "6570e5daf1eabbddd1e88becccf437d3dc6249fb960df46d4b28fe446a810b62"
+    },
+    "bfcl": {
+      "status": "pass",
+      "alignment_valid": true,
+      "alignment_reason": null,
+      "parsed": true,
+      "nonempty": true,
+      "finite_logprobs": true,
+      "generated_tokens": 24,
+      "wall_seconds": 6.730478686999959,
+      "generated_tokens_per_second": 3.565868211774659,
+      "peak_sampled_gpu_memory_mib": [
+        70277
+      ],
+      "sampling_errors": [],
+      "content_preview": "{\"name\": \"gallon_to_liter\", \"parameters\": {\"gallon\": 13.2}}",
+      "case_id": "multi_turn_base_88",
+      "prompt_id": "transient/continuation/ad966049c6bdfa72ffa083963c18e607742607da8a05258dbef9bbf6d8f48eec/1-2",
+      "prompt_tokens": 7338,
+      "prompt_sha256": "980a3e4761f633d53b8997f12d83aced53dab80ce48ab3a4b64b2e36f0ed3e33"
+    },
+    "toolmisusebench": {
+      "status": "pass",
+      "alignment_valid": true,
+      "alignment_reason": null,
+      "parsed": true,
+      "nonempty": true,
+      "finite_logprobs": true,
+      "generated_tokens": 29,
+      "wall_seconds": 1.0770659239999532,
+      "generated_tokens_per_second": 26.924999996565912,
+      "peak_sampled_gpu_memory_mib": [
+        70277
+      ],
+      "sampling_errors": [],
+      "content_preview": "{\"name\": \"close_account\", \"parameters\": {\"id\": \"ad10884\", \"reason\": \"duplicate_account\"}}",
+      "case_id": "dev_v2_crud_adversarial_error_hard_standard_00052",
+      "prompt_id": "retry/original",
+      "prompt_tokens": 349,
+      "prompt_sha256": "3da6c7de617ee68469c9f82551ea95f99b8fac885d599d429fa33c7c6444b805"
+    }
+  },
+  "attempts": [
+    {
+      "started_utc": "2026-12-11T16:34:30.603715+00:00",
+      "remaining_quota_seconds": null,
+      "unfinished_probes": [
+        "synthetic",
+        "bfcl",
+        "toolmisusebench"
+      ],
+      "elapsed_seconds": 253.27125584300003,
+      "projected_remaining_seconds": 16477.098151488008
+    }
+  ],
+  "software": {
+    "vllm": "0.30.0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "cuda": "13.0"
+  },
+  "hardware": [
+    [
+      "NVIDIA A100-SXM4-80GB",
+      "81920",
+      "620.70.06"
+    ]
+  ],
+  "driver_versions": [
+    "620.70.06"
+  ],
+  "startup_seconds": 228.145558568,
+  "projected_seconds": 16477.098151488008,
+  "quota_pass": true,
+  "status": "pass"
+}

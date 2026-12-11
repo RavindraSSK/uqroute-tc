@@ -1,0 +1,10 @@
+{
+  "modal_remaining_quota_seconds": 21000,
+  "availability_evidence": "Modal workspace rmedicharla, Starter plan, Usage & billing page checked 2026-12-11 (UTC) after the qwen72b smoke: $21.43 credits left; spend limit $0. Planning rate ~$3.39 per A100-80GB container-hour (as in docs/evidence/n1/allocation.json). ($21.43 - $1.00 reserved for CPU downloads and storage) / $3.39 per hour = 6.03 h = 21,700 s, recorded as 21,000 s.",
+  "projected_eval_seconds_v6": {
+    "small": 2634,
+    "fallback": 9435,
+    "total": 12069
+  },
+  "note": "Projection is an upper bound: Qwen3-8B requests that match the committed Pair A run are copied, not sent."
+}

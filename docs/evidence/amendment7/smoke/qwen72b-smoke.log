@@ -1,0 +1,735 @@
+/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py:24: DeprecationWarning: `vllm.entrypoints.openai.api_server` is deprecated and will likely beunsupported in a future version. Use the corresponding function from `vllm.entrypoints.launchers` instead.
+  warnings.warn(
+/usr/local/lib/python3.12/dist-packages/vllm/entrypoints/openai/api_server.py:51: DeprecationWarning: The `python -m vllm.entrypoints.openai.api_server` command is deprecated and may be removed in a future release. Please use `vllm server` instead.
+  warnings.warn(
+(APIServer pid=16) INFO 12-11 16:34:53 [api_utils.py:347] 
+(APIServer pid=16) INFO 12-11 16:34:53 [api_utils.py:347]        █     █     █▄   ▄█
+(APIServer pid=16) INFO 12-11 16:34:53 [api_utils.py:347]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.30.0
+(APIServer pid=16) INFO 12-11 16:34:53 [api_utils.py:347]   █▄█▀ █     █     █     █  model   Qwen/Qwen2.5-72B-Instruct-AWQ
+(APIServer pid=16) INFO 12-11 16:34:53 [api_utils.py:347]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=16) INFO 12-11 16:34:53 [api_utils.py:347] 
+(APIServer pid=16) INFO 12-11 16:34:53 [api_utils.py:286] non-default args: {'host': '127.0.0.1', 'port': 8792, 'model': 'Qwen/Qwen2.5-72B-Instruct-AWQ', 'dtype': 'float16', 'revision': '698703eae6604af048a3d2f509995dc302088217', 'tokenizer_revision': '698703eae6604af048a3d2f509995dc302088217', 'max_model_len': 8192, 'gpu_memory_utilization': 0.88}
+(APIServer pid=16) INFO 12-11 16:34:53 [arg_utils.py:849] HF_HUB_OFFLINE is True, replace model_id [Qwen/Qwen2.5-72B-Instruct-AWQ] to model_path [/__modal/volumes/vo-VRoxiGlYauJwaCA4Xtx9g0/hf/hub/models--Qwen--Qwen2.5-72B-Instruct-AWQ/snapshots/698703eae6604af048a3d2f509995dc302088217]
+(APIServer pid=16) INFO 12-11 16:35:06 [model.py:692] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=16) INFO 12-11 16:35:06 [model.py:2030] Using max model len 8192
+(APIServer pid=16) INFO 12-11 16:35:11 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(EngineCore pid=85) INFO 12-11 16:35:30 [core.py:123] Initializing a V1 LLM engine (v0.30.0) with config: model='/__modal/volumes/vo-VRoxiGlYauJwaCA4Xtx9g0/hf/hub/models--Qwen--Qwen2.5-72B-Instruct-AWQ/snapshots/698703eae6604af048a3d2f509995dc302088217', speculative_config=None, tokenizer='/__modal/volumes/vo-VRoxiGlYauJwaCA4Xtx9g0/hf/hub/models--Qwen--Qwen2.5-72B-Instruct-AWQ/snapshots/698703eae6604af048a3d2f509995dc302088217', skip_tokenizer_init=False, tokenizer_mode=auto, revision=698703eae6604af048a3d2f509995dc302088217, tokenizer_revision=698703eae6604af048a3d2f509995dc302088217, trust_remote_code=False, dtype=torch.float16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=auto_awq, quantization_config=None, enforce_eager=False, enable_return_routed_experts=False, kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=/__modal/volumes/vo-VRoxiGlYauJwaCA4Xtx9g0/hf/hub/models--Qwen--Qwen2.5-72B-Instruct-AWQ/snapshots/698703eae6604af048a3d2f509995dc302088217, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'enable_sp': False, 'fuse_gemm_comms': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_cutedsl_warmup=True, enable_jit_warmup=True, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=85) INFO 12-11 16:35:31 [parallel_state.py:1827] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_553c3793c76140aaa051b13c3f7d3f46 backend=nccl
+(EngineCore pid=85) INFO 12-11 16:35:31 [parallel_state.py:2267] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=85) INFO 12-11 16:35:31 [gpu_worker.py:441] Using V2 Model Runner
+(EngineCore pid=85) INFO 12-11 16:35:32 [model_runner.py:396] Loading model from scratch...
+(EngineCore pid=85) INFO 12-11 16:35:32 [auto_awq.py:447] Using MarlinLinearKernel for AutoAWQMarlinLinearMethod
+(EngineCore pid=85) INFO 12-11 16:35:36 [cuda.py:538] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=85) INFO 12-11 16:35:36 [flash_attn.py:1116] Using FlashAttention version 2
+(EngineCore pid=85) INFO 12-11 16:35:37 [weight_utils.py:895] Filesystem type for checkpoints: 9P. Checkpoint size: 38.74 GiB. Available RAM: 840.06 GiB.
+(EngineCore pid=85) INFO 12-11 16:35:37 [weight_utils.py:918] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+(EngineCore pid=85) Loading safetensors checkpoint shards:   0% Completed | 0/11 [00:00<?, ?it/s]
+(EngineCore pid=85) Loading safetensors checkpoint shards:   9% Completed | 1/11 [00:01<00:17,  1.71s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  18% Completed | 2/11 [00:03<00:16,  1.80s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  27% Completed | 3/11 [00:05<00:14,  1.81s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  36% Completed | 4/11 [00:07<00:12,  1.83s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  45% Completed | 5/11 [00:09<00:10,  1.81s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  55% Completed | 6/11 [00:10<00:08,  1.80s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  64% Completed | 7/11 [00:12<00:07,  1.77s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  73% Completed | 8/11 [00:14<00:05,  1.78s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  82% Completed | 9/11 [00:16<00:03,  1.78s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards:  91% Completed | 10/11 [00:17<00:01,  1.70s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards: 100% Completed | 11/11 [00:18<00:00,  1.50s/it]
+(EngineCore pid=85) Loading safetensors checkpoint shards: 100% Completed | 11/11 [00:18<00:00,  1.70s/it]
+(EngineCore pid=85) 
+(EngineCore pid=85) INFO 12-11 16:35:55 [default_loader.py:430] Loading weights took 18.76 seconds
+(EngineCore pid=85) INFO 12-11 16:36:04 [model_runner.py:428] Model loading took 38.77 GiB memory and 32.594412 seconds
+(EngineCore pid=85) INFO 12-11 16:36:04 [topk_topp_sampler.py:78] Using FlashInfer for top-p & top-k sampling.
+(EngineCore pid=85) INFO 12-11 16:36:04 [utils.py:320] Using LBNHC KV cache layout.
+(EngineCore pid=85) INFO 12-11 16:36:28 [backends.py:1094] Using cache directory: /root/.cache/vllm/torch_compile_cache/b2c3588e45/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=85) INFO 12-11 16:36:28 [backends.py:1155] Dynamo bytecode transform time: 22.85 s
+(EngineCore pid=85) INFO 12-11 16:36:40 [backends.py:393] Compiling a graph for compile range (1, 2048) takes 11.04 s
+(EngineCore pid=85) INFO 12-11 16:36:55 [backends.py:920] collected artifacts: 81 entries, 3 artifacts, 5105927 bytes total
+(EngineCore pid=85) INFO 12-11 16:36:55 [decorators.py:719] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/da67fc9411ae0b9bcb2e75fcbdee86c72ad99d5945d6a3dfadbc213a686495ca/rank_0_0/model
+(EngineCore pid=85) INFO 12-11 16:36:55 [monitor.py:53] torch.compile took 49.27 s in total
+(EngineCore pid=85) INFO 12-11 16:36:56 [monitor.py:81] Initial profiling/warmup run took 1.66 s
+(EngineCore pid=85) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:49,  1.01it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:01<00:40,  1.20it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:02<00:41,  1.16it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:03<00:37,  1.26it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:03<00:34,  1.35it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:04<00:34,  1.32it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:05<00:34,  1.27it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:06<00:32,  1.33it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:06<00:28,  1.45it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:07<00:28,  1.44it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:08<00:26,  1.52it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:08<00:27,  1.44it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:09<00:26,  1.42it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:10<00:29,  1.26it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:11<00:26,  1.34it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:11<00:23,  1.48it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:12<00:24,  1.37it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:13<00:23,  1.40it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:13<00:21,  1.47it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:14<00:23,  1.30it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:16<00:27,  1.07it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:16<00:25,  1.15it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:17<00:21,  1.28it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:18<00:19,  1.38it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:18<00:17,  1.46it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:19<00:15,  1.66it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:19<00:14,  1.69it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:20<00:12,  1.80it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:20<00:12,  1.75it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:21<00:11,  1.76it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:22<00:12,  1.61it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:22<00:12,  1.49it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:23<00:11,  1.59it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:23<00:09,  1.73it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:24<00:08,  1.78it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:24<00:08,  1.85it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:25<00:08,  1.75it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:25<00:06,  1.90it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:26<00:06,  1.91it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:27<00:06,  1.76it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:27<00:05,  1.70it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:28<00:05,  1.78it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:28<00:04,  1.89it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:29<00:03,  2.08it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:29<00:02,  2.14it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:29<00:02,  2.30it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:30<00:01,  2.45it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:30<00:01,  2.36it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:30<00:00,  2.68it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:31<00:00,  2.97it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:31<00:00,  2.84it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:31<00:00,  1.62it/s]
+(EngineCore pid=85) Capturing CUDA graphs (FULL):   0%|          | 0/2 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):  50%|█████     | 1/2 [00:00<00:00,  3.36it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  3.50it/s]Capturing CUDA graphs (FULL): 100%|██████████| 2/2 [00:00<00:00,  3.46it/s]
+(EngineCore pid=85) INFO 12-11 16:37:32 [model_runner.py:1066] Graph capturing finished in 33 secs, took 0.85 GiB
+(EngineCore pid=85) INFO 12-11 16:37:33 [gpu_worker.py:640] Available KV cache memory: 27.36 GiB
+(EngineCore pid=85) INFO 12-11 16:37:33 [gpu_worker.py:655] CUDA graph memory profiling is enabled (default since v0.21.0). The current --gpu-memory-utilization=0.8800 is equivalent to --gpu-memory-utilization=0.8681 without CUDA graph memory profiling. To maintain the same effective KV cache size as before, increase --gpu-memory-utilization to 0.8919. To disable, set VLLM_MEMORY_PROFILER_ESTIMATE_CUDAGRAPHS=0.
+(EngineCore pid=85) INFO 12-11 16:37:33 [kv_cache_utils.py:2395] GPU KV cache size: 89,664 tokens, Maximum concurrency for 8,192 tokens per request: 10.95x
+(EngineCore pid=85) INFO 12-11 16:37:33 [kernel_warmup.py:172] JIT kernel warmup starting.
+(EngineCore pid=85) INFO 12-11 16:37:33 [kernel_warmup.py:185] JIT kernel warmup finished in 0.00s.
+(EngineCore pid=85) Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:31,  1.60it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:01<00:32,  1.50it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:02<00:37,  1.27it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:02<00:33,  1.39it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:03<00:30,  1.50it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:03<00:28,  1.60it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:04<00:27,  1.61it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:05<00:26,  1.61it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:05<00:26,  1.60it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:06<00:25,  1.60it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:07<00:23,  1.67it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:07<00:21,  1.80it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:07<00:20,  1.84it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:08<00:19,  1.92it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:08<00:18,  1.94it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:09<00:19,  1.76it/s]Capturing CUDA graphs (PIECEWISE):  33%|███▎      | 17/51 [00:10<00:19,  1.79it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:10<00:18,  1.80it/s]Capturing CUDA graphs (PIECEWISE):  37%|███▋      | 19/51 [00:11<00:22,  1.42it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:12<00:20,  1.51it/s]Capturing CUDA graphs (PIECEWISE):  41%|████      | 21/51 [00:12<00:19,  1.53it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:13<00:16,  1.72it/s]Capturing CUDA graphs (PIECEWISE):  45%|████▌     | 23/51 [00:13<00:15,  1.79it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:14<00:16,  1.67it/s]Capturing CUDA graphs (PIECEWISE):  49%|████▉     | 25/51 [00:15<00:14,  1.76it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:15<00:13,  1.91it/s]Capturing CUDA graphs (PIECEWISE):  53%|█████▎    | 27/51 [00:16<00:13,  1.82it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:16<00:12,  1.84it/s]Capturing CUDA graphs (PIECEWISE):  57%|█████▋    | 29/51 [00:17<00:11,  1.86it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:17<00:10,  2.03it/s]Capturing CUDA graphs (PIECEWISE):  61%|██████    | 31/51 [00:18<00:10,  1.83it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:18<00:09,  1.98it/s]Capturing CUDA graphs (PIECEWISE):  65%|██████▍   | 33/51 [00:19<00:08,  2.15it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:19<00:08,  2.08it/s]Capturing CUDA graphs (PIECEWISE):  69%|██████▊   | 35/51 [00:19<00:07,  2.17it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:20<00:06,  2.18it/s]Capturing CUDA graphs (PIECEWISE):  73%|███████▎  | 37/51 [00:20<00:06,  2.31it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:21<00:06,  2.12it/s]Capturing CUDA graphs (PIECEWISE):  76%|███████▋  | 39/51 [00:21<00:05,  2.31it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:22<00:04,  2.43it/s]Capturing CUDA graphs (PIECEWISE):  80%|████████  | 41/51 [00:22<00:04,  2.37it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:22<00:03,  2.84it/s]Capturing CUDA graphs (PIECEWISE):  84%|████████▍ | 43/51 [00:22<00:02,  3.15it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:23<00:02,  3.05it/s]Capturing CUDA graphs (PIECEWISE):  88%|████████▊ | 45/51 [00:23<00:01,  3.26it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:23<00:01,  3.15it/s]Capturing CUDA graphs (PIECEWISE):  92%|█████████▏| 47/51 [00:24<00:01,  3.11it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:24<00:01,  2.64it/s]Capturing CUDA graphs (PIECEWISE):  96%|█████████▌| 49/51 [00:25<00:00,  2.21it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:25<00:00,  2.55it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:25<00:00,  2.73it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:25<00:00,  1.97it/s]
+(EngineCore pid=85) Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   3%|▎         | 1/35 [00:00<00:10,  3.31it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:09,  3.34it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:00<00:08,  3.58it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:01<00:08,  3.70it/s]Capturing CUDA graphs (FULL):  14%|█▍        | 5/35 [00:01<00:07,  3.80it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:01<00:07,  3.89it/s]Capturing CUDA graphs (FULL):  20%|██        | 7/35 [00:01<00:07,  3.93it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:02<00:07,  3.67it/s]Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:02<00:06,  3.94it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:02<00:06,  4.14it/s]Capturing CUDA graphs (FULL):  31%|███▏      | 11/35 [00:02<00:05,  4.30it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:03<00:05,  4.43it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:03<00:04,  4.59it/s]Capturing CUDA graphs (FULL):  40%|████      | 14/35 [00:03<00:04,  4.66it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:03<00:04,  4.74it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:03<00:03,  4.81it/s]Capturing CUDA graphs (FULL):  49%|████▊     | 17/35 [00:03<00:03,  5.19it/s]Capturing CUDA graphs (FULL):  51%|█████▏    | 18/35 [00:04<00:03,  5.16it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 19/35 [00:04<00:02,  5.45it/s]Capturing CUDA graphs (FULL):  57%|█████▋    | 20/35 [00:04<00:02,  5.59it/s]Capturing CUDA graphs (FULL):  60%|██████    | 21/35 [00:04<00:02,  5.75it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:04<00:02,  5.92it/s]Capturing CUDA graphs (FULL):  66%|██████▌   | 23/35 [00:04<00:01,  6.13it/s]Capturing CUDA graphs (FULL):  69%|██████▊   | 24/35 [00:05<00:01,  6.28it/s]Capturing CUDA graphs (FULL):  71%|███████▏  | 25/35 [00:05<00:01,  6.87it/s]Capturing CUDA graphs (FULL):  74%|███████▍  | 26/35 [00:05<00:01,  7.45it/s]Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:05<00:01,  7.65it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:05<00:00,  8.17it/s]Capturing CUDA graphs (FULL):  86%|████████▌ | 30/35 [00:05<00:00,  8.97it/s]Capturing CUDA graphs (FULL):  89%|████████▊ | 31/35 [00:05<00:00,  8.52it/s]Capturing CUDA graphs (FULL):  94%|█████████▍| 33/35 [00:06<00:00,  9.15it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:06<00:00,  9.61it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:06<00:00,  5.56it/s]
+(EngineCore pid=85) INFO 12-11 16:38:13 [model_runner.py:1066] Graph capturing finished in 33 secs, took 0.46 GiB
+(EngineCore pid=85) INFO 12-11 16:38:13 [gpu_worker.py:825] CUDA graph pool memory: 0.46 GiB (actual), 0.94 GiB (estimated), difference: 0.48 GiB (103.8%).
+(EngineCore pid=85) INFO 12-11 16:38:13 [gpu_worker.py:888] Free memory on device (78.86/79.28 GiB) on startup. Desired GPU memory utilization is (0.88, 69.76 GiB). Actual usage is 39.08 GiB for consumed memory (weights + non-torch), 3.32 GiB for peak activation, and 0.46 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=28727077704` (26.75 GiB) to fit into requested memory, or `--kv-cache-memory=38498503168` (35.85 GiB) to fully utilize gpu memory. Current kv cache memory in use is 27.36 GiB.
+(EngineCore pid=85) INFO 12-11 16:38:15 [jit_monitor.py:85] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=85) WARNING 12-11 16:38:16 [torch_utils.py:275] OMP_NUM_THREADS=8 is set; leaving Torch threads at 8 for serving. Multi-threaded torch CPU ops during serving can degrade performance through spin-wait contention and cgroup CPU-quota throttling.
+(EngineCore pid=85) INFO 12-11 16:38:16 [core.py:372] init engine (profile, create kv cache, warmup model) took 132.00 s (compilation: 49.27 s)
+(EngineCore pid=85) INFO 12-11 16:38:17 [kernel.py:416] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=16) INFO 12-11 16:38:17 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=16) INFO 12-11 16:38:17 [factories.py:76] Scale-out endpoints are disabled. Set --enable-scale-out to enable them.
+(APIServer pid=16) INFO 12-11 16:38:18 [hf.py:642] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=16) WARNING 12-11 16:38:18 [model.py:1772] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'repetition_penalty': 1.05, 'temperature': 0.7, 'top_k': 20, 'top_p': 0.8}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=16) INFO 12-11 16:38:18 [entry.py:139] Starting vLLM server on http://127.0.0.1:8792
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:61] Available routes are:
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /docs, Methods: GET, HEAD
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /load, Methods: GET
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /version, Methods: GET
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /health, Methods: GET
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /metrics, Methods: GET
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /tokenize, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /detokenize, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/models, Methods: GET
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /ping, Methods: GET
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /ping, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /invocations, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/responses, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/completions, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/messages, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /generative_scoring, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=16) INFO 12-11 16:38:18 [launcher.py:70] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=16) INFO:     Started server process [16]
+(APIServer pid=16) INFO:     Waiting for application startup.
+(APIServer pid=16) INFO:     Application startup complete.
+(APIServer pid=16) INFO:     127.0.0.1:49007 - "GET /v1/models HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41230 - "POST /tokenize HTTP/1.1" 200 OK
+(EngineCore pid=85) WARNING 12-11 16:38:24 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _topk_topp_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=85) WARNING 12-11 16:38:24 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _topp_sb_stats_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=85) WARNING 12-11 16:38:25 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _topp_sb_step_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=85) WARNING 12-11 16:38:27 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _topp_sb_mask_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(EngineCore pid=85) WARNING 12-11 16:38:27 [jit_monitor.py:141] Triton kernel JIT compilation during inference: _gumbel_sample_kernel. This causes a latency spike; consider extending warmup to cover this shape/config.
+(APIServer pid=16) INFO:     127.0.0.1:41304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62513 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60439 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19172 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46549 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37758 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33974 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33930 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58937 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37498 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37314 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37160 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54263 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35468 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55661 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26426 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:65315 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55967 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48198 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60574 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25886 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24780 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64302 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:65481 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30196 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52477 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62117 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62942 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62035 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18060 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54503 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47886 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20373 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56891 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24295 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39807 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58204 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63019 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO 12-11 16:38:28 [loggers.py:315] Engine 000: Avg prompt throughput: 8.7 tokens/s, Avg generation throughput: 0.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=16) INFO:     127.0.0.1:58414 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60612 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45993 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33266 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58096 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44075 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22891 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43216 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41525 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54077 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:65060 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16408 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25095 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45904 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22407 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37653 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40096 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16445 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25866 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40092 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61530 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45713 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52930 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57529 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43113 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59189 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18595 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31482 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47441 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35413 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35515 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48512 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22917 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42866 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51115 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23751 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35602 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23834 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45791 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58964 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49995 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22017 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35978 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19525 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39682 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31083 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63216 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53230 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38203 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33239 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42890 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33655 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63235 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51025 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49119 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39482 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35574 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61571 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52021 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47880 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58491 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39792 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56751 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33546 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33992 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55879 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24601 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44812 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47008 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62780 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37859 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26371 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18318 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22131 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19028 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53308 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49207 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59516 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60365 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29250 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44073 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36716 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50996 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16914 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54531 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47027 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63069 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41207 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56986 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:65210 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26771 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56767 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54560 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32349 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37323 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28263 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16451 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18640 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48129 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25075 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48280 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28893 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44675 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16529 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24651 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47502 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54314 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60180 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30902 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39946 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19854 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55320 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41069 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43853 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62057 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45101 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26927 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63536 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17083 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17921 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22944 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49909 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23551 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58667 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32834 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61053 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24171 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50047 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52376 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26878 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19401 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27549 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35308 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44092 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38993 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23128 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38003 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64423 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47330 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19918 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20924 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39945 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21097 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41301 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35416 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34599 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56312 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32436 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20396 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28363 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63996 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53830 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22236 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23714 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44674 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41298 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31825 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47757 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36277 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20482 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27465 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34934 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39551 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20766 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56316 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45936 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48311 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50845 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44179 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40119 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46215 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45018 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23577 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40016 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37390 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46830 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17499 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64392 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32750 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21417 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31656 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37974 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16285 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53425 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16087 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43648 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61756 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30662 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16215 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30288 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51070 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21474 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24668 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36460 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16829 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52547 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38486 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23602 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16596 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19219 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49928 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62147 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34242 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59333 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45959 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54459 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49137 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59072 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40213 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42063 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64237 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:65129 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43241 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36828 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60195 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22947 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23789 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42083 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64032 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45426 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63952 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21544 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35211 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52777 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34169 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55898 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17509 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53102 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24432 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64633 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53403 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20727 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19112 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51009 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33668 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24911 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40621 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16655 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45281 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46766 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55152 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62837 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18830 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37804 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20331 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29128 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58349 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36880 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52363 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29653 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45618 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23108 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32170 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34094 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37867 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44421 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55037 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41354 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33391 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51476 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33139 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16542 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54598 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23894 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39812 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27148 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42212 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46806 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24616 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40009 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23040 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57353 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44227 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18857 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26916 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20660 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47318 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57331 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24149 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24718 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36401 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45417 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21635 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37877 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35734 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38798 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39548 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23267 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22957 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61211 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30537 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35382 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60848 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62000 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31237 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20802 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49962 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56968 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61908 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37017 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36428 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61935 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18925 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64750 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36839 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20669 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24617 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46853 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25918 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57231 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36209 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57410 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20015 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27371 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:65359 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52986 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47455 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42489 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22037 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23327 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36266 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63676 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56502 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33117 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41741 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37512 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18917 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37944 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58914 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48561 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55527 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55844 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43509 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42580 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28924 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29015 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:18822 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63729 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22812 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21486 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57169 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41056 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29485 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62547 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56569 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59137 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64583 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56913 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57022 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46351 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39491 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59694 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35016 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51633 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64562 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21526 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30353 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20008 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21697 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32733 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41896 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34310 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36201 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58270 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33061 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55785 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48161 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49817 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41459 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54044 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37462 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29662 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33232 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36577 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62907 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21164 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53392 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59882 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59253 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43456 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44220 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25958 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38731 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:35831 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27741 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62243 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61463 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16255 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32975 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49537 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30481 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32910 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47548 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51137 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20877 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23875 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17811 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31741 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27606 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53379 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45526 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31409 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55698 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28366 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27889 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46740 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50079 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23581 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46415 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31435 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61190 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51931 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34011 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61464 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60244 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47064 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44552 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38458 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28384 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:40566 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56186 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38025 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59744 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19300 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47487 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16281 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53934 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32350 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36506 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31079 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19339 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32724 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22367 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:20136 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59374 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43432 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56898 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43490 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60313 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29062 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46220 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33080 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24929 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63754 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63676 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55206 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60669 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO 12-11 16:38:38 [loggers.py:315] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.6%, Prefix cache hit rate: 0.9%
+(APIServer pid=16) INFO:     127.0.0.1:37772 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64177 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:16753 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59313 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33433 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:21355 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:61298 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43558 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46950 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55398 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:33636 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57869 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63937 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62189 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:49681 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38494 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:55439 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50265 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50338 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41169 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:31867 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:27602 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:62961 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30643 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64173 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53338 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46190 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34014 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58449 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59030 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17433 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45842 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53921 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46278 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25847 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22371 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48766 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25368 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42809 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22150 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:19200 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:59830 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22993 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29507 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:53501 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42863 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:48746 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22574 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:64718 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:43990 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22353 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60822 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45233 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17381 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:65034 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47230 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47842 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50085 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36731 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50240 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45955 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24222 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32215 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28801 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58576 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:25500 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23885 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30980 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58579 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:22547 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:47617 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:37436 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:57573 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30502 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24159 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26900 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:46668 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:32527 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:45772 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:54226 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52555 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50854 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:30780 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58793 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39526 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38331 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:63104 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:42188 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44631 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34715 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:36391 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:60257 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:23204 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50747 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:41038 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:51309 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58219 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:29283 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:28681 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:34203 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:50037 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:56665 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:17873 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:26889 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:39808 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:44062 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:24988 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:38057 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:58674 - "POST /tokenize HTTP/1.1" 200 OK
+(APIServer pid=16) INFO:     127.0.0.1:52452 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(EngineCore pid=85) INFO 12-11 16:38:43 [core.py:1342] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=16) INFO 12-11 16:38:43 [launcher.py:129] [shutdown] API server: shutdown triggered
+(EngineCore pid=85) INFO 12-11 16:38:43 [core.py:1493] [shutdown] EngineCore: start mode=abort timeout=0s
+(APIServer pid=16) INFO 12-11 16:38:43 [launcher.py:145] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(EngineCore pid=85) INFO 12-11 16:38:43 [core.py:1524] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=85) INFO 12-11 16:38:43 [core.py:1355] [shutdown] EngineCore: exiting busy loop
+(APIServer pid=16) INFO 12-11 16:38:43 [core_client.py:744] [shutdown] MPClient: start timeout=0s
+(APIServer pid=16) INFO 12-11 16:38:43 [core_client.py:746] [shutdown] MPClient: stopping engine manager
+(APIServer pid=16) INFO 12-11 16:38:43 [utils.py:632] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=16) WARNING 12-11 16:38:43 [utils.py:652] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=16) WARNING 12-11 16:38:43 [utils.py:657] [shutdown] Process manager: force killing remaining process EngineCore pid 85
+(APIServer pid=16) INFO 12-11 16:38:43 [core_client.py:748] [shutdown] MPClient: engine manager stopped
+(APIServer pid=16) INFO 12-11 16:38:43 [core_client.py:749] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=16) INFO 12-11 16:38:43 [core_client.py:751] [shutdown] MPClient: complete
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843] AsyncLLM output_handler failed.
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843] Traceback (most recent call last):
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/async_llm.py", line 789, in output_handler
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843]     outputs = await engine_core.get_output_async()
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843]   File "/usr/local/lib/python3.12/dist-packages/vllm/v1/engine/core_client.py", line 1175, in get_output_async
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843]     raise self._format_exception(outputs) from None
+(APIServer pid=16) ERROR 12-11 16:38:43 [async_llm.py:843] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+(APIServer pid=16) INFO 12-11 16:38:43 [launcher.py:154] [shutdown] API server: engine client stopped
+(APIServer pid=16) INFO 12-11 16:38:43 [launcher.py:157] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=16) INFO 12-11 16:38:43 [launcher.py:179] [shutdown] API server: shutting down FastAPI HTTP server
+(APIServer pid=16) INFO:     Shutting down
+(APIServer pid=16) INFO:     Waiting for application shutdown.
+(APIServer pid=16) INFO:     Application shutdown complete.
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
