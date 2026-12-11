@@ -279,3 +279,15 @@ def test_pinned_wheel_check_accepts_windows_zipimport_paths():
     assert imported_from_wheel(wheel + r"\bfcl_eval\constants\executable_backend_config.py", wheel)
     assert imported_from_wheel("/vol/inputs/w.whl/bfcl_eval/x.py", "/vol/inputs/w.whl")
     assert not imported_from_wheel(r"C:\anaconda3\Lib\site-packages\bfcl_eval\x.py", wheel)
+
+
+def test_replay_ignores_only_wall_clock_timings():
+    saved = {"small": [{"first_only": {"success": True, "seconds": 0.41, "tool_calls": 2},
+                        "retry": {"nll": 0.2, "seconds": 1.0}}],
+             "policies": {"gated": {"successes": 86, "mean_measured_component_path_seconds": 0.83}}}
+    rerun = {"small": [{"first_only": {"success": True, "seconds": 0.52, "tool_calls": 2},
+                        "retry": {"nll": 0.2, "seconds": 1.0}}],
+             "policies": {"gated": {"successes": 86, "mean_measured_component_path_seconds": 0.91}}}
+    assert eval_collection.without_wall_clock(saved) == eval_collection.without_wall_clock(rerun)
+    rerun["policies"]["gated"]["successes"] = 85
+    assert eval_collection.without_wall_clock(saved) != eval_collection.without_wall_clock(rerun)

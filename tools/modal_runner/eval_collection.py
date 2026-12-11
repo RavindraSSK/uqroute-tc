@@ -54,6 +54,41 @@ class FrozenEvaluation(run.Development):
         return rows, cutoffs
 
 
+WALL_CLOCK_FIELDS = {"seconds", "path_seconds", "mean_measured_component_path_seconds"}
+
+
+def without_wall_clock(value):
+    """Drop run-time wall-clock timings (ToolMisuseBench sandbox executions) before a replay comparison."""
+    if isinstance(value, dict):
+        return {key: without_wall_clock(item) for key, item in value.items() if key not in WALL_CLOCK_FIELDS}
+    if isinstance(value, list):
+        return [without_wall_clock(item) for item in value]
+    return value
+
+
+def first_difference(left, right, path="$"):
+    """Name the first JSON path where two values differ, for a readable replay failure."""
+    if type(left) is not type(right):
+        return path
+    if isinstance(left, dict):
+        for key in sorted(set(left) | set(right)):
+            if key not in left or key not in right:
+                return f"{path}.{key}"
+            found = first_difference(left[key], right[key], f"{path}.{key}")
+            if found:
+                return found
+        return None
+    if isinstance(left, list):
+        if len(left) != len(right):
+            return f"{path} (length {len(left)} vs {len(right)})"
+        for index, (a, b) in enumerate(zip(left, right)):
+            found = first_difference(a, b, f"{path}[{index}]")
+            if found:
+                return found
+        return None
+    return None if canonical(left) == canonical(right) else path
+
+
 def bfcl_prompt_arms(plan):
     return tuple(smoke.REGISTERED_ARMS[arm][2] for arm in plan["arms"]
                  if smoke.REGISTERED_ARMS[arm][1] == "bfcl")
@@ -216,8 +251,13 @@ def collect_evaluation(plan, inputs, output, *, image, revision, commit, verify_
             path = output / name
             if replay:
                 verified_digest(path)
-                if canonical(run.read(path)) != canonical(value):
-                    raise ValueError(f"CPU replay diverged: {name}")
+                saved_value = run.read(path)
+                if name.startswith("toolmisusebench-"):
+                    # The frozen study times each sandbox execution with the wall clock at run
+                    # time. Those timings cannot be replayed; every other field must match.
+                    saved_value, value = without_wall_clock(saved_value), without_wall_clock(value)
+                if canonical(saved_value) != canonical(value):
+                    raise ValueError(f"CPU replay diverged: {name} at {first_difference(saved_value, value)}")
             else:
                 run.write_evidence(path, value)
         status = "complete"
