@@ -1,0 +1,91 @@
+{
+  "binding": {
+    "profile": {
+      "model_id": "Qwen/Qwen3-8B",
+      "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "dtype": "float16"
+    },
+    "gpu": "A10",
+    "fields": {
+      "model": "Qwen/Qwen3-8B",
+      "temperature": 0.01,
+      "top_p": 0.8,
+      "top_k": 20,
+      "repetition_penalty": 1.05,
+      "seed": 42,
+      "max_tokens": 256,
+      "logprobs": true,
+      "top_logprobs": 5,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "vllm.entrypoints.openai.api_server",
+      "--model",
+      "Qwen/Qwen3-8B",
+      "--revision",
+      "b968826d9c46dd6066d109eabc6255188de91218",
+      "--tokenizer-revision",
+      "b968826d9c46dd6066d109eabc6255188de91218",
+      "--dtype",
+      "float16",
+      "--max-model-len",
+      "8192",
+      "--gpu-memory-utilization",
+      "0.88",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8792",
+      "--tensor-parallel-size",
+      "1"
+    ],
+    "catalog_sha256": "72737945324ba36a79f905a59aae9ddbf706f2ca2317e9d4a170fbe882e30ca4",
+    "code_sha256": "cd54bfc7113dafb29b4984156d52673ec78ac5f949a130c1bf524b1f74a91a0f",
+    "registered_requests": 3782,
+    "request_plan": {
+      "arm_requests": {
+        "A.BFCL.original": 1652,
+        "A.BFCL.structured": 1652,
+        "A.ToolMisuseBench.original": 360
+      },
+      "shared_bfcl_initial_requests": 118
+    },
+    "container_or_lock": "pip-freeze-sha256:298f8b11357242b0a9029e458b82daf1c8489ed335b345649c1d9a0c303fff35"
+  },
+  "probes": {},
+  "attempts": [
+    {
+      "started_utc": "2026-12-10T08:09:22.110936+00:00",
+      "remaining_quota_seconds": null,
+      "unfinished_probes": [
+        "synthetic",
+        "bfcl",
+        "toolmisusebench"
+      ]
+    }
+  ],
+  "software": {
+    "vllm": "0.30.0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "cuda": "13.0"
+  },
+  "hardware": [
+    [
+      "NVIDIA A10",
+      "23028",
+      "615.71.09"
+    ]
+  ],
+  "driver_versions": [
+    "615.71.09"
+  ],
+  "status": "fail",
+  "failure_stage": "model_load",
+  "error_type": "RuntimeError"
+}
