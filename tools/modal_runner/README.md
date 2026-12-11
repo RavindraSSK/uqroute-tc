@@ -210,3 +210,21 @@ network charges are separate. Check current rates before running.
 In the Modal dashboard, open the workspace's **Settings → Usage & Billing**
 to review current spend, credits, and usage limits. The **Apps** view
 shows how long the `uqroute-tc` runs took. [Modal billing](https://modal.com/docs/guide/billing)
+
+## N1 error-message ablation (`stripped`)
+
+Registered in `docs/research_track_v1/N1_ERROR_MESSAGE_ABLATION_PREREG.md` (tag `prereg-n1`).
+Only the `stripped` condition sends requests: Pair A profiles, the Pair A frozen fault
+setting, and the feedback `Tool execution error. Propose one recovery call.` Initial
+requests are copied (verified) from the Pair A runs, never re-sent. `n1-dev` refuses to
+run without the `prereg-n1` tag and a committed `docs/evidence/n1/allocation.json` whose
+remaining budget covers pending registered work plus the N1 projection.
+
+```bash
+python -m modal run tools/modal_runner/app.py --step n1-dev
+mkdir -p outputs/n1
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/n1/dev ./outputs/n1/
+PYTHONPATH=".;src" python -m tools.modal_runner.fit_n1_cutoff --input outputs/n1/dev
+# commit docs/evidence/n1/cutoff and tag freeze-cutoff-n1, then:
+python -m modal run tools/modal_runner/app.py --step n1-eval
+```

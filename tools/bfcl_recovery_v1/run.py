@@ -239,9 +239,9 @@ class Development:
             yield request
 
 
-def summarize(rows, cutoffs, bootstrap):
+def summarize(rows, cutoffs, bootstrap, arms=ARMS):
     strata = {}
-    for arm in ARMS:
+    for arm in arms:
         strata[arm] = {}
         for fault in RECOVERABLE:
             planned = [row for row in rows if (row["arm"], row["fault"]) == (arm, fault)]
@@ -274,7 +274,7 @@ def summarize(rows, cutoffs, bootstrap):
                          if row["fault"] == fault and "one_attempt_reachability" in row)
         if counts:
             reachability[fault] = dict(counts)
-    return {"cutoffs": cutoffs, "saturation": saturation(rows), "by_arm_and_fault": strata,
+    return {"cutoffs": cutoffs, "saturation": saturation(rows, arms), "by_arm_and_fault": strata,
             "persistent_reachability_witness_counts": reachability,
             "fault_macro_rates": overall,
             "authorization_control": {
@@ -282,7 +282,7 @@ def summarize(rows, cutoffs, bootstrap):
                 "terminated_without_retry_or_change": sum(t["recovery_calls"] == 0 and t["state_unchanged"]
                     for row in terminal if (t := row.get("terminal"))),
             },
-            "paired_primary_intervals": development_intervals(rows, bootstrap)}
+            "paired_primary_intervals": development_intervals(rows, bootstrap, arms)}
 
 
 def preflight(cases, split="development"):

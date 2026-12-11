@@ -105,6 +105,12 @@ def verify_freeze(pair, root=ROOT, git=None):
     development evidence must be unchanged since the tag, with no local edits.
     Returns the tag's commit.
     """
+    return verify_tag(freeze_tag(pair), [
+        "docs/evidence/amendment6/cutoff", f"docs/evidence/amendment6/dev/{pair}"], root, git,
+        what=f"freeze the Pair {pair} cutoffs before evaluation")
+
+
+def verify_tag(tag, paths, root=ROOT, git=None, what="create it first"):
     import subprocess
 
     def run_git(*args, check=True):
@@ -115,13 +121,11 @@ def verify_freeze(pair, root=ROOT, git=None):
             raise ValueError(f"git {' '.join(args)} failed: {result.stderr.strip()}")
         return result
 
-    tag = freeze_tag(pair)
     commit = run_git("rev-parse", "--verify", "--quiet", f"refs/tags/{tag}^{{commit}}", check=False)
     if commit.returncode != 0 or not commit.stdout.strip():
-        raise ValueError(f"Tag {tag} is missing: freeze the Pair {pair} cutoffs before evaluation.")
+        raise ValueError(f"Tag {tag} is missing: {what}.")
     if run_git("merge-base", "--is-ancestor", tag, "HEAD", check=False).returncode != 0:
         raise ValueError(f"Tag {tag} is not an ancestor of HEAD.")
-    paths = ["docs/evidence/amendment6/cutoff", f"docs/evidence/amendment6/dev/{pair}"]
     if run_git("diff", "--quiet", tag, "HEAD", "--", *paths, check=False).returncode != 0:
         raise ValueError(f"Frozen evidence changed after {tag}.")
     status = run_git("status", "--porcelain", "--untracked-files=all", "--", *paths).stdout.strip()

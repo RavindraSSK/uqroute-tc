@@ -1,0 +1,6 @@
+{
+  "modal_remaining_quota_seconds": 23000,
+  "pending_registered_seconds": 0,
+  "availability_evidence": "Modal workspace rmedicharla, Starter plan, Usage & billing page checked 2026-12-11 (UTC): $7.07 used of $30.00 included credits ($22.93 left); spend limit $0. Planning rate ~$3.39 per A100-80GB container-hour. ($22.93 - $1.00 reserved for CPU downloads and storage) / $3.39 per hour = 6.47 h = 23,288 s, recorded as 23,000 s.",
+  "pending_registered_note": "All four registered arms (A.BFCL.original, A.BFCL.structured, A.ToolMisuseBench.original, B.BFCL.original) completed development and held-out collection (tag results-heldout-v1); no registered work is pending."
+}

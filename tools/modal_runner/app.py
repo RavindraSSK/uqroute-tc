@@ -20,7 +20,8 @@ from tools.modal_runner.dev_budget import FUNCTION_TIMEOUT
 from tools.modal_runner.dev_collection import collect_development
 from tools.modal_runner.dev_plan import load_pair
 from tools.modal_runner.eval_collection import collect_evaluation
-from tools.modal_runner.eval_plan import load_eval_pair, verify_freeze
+from tools.modal_runner.eval_plan import load_eval_pair, verify_freeze, verify_tag
+from tools.modal_runner import n1_collection as n1
 
 IMAGE = (
     "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
@@ -36,6 +37,7 @@ CATALOG = VOLUME_ROOT / "inputs/development-prompts.json"
 OUTPUTS = VOLUME_ROOT / "outputs/amendment4"
 DEV_OUTPUTS = VOLUME_ROOT / "outputs/amendment6/dev"
 EVAL_OUTPUTS = VOLUME_ROOT / "outputs/amendment6/eval"
+N1_OUTPUTS = VOLUME_ROOT / "outputs/n1"
 MODELS = tuple(registered.MODELS)
 
 
@@ -185,6 +187,23 @@ def eval(pair, revision, freeze_commit):
     )
 
 
+def n1_run(stage, revision, tag_commit):
+    started = monotonic()
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    volume.reload()
+    plan = n1.n1_plan()
+    cutoff = cutoff_sha = None
+    if stage == "evaluation":
+        cutoff, cutoff_sha = n1.frozen_n1_cutoff()
+    folder = "dev" if stage == "development" else "eval"
+    return n1.collect_n1(
+        stage, plan, VOLUME_ROOT / "inputs", N1_OUTPUTS / folder,
+        source=(DEV_OUTPUTS if stage == "development" else EVAL_OUTPUTS) / "A",
+        image=IMAGE, revision=revision, commit=volume.commit, verify_weights=verify_cached_weights,
+        started=started, cutoff=cutoff, cutoff_sha256=cutoff_sha, tag_commit=tag_commit,
+    )
+
+
 def main(model: str = "", step: str = "smoke", pair: str = ""):
     if step == "dev":
         if model:
@@ -209,12 +228,30 @@ def main(model: str = "", step: str = "smoke", pair: str = ""):
             download_weights.remote(name)
         result = eval.remote(pair, revision, freeze_commit)
         print(json.dumps(result, indent=2))
+    elif step in {"n1-dev", "n1-eval"}:
+        stage = "development" if step == "n1-dev" else "evaluation"
+        plan = n1.n1_plan()
+        if stage == "development":
+            tag_commit = verify_tag(n1.PREREG_TAG, ["docs/research_track_v1/N1_ERROR_MESSAGE_ABLATION_PREREG.md",
+                                                    "config/n1_error_message_ablation_v1.json"],
+                                    what="merge and tag the N1 preregistration first")
+            n1.check_allocation(plan)
+        else:
+            tag_commit = verify_tag(n1.FREEZE_TAG, ["docs/evidence/n1/cutoff"],
+                                    what="commit and tag the N1 stripped cutoff before evaluation")
+            n1.frozen_n1_cutoff()
+        revision = subprocess.check_output(
+            ["git", "-C", str(registered.ROOT), "rev-parse", "HEAD"], text=True,
+        ).strip()
+        for name in plan["models"].values():
+            download_weights.remote(name)
+        print(json.dumps(n1_run.remote(stage, revision, tag_commit), indent=2))
     elif step == "smoke":
         model_profile(model)
         download_weights.remote(model)
         smoke.remote(model)
     else:
-        raise ValueError("Choose one of: smoke, dev, eval.")
+        raise ValueError("Choose one of: smoke, dev, eval, n1-dev, n1-eval.")
 
 
 if modal is not None:
@@ -255,7 +292,10 @@ if modal is not None:
         .add_local_dir(smoke_reports, f"{remote}/docs/evidence/amendment4/smoke",
                        ignore=["*.log", "*.attempt*"])
         .add_local_dir(repo / "docs/evidence/amendment6", f"{remote}/docs/evidence/amendment6",
-                       ignore=["*.log", "*.zip", "*.zip.sha256"])
+                       ignore=["*.log", "*.zip", "*.zip.sha256", "eval/**"])
+        .add_local_file(repo / "config/n1_error_message_ablation_v1.json",
+                        f"{remote}/config/n1_error_message_ablation_v1.json")
+        .add_local_dir(repo / "docs/evidence/n1", f"{remote}/docs/evidence/n1")
     )
     download_weights = app.function(
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, secrets=[secret],
@@ -273,4 +313,8 @@ if modal is not None:
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=FUNCTION_TIMEOUT, max_containers=1,
     )(eval)
+    n1_run = app.function(
+        image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
+        timeout=FUNCTION_TIMEOUT, max_containers=1,
+    )(n1_run)
     main = app.local_entrypoint()(main)

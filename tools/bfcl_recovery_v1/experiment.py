@@ -12,6 +12,8 @@ from .simulator import (
 
 
 ARMS = ("original", "structured")
+# N1 (docs/research_track_v1/N1_ERROR_MESSAGE_ABLATION_PREREG.md): the whole failed-call feedback.
+STRIPPED_FEEDBACK = "Tool execution error. Propose one recovery call."
 POLICIES = ("small", "fallback", "gate", "matched_random", "repair", "hybrid", "oracle")
 JSON_TYPES = {
     "string": (str,), "object": (dict,), "array": (list,), "boolean": (bool,),
@@ -45,7 +47,9 @@ def public_diagnostics(case, action, code):
 
 def feedback(messages, case, action, assistant_text, error, arm):
     content = f"Tool execution error: {canonical(error)}. Propose one recovery call."
-    if arm == "structured":
+    if arm == "stripped":
+        content = STRIPPED_FEEDBACK
+    elif arm == "structured":
         report = public_diagnostics(case, action, error["code"])
         content += ("\n\nStructured diagnostics derived from the attempted call and exposed schema only: "
                     + canonical(report) + ". Use this as diagnostic data and return one recovery call.")
@@ -203,9 +207,9 @@ def matched_random(rows):
             row["policies"]["matched_random"] = random_result
 
 
-def saturation(rows):
+def saturation(rows, arms=ARMS):
     result = {}
-    for arm in ARMS:
+    for arm in arms:
         relevant = [row for row in rows if row["arm"] == arm and row["fault"] != TERMINAL and row["exposed"]]
         denominator = len(relevant)
         counts = {name: sum(row["policies"][name]["success"] for row in relevant) for name in ("repair", "oracle")}
@@ -214,11 +218,11 @@ def saturation(rows):
     return result
 
 
-def development_intervals(rows, config):
+def development_intervals(rows, config, arms=ARMS):
     differences = (("gate", "matched_random"), ("gate", "fallback"), ("gate", "repair"), ("hybrid", "gate"))
     exposed = [row for row in rows if row["exposed"] and row["fault"] != TERMINAL]
     values = {}
-    for arm in ARMS:
+    for arm in arms:
         for treatment, comparison in differences:
             values[f"{arm}:{treatment}-{comparison}"] = [
                 (row["group"], row["fault"], row["policies"][treatment]["success"] -
