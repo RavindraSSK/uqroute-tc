@@ -1,0 +1,707 @@
+{
+  "plan": "docs/research_track_v1/N2_RISK_CONTROLLED_CUTOFF_V1.md",
+  "status": "post-hoc (held-out results were known; procedure fixed in the plan first)",
+  "delta": 0.1,
+  "alphas": [
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3
+  ],
+  "arms": {
+    "A.BFCL.original": {
+      "setting": "transient",
+      "development_groups": 20,
+      "development_episodes": 80,
+      "held_out_episodes": 312,
+      "registered_25pct": {
+        "cutoff": 2.466010882358205e-05,
+        "development": {
+          "silent_failure_risk": 0.1875,
+          "referral_rate": 0.25
+        },
+        "held_out": {
+          "silent_failure_risk": {
+            "estimate": 0.13636363636363635,
+            "ci95": [
+              0.08116883116883117,
+              0.19480519480519481
+            ]
+          },
+          "referral_rate": {
+            "estimate": 0.30128205128205127,
+            "ci95": [
+              0.24691358024691357,
+              0.35714285714285715
+            ]
+          },
+          "gate.success": {
+            "estimate": 0.7435897435897436,
+            "ci95": [
+              0.6493506493506493,
+              0.8311688311688311
+            ]
+          },
+          "matched_random.success": {
+            "estimate": 0.7342209072978303,
+            "ci95": [
+              0.6420118343195266,
+              0.8171859785783836
+            ]
+          },
+          "gate_minus_random": {
+            "estimate": 0.009368836291913216,
+            "ci95": [
+              -0.004219409282700421,
+              0.023060273060273064
+            ]
+          }
+        }
+      },
+      "alphas": {
+        "0.1": {
+          "certified": false,
+          "cutoff": null,
+          "cutoffs_tested": 1
+        },
+        "0.15": {
+          "certified": true,
+          "cutoff": 1.833988851383485e-08,
+          "cutoffs_tested": 12,
+          "development": {
+            "silent_failure_risk": 0.0125,
+            "referral_rate": 0.8375
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.006493506493506494,
+              "ci95": [
+                0.0,
+                0.016233766233766232
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.8782051282051282,
+              "ci95": [
+                0.8291139240506329,
+                0.922077922077922
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.7564102564102564,
+              "ci95": [
+                0.6613924050632911,
+                0.842948717948718
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.7543556870479947,
+              "ci95": [
+                0.6587958455047063,
+                0.8405654174884944
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.0020545693622616716,
+              "ci95": [
+                0.0011094674556213027,
+                0.0032051282051282068
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.2": {
+          "certified": true,
+          "cutoff": 5.701312179850072e-08,
+          "cutoffs_tested": 22,
+          "development": {
+            "silent_failure_risk": 0.0375,
+            "referral_rate": 0.7124999999999999
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.01948051948051948,
+              "ci95": [
+                0.003246753246753247,
+                0.03896103896103896
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.766025641025641,
+              "ci95": [
+                0.7056962025316456,
+                0.8246753246753247
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.7564102564102564,
+              "ci95": [
+                0.6613924050632911,
+                0.842948717948718
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.7535749506903353,
+              "ci95": [
+                0.657914201183432,
+                0.839620315581854
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.0028353057199211025,
+              "ci95": [
+                0.001123876123876123,
+                0.004684418145956605
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.25": {
+          "certified": true,
+          "cutoff": 1.0884316396967457e-07,
+          "cutoffs_tested": 32,
+          "development": {
+            "silent_failure_risk": 0.0625,
+            "referral_rate": 0.5875
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.02922077922077922,
+              "ci95": [
+                0.00974025974025974,
+                0.048701298701298704
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.6891025641025641,
+              "ci95": [
+                0.6201298701298701,
+                0.7596153846153846
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.7532051282051282,
+              "ci95": [
+                0.6602564102564102,
+                0.8397435897435898
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.7483563445101906,
+              "ci95": [
+                0.6541791541791542,
+                0.832684193443687
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.004848783694937544,
+              "ci95": [
+                -0.0027056277056277033,
+                0.010447885447885451
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.3": {
+          "certified": true,
+          "cutoff": 1.244085205407621e-06,
+          "cutoffs_tested": 52,
+          "development": {
+            "silent_failure_risk": 0.1,
+            "referral_rate": 0.3375
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.07467532467532467,
+              "ci95": [
+                0.03896103896103896,
+                0.11363636363636363
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.47435897435897434,
+              "ci95": [
+                0.4025974025974026,
+                0.5487012987012987
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.7435897435897436,
+              "ci95": [
+                0.6525974025974026,
+                0.828125
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.7384122287968442,
+              "ci95": [
+                0.6454224194608811,
+                0.8216783216783217
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.005177514792899407,
+              "ci95": [
+                -0.007742257742257744,
+                0.01698301698301698
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        }
+      }
+    },
+    "A.BFCL.structured": {
+      "setting": "transient",
+      "development_groups": 20,
+      "development_episodes": 80,
+      "held_out_episodes": 312,
+      "registered_25pct": {
+        "cutoff": 5.737625502256883e-05,
+        "development": {
+          "silent_failure_risk": 0.1625,
+          "referral_rate": 0.25
+        },
+        "held_out": {
+          "silent_failure_risk": {
+            "estimate": 0.1525974025974026,
+            "ci95": [
+              0.09415584415584416,
+              0.21428571428571427
+            ]
+          },
+          "referral_rate": {
+            "estimate": 0.2403846153846154,
+            "ci95": [
+              0.1858974358974359,
+              0.3044871794871795
+            ]
+          },
+          "gate.success": {
+            "estimate": 0.75,
+            "ci95": [
+              0.6558441558441559,
+              0.8354430379746836
+            ]
+          },
+          "matched_random.success": {
+            "estimate": 0.733440170940171,
+            "ci95": [
+              0.6381856540084387,
+              0.8165168165168165
+            ]
+          },
+          "gate_minus_random": {
+            "estimate": 0.01655982905982906,
+            "ci95": [
+              0.0014792899408284012,
+              0.032217782217782216
+            ]
+          }
+        }
+      },
+      "alphas": {
+        "0.1": {
+          "certified": false,
+          "cutoff": null,
+          "cutoffs_tested": 1
+        },
+        "0.15": {
+          "certified": true,
+          "cutoff": "-inf",
+          "cutoffs_tested": 2,
+          "development": {
+            "silent_failure_risk": 0.0,
+            "referral_rate": 1.0
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "referral_rate": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.7467948717948718,
+              "ci95": [
+                0.6518987341772152,
+                0.8301282051282052
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.7467948717948718,
+              "ci95": [
+                0.6518987341772152,
+                0.8301282051282052
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.2": {
+          "certified": true,
+          "cutoff": 3.779804228958998e-08,
+          "cutoffs_tested": 15,
+          "development": {
+            "silent_failure_risk": 0.0375,
+            "referral_rate": 0.65
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.032467532467532464,
+              "ci95": [
+                0.016233766233766232,
+                0.05194805194805195
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.6955128205128205,
+              "ci95": [
+                0.634375,
+                0.7628205128205128
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.7467948717948718,
+              "ci95": [
+                0.6518987341772152,
+                0.8301282051282052
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.7455621301775148,
+              "ci95": [
+                0.6498602892833663,
+                0.8288704965920155
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.0012327416173570026,
+              "ci95": [
+                -0.002705627705627705,
+                0.004953379953379955
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.25": {
+          "certified": true,
+          "cutoff": 1.3871584072107495e-07,
+          "cutoffs_tested": 26,
+          "development": {
+            "silent_failure_risk": 0.0625,
+            "referral_rate": 0.5125
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.045454545454545456,
+              "ci95": [
+                0.01948051948051948,
+                0.07467532467532467
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.5705128205128205,
+              "ci95": [
+                0.496875,
+                0.6442307692307693
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.75,
+              "ci95": [
+                0.6538461538461539,
+                0.8344155844155844
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.7443293885601578,
+              "ci95": [
+                0.649120644312952,
+                0.8273393273393274
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.005670611439842208,
+              "ci95": [
+                -0.0020396270396270413,
+                0.012987012987012984
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.3": {
+          "certified": true,
+          "cutoff": 3.093076788287051e-06,
+          "cutoffs_tested": 39,
+          "development": {
+            "silent_failure_risk": 0.1,
+            "referral_rate": 0.35
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.08116883116883117,
+              "ci95": [
+                0.04220779220779221,
+                0.12337662337662338
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.38782051282051283,
+              "ci95": [
+                0.3173076923076923,
+                0.4642857142857143
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.75,
+              "ci95": [
+                0.6538461538461539,
+                0.8344155844155844
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.738905325443787,
+              "ci95": [
+                0.6437376725838264,
+                0.8235098235098235
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.011094674556213015,
+              "ci95": [
+                -0.0013149243918474706,
+                0.02281052281052281
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        }
+      }
+    },
+    "B.BFCL.original": {
+      "setting": "persistent",
+      "development_groups": 11,
+      "development_episodes": 44,
+      "held_out_episodes": 148,
+      "registered_25pct": {
+        "cutoff": 0.11221731776795958,
+        "development": {
+          "silent_failure_risk": 0.36363636363636365,
+          "referral_rate": 0.6136363636363636
+        },
+        "held_out": {
+          "silent_failure_risk": {
+            "estimate": 0.4583333333333333,
+            "ci95": [
+              0.36428571428571427,
+              0.5486111111111112
+            ]
+          },
+          "referral_rate": {
+            "estimate": 0.4594594594594595,
+            "ci95": [
+              0.3625,
+              0.5657894736842105
+            ]
+          },
+          "gate.success": {
+            "estimate": 0.25,
+            "ci95": [
+              0.18518518518518517,
+              0.3197674418604651
+            ]
+          },
+          "matched_random.success": {
+            "estimate": 0.23612035681001198,
+            "ci95": [
+              0.1738692342140618,
+              0.30025470219435735
+            ]
+          },
+          "gate_minus_random": {
+            "estimate": 0.013879643189988019,
+            "ci95": [
+              -0.010734256423911596,
+              0.04421768707482993
+            ]
+          }
+        }
+      },
+      "alphas": {
+        "0.1": {
+          "certified": false,
+          "cutoff": null,
+          "cutoffs_tested": 1
+        },
+        "0.15": {
+          "certified": false,
+          "cutoff": null,
+          "cutoffs_tested": 1
+        },
+        "0.2": {
+          "certified": true,
+          "cutoff": "-inf",
+          "cutoffs_tested": 2,
+          "development": {
+            "silent_failure_risk": 0.0,
+            "referral_rate": 1.0
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "referral_rate": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.31081081081081086,
+              "ci95": [
+                0.23484848484848486,
+                0.39705882352941174
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.31081081081081086,
+              "ci95": [
+                0.23484848484848486,
+                0.39705882352941174
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.25": {
+          "certified": true,
+          "cutoff": "-inf",
+          "cutoffs_tested": 2,
+          "development": {
+            "silent_failure_risk": 0.0,
+            "referral_rate": 1.0
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            },
+            "referral_rate": {
+              "estimate": 1.0,
+              "ci95": [
+                1.0,
+                1.0
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.31081081081081086,
+              "ci95": [
+                0.23484848484848486,
+                0.39705882352941174
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.31081081081081086,
+              "ci95": [
+                0.23484848484848486,
+                0.39705882352941174
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.0,
+              "ci95": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        },
+        "0.3": {
+          "certified": true,
+          "cutoff": 0.01178789795587788,
+          "cutoffs_tested": 4,
+          "development": {
+            "silent_failure_risk": 0.045454545454545456,
+            "referral_rate": 0.9545454545454546
+          },
+          "held_out": {
+            "silent_failure_risk": {
+              "estimate": 0.09027777777777778,
+              "ci95": [
+                0.051470588235294115,
+                0.13095238095238096
+              ]
+            },
+            "referral_rate": {
+              "estimate": 0.9054054054054055,
+              "ci95": [
+                0.8658536585365854,
+                0.9444444444444444
+              ]
+            },
+            "gate.success": {
+              "estimate": 0.31081081081081086,
+              "ci95": [
+                0.23484848484848486,
+                0.39705882352941174
+              ]
+            },
+            "matched_random.success": {
+              "estimate": 0.305984555984556,
+              "ci95": [
+                0.23239917976760083,
+                0.3871753246753247
+              ]
+            },
+            "gate_minus_random": {
+              "estimate": 0.004826254826254824,
+              "ci95": [
+                -0.00611356728378005,
+                0.015942390942390937
+              ]
+            }
+          },
+          "held_out_risk_within_alpha": true
+        }
+      }
+    }
+  }
+}
