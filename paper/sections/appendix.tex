@@ -23,18 +23,20 @@ Tag & Commit & What it fixed \\
 \texttt{results-heldout-v1} & \texttt{1f9ddb9} & Pair A and B held-out runs \\
 \texttt{freeze-cutoff-n1} & \texttt{c9dc347} & N1 stripped cutoff \\
 \texttt{results-n1-v1} & \texttt{18ffc63} & N1 held-out run and analysis \\
+\texttt{prereg-amendment-7} & \texttt{49b2f4c} & 72B fallback, predictions, before any request \\
+\texttt{results-amendment-7} & \texttt{383beb3} & Pair C held-out run \\
 \bottomrule
 \end{tabular}
 \caption{Preregistration and result tags.}
 \label{tab:tags}
 \end{table*}
-Analyses written after the held-out results were known (headroom, signal comparison, risk-controlled cutoff) are labeled exploratory or post-hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
+Analyses written after the held-out results were known (headroom, signal comparison, rescuability, risk-controlled cutoff) are labeled exploratory or post-hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
 
 \section{Artifacts and Licenses}
 \label{app:licenses}
 We use BFCL multi-turn base cases through the \texttt{bfcl-eval} package (Apache-2.0) and ToolMisuseBench (CC-BY-4.0), both released for evaluating tool-using models, which is how we use them.
 Both are synthetic English tool-use tasks with simulated environments; we found no personal information in the cases we used.
-The models are Qwen3-8B and Qwen3-32B-AWQ (Apache-2.0), Llama-3.1-8B-Instruct (Llama 3.1 Community License) and Gemma-3-27B-it (Gemma Terms of Use), used for research inference only.
+The models are Qwen3-8B and Qwen3-32B-AWQ (Apache-2.0), Qwen2.5-72B-Instruct-AWQ (Qwen License), Llama-3.1-8B-Instruct (Llama 3.1 Community License) and Gemma-3-27B-it (Gemma Terms of Use), used for research inference only.
 Our released code, frozen panels, requests and responses are for research use and inherit the terms of these upstream artifacts.
 Panel sizes and splits are given in \S\ref{sec:setup}; exposed-episode counts per arm are in Table~\ref{tab:main}.
 

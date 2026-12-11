@@ -25,6 +25,8 @@ INPUTS = {
     "signals": EVIDENCE / "exploratory/signal_comparison.json",
     "price": EVIDENCE / "cost/price_sensitivity.json",
     "n2": EVIDENCE / "n2/risk_cutoff.json",
+    "a7": EVIDENCE / "amendment7/analysis.json",
+    "resc": EVIDENCE / "exploratory/rescuability.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
           ("adversarial_error", "Adversarial"))
@@ -183,6 +185,34 @@ def n2_table(data):
     return "\n".join(lines)
 
 
+def ci(stat):
+    lo, hi = stat["ci95"]
+    return f"${100 * stat['estimate']:+.2f}$ [{100 * lo:+.2f}, {100 * hi:+.2f}]"
+
+
+def a7_table(data):
+    """Amendment 7: the same small model and gate with a 32B and a 72B fallback (primary arm)."""
+    arm = data["a7"]["arms"]["original"]
+    m, n = arm["metrics"], arm["rescuable_counts"]
+    rows = [("Always fallback", "fallback"), ("NLL gate", "gate"), ("Matched random", "matched_random"),
+            ("Repair + gate", "hybrid")]
+    lines = [r"\begin{tabular}{lccc}", r"\toprule",
+             r"Primary arm & Qwen3-32B & Qwen2.5-72B & $\Delta$ (pp) \\", r"\midrule"]
+    for label, key in rows:
+        a, c = m[f"{key}.A"]["estimate"], m[f"{key}.C"]["estimate"]
+        diff = ci(m["manipulation.fallback_C_minus_A"]) if key == "fallback" else "--"
+        lines.append(f"{label} & {pct(a)} & {pct(c)} & {diff}" + r" \\")
+    lines.append(f"G$-$R (pp) & {ci(m['gate_minus_random.A'])} & {ci(m['gate_minus_random.C'])} & "
+                 f"{ci(m['H7b.gain_C_minus_A'])}" + r" \\")
+    lines.append(r"\midrule")
+    lines.append(f"Rescuable failures (of {sum(n['small_failures'].values())}) & {sum(n['A'].values())} & "
+                 f"{sum(n['C'].values())} & --" + r" \\")
+    lines.append(f"\\quad on rate limit + timeout & {n['A']['rate_limit'] + n['A']['timeout']} & "
+                 f"{n['C']['rate_limit'] + n['C']['timeout']} & --" + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines)
+
+
 def macros(data):
     a = data["A"]["paired_primary_intervals"]
     b = data["B"]["paired_primary_intervals"]
@@ -248,6 +278,29 @@ def macros(data):
     values["CeilingShare"] = f"{100 * a['original:gate-matched_random']['overall']['difference'] / ceiling:.0f}\\%"
     for policy, name in (("small", "Small"), ("gate", "Gate"), ("fallback", "Fallback"), ("hybrid", "Hybrid")):
         values[f"FullConv{name}"] = f"{pct(rates[policy]['full_conversation_successes'])}\\%"
+    a7 = data["a7"]["arms"]["original"]
+    m7, n7 = a7["metrics"], a7["rescuable_counts"]
+    fmt = lambda stat: f"{100 * stat['estimate']:+.2f}~pp [{100 * stat['ci95'][0]:+.2f}, {100 * stat['ci95'][1]:+.2f}]"  # noqa: E731
+    values |= {
+        "ManipEffect": fmt(m7["manipulation.fallback_C_minus_A"]),
+        "HSevenA": fmt(m7["H7a.rescuable_C_minus_A"]), "HSevenB": fmt(m7["H7b.gain_C_minus_A"]),
+        "CGain": fmt(m7["gate_minus_random.C"]),
+        "TransientC": str(n7["C"]["rate_limit"] + n7["C"]["timeout"]),
+        "TransientFailures": str(n7["small_failures"]["rate_limit"] + n7["small_failures"]["timeout"]),
+        "RescuableC": str(sum(n7["C"].values())),
+        "FallbackC": f"{pct(m7['fallback.C']['estimate'])}\\%", "GateC": f"{pct(m7['gate.C']['estimate'])}\\%",
+    }
+    for pair, name in (("A", "A"), ("C", "C")):
+        r = data["resc"]["pairs"][pair]
+        values[f"RepeatRef{name}"] = f"{pct(r['metrics']['repeat_rule.referral']['estimate'], 0)}\\%"
+        values[f"RepeatDelta{name}"] = fmt(r["metrics"]["repeat_rule_minus_gate.success"])
+        values[f"CellDelta{name}"] = fmt(r["metrics"]["cell_rule_minus_gate.success"])
+        values[f"CellRef{name}"] = f"{pct(r['metrics']['cell_rule.referral']['estimate'], 0)}\\%"
+        rep = r["cells"]["adversarial_error|repeats"]
+        values[f"AdvRepeatRescued{name}"] = f"{rep['rescued']} of {rep['referred']}"
+        chg = r["cells"]["adversarial_error|changes"]
+        values[f"AdvChangeRescued{name}"] = f"{chg['rescued']} of {chg['referred']}"
+    values["GateRef"] = f"{pct(data['resc']['pairs']['A']['metrics']['gate.referral']['estimate'], 0)}\\%"
     return "\n".join(f"\\newcommand{{\\{name}}}{{{text}}}" for name, text in values.items())
 
 
@@ -278,6 +331,34 @@ def budget_figure(data):
     plt.close(fig)
 
 
+def headroom_figure(data):
+    """Failed small retries per fault, and how many each fallback could rescue."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    n = data["a7"]["arms"]["original"]["rescuable_counts"]
+    got = data["faults"]["arms"]["A.BFCL.original"]["per_fault"]
+    faults = [key for key, _ in FAULTS]
+    labels = [label for _, label in FAULTS]
+    x = list(range(len(faults)))
+    width = 0.2
+    series = [("Small retry failed", [n["small_failures"][f] for f in faults], "#d9d9d9"),
+              ("32B could rescue", [n["A"][f] for f in faults], "#1f4e79"),
+              ("Gate rescued (32B)", [got[f]["anatomy"]["rescued"] for f in faults], "#9dc3e6"),
+              ("72B could rescue", [n["C"][f] for f in faults], "#c55a11")]
+    fig, ax = plt.subplots(figsize=(3.3, 2.0))
+    for i, (label, values, color) in enumerate(series):
+        ax.bar([v + (i - 1.5) * width for v in x], values, width, label=label, color=color)
+    ax.set_xticks(x, labels, fontsize=6)
+    ax.set_ylabel("Episodes", fontsize=7)
+    ax.tick_params(labelsize=6)
+    ax.legend(fontsize=5.5, frameon=False, loc="upper left")
+    ax.grid(axis="y", alpha=0.3, linewidth=0.5)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "headroom.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 def main():
     data = load()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -285,13 +366,15 @@ def main():
         "main_table.tex": main_table(data), "contrast_table.tex": contrast_table(data),
         "n1_table.tex": n1_table(data), "cost_table.tex": cost_table(data), "numbers.tex": macros(data),
         "fault_table.tex": fault_table(data), "signal_table.tex": signal_table(data), "n2_table.tex": n2_table(data),
+        "a7_table.tex": a7_table(data),
         "sources.tex": "\n".join(f"% {path.relative_to(ROOT).as_posix()} sha256={verified_digest(path)}"
                                  for path in INPUTS.values()),
     }
     for name, text in outputs.items():
         (OUT / name).write_text(text + "\n", encoding="utf-8", newline="\n")
     budget_figure(data)
-    print("wrote", ", ".join(sorted(outputs)), "and figures/budget_curve.pdf")
+    headroom_figure(data)
+    print("wrote", ", ".join(sorted(outputs)), "and figures/budget_curve.pdf, figures/headroom.pdf")
 
 
 if __name__ == "__main__":
