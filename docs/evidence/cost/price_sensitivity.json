@@ -1,0 +1,457 @@
+{
+  "plan": "docs/research_track_v1/COST_ANALYSIS_PLAN_V1.md",
+  "prices": {
+    "purpose": "Token-price sensitivity for docs/research_track_v1/COST_ANALYSIS_PLAN_V1.md (Dollar conversion, Sensitivity). Fixed before the token analysis ran.",
+    "provider": "DeepInfra",
+    "url": "https://deepinfra.com/pricing",
+    "fetched": "2026-12-10",
+    "page_date": "none printed (footer: (c) 2026 DeepInfra)",
+    "units": "US dollars per 1M tokens, serverless, no cached-input discount",
+    "roles": {
+      "A.small": {
+        "study_model": "Qwen/Qwen3-8B (FP16)",
+        "priced_as": "Qwen3-14B",
+        "input": 0.12,
+        "output": 0.24,
+        "match": "nearest listed size; no Qwen3-8B on the page"
+      },
+      "A.fallback": {
+        "study_model": "Qwen/Qwen3-32B-AWQ",
+        "priced_as": "Qwen3-32B",
+        "input": 0.08,
+        "output": 0.28,
+        "match": "same model; provider precision may differ"
+      },
+      "B.small": {
+        "study_model": "meta-llama/Llama-3.1-8B-Instruct (BF16)",
+        "priced_as": "Meta-Llama-3.1-8B-Instruct-Turbo",
+        "input": 0.02,
+        "output": 0.04,
+        "match": "same model, provider's Turbo variant; no plain Instruct listed"
+      },
+      "B.fallback": {
+        "study_model": "google/gemma-3-27b-it (BF16)",
+        "priced_as": "gemma-3-27b-it",
+        "input": 0.08,
+        "output": 0.16,
+        "match": "same model"
+      }
+    }
+  },
+  "bfcl": {
+    "A.BFCL.original": {
+      "exposed_episodes": 312,
+      "metrics": {
+        "small.success": {
+          "estimate": 0.6858974358974359,
+          "ci95": [
+            0.5974025974025974,
+            0.7662337662337662
+          ]
+        },
+        "small.dollars_per_1k_episodes": {
+          "estimate": 0.5949623076923076,
+          "ci95": [
+            0.5649992307692308,
+            0.62558025
+          ]
+        },
+        "gate.success": {
+          "estimate": 0.7435897435897436,
+          "ci95": [
+            0.6493506493506493,
+            0.8311688311688311
+          ]
+        },
+        "gate.dollars_per_1k_episodes": {
+          "estimate": 0.7151761538461539,
+          "ci95": [
+            0.6741088311688311,
+            0.7575871794871795
+          ]
+        },
+        "matched_random.success": {
+          "estimate": 0.7342209072978303,
+          "ci95": [
+            0.6420118343195266,
+            0.8171859785783836
+          ]
+        },
+        "matched_random.dollars_per_1k_episodes": {
+          "estimate": 0.7156101840894149,
+          "ci95": [
+            0.6794893984220907,
+            0.7523808724608725
+          ]
+        },
+        "fallback.success": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6613924050632911,
+            0.842948717948718
+          ]
+        },
+        "fallback.dollars_per_1k_episodes": {
+          "estimate": 0.4004825641025641,
+          "ci95": [
+            0.3804298701298701,
+            0.42116833333333337
+          ]
+        },
+        "hybrid.success": {
+          "estimate": 0.782051282051282,
+          "ci95": [
+            0.6875,
+            0.8717948717948718
+          ]
+        },
+        "hybrid.dollars_per_1k_episodes": {
+          "estimate": 0.15638935897435896,
+          "ci95": [
+            0.07656886075949368,
+            0.24110897435897435
+          ]
+        },
+        "repair.success": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "repair.dollars_per_1k_episodes": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "relative_cost.gate_vs_fallback": {
+          "estimate": 1.7857859940763772,
+          "ci95": [
+            1.734716384589481,
+            1.8414110985864398
+          ]
+        },
+        "relative_cost.small_vs_fallback": {
+          "estimate": 1.4856135098554177,
+          "ci95": [
+            1.4834960044479604,
+            1.4876346030610277
+          ]
+        },
+        "break_even_small_to_fallback_price_ratio": {
+          "estimate": 0.6998745270384481,
+          "ci95": [
+            0.6451316399391006,
+            0.7509456572194221
+          ]
+        },
+        "prompt_token_share": {
+          "estimate": 0.9941200248593822,
+          "ci95": [
+            0.9934200111380432,
+            0.9947901958505037
+          ]
+        },
+        "dollars_per_1k_extra_successes.gate": {
+          "estimate": 2.083706666666667,
+          "ci95": [
+            1.3435615384615391,
+            3.973264000000007
+          ]
+        },
+        "dollars_per_1k_extra_successes.fallback": {
+          "estimate": -2.7580763636363637,
+          "ci95": [
+            -4.636720000000009,
+            -1.9287883870967748
+          ]
+        },
+        "dollars_per_1k_extra_successes.hybrid": {
+          "estimate": -4.561158666666667,
+          "ci95": [
+            -7.789536842105264,
+            -2.994984999999999
+          ]
+        }
+      }
+    },
+    "A.BFCL.structured": {
+      "exposed_episodes": 312,
+      "metrics": {
+        "small.success": {
+          "estimate": 0.717948717948718,
+          "ci95": [
+            0.6233766233766234,
+            0.801948051948052
+          ]
+        },
+        "small.dollars_per_1k_episodes": {
+          "estimate": 0.6072796153846154,
+          "ci95": [
+            0.5771481818181818,
+            0.638274935064935
+          ]
+        },
+        "gate.success": {
+          "estimate": 0.75,
+          "ci95": [
+            0.6558441558441559,
+            0.8354430379746836
+          ]
+        },
+        "gate.dollars_per_1k_episodes": {
+          "estimate": 0.7067111538461538,
+          "ci95": [
+            0.6650529487179486,
+            0.7518501298701298
+          ]
+        },
+        "matched_random.success": {
+          "estimate": 0.733440170940171,
+          "ci95": [
+            0.6381856540084387,
+            0.8165168165168165
+          ]
+        },
+        "matched_random.dollars_per_1k_episodes": {
+          "estimate": 0.7054921942800789,
+          "ci95": [
+            0.6705765684315684,
+            0.7415287064431295
+          ]
+        },
+        "fallback.success": {
+          "estimate": 0.7467948717948718,
+          "ci95": [
+            0.6518987341772152,
+            0.8301282051282052
+          ]
+        },
+        "fallback.dollars_per_1k_episodes": {
+          "estimate": 0.4085965384615385,
+          "ci95": [
+            0.3885050649350649,
+            0.4292118181818182
+          ]
+        },
+        "hybrid.success": {
+          "estimate": 0.7916666666666666,
+          "ci95": [
+            0.6962025316455697,
+            0.8782051282051282
+          ]
+        },
+        "hybrid.dollars_per_1k_episodes": {
+          "estimate": 0.14857602564102562,
+          "ci95": [
+            0.07224925925925926,
+            0.23453294871794872
+          ]
+        },
+        "repair.success": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "repair.dollars_per_1k_episodes": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "relative_cost.gate_vs_fallback": {
+          "estimate": 1.7296063165563922,
+          "ci95": [
+            1.67314758293074,
+            1.798575514637867
+          ]
+        },
+        "relative_cost.small_vs_fallback": {
+          "estimate": 1.4862573669154544,
+          "ci95": [
+            1.4844204249087887,
+            1.488016931450722
+          ]
+        },
+        "break_even_small_to_fallback_price_ratio": {
+          "estimate": 0.7568608441244496,
+          "ci95": [
+            0.6879681506624783,
+            0.813512103040262
+          ]
+        },
+        "prompt_token_share": {
+          "estimate": 0.9941350355905249,
+          "ci95": [
+            0.9934131157532642,
+            0.9948245646204861
+          ]
+        },
+        "dollars_per_1k_extra_successes.gate": {
+          "estimate": 3.1022639999999986,
+          "ci95": [
+            1.7675576470588217,
+            9.526133333333265
+          ]
+        },
+        "dollars_per_1k_extra_successes.fallback": {
+          "estimate": -6.887679999999997,
+          "ci95": [
+            -32.39341999999982,
+            -3.442591111111108
+          ]
+        },
+        "dollars_per_1k_extra_successes.hybrid": {
+          "estimate": -6.222413913043482,
+          "ci95": [
+            -14.054793333333311,
+            -3.5294033333333332
+          ]
+        }
+      }
+    },
+    "B.BFCL.original": {
+      "exposed_episodes": 148,
+      "metrics": {
+        "small.success": {
+          "estimate": 0.08108108108108109,
+          "ci95": [
+            0.030303030303030304,
+            0.1388888888888889
+          ]
+        },
+        "small.dollars_per_1k_episodes": {
+          "estimate": 0.10247594594594595,
+          "ci95": [
+            0.09514162162162162,
+            0.10951794871794873
+          ]
+        },
+        "gate.success": {
+          "estimate": 0.25,
+          "ci95": [
+            0.18518518518518517,
+            0.3197674418604651
+          ]
+        },
+        "gate.dollars_per_1k_episodes": {
+          "estimate": 0.2966721621621622,
+          "ci95": [
+            0.24555014285714286,
+            0.35063972972972973
+          ]
+        },
+        "matched_random.success": {
+          "estimate": 0.23612035681001198,
+          "ci95": [
+            0.1738692342140618,
+            0.30025470219435735
+          ]
+        },
+        "matched_random.dollars_per_1k_episodes": {
+          "estimate": 0.29539506457196113,
+          "ci95": [
+            0.2517717155458815,
+            0.3413338143130816
+          ]
+        },
+        "fallback.success": {
+          "estimate": 0.31081081081081086,
+          "ci95": [
+            0.23484848484848486,
+            0.39705882352941174
+          ]
+        },
+        "fallback.dollars_per_1k_episodes": {
+          "estimate": 0.4133140540540541,
+          "ci95": [
+            0.38313318181818184,
+            0.4429881081081081
+          ]
+        },
+        "hybrid.success": {
+          "estimate": 0.7635135135135136,
+          "ci95": [
+            0.6341463414634146,
+            0.8787878787878789
+          ]
+        },
+        "hybrid.dollars_per_1k_episodes": {
+          "estimate": 0.315985,
+          "ci95": [
+            0.262255,
+            0.3733080487804878
+          ]
+        },
+        "repair.success": {
+          "estimate": 0.1891891891891892,
+          "ci95": [
+            0.1532258064516129,
+            0.22413793103448276
+          ]
+        },
+        "repair.dollars_per_1k_episodes": {
+          "estimate": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "relative_cost.gate_vs_fallback": {
+          "estimate": 0.7177887111561001,
+          "ci95": [
+            0.6156193741248639,
+            0.8255935663534707
+          ]
+        },
+        "relative_cost.small_vs_fallback": {
+          "estimate": 0.24793724031591707,
+          "ci95": [
+            0.24647408545989186,
+            0.2494483409024319
+          ]
+        },
+        "break_even_small_to_fallback_price_ratio": {
+          "estimate": 0.5363537688549422,
+          "ci95": [
+            0.4271598866024644,
+            0.6400458332857094
+          ]
+        },
+        "prompt_token_share": {
+          "estimate": 0.9903596782942969,
+          "ci95": [
+            0.9882701541361169,
+            0.9922054637353931
+          ]
+        },
+        "dollars_per_1k_extra_successes.gate": {
+          "estimate": 1.1496416000000003,
+          "ci95": [
+            0.826445,
+            1.6990850000000002
+          ]
+        },
+        "dollars_per_1k_extra_successes.fallback": {
+          "estimate": 1.35306,
+          "ci95": [
+            1.0085240909090907,
+            1.8978408333333334
+          ]
+        },
+        "dollars_per_1k_extra_successes.hybrid": {
+          "estimate": 0.31286475247524753,
+          "ci95": [
+            0.22855267326732676,
+            0.440061111111111
+          ]
+        }
+      }
+    }
+  }
+}
