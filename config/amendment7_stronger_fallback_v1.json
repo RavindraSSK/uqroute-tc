@@ -1,0 +1,47 @@
+{
+  "name": "amendment7_stronger_fallback_v1",
+  "registration": "docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_7_STRONGER_FALLBACK.md",
+  "status": "registered before any Amendment 7 request, including its smoke",
+  "small_pair": "A",
+  "small": {
+    "model": "qwen8b",
+    "requests": "reused from the committed Pair A held-out run when model and messages match"
+  },
+  "fallback": {
+    "model": "qwen72b",
+    "profile": {
+      "model_id": "Qwen/Qwen2.5-72B-Instruct-AWQ",
+      "model_revision": "698703eae6604af048a3d2f509995dc302088217",
+      "tokenizer_revision": "698703eae6604af048a3d2f509995dc302088217",
+      "dtype": "float16"
+    },
+    "gpu": "A100-80GB"
+  },
+  "arms": {
+    "C.BFCL.original": "primary for this amendment (source arm A.BFCL.original)",
+    "C.BFCL.structured": "secondary (source arm A.BFCL.structured)",
+    "C.ToolMisuseBench.original": "secondary, descriptive (source arm A.ToolMisuseBench.original)"
+  },
+  "cutoffs": {
+    "source": "freeze-cutoff-pair-a",
+    "refit": false
+  },
+  "bfcl_setting": "transient (frozen with Pair A)",
+  "cases": "the 78 held-out BFCL cases and 120 held-out ToolMisuseBench tasks of Pair A",
+  "endpoint": "registered primary endpoint (faulted-turn recovery), fault-macro over exposed episodes",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "resampling": "whole connected case groups, shared draws across faults, policies and pairs"
+  },
+  "predictions": {
+    "H7c_primary": "C.BFCL.original: episodes where the small retry fails and the 72B fallback succeeds number at most 2 on rate_limit and at most 2 on timeout",
+    "H7a": "rescuable share (small fails and fallback succeeds), C minus A on BFCL original, fault-macro: 95% interval above zero",
+    "H7b": "(gate - matched random) on C minus the same on A, BFCL original, fault-macro: 95% interval above zero",
+    "H7b_alone": "gate - matched random on C.BFCL.original: 95% interval above zero"
+  },
+  "manipulation_check": "always-fallback success, C minus A, BFCL original (descriptive)",
+  "smoke_stop_rule": "if the qwen72b smoke fails any probe, Amendment 7 stops; no setting is changed to make it pass",
+  "budget_rule": "run only if docs/evidence/amendment7/allocation.json records remaining Modal seconds covering the v6 projection",
+  "budget_estimate_note": "fallback projection comes from the qwen72b smoke; small requests are expected to be reused"
+}

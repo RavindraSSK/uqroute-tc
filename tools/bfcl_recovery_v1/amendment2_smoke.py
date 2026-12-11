@@ -31,6 +31,8 @@ MODELS = {
     "llama8b": ("meta-llama/Llama-3.1-8B-Instruct", "0e9e39f249a16976918f6564b8830bc894c89659", ("T4", "A10")),
     "gemma27b": ("google/gemma-3-27b-it", "005ad3404e59d6023443cb575daa05336842228a", ("A100",)),
     "gemma12b": ("google/gemma-3-12b-it", "96b6f1eccf38110c56df3a15bffe176da04bfd80", ("T4",)),
+    # Amendment 7: stronger fallback for Pair A's small model, Modal A100-80GB only.
+    "qwen72b": ("Qwen/Qwen2.5-72B-Instruct-AWQ", "698703eae6604af048a3d2f509995dc302088217", ("A100",)),
 }
 ENGINE = "0.30.0"
 MODAL_GPU = "A100-80GB"

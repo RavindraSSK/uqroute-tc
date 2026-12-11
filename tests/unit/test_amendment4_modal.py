@@ -43,7 +43,7 @@ def test_modal_image_registration_from_windows(monkeypatch):
     assert env["HF_HOME"] == "/vol/hf"
     assert env["PYTHONPATH"].split(":") == ["/root/uqroute-tc", "/root/uqroute-tc/src", "/root"]
     mounts = sdk.App.return_value.function.call_args_list
-    assert len(mounts) == 5  # download_weights, smoke, dev, eval, n1_run
+    assert len(mounts) == 6  # download_weights, smoke, dev, eval, n1_run, c_eval
     for mount in mounts:
         assert list(mount.kwargs["volumes"]) == ["/vol"]
     for mount in [*image.add_local_dir.call_args_list, *image.add_local_file.call_args_list]:
@@ -55,7 +55,7 @@ def test_modal_image_registration_from_windows(monkeypatch):
 def test_modal_model_profiles_preserve_revision_and_precision():
     prior_gpu = {
         "qwen8b": "A10", "qwen32b": "A100", "llama8b": "A10",
-        "gemma27b": "A100", "qwen14b": "T4", "gemma12b": "T4",
+        "gemma27b": "A100", "qwen14b": "T4", "gemma12b": "T4", "qwen72b": "A100",
     }
     assert set(runner.MODELS) == set(prior_gpu)
     for model, gpu in prior_gpu.items():

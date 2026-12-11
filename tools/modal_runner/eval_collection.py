@@ -134,8 +134,12 @@ def bfcl_summary(rows, cutoffs, panel, cases, arms):
 
 
 def collect_evaluation(plan, inputs, output, *, image, revision, commit, verify_weights, started,
-                       freeze_commit, replay=False):
-    """Collect (or, with replay=True, re-score from saved calls on CPU) one pair's held-out runs."""
+                       freeze_commit, replay=False, seed_source=None):
+    """Collect (or, with replay=True, re-score from saved calls on CPU) one pair's held-out runs.
+
+    With seed_source (Amendment 7), requests whose model and messages match a saved run are
+    copied from it after checksum verification instead of being sent again.
+    """
     generation = run.read(GENERATION)["single_sample"] | {"temperature": smoke.SAMPLING["temperature"]}
     if generation["server"]["max_model_len"] != 8192:
         raise ValueError("The evaluation context length differs from the registered smoke.")
@@ -168,6 +172,9 @@ def collect_evaluation(plan, inputs, output, *, image, revision, commit, verify_
             "evaluation_ids": sorted(partitions["toolmisusebench"][0]),
         } if has_toolmisuse else None,
     }
+    if seed_source is not None:
+        binding["seed_source_manifest_sha256"] = plan["seed_source_manifest_sha256"]
+        binding["fallback_smoke_sha256"] = plan["fallback_smoke_sha256"]
     resumed_from_revision = None
     if replay:
         if not (output / "manifest.json").is_file():
@@ -192,7 +199,11 @@ def collect_evaluation(plan, inputs, output, *, image, revision, commit, verify_
     if replay:
         budget.check = lambda: None
         budget.checkpoint = lambda **_: None
-    ledger = EvalLedger(output, budget, binding, partitions)
+    if seed_source is not None:
+        from .pair_c import SeededEvalLedger
+        ledger = SeededEvalLedger(output, budget, binding, partitions, seed_source)
+    else:
+        ledger = EvalLedger(output, budget, binding, partitions)
     binding_sha = verified_digest(output / "manifest.json")
     summary_path = output / "run-summary.json"
     if not replay and summary_path.exists():
