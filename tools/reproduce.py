@@ -56,6 +56,12 @@ USED = (
 )
 
 
+def shown(path):
+    """Repository-relative when inside the repository, else absolute (--out may be anywhere)."""
+    path = Path(path).resolve()
+    return path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path)
+
+
 def sha256(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -277,7 +283,7 @@ def main():
     n1 = run.read(EVIDENCE / "n1/analysis.json") if wheel is not None else None
     text = markdown(table, n1, toolmisuse())
     (args.out / "main_table.md").write_text(text, encoding="utf-8", newline="\n")
-    print(f"[5/5] wrote {(args.out / 'main_table.md').relative_to(ROOT)}\n")
+    print(f"[5/5] wrote {shown(args.out / 'main_table.md')}\n")
     print(text)
 
 

@@ -63,3 +63,15 @@ def test_markdown_formats_rates_and_intervals():
     text = reproduce.markdown(table, None)
     assert "| A.BFCL.original | 312 | 50.0 |" in text
     assert "+0.94 [-0.42, +2.31]" in text
+
+
+def test_shown_handles_paths_outside_the_repository(tmp_path):
+    from tools import reproduce
+
+    assert (
+        reproduce.shown(reproduce.ROOT / "reproduced" / "main_table.md")
+        == "reproduced/main_table.md"
+    )
+    assert reproduce.shown(tmp_path / "main_table.md") == str(
+        (tmp_path / "main_table.md").resolve()
+    )
