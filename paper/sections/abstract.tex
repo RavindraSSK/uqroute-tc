@@ -6,7 +6,7 @@ The mean-token-NLL gate detects failing retries well (AUROC \OriginalAUROC), yet
 The reason is headroom: of \SmallFailures{} failed small-model retries, the larger model could fix only \Rescuable, and the gate found \RescuedTotal{} of them.
 A preregistered ablation that removes the error text finds no detected dependence of the gate on that text.
 The gate keeps \GainRetained{} of the larger model's gain with \GateFallbackRate{} of its calls, but measured recovery time only falls to \RelativeCost{} of always falling back, and on public token prices it saves money only when the small model costs less than \BreakEvenA{} of the larger one per token.
-A risk-controlled cutoff certifies few silent failures, but only by referring most retries.
-A deterministic schema repair before the gate gives the highest recovery rate.
+A risk-controlled cutoff can bound the silent failures the gate lets through, but only by referring most retries.
+A deterministic schema repair before the gate gives the highest recovery rate on BFCL.
 All requests, frozen cutoffs and a one-command CPU reproduction are released.
 \end{abstract}

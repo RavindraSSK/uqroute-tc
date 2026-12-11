@@ -36,7 +36,7 @@ The gate, always-fallback, matched random and the rule repair all reached \TMBSu
 The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls.
 
 \paragraph{Repair plus gate.}
-The combination is the most accurate policy in every arm (Table~\ref{tab:main}); on the primary arm it adds \HybridGainA{} over the gate.
+The combination is the most accurate policy in every BFCL arm (Table~\ref{tab:main}); on the primary arm it adds \HybridGainA{} over the gate.
 It differs from the other policies by one deterministic repair attempt before the model retry, so it is not a like-for-like comparison of routers.
 In the persistent setting the repair is often the only way to change a call that keeps failing, which explains its large margin on Pair B.
 
@@ -62,7 +62,7 @@ By the registered rule this is \emph{no detected dependence}; the interval is wi
 \caption{Gate cost relative to always falling back (measured A100 recovery seconds). n/d: the larger model's gain over the small model is not reliably above zero, so retention is not defined.}
 \label{tab:cost}
 \end{table}
-On the primary arm the gate keeps \GainRetained{} of the larger model's gain while calling it for \GateFallbackRate{} of exposed failures (Table~\ref{tab:cost}).
+On the primary arm the gate keeps \GainRetained{} of the larger model's gain while calling it for \GateFallbackRate{} of exposed episodes (Table~\ref{tab:cost}).
 Measured recovery time, however, is \RelativeCost{} of always falling back: the gate always pays for the small retry, and on the same GPU the 4-bit 32B model is only \SmallToFallbackTime$\times$ slower per call than the 8B model.
 
 \paragraph{Token prices.}
