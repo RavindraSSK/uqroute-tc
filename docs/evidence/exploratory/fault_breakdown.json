@@ -1,0 +1,1248 @@
+{
+  "status": "exploratory (not preregistered; run after held-out results were seen)",
+  "faults": [
+    "schema_drift",
+    "rate_limit",
+    "timeout",
+    "adversarial_error"
+  ],
+  "arms": {
+    "A.BFCL.original": {
+      "per_fault": {
+        "schema_drift": {
+          "rates": {
+            "small": 0.7307692307692307,
+            "fallback": 0.7564102564102564,
+            "gate": 0.7435897435897436,
+            "matched_random": 0.7393162393162392,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.782051282051282,
+            "oracle": 0.7564102564102564
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 21,
+            "rescuable": 2,
+            "fallback_breaks_small_success": 0,
+            "referred": 26,
+            "referred_mandatory": 0,
+            "referred_small_failed": 14,
+            "rescued": 1,
+            "referred_in_vain": 13,
+            "referral_broke_success": 0,
+            "missed_rescuable": 1,
+            "both_fail_fallback_repeats_initial": 0
+          }
+        },
+        "rate_limit": {
+          "rates": {
+            "small": 0.7564102564102564,
+            "fallback": 0.7564102564102564,
+            "gate": 0.7564102564102564,
+            "matched_random": 0.7564102564102564,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.782051282051282,
+            "oracle": 0.7564102564102564
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 19,
+            "rescuable": 0,
+            "fallback_breaks_small_success": 0,
+            "referred": 4,
+            "referred_mandatory": 0,
+            "referred_small_failed": 2,
+            "rescued": 0,
+            "referred_in_vain": 2,
+            "referral_broke_success": 0,
+            "missed_rescuable": 0,
+            "both_fail_fallback_repeats_initial": 19
+          }
+        },
+        "timeout": {
+          "rates": {
+            "small": 0.7692307692307693,
+            "fallback": 0.7564102564102564,
+            "gate": 0.7692307692307693,
+            "matched_random": 0.7675871137409599,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.782051282051282,
+            "oracle": 0.7692307692307693
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 18,
+            "rescuable": 0,
+            "fallback_breaks_small_success": 1,
+            "referred": 10,
+            "referred_mandatory": 0,
+            "referred_small_failed": 7,
+            "rescued": 0,
+            "referred_in_vain": 7,
+            "referral_broke_success": 0,
+            "missed_rescuable": 0,
+            "both_fail_fallback_repeats_initial": 17
+          }
+        },
+        "adversarial_error": {
+          "rates": {
+            "small": 0.48717948717948717,
+            "fallback": 0.7564102564102564,
+            "gate": 0.7051282051282052,
+            "matched_random": 0.6735700197238659,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.782051282051282,
+            "oracle": 0.7948717948717948
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 40,
+            "rescuable": 24,
+            "fallback_breaks_small_success": 3,
+            "referred": 54,
+            "referred_mandatory": 0,
+            "referred_small_failed": 33,
+            "rescued": 20,
+            "referred_in_vain": 13,
+            "referral_broke_success": 3,
+            "missed_rescuable": 4,
+            "both_fail_fallback_repeats_initial": 11
+          }
+        }
+      },
+      "fault_macro_rates": {
+        "small": 0.6858974358974359,
+        "fallback": 0.7564102564102564,
+        "gate": 0.7435897435897436,
+        "matched_random": 0.7342209072978303,
+        "repair": 0.7564102564102564,
+        "hybrid": 0.782051282051282,
+        "oracle": 0.7692307692307692
+      },
+      "anatomy_total": {
+        "exposed": 312,
+        "small_failures": 98,
+        "rescuable": 26,
+        "fallback_breaks_small_success": 4,
+        "referred": 94,
+        "referred_mandatory": 0,
+        "referred_small_failed": 56,
+        "rescued": 21,
+        "referred_in_vain": 35,
+        "referral_broke_success": 3,
+        "missed_rescuable": 5,
+        "both_fail_fallback_repeats_initial": 47
+      },
+      "intervals": {
+        "gate-matched_random": {
+          "schema_drift": {
+            "difference": 0.004273504273504275,
+            "interval": [
+              -0.012658227848101266,
+              0.025974025974025976
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.0016436554898093358,
+            "interval": [
+              0.0,
+              0.004995004995004994
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.03155818540433925,
+            "interval": [
+              -0.018981018981018977,
+              0.07984420642648492
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.009368836291913216,
+            "interval": [
+              -0.004219409282700421,
+              0.023060273060273064
+            ],
+            "draws": 2000
+          }
+        },
+        "gate-fallback": {
+          "schema_drift": {
+            "difference": -0.01282051282051282,
+            "interval": [
+              -0.03896103896103896,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.01282051282051282,
+            "interval": [
+              0.0,
+              0.03896103896103896
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": -0.05128205128205128,
+            "interval": [
+              -0.1038961038961039,
+              -0.012658227848101266
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": -0.01282051282051282,
+            "interval": [
+              -0.028846153846153848,
+              8.673617379884035e-19
+            ],
+            "draws": 2000
+          }
+        },
+        "hybrid-gate": {
+          "schema_drift": {
+            "difference": 0.038461538461538464,
+            "interval": [
+              0.0,
+              0.08860759493670886
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.02564102564102564,
+            "interval": [
+              0.0,
+              0.06493506493506493
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.01282051282051282,
+            "interval": [
+              0.0,
+              0.03896103896103896
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.07692307692307693,
+            "interval": [
+              0.01282051282051282,
+              0.1518987341772152
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.038461538461538464,
+            "interval": [
+              0.012658227848101266,
+              0.07371794871794872
+            ],
+            "draws": 2000
+          }
+        }
+      }
+    },
+    "A.BFCL.structured": {
+      "per_fault": {
+        "schema_drift": {
+          "rates": {
+            "small": 0.7435897435897436,
+            "fallback": 0.717948717948718,
+            "gate": 0.7564102564102564,
+            "matched_random": 0.7370151216305063,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7948717948717948,
+            "oracle": 0.7692307692307693
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 20,
+            "rescuable": 2,
+            "fallback_breaks_small_success": 4,
+            "referred": 20,
+            "referred_mandatory": 0,
+            "referred_small_failed": 11,
+            "rescued": 1,
+            "referred_in_vain": 10,
+            "referral_broke_success": 0,
+            "missed_rescuable": 1,
+            "both_fail_fallback_repeats_initial": 0
+          }
+        },
+        "rate_limit": {
+          "rates": {
+            "small": 0.7564102564102564,
+            "fallback": 0.7564102564102564,
+            "gate": 0.7564102564102564,
+            "matched_random": 0.7564102564102564,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.782051282051282,
+            "oracle": 0.7564102564102564
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 19,
+            "rescuable": 0,
+            "fallback_breaks_small_success": 0,
+            "referred": 4,
+            "referred_mandatory": 0,
+            "referred_small_failed": 1,
+            "rescued": 0,
+            "referred_in_vain": 1,
+            "referral_broke_success": 0,
+            "missed_rescuable": 0,
+            "both_fail_fallback_repeats_initial": 19
+          }
+        },
+        "timeout": {
+          "rates": {
+            "small": 0.782051282051282,
+            "fallback": 0.7692307692307693,
+            "gate": 0.7692307692307693,
+            "matched_random": 0.7795857988165681,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7948717948717948,
+            "oracle": 0.782051282051282
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 17,
+            "rescuable": 0,
+            "fallback_breaks_small_success": 1,
+            "referred": 15,
+            "referred_mandatory": 0,
+            "referred_small_failed": 6,
+            "rescued": 0,
+            "referred_in_vain": 6,
+            "referral_broke_success": 1,
+            "missed_rescuable": 0,
+            "both_fail_fallback_repeats_initial": 13
+          }
+        },
+        "adversarial_error": {
+          "rates": {
+            "small": 0.5897435897435898,
+            "fallback": 0.7435897435897436,
+            "gate": 0.717948717948718,
+            "matched_random": 0.6607495069033531,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7948717948717948,
+            "oracle": 0.7692307692307693
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 32,
+            "rescuable": 14,
+            "fallback_breaks_small_success": 2,
+            "referred": 36,
+            "referred_mandatory": 0,
+            "referred_small_failed": 23,
+            "rescued": 11,
+            "referred_in_vain": 12,
+            "referral_broke_success": 1,
+            "missed_rescuable": 3,
+            "both_fail_fallback_repeats_initial": 9
+          }
+        }
+      },
+      "fault_macro_rates": {
+        "small": 0.717948717948718,
+        "fallback": 0.7467948717948718,
+        "gate": 0.75,
+        "matched_random": 0.733440170940171,
+        "repair": 0.7564102564102564,
+        "hybrid": 0.7916666666666666,
+        "oracle": 0.7692307692307693
+      },
+      "anatomy_total": {
+        "exposed": 312,
+        "small_failures": 88,
+        "rescuable": 16,
+        "fallback_breaks_small_success": 7,
+        "referred": 75,
+        "referred_mandatory": 0,
+        "referred_small_failed": 41,
+        "rescued": 12,
+        "referred_in_vain": 29,
+        "referral_broke_success": 2,
+        "missed_rescuable": 4,
+        "both_fail_fallback_repeats_initial": 41
+      },
+      "intervals": {
+        "gate-matched_random": {
+          "schema_drift": {
+            "difference": 0.019395134779750165,
+            "interval": [
+              0.0,
+              0.045621045621045624
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": -0.010355029585798817,
+            "interval": [
+              -0.03146853146853147,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.05719921104536489,
+            "interval": [
+              0.008763388510223952,
+              0.10808179162609542
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.01655982905982906,
+            "interval": [
+              0.0014792899408284012,
+              0.032217782217782216
+            ],
+            "draws": 2000
+          }
+        },
+        "gate-fallback": {
+          "schema_drift": {
+            "difference": 0.038461538461538464,
+            "interval": [
+              -0.012987012987012988,
+              0.10126582278481013
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": -0.02564102564102564,
+            "interval": [
+              -0.07692307692307693,
+              0.02564102564102564
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.003205128205128206,
+            "interval": [
+              -0.016025641025641024,
+              0.022435897435897436
+            ],
+            "draws": 2000
+          }
+        },
+        "hybrid-gate": {
+          "schema_drift": {
+            "difference": 0.038461538461538464,
+            "interval": [
+              0.0,
+              0.08860759493670886
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.02564102564102564,
+            "interval": [
+              0.0,
+              0.06493506493506493
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.02564102564102564,
+            "interval": [
+              0.0,
+              0.06493506493506493
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.07692307692307693,
+            "interval": [
+              0.0,
+              0.15584415584415584
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.04166666666666667,
+            "interval": [
+              0.00949367088607595,
+              0.08116883116883117
+            ],
+            "draws": 2000
+          }
+        }
+      }
+    },
+    "N1.A.BFCL.stripped": {
+      "per_fault": {
+        "schema_drift": {
+          "rates": {
+            "small": 0.6666666666666666,
+            "fallback": 0.6282051282051282,
+            "gate": 0.6794871794871795,
+            "matched_random": 0.6538461538461539,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7692307692307693,
+            "oracle": 0.7692307692307693
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 26,
+            "rescuable": 8,
+            "fallback_breaks_small_success": 11,
+            "referred": 26,
+            "referred_mandatory": 0,
+            "referred_small_failed": 15,
+            "rescued": 4,
+            "referred_in_vain": 11,
+            "referral_broke_success": 3,
+            "missed_rescuable": 4,
+            "both_fail_fallback_repeats_initial": 0
+          }
+        },
+        "rate_limit": {
+          "rates": {
+            "small": 0.6666666666666666,
+            "fallback": 0.6282051282051282,
+            "gate": 0.6794871794871795,
+            "matched_random": 0.6538461538461539,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7692307692307693,
+            "oracle": 0.7692307692307693
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 26,
+            "rescuable": 8,
+            "fallback_breaks_small_success": 11,
+            "referred": 26,
+            "referred_mandatory": 0,
+            "referred_small_failed": 15,
+            "rescued": 4,
+            "referred_in_vain": 11,
+            "referral_broke_success": 3,
+            "missed_rescuable": 4,
+            "both_fail_fallback_repeats_initial": 2
+          }
+        },
+        "timeout": {
+          "rates": {
+            "small": 0.6666666666666666,
+            "fallback": 0.6282051282051282,
+            "gate": 0.6794871794871795,
+            "matched_random": 0.6538461538461539,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7692307692307693,
+            "oracle": 0.7692307692307693
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 26,
+            "rescuable": 8,
+            "fallback_breaks_small_success": 11,
+            "referred": 26,
+            "referred_mandatory": 0,
+            "referred_small_failed": 15,
+            "rescued": 4,
+            "referred_in_vain": 11,
+            "referral_broke_success": 3,
+            "missed_rescuable": 4,
+            "both_fail_fallback_repeats_initial": 2
+          }
+        },
+        "adversarial_error": {
+          "rates": {
+            "small": 0.6666666666666666,
+            "fallback": 0.6282051282051282,
+            "gate": 0.6794871794871795,
+            "matched_random": 0.6538461538461539,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7692307692307693,
+            "oracle": 0.7692307692307693
+          },
+          "anatomy": {
+            "exposed": 78,
+            "small_failures": 26,
+            "rescuable": 8,
+            "fallback_breaks_small_success": 11,
+            "referred": 26,
+            "referred_mandatory": 0,
+            "referred_small_failed": 15,
+            "rescued": 4,
+            "referred_in_vain": 11,
+            "referral_broke_success": 3,
+            "missed_rescuable": 4,
+            "both_fail_fallback_repeats_initial": 2
+          }
+        }
+      },
+      "fault_macro_rates": {
+        "small": 0.6666666666666666,
+        "fallback": 0.6282051282051282,
+        "gate": 0.6794871794871795,
+        "matched_random": 0.6538461538461539,
+        "repair": 0.7564102564102564,
+        "hybrid": 0.7692307692307693,
+        "oracle": 0.7692307692307693
+      },
+      "anatomy_total": {
+        "exposed": 312,
+        "small_failures": 104,
+        "rescuable": 32,
+        "fallback_breaks_small_success": 44,
+        "referred": 104,
+        "referred_mandatory": 0,
+        "referred_small_failed": 60,
+        "rescued": 16,
+        "referred_in_vain": 44,
+        "referral_broke_success": 12,
+        "missed_rescuable": 16,
+        "both_fail_fallback_repeats_initial": 6
+      },
+      "intervals": {
+        "gate-matched_random": {
+          "schema_drift": {
+            "difference": 0.025641025641025637,
+            "interval": [
+              -0.025641025641025654,
+              0.07692307692307693
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.025641025641025637,
+            "interval": [
+              -0.025641025641025654,
+              0.07692307692307693
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.025641025641025637,
+            "interval": [
+              -0.025641025641025654,
+              0.07692307692307693
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.025641025641025637,
+            "interval": [
+              -0.025641025641025654,
+              0.07692307692307693
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.025641025641025637,
+            "interval": [
+              -0.025641025641025654,
+              0.07692307692307693
+            ],
+            "draws": 2000
+          }
+        },
+        "gate-fallback": {
+          "schema_drift": {
+            "difference": 0.05128205128205128,
+            "interval": [
+              -0.025974025974025976,
+              0.14102564102564102
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.05128205128205128,
+            "interval": [
+              -0.025974025974025976,
+              0.14102564102564102
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.05128205128205128,
+            "interval": [
+              -0.025974025974025976,
+              0.14102564102564102
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.05128205128205128,
+            "interval": [
+              -0.025974025974025976,
+              0.14102564102564102
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.05128205128205128,
+            "interval": [
+              -0.025974025974025976,
+              0.14102564102564102
+            ],
+            "draws": 2000
+          }
+        },
+        "hybrid-gate": {
+          "schema_drift": {
+            "difference": 0.08974358974358974,
+            "interval": [
+              0.02531645569620253,
+              0.16883116883116883
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.08974358974358974,
+            "interval": [
+              0.02531645569620253,
+              0.16883116883116883
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.08974358974358974,
+            "interval": [
+              0.02531645569620253,
+              0.16883116883116883
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.08974358974358974,
+            "interval": [
+              0.02531645569620253,
+              0.16883116883116883
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.08974358974358974,
+            "interval": [
+              0.02531645569620253,
+              0.16883116883116883
+            ],
+            "draws": 2000
+          }
+        }
+      }
+    },
+    "B.BFCL.original": {
+      "per_fault": {
+        "schema_drift": {
+          "rates": {
+            "small": 0.08108108108108109,
+            "fallback": 0.8648648648648649,
+            "gate": 0.6486486486486487,
+            "matched_random": 0.6332046332046332,
+            "repair": 0.7567567567567568,
+            "hybrid": 0.8108108108108109,
+            "oracle": 0.8648648648648649
+          },
+          "anatomy": {
+            "exposed": 37,
+            "small_failures": 34,
+            "rescuable": 29,
+            "fallback_breaks_small_success": 0,
+            "referred": 25,
+            "referred_mandatory": 23,
+            "referred_small_failed": 25,
+            "rescued": 21,
+            "referred_in_vain": 4,
+            "referral_broke_success": 0,
+            "missed_rescuable": 8,
+            "both_fail_fallback_repeats_initial": 0
+          }
+        },
+        "rate_limit": {
+          "rates": {
+            "small": 0.02702702702702703,
+            "fallback": 0.05405405405405406,
+            "gate": 0.05405405405405406,
+            "matched_random": 0.05405405405405406,
+            "repair": 0.0,
+            "hybrid": 0.8108108108108109,
+            "oracle": 0.08108108108108109
+          },
+          "anatomy": {
+            "exposed": 37,
+            "small_failures": 36,
+            "rescuable": 2,
+            "fallback_breaks_small_success": 1,
+            "referred": 15,
+            "referred_mandatory": 15,
+            "referred_small_failed": 15,
+            "rescued": 1,
+            "referred_in_vain": 14,
+            "referral_broke_success": 0,
+            "missed_rescuable": 1,
+            "both_fail_fallback_repeats_initial": 33
+          }
+        },
+        "timeout": {
+          "rates": {
+            "small": 0.08108108108108109,
+            "fallback": 0.16216216216216217,
+            "gate": 0.10810810810810811,
+            "matched_random": 0.09506057781919851,
+            "repair": 0.0,
+            "hybrid": 0.8378378378378378,
+            "oracle": 0.1891891891891892
+          },
+          "anatomy": {
+            "exposed": 37,
+            "small_failures": 34,
+            "rescuable": 4,
+            "fallback_breaks_small_success": 1,
+            "referred": 13,
+            "referred_mandatory": 8,
+            "referred_small_failed": 13,
+            "rescued": 1,
+            "referred_in_vain": 12,
+            "referral_broke_success": 0,
+            "missed_rescuable": 3,
+            "both_fail_fallback_repeats_initial": 27
+          }
+        },
+        "adversarial_error": {
+          "rates": {
+            "small": 0.13513513513513514,
+            "fallback": 0.16216216216216217,
+            "gate": 0.1891891891891892,
+            "matched_random": 0.16216216216216217,
+            "repair": 0.0,
+            "hybrid": 0.5945945945945946,
+            "oracle": 0.2702702702702703
+          },
+          "anatomy": {
+            "exposed": 37,
+            "small_failures": 32,
+            "rescuable": 5,
+            "fallback_breaks_small_success": 4,
+            "referred": 15,
+            "referred_mandatory": 9,
+            "referred_small_failed": 15,
+            "rescued": 2,
+            "referred_in_vain": 13,
+            "referral_broke_success": 0,
+            "missed_rescuable": 3,
+            "both_fail_fallback_repeats_initial": 20
+          }
+        }
+      },
+      "fault_macro_rates": {
+        "small": 0.08108108108108109,
+        "fallback": 0.31081081081081086,
+        "gate": 0.25,
+        "matched_random": 0.23612035681001198,
+        "repair": 0.1891891891891892,
+        "hybrid": 0.7635135135135136,
+        "oracle": 0.35135135135135137
+      },
+      "anatomy_total": {
+        "exposed": 148,
+        "small_failures": 136,
+        "rescuable": 40,
+        "fallback_breaks_small_success": 6,
+        "referred": 68,
+        "referred_mandatory": 55,
+        "referred_small_failed": 68,
+        "rescued": 25,
+        "referred_in_vain": 43,
+        "referral_broke_success": 0,
+        "missed_rescuable": 15,
+        "both_fail_fallback_repeats_initial": 80
+      },
+      "intervals": {
+        "gate-matched_random": {
+          "schema_drift": {
+            "difference": 0.01544401544401545,
+            "interval": [
+              -0.03940886699507389,
+              0.08979591836734695
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.0,
+            "interval": [
+              0.0,
+              0.0
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.013047530288909598,
+            "interval": [
+              -0.021551724137931036,
+              0.0680813439434129
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.02702702702702703,
+            "interval": [
+              -0.018907563025210083,
+              0.08571428571428572
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.013879643189988019,
+            "interval": [
+              -0.010734256423911596,
+              0.04421768707482993
+            ],
+            "draws": 2000
+          }
+        },
+        "gate-fallback": {
+          "schema_drift": {
+            "difference": -0.21621621621621623,
+            "interval": [
+              -0.36363636363636365,
+              -0.09090909090909091
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.0,
+            "interval": [
+              -0.08,
+              0.07692307692307693
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": -0.05405405405405406,
+            "interval": [
+              -0.16129032258064516,
+              0.046511627906976744
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.02702702702702703,
+            "interval": [
+              -0.11904761904761904,
+              0.19047619047619047
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": -0.060810810810810814,
+            "interval": [
+              -0.125,
+              0.005813953488372093
+            ],
+            "draws": 2000
+          }
+        },
+        "hybrid-gate": {
+          "schema_drift": {
+            "difference": 0.16216216216216217,
+            "interval": [
+              0.0,
+              0.3333333333333333
+            ],
+            "draws": 2000
+          },
+          "rate_limit": {
+            "difference": 0.7567567567567568,
+            "interval": [
+              0.6153846153846154,
+              0.8947368421052632
+            ],
+            "draws": 2000
+          },
+          "timeout": {
+            "difference": 0.7297297297297297,
+            "interval": [
+              0.5625,
+              0.8823529411764706
+            ],
+            "draws": 2000
+          },
+          "adversarial_error": {
+            "difference": 0.40540540540540543,
+            "interval": [
+              0.1875,
+              0.6153846153846154
+            ],
+            "draws": 2000
+          },
+          "overall": {
+            "difference": 0.5135135135135135,
+            "interval": [
+              0.3888888888888889,
+              0.6283783783783784
+            ],
+            "draws": 2000
+          }
+        }
+      }
+    }
+  },
+  "examples": {
+    "A.BFCL.original": [
+      {
+        "kind": "rescued",
+        "case_id": "multi_turn_base_1",
+        "fault": "adversarial_error",
+        "route": "optional",
+        "error": {
+          "code": "ambiguous_error",
+          "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+          "details": {}
+        },
+        "initial_call": {
+          "tool_name": "ls",
+          "args": {
+            "a": true
+          }
+        },
+        "small_retry_nll": 0.004989589141059464,
+        "small": {
+          "success": false,
+          "actions": [
+            {
+              "tool_name": "pwd",
+              "args": {}
+            }
+          ]
+        },
+        "fallback": {
+          "success": true,
+          "actions": [
+            {
+              "tool_name": "ls",
+              "args": {
+                "a": true
+              }
+            }
+          ]
+        },
+        "repair": {
+          "success": true,
+          "actions": [
+            {
+              "tool_name": "ls",
+              "args": {
+                "a": true
+              }
+            }
+          ]
+        },
+        "gate_success": true,
+        "hybrid_success": true,
+        "candidates": 21
+      },
+      {
+        "kind": "referred_in_vain",
+        "case_id": "multi_turn_base_37",
+        "fault": "timeout",
+        "route": "optional",
+        "error": {
+          "code": "timeout",
+          "message": "The tool did not execute before the deadline.",
+          "details": {}
+        },
+        "initial_call": {
+          "tool_name": "cd",
+          "args": {
+            "folder": "temp"
+          }
+        },
+        "small_retry_nll": 0.011031774346641552,
+        "small": {
+          "success": false,
+          "actions": [
+            {
+              "tool_name": "ls",
+              "args": {
+                "a": true
+              }
+            }
+          ]
+        },
+        "fallback": {
+          "success": false,
+          "actions": [
+            {
+              "tool_name": "cd",
+              "args": {
+                "folder": "temp"
+              }
+            }
+          ]
+        },
+        "repair": {
+          "success": false,
+          "actions": [
+            {
+              "tool_name": "cd",
+              "args": {
+                "folder": "temp"
+              }
+            }
+          ]
+        },
+        "gate_success": false,
+        "hybrid_success": false,
+        "candidates": 35
+      },
+      {
+        "kind": "missed_rescuable",
+        "case_id": "multi_turn_base_140",
+        "fault": "adversarial_error",
+        "route": "small",
+        "error": {
+          "code": "ambiguous_error",
+          "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+          "details": {}
+        },
+        "initial_call": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "ZETA"
+          }
+        },
+        "small_retry_nll": 7.886124661327952e-07,
+        "small": {
+          "success": false,
+          "actions": [
+            {
+              "tool_name": "get_watchlist",
+              "args": {}
+            }
+          ]
+        },
+        "fallback": {
+          "success": true,
+          "actions": [
+            {
+              "tool_name": "add_to_watchlist",
+              "args": {
+                "stock": "ZETA"
+              }
+            }
+          ]
+        },
+        "repair": {
+          "success": true,
+          "actions": [
+            {
+              "tool_name": "add_to_watchlist",
+              "args": {
+                "stock": "ZETA"
+              }
+            }
+          ]
+        },
+        "gate_success": false,
+        "hybrid_success": true,
+        "candidates": 5
+      },
+      {
+        "kind": "repair_only",
+        "case_id": "multi_turn_base_11",
+        "fault": "adversarial_error",
+        "route": "optional",
+        "error": {
+          "code": "ambiguous_error",
+          "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+          "details": {}
+        },
+        "initial_call": {
+          "tool_name": "ls",
+          "args": {
+            "a": true
+          }
+        },
+        "small_retry_nll": 0.009380419796797363,
+        "small": {
+          "success": true,
+          "actions": [
+            {
+              "tool_name": "ls",
+              "args": {
+                "a": true
+              }
+            }
+          ]
+        },
+        "fallback": {
+          "success": false,
+          "actions": [
+            {
+              "tool_name": "find",
+              "args": {
+                "name": "None",
+                "path": "/temp"
+              }
+            }
+          ]
+        },
+        "repair": {
+          "success": true,
+          "actions": [
+            {
+              "tool_name": "ls",
+              "args": {
+                "a": true
+              }
+            }
+          ]
+        },
+        "gate_success": false,
+        "hybrid_success": true,
+        "candidates": 8
+      }
+    ]
+  }
+}
