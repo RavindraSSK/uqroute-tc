@@ -6,7 +6,7 @@ From BFCL multi-turn base \citep{patil2025bfcl} we use a frozen panel of 98 case
 We inject four recoverable faults: schema drift (unknown, missing or mistyped argument), rate limit, timeout, and an adversarial ambiguous error.
 An authorization denial is a terminal control outside the recovery denominator.
 Faults are \emph{transient} (the corrected call succeeds) unless development saturates, in which case the registered rule switches to \emph{persistent} faults (an identical repeat fails again); the setting is frozen with the cutoff.
-ToolMisuseBench \citep{toolmisusebench} contributes 120 held-out tasks (60 development) with its own pinned evaluator.
+ToolMisuseBench \citep{baral2026toolmisusebench} contributes 120 held-out tasks (60 development) with its own pinned evaluator and fault plans.
 
 \paragraph{Model pairs.}
 Pair A: Qwen3-8B (FP16) with Qwen3-32B-AWQ \citep{yang2025qwen3,lin2024awq}.
@@ -21,3 +21,7 @@ Secondary arms are \texttt{A.BFCL.structured} (the feedback adds diagnostics der
 \paragraph{Preregistration and amendments.}
 All amendments were registered and tagged before the data they affect: moving to Modal A100 hardware, merging consecutive same-role messages for Gemma's chat template, recognizing Gemma's end-of-turn token in the log-probability check, excluding first-request warm-up from the budget projection, and making evidence hashes platform-independent (Appendix~\ref{app:prereg}).
 The cost plan (\S\ref{sec:cost}) and the error-text ablation (\S\ref{sec:n1}) were registered before their outcome data were seen.
+
+\paragraph{Compute and release.}
+All requests ran on one rented A100-80GB, about three GPU-hours in total including server start-up.
+Every request, response, token log-probability and timing is committed in hashed archives, and one command recomputes every number in this paper on a CPU (Appendix~\ref{app:repro}).

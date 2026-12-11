@@ -12,7 +12,7 @@
 \begin{table*}[t]
 \centering
 \small
-\input{generated/contrast_table}
+\resizebox{\textwidth}{!}{\input{generated/contrast_table}}
 \caption{Paired differences in recovery success (percentage points) with 95\% group-bootstrap intervals. The first row of the first column is the preregistered primary test.}
 \label{tab:contrasts}
 \end{table*}
@@ -27,8 +27,12 @@ All three point estimates are positive; only the structured interval excludes ze
 Llama-3.1-8B's first call was unparsed in 41 of 78 held-out cases, which leaves 37 exposed cases per fault and wide intervals.
 Development saturated under transient faults, so the registered rule froze the persistent setting.
 
+\paragraph{Full conversations.}
+The secondary endpoint, completing the whole multi-turn conversation, is rare for every policy on the primary arm: \FullConvSmall{} for the small model alone, \FullConvGate{} with the gate and \FullConvFallback{} with always-fallback.
+Recovering one faulted turn is necessary but far from sufficient for task success, and routing that turn barely moves the task-level rate.
+
 \paragraph{ToolMisuseBench.}
-Every recovery policy reached \TMBSuccess{}, so the benchmark does not separate them.
+The gate, always-fallback, matched random and the rule repair all reached \TMBSuccess{} (the small retry alone was lower), so the benchmark does not separate the routers.
 The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls.
 
 \paragraph{Repair plus gate.}
@@ -59,8 +63,15 @@ By the registered rule this is \emph{no detected dependence}; the interval is wi
 \label{tab:cost}
 \end{table}
 On the primary arm the gate keeps \GainRetained{} of the larger model's gain while calling it for \GateFallbackRate{} of exposed failures (Table~\ref{tab:cost}).
-Measured recovery time, however, is \RelativeCost{} of always falling back: the gate always pays for the small retry, and the 4-bit 32B model is only about $1.75\times$ slower per call than the 8B model on the same GPU.
-Savings would be larger where the larger model is priced per token at a higher rate.
+Measured recovery time, however, is \RelativeCost{} of always falling back: the gate always pays for the small retry, and on the same GPU the 4-bit 32B model is only \SmallToFallbackTime$\times$ slower per call than the 8B model.
+
+\paragraph{Token prices.}
+As registered in the cost plan, we also priced every saved recovery call with one provider's public per-token prices, fixed in the repository before the analysis ran (DeepInfra, \PriceDate).
+Recovery prompts carry the whole conversation, so \PromptShare{} of recovery tokens are input tokens and the input price decides the cost.
+On that price list the gate costs \PriceRatioA$\times$ always-fallback on Pair A, because the nearest listed small Qwen3 model is priced above Qwen3-32B per input token, and \PriceRatioB$\times$ on Pair B.
+A price-free view is more useful: with one per-token price for both models, the gate is cheaper than always falling back only while the small model's price is below \BreakEvenA{} of the larger model's on Pair A (\BreakEvenB{} on Pair B).
+A cascade pays off only if the small model is substantially cheaper per token, not merely smaller.
+
 Across referral budgets from 5\% to 50\%, the gate stays slightly above matched random but no point is reliably better (Figure~\ref{fig:budget}).
 
 \begin{figure*}[t]

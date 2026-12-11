@@ -1,27 +1,25 @@
 \section{Introduction}
 
 Small language models make most tool calls cheaply, but tool calls fail: a schema changes, a service times out, a rate limit hits, or an error message misleads.
-After such a fault, a system can let the small model retry, or refer the step to a larger model.
+After such a fault, an agent can let the small model retry, or refer the step to a larger model.
 Referring every failure is expensive; referring none loses recoverable steps.
-Model cascades usually make this choice with a learned router or a confidence score \citep{chen2023frugalgpt,ong2024routellm,aggarwal2024automix}.
-For tool calling after a fault, the cheapest signal is already available: the small model's own token probabilities on its retry.
+Model cascades usually make this choice with a learned router or a confidence score \citep{chen2023frugalgpt,ong2024routellm,aggarwal2024automix}, and recent agent systems escalate individual steps of a small model to a larger one on the basis of its uncertainty \citep{younesi2026stepgate}.
+For a retry after a fault, the cheapest signal is already available: the small model's own token probabilities on the call it proposes.
 
 We ask whether that signal is useful in practice, and we ask it in a way designed to be hard to fool ourselves.
-Our study is preregistered.
-Cutoffs are fitted on development cases only and frozen with a version-control tag before any held-out request.
-Every protocol change made after registration was itself registered before collection.
+The study is preregistered: cutoffs are fitted on development cases only and frozen with a version-control tag before any held-out request, and every later protocol change was itself registered before the data it affects.
 The comparison that matters is not ``gate versus small model'' but \emph{gate versus matched random referral}: a router that sends the same number of failures to the larger model, at random within each fault type.
 A gate that cannot beat that baseline is not using information; it is only spending budget.
 
 Our findings are mixed, and we report them as they are:
 \begin{itemize}
-\item \textbf{The signal detects failure.} Mean token NLL ranks failing small-model retries well (AUROC \OriginalAUROC).
-\item \textbf{The primary hypothesis is not supported.} On Qwen3-8B$\rightarrow$Qwen3-32B with original error text, the gate beats matched random by \PrimaryEffect. The direction is consistent across all three registered comparisons, but only one interval excludes zero.
-\item \textbf{Detection is not the same as gain.} The retries the gate flags are often the ones the larger model also fails, so referring them buys little.
-\item \textbf{The signal does not depend on the error text.} A preregistered ablation that strips the error message leaves AUROC at \StrippedAUROC{} and changes the gate's gain by \NOneEffect.
-\item \textbf{Cost.} The gate keeps \GainRetained{} of the larger model's gain with \GateFallbackRate{} of its calls, but because the small retry is always paid and the quantized 32B model is fast, measured recovery time is still \RelativeCost{} of always falling back.
-\item \textbf{Repair plus gate.} A deterministic schema repair combined with the gate gives the highest recovery rate in every arm, though it uses one extra tool attempt.
+\item \textbf{The signal detects failure.} Mean token NLL ranks failing small-model retries well (AUROC \OriginalAUROC), and other single-sample signals do no better.
+\item \textbf{The primary hypothesis is not supported.} On Qwen3-8B$\rightarrow$Qwen3-32B with the original error text, the gate beats matched random by \PrimaryEffect. All three registered comparisons point the same way; only one interval excludes zero.
+\item \textbf{Detection is not rescue.} Of \SmallFailures{} failed small retries on the primary arm, the larger model fixes only \Rescuable; on rate limits and timeouts it fixes none, because the first call was already wrong and both models repeat it. Referral cannot gain where there is nothing to rescue.
+\item \textbf{The signal does not depend on the error text.} Stripping the error message leaves AUROC at \StrippedAUROC{} and changes the gate's gain by \NOneEffect.
+\item \textbf{Cost.} The gate keeps \GainRetained{} of the larger model's gain with \GateFallbackRate{} of its calls, but because the small retry is always paid, recovery time is still \RelativeCost{} of always falling back; on public per-token prices the gate pays off only when the small model costs below \BreakEvenA{} of the larger model per token.
+\item \textbf{Guarantees are expensive.} A Learn-then-Test cutoff bounds the rate of silent failures that the registered rule lets through (\RegisteredSilent), but on \DevGroups{} development case groups it does so by referring about three quarters of retries.
+\item \textbf{Repair plus gate.} A deterministic schema repair before the gate gives the highest recovery rate in every arm, at the price of one extra tool attempt.
 \end{itemize}
 
-We release every request and response, the frozen cutoffs, the preregistration history and a CPU replay that recomputes all results from saved calls.
-% TODO(paper): one-sentence contribution list once related work is final.
+Our contributions are (i) a preregistered, matched-baseline evaluation protocol for post-fault routing in tool-using agents; (ii) evidence that a good failure detector can still be a weak router because the larger model cannot rescue most of the failures it detects, with a headroom analysis that makes this visible; (iii) an error-text ablation, signal comparison, cost and risk-control analyses that bound what single-sample uncertainty can buy here; and (iv) every request and response, frozen cutoff and preregistration tag, with one command that reproduces all reported numbers on a CPU.

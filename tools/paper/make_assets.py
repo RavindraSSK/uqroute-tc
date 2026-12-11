@@ -21,7 +21,13 @@ INPUTS = {
     "tmb": EVIDENCE / "amendment6/eval/A/toolmisusebench-summary.json",
     "n1": EVIDENCE / "n1/analysis.json",
     "cost": EVIDENCE / "cost/cost_analysis.json",
+    "faults": EVIDENCE / "exploratory/fault_breakdown.json",
+    "signals": EVIDENCE / "exploratory/signal_comparison.json",
+    "price": EVIDENCE / "cost/price_sensitivity.json",
+    "n2": EVIDENCE / "n2/risk_cutoff.json",
 }
+FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
+          ("adversarial_error", "Adversarial"))
 ARMS = (("A", "original", "A.BFCL.original", "Qwen3-8B $\\rightarrow$ 32B, original"),
         ("A", "structured", "A.BFCL.structured", "Qwen3-8B $\\rightarrow$ 32B, structured"),
         ("B", "original", "B.BFCL.original", "Llama-3.1-8B $\\rightarrow$ Gemma-3-27B"))
@@ -120,6 +126,63 @@ def cost_table(data):
     return "\n".join(lines)
 
 
+def fault_table(data):
+    """Per-fault anatomy of the gate's referrals (exploratory) for the primary arm and Pair B."""
+    arms = (("A.BFCL.original", "Pair A, original"), ("B.BFCL.original", "Pair B"))
+    cols = ("small_failures", "rescuable", "rescued", "missed_rescuable")
+    lines = [r"\begin{tabular}{l" + "rrrrc" * len(arms) + "}", r"\toprule",
+             " & " + " & ".join(rf"\multicolumn{{5}}{{c}}{{{label}}}" for _, label in arms) + r" \\",
+             " ".join(rf"\cmidrule(lr){{{2 + 5 * i}-{6 + 5 * i}}}" for i in range(len(arms))),
+             "Fault & " + " & ".join(["Fail", "Resc.", "Got", "Miss", r"G$-$R"] * len(arms)) + r" \\", r"\midrule"]
+    for key, label in FAULTS + (("total", "All"),):
+        cells = []
+        for name, _ in arms:
+            arm = data["faults"]["arms"][name]
+            anatomy = arm["anatomy_total"] if key == "total" else arm["per_fault"][key]["anatomy"]
+            gain = arm["intervals"]["gate-matched_random"]["overall" if key == "total" else key]
+            cells += [str(anatomy[c]) for c in cols] + [f"${100 * gain['difference']:+.1f}$"]
+        if key == "total":
+            lines.append(r"\midrule")
+        lines.append(f"{label} & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines)
+
+
+def signal_table(data):
+    arms = (("A.BFCL.original", "A, original"), ("A.BFCL.structured", "A, structured"),
+            ("N1.A.BFCL.stripped", "A, stripped (N1)"), ("B.BFCL.original", "B, original"),
+            ("A.ToolMisuseBench.original", "A, ToolMisuseBench"))
+    signals = (("mean_nll", "Mean NLL"), ("max_surprisal", "Max NLL"), ("sequence_nll", "Sum NLL"),
+               ("mean_entropy", "Entropy"), ("length", "Length"))
+    lines = [r"\begin{tabular}{lr" + "c" * len(signals) + "}", r"\toprule",
+             "Arm & $n$ & " + " & ".join(label for _, label in signals) + r" \\", r"\midrule"]
+    for name, label in arms:
+        arm = data["signals"]["arms"][name]
+        cells = [f"{arm['auroc'][key]['estimate']:.2f}" for key, _ in signals]
+        lines.append(f"{label} & {arm['scored_retries']} ({arm['failures']}) & " + " & ".join(cells) + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines)
+
+
+def n2_table(data):
+    arm = data["n2"]["arms"]["A.BFCL.original"]
+    rows = [("Registered 25\\% rule", arm["registered_25pct"])]
+    rows += [(rf"$\alpha={float(a):.2f}$", v) for a, v in arm["alphas"].items()]
+    lines = [r"\begin{tabular}{lcccc}", r"\toprule",
+             r"Cutoff & Referred & Silent failures & Success & G$-$R (pp) \\", r"\midrule"]
+    for label, v in rows:
+        if "held_out" not in v:
+            lines.append(f"{label} & \\multicolumn{{4}}{{c}}{{not certifiable}}" + r" \\")
+            continue
+        h = v["held_out"]
+        risk, gain = h["silent_failure_risk"], h["gate_minus_random"]
+        lines.append(f"{label} & {pct(h['referral_rate']['estimate'], 0)}\\% & "
+                     f"{pct(risk['estimate'])}\\% [{pct(risk['ci95'][0])}, {pct(risk['ci95'][1])}] & "
+                     f"{pct(h['gate.success']['estimate'])} & ${100 * gain['estimate']:+.2f}$" + r" \\")
+    lines += [r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines)
+
+
 def macros(data):
     a = data["A"]["paired_primary_intervals"]
     b = data["B"]["paired_primary_intervals"]
@@ -147,6 +210,44 @@ def macros(data):
         "TMBGateCalls": str(tmb["gated"]["fallback_calls"]),
         "TMBAlwaysCalls": str(tmb["always_fallback"]["fallback_calls"]),
     }
+    faults = data["faults"]["arms"]["A.BFCL.original"]
+    total, adversarial = faults["anatomy_total"], faults["per_fault"]["adversarial_error"]["anatomy"]
+    transient = [faults["per_fault"][f]["anatomy"] for f in ("rate_limit", "timeout")]
+    double = sum(a["small_failures"] - a["rescuable"] for a in transient)
+    repeats = sum(a["both_fail_fallback_repeats_initial"] for a in transient)
+    values |= {
+        "SmallFailures": str(total["small_failures"]), "Rescuable": str(total["rescuable"]),
+        "AdvRescuable": str(adversarial["rescuable"]), "AdvRescued": str(adversarial["rescued"]),
+        "RescuedTotal": str(total["rescued"]), "InVain": str(total["referred_in_vain"]),
+        "TransientDouble": str(double), "TransientRepeats": str(repeats),
+        "SmallToFallbackTime": f"{cost['fallback.seconds']['estimate'] / cost['small.seconds']['estimate']:.2f}",
+    }
+    signals = data["signals"]["arms"]
+    values["PairBAUROC"] = f"{signals['B.BFCL.original']['auroc']['mean_nll']['estimate']:.2f}"
+    values["TMBAUROC"] = f"{signals['A.ToolMisuseBench.original']['auroc']['mean_nll']['estimate']:.2f}"
+    values["LengthAUROC"] = f"{signals['A.BFCL.original']['auroc']['length']['estimate']:.2f}"
+    price = data["price"]["bfcl"]
+    for pair, name in (("A", "A.BFCL.original"), ("B", "B.BFCL.original")):
+        m = price[name]["metrics"]
+        values[f"PriceRatio{pair}"] = f"{m['relative_cost.gate_vs_fallback']['estimate']:.2f}"
+        values[f"BreakEven{pair}"] = f"{m['break_even_small_to_fallback_price_ratio']['estimate']:.2f}"
+    values["PromptShare"] = f"{100 * price['A.BFCL.original']['metrics']['prompt_token_share']['estimate']:.0f}\\%"
+    values["PriceDate"] = data["price"]["prices"]["fetched"]
+    n2 = data["n2"]["arms"]["A.BFCL.original"]
+    reg = n2["registered_25pct"]["held_out"]["silent_failure_risk"]
+    values["RegisteredSilent"] = f"{pct(reg['estimate'])}\\%"
+    values["PairBRegisteredSilent"] = (
+        f"{pct(data['n2']['arms']['B.BFCL.original']['registered_25pct']['held_out']['silent_failure_risk']['estimate'])}\\%")
+    twenty = n2["alphas"]["0.2"]["held_out"]
+    values["NTwoReferral"] = f"{pct(twenty['referral_rate']['estimate'], 0)}\\%"
+    values["NTwoSilent"] = f"{pct(twenty['silent_failure_risk']['estimate'])}\\%"
+    values["DevGroups"] = str(n2["development_groups"])
+    rates = data["A"]["fault_macro_rates"]["original"]
+    ceiling = rates["oracle"]["primary_successes"] - rates["matched_random"]["primary_successes"]
+    values["OracleGap"] = f"{100 * ceiling:.1f}~pp"
+    values["CeilingShare"] = f"{100 * a['original:gate-matched_random']['overall']['difference'] / ceiling:.0f}\\%"
+    for policy, name in (("small", "Small"), ("gate", "Gate"), ("fallback", "Fallback"), ("hybrid", "Hybrid")):
+        values[f"FullConv{name}"] = f"{pct(rates[policy]['full_conversation_successes'])}\\%"
     return "\n".join(f"\\newcommand{{\\{name}}}{{{text}}}" for name, text in values.items())
 
 
@@ -183,6 +284,7 @@ def main():
     outputs = {
         "main_table.tex": main_table(data), "contrast_table.tex": contrast_table(data),
         "n1_table.tex": n1_table(data), "cost_table.tex": cost_table(data), "numbers.tex": macros(data),
+        "fault_table.tex": fault_table(data), "signal_table.tex": signal_table(data), "n2_table.tex": n2_table(data),
         "sources.tex": "\n".join(f"% {path.relative_to(ROOT).as_posix()} sha256={verified_digest(path)}"
                                  for path in INPUTS.values()),
     }
