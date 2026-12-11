@@ -1,0 +1,42 @@
+% UQRoute-TC — ACL 2027 (ARR) long paper draft.
+% Every number comes from paper/generated/*.tex, written by `python -m tools.paper.make_assets`
+% from committed evidence under docs/evidence (hashes in generated/sources.tex).
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+% \usepackage{inconsolata} % not installed in the build sandbox; ACL template default
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+
+\input{generated/numbers}
+
+\title{Does Token Uncertainty Tell a Small Model When to Ask for Help?\\
+A Preregistered Study of Post-Fault Routing for Tool Calling}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+
+\input{sections/abstract}
+\input{sections/introduction}
+\input{sections/related}
+\input{sections/method}
+\input{sections/setup}
+\input{sections/results}
+\input{sections/analysis}
+\input{sections/conclusion}
+\input{sections/limitations}
+\input{sections/ethics}
+
+\bibliography{custom}
+
+\appendix
+\input{sections/appendix}
+
+\end{document}

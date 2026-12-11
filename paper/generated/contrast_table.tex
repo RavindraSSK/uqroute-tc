@@ -1,0 +1,10 @@
+\begin{tabular}{lccc}
+\toprule
+Contrast (pp) & Qwen3-8B $\rightarrow$ 32B, original & Qwen3-8B $\rightarrow$ 32B, structured & Llama-3.1-8B $\rightarrow$ Gemma-3-27B \\
+\midrule
+Gate $-$ matched random & $+0.94$ [-0.42, +2.31] & $+1.66$ [+0.15, +3.22] & $+1.39$ [-1.07, +4.42] \\
+Gate $-$ always fallback & $-1.28$ [-2.88, +0.00] & $+0.32$ [-1.60, +2.24] & $-6.08$ [-12.50, +0.58] \\
+Gate $-$ rule repair & $-1.28$ [-3.85, +1.60] & $-0.64$ [-3.25, +2.24] & $+6.08$ [-1.25, +13.97] \\
+Repair+gate $-$ gate & $+3.85$ [+1.27, +7.37] & $+4.17$ [+0.95, +8.12] & $+51.35$ [+38.89, +62.84] \\
+\bottomrule
+\end{tabular}

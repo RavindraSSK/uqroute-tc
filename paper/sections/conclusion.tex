@@ -1,0 +1,7 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+A small model's token uncertainty after a tool fault is a good failure detector but, in our preregistered held-out tests, only a weak router: its advantage over matched random referral is small and not significant on the primary arm.
+For practitioners, the useful levers were cheaper ones: a deterministic schema repair, and simply limiting how often the larger model is called.
+Router evaluations should compare against matched random referral at the same budget and should measure whether the larger model can rescue the cases a router flags.
+Future work could set the cutoff with a risk-control guarantee \citep{angelopoulos2021ltt} and add a signal that predicts \emph{rescuability} rather than failure.
