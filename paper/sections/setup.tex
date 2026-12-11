@@ -1,0 +1,23 @@
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Benchmarks.}
+From BFCL multi-turn base \citep{patil2025bfcl} we use a frozen panel of 98 cases in connected groups: 20 development and 78 held-out cases (77 groups), with no shared normalized user turns or tool-set signatures across the split.
+We inject four recoverable faults: schema drift (unknown, missing or mistyped argument), rate limit, timeout, and an adversarial ambiguous error.
+An authorization denial is a terminal control outside the recovery denominator.
+Faults are \emph{transient} (the corrected call succeeds) unless development saturates, in which case the registered rule switches to \emph{persistent} faults (an identical repeat fails again); the setting is frozen with the cutoff.
+ToolMisuseBench \citep{toolmisusebench} contributes 120 held-out tasks (60 development) with its own pinned evaluator.
+
+\paragraph{Model pairs.}
+Pair A: Qwen3-8B (FP16) with Qwen3-32B-AWQ \citep{yang2025qwen3,lin2024awq}.
+Pair B: Llama-3.1-8B-Instruct (FP16) with Gemma-3-27B-it (BF16) \citep{grattafiori2024llama3,gemmateam2025gemma3}.
+All models run on one NVIDIA A100-80GB with vLLM 0.30.0 \citep{kwon2023vllm}, context 8,192, temperature 0.01, top-$p$ 0.8, top-$k$ 20, repetition penalty 1.05, seed 42, at most 256 new tokens, one request at a time.
+Qwen thinking is disabled.
+
+\paragraph{Registered arms.}
+\texttt{A.BFCL.original} is primary.
+Secondary arms are \texttt{A.BFCL.structured} (the feedback adds diagnostics derived only from the attempted call and the visible schema), \texttt{A.ToolMisuseBench.original} and \texttt{B.BFCL.original}.
+
+\paragraph{Preregistration and amendments.}
+All amendments were registered and tagged before the data they affect: moving to Modal A100 hardware, merging consecutive same-role messages for Gemma's chat template, recognizing Gemma's end-of-turn token in the log-probability check, excluding first-request warm-up from the budget projection, and making evidence hashes platform-independent (Appendix~\ref{app:prereg}).
+The cost plan (\S\ref{sec:cost}) and the error-text ablation (\S\ref{sec:n1}) were registered before their outcome data were seen.

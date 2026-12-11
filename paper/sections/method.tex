@@ -1,0 +1,27 @@
+\section{Post-Fault Routing}
+\label{sec:method}
+
+\paragraph{Episode.}
+A small model makes the first tool call of a multi-turn task.
+If the call is parsed and the tool is available, we inject one fault (\S\ref{sec:setup}) and return the tool's error to the model as feedback.
+The small model proposes one recovery call.
+A policy then decides which recovery call is executed.
+
+\paragraph{Policies.}
+\textbf{Small only} executes the small model's retry.
+\textbf{Always fallback} sends the same feedback to the larger model and executes its call.
+\textbf{NLL gate} computes the mean negative log-likelihood of the small retry's generated tokens; if it exceeds a cutoff, the larger model's call is executed instead.
+Retries with no parsed call, an unadvertised tool or no finite NLL are referred unconditionally (\emph{mandatory} referrals).
+\textbf{Matched random} refers the gate's number of optional retries at random within each fault type; we report its expected success.
+\textbf{Rule repair} applies a deterministic fix derived from the error code and the visible schema, with no model call.
+\textbf{Repair + gate} first executes the rule repair and, if it still fails, applies the gate to the next retry; it can therefore use one more tool attempt than the other policies.
+
+\paragraph{Cutoff.}
+On development data only, the cutoff is set so that the top 25\% of scored small retries by NLL are referred.
+The cutoff is committed with its hash and tagged before any held-out request.
+
+\paragraph{Endpoints.}
+The primary endpoint is executable recovery: the executed call reproduces the reference result and simulator state for the faulted turn.
+A secondary endpoint requires the full conversation to complete.
+Rates are fault-macro averages over exposed episodes.
+Intervals are 2,000-draw paired percentile bootstraps that resample whole groups of connected cases, with shared draws across faults and policies.
