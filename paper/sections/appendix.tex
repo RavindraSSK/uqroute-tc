@@ -1,0 +1,71 @@
+\section{Preregistration History}
+\label{app:prereg}
+
+Each decision is a git tag on a commit that precedes, in the repository history, every commit holding the data it governs.
+\begin{table*}[h]
+\centering
+\scriptsize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Tag & Commit & What it fixed \\
+\midrule
+\texttt{prereg-amendment-2} & \texttt{9d77f30} & Model pairs, fallbacks, arms, primary test \\
+\texttt{prereg-amendment-2-final} & \texttt{0897074} & Smoke eligibility and quota order \\
+\texttt{prereg-amendment-3} & \texttt{8c9e71e} & Small models on A10 hardware (superseded) \\
+\texttt{prereg-amendment-4} & \texttt{5047037} & All roles on one Modal A100-80GB \\
+\texttt{prereg-amendment-5} & \texttt{e51804c} & Gemma same-role message merging \\
+\texttt{prereg-amendment-5.1} & \texttt{7121807} & Gemma end-of-turn token alignment \\
+\texttt{prereg-amendment-6} & \texttt{d88ee7a} & Warm-up excluded from budget; LF hashing \\
+\texttt{prereg-n1} & \texttt{1a3e382} & Error-text ablation, before any N1 data \\
+\texttt{freeze-cutoff-pair-a} & \texttt{ae03125} & Pair A cutoffs and fault setting \\
+\texttt{freeze-cutoff-pair-b} & \texttt{a10daf6} & Pair B cutoff, persistent setting \\
+\texttt{plan-cost-analysis} & \texttt{96b1b51} & Cost plan, before held-out outputs were read \\
+\texttt{results-heldout-v1} & \texttt{1f9ddb9} & Pair A and B held-out runs \\
+\texttt{freeze-cutoff-n1} & \texttt{c9dc347} & N1 stripped cutoff \\
+\texttt{results-n1-v1} & \texttt{18ffc63} & N1 held-out run and analysis \\
+\texttt{prereg-amendment-7} & \texttt{49b2f4c} & 72B fallback, predictions, before any request \\
+\texttt{results-amendment-7} & \texttt{383beb3} & Pair C held-out run \\
+\bottomrule
+\end{tabular}
+\caption{Preregistration and result tags.}
+\label{tab:tags}
+\end{table*}
+Analyses written after the held-out results were known (headroom, signal comparison, rescuability, risk-controlled cutoff) are labeled exploratory or post-hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
+
+\section{Artifacts and Licenses}
+\label{app:licenses}
+We use BFCL multi-turn base cases through the \texttt{bfcl-eval} package (Apache-2.0) and ToolMisuseBench (CC-BY-4.0), both released for evaluating tool-using models, which is how we use them.
+Both are synthetic English tool-use tasks with simulated environments; we found no personal information in the cases we used.
+The models are Qwen3-8B and Qwen3-32B-AWQ (Apache-2.0), Qwen2.5-72B-Instruct-AWQ (Qwen License), Llama-3.1-8B-Instruct (Llama 3.1 Community License) and Gemma-3-27B-it (Gemma Terms of Use), used for research inference only.
+Our released code, frozen panels, requests and responses are for research use and inherit the terms of these upstream artifacts.
+Panel sizes and splits are given in \S\ref{sec:setup}; exposed-episode counts per arm are in Table~\ref{tab:main}.
+
+\section{Worked Examples}
+\label{app:examples}
+
+Held-out, primary arm, chosen as the shortest episode of each kind by a fixed rule in the committed fault-breakdown script.
+NLL is the small retry's mean token NLL; the frozen cutoff refers retries above $2.5\times10^{-5}$.
+
+\paragraph{Rescue} (\texttt{multi\_turn\_base\_1}, adversarial error).
+First call \texttt{ls(a=true)}; feedback: ``Temporary status mismatch: the tool may report the requested item as unavailable.''
+The small model switches to \texttt{pwd()} (NLL $5.0\times10^{-3}$, referred); the larger model repeats \texttt{ls(a=true)}, which succeeds.
+
+\paragraph{Referral in vain} (\texttt{multi\_turn\_base\_37}, timeout).
+First call \texttt{cd(folder="temp")} times out.
+The small model tries \texttt{ls(a=true)} (NLL $1.1\times10^{-2}$, referred); the larger model and the rule repair both repeat \texttt{cd(folder="temp")}, which fails: the first call was already the wrong one.
+
+\paragraph{Miss} (\texttt{multi\_turn\_base\_140}, adversarial error).
+First call \texttt{add\_to\_watchlist(stock="ZETA")}; feedback says the tool may report the operation as complete.
+The small model confidently switches to \texttt{get\_watchlist()} (NLL $7.9\times10^{-7}$, kept) and fails; the larger model and the repair would have repeated the call and succeeded.
+
+\paragraph{Referral that breaks a success} (\texttt{multi\_turn\_base\_11}, adversarial error).
+The small model correctly repeats \texttt{ls(a=true)} (NLL $9.4\times10^{-3}$, referred); the larger model instead calls \texttt{find(name="None", path="/temp")} and fails.
+The rule repair, which repeats the call, succeeds, so repair + gate recovers it.
+
+\section{Reproducibility}
+\label{app:repro}
+All requests and responses are released as hashed archives with the frozen cutoffs, preregistration documents and tags.
+From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence checksum, downloads the pinned BFCL wheel and checks its hash, recomputes the main table and every registered interval from the saved per-episode rows, re-runs every secondary, exploratory and post-hoc analysis and requires byte-identical output, in about two minutes on a CPU.
+A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
+Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
+% TODO(paper): anonymous mirror URL.
