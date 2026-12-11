@@ -1,0 +1,14 @@
+\begin{tabular}{lccc}
+\toprule
+Primary arm & Qwen3-32B & Qwen2.5-72B & $\Delta$ (pp) \\
+\midrule
+Always fallback & 75.6 & 72.1 & $-3.53$ [-6.17, -0.64] \\
+NLL gate & 74.4 & 72.8 & -- \\
+Matched random & 73.4 & 71.1 & -- \\
+Repair + gate & 78.2 & 77.2 & -- \\
+G$-$R (pp) & $+0.94$ [-0.42, +2.31] & $+1.66$ [+0.37, +2.96] & $+0.72$ [-0.72, +2.29] \\
+\midrule
+Rescuable failures (of 98) & 26 & 17 & -- \\
+\quad on rate limit + timeout & 0 & 1 & -- \\
+\bottomrule
+\end{tabular}

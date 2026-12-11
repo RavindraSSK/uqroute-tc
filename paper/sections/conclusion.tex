@@ -3,7 +3,7 @@
 
 A small model's token uncertainty after a tool fault is a good failure detector but, in our preregistered held-out tests, a weak router: its advantage over matched random referral is small and not significant on the primary arm.
 The limit is not the detector but the headroom.
-Most failures it detects are failures the larger model cannot fix either, often because the call before the fault was already wrong, and no recovery-step router can recover those.
+Most failures it detects are failures the larger model cannot fix either, often because the call before the fault was already wrong, and no recovery-step router can recover those; a preregistered follow-up with a 72B fallback confirmed this for rate limits and timeouts.
 For practitioners, the useful levers were cheaper ones: a deterministic schema repair before any model is asked, and a small model that is much cheaper per token than the larger one.
 For evaluation, we recommend three habits: compare a router with matched random referral at the same budget, report the rescuable headroom next to AUROC, and fix cutoffs before held-out data.
-Future routers might predict \emph{rescuability}, whether the larger model will succeed where the small one fails, rather than failure, and might move the decision before the first call, where errors that no retry can repair are made.
+Future routers should predict \emph{rescuability}, whether the larger model will succeed where the small one fails, rather than failure: in our data, simply not referring retries that repeat the failed call removed a third of referrals at no cost, a rule that deserves a preregistered test. They might also move the decision before the first call, where errors that no retry can repair are made.

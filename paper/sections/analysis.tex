@@ -12,8 +12,14 @@ The analyses in this section are exploratory or post-hoc: they were written afte
 \caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random (pp) by the registered intervals.}
 \label{tab:faults}
 \end{table*}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/headroom.pdf}
+\caption{Failed small retries on the primary arm and how many each fallback could rescue (held-out). The gate finds most of the rescuable cases, but there are few.}
+\label{fig:headroom}
+\end{figure}
 A referral helps only when the small retry fails \emph{and} the larger model's retry succeeds.
-Table~\ref{tab:faults} counts these cases.
+Table~\ref{tab:faults} and Figure~\ref{fig:headroom} count these cases.
 On the primary arm the small model fails \SmallFailures{} retries, but the larger model would fix only \Rescuable{} of them, \AdvRescuable{} on the adversarial error.
 The gate refers \AdvRescued{} of those \AdvRescuable, so where there is headroom it finds it; elsewhere there is almost none to find.
 On rate limits and timeouts no failure is rescuable: in \TransientRepeats{} of the \TransientDouble{} cases where both models fail there, the larger model re-issues the same first call that just failed.
@@ -61,11 +67,22 @@ Every certified cutoff met its $\alpha$ on held-out data in all three arms (Tabl
 The guarantee is costly, though: with \DevGroups{} development groups, $\alpha=0.10$ cannot be certified at all, and $\alpha=0.20$ refers \NTwoReferral{} of retries, close to always falling back, for \NTwoSilent{} silent failures.
 A guarantee that keeps the gate's savings needs far more calibration data than a 20-case development split.
 
+\subsection{Predicting rescuability}
+\label{sec:rescue}
+If detection is not the limit, a router should predict \emph{rescuability} instead: whether the larger model will succeed where the small one fails.
+One feature known before any fallback call stands out: whether the small retry simply repeats the failed first call.
+On adversarial errors such referrals rescued \AdvRepeatRescuedA{} with the 32B fallback and \AdvRepeatRescuedC{} with the 72B, against \AdvChangeRescuedA{} and \AdvChangeRescuedC{} when the retry changed the call.
+A repeated call that fails again means the first call was wrong, and the larger model usually repeats it too.
+Referring only gate-flagged retries that change the call lowers the referral rate from \GateRef{} to \RepeatRefA{} with unchanged success (\RepeatDeltaA{} with the 32B fallback, \RepeatDeltaC{} with the 72B).
+A cell rule learned by five-fold cross-validation over case groups on fault type and this feature gives the same picture (\CellDeltaA{} and \CellDeltaC{}).
+The rule was found after seeing the data and is exploratory; we state it as a hypothesis for a preregistered test, not as a result.
+
 \subsection{When would a post-fault gate pay off?}
 \label{sec:when}
 Taken together, the analyses name three conditions, each necessary.
 \emph{Headroom}: the larger model must succeed on a meaningful share of the small model's failures; on our faults that share was a quarter, almost all on one fault type.
 \emph{Signal}: the small model's uncertainty must rank its failures; it did for Qwen3-8B and not for Llama-3.1-8B.
 \emph{Price}: the small model must be much cheaper per token than the larger model, because the gate always pays for the small retry; the break-even ratio was \BreakEvenA{} on Pair A.
+Amendment 7 adds a fourth, implicit condition: the fallback must actually be stronger on the failures, which a larger model was not.
 Our primary arm met the second condition, barely met the third under GPU-seconds and missed it under the public price list, and lacked the first.
 The rule repair needs none of the three: on the primary arm it alone matches always-fallback (Table~\ref{tab:main}) without calling any model.

@@ -53,6 +53,24 @@ We registered, before any data, a condition that replaces every failed-call feed
 Removing the error text changes the gate's gain by \NOneEffect{} and leaves AUROC at \StrippedAUROC{} (Table~\ref{tab:n1}).
 By the registered rule this is \emph{no detected dependence}; the interval is wide, so we do not claim the absence of an effect.
 
+\subsection{A stronger fallback (Amendment 7)}
+\label{sec:a7}
+\begin{table*}[t]
+\centering
+\small
+\input{generated/a7_table}
+\caption{Amendment 7 on the primary arm: the same Qwen3-8B retries and frozen gate with two fallbacks. Success in \%; differences with paired 95\% group-bootstrap intervals.}
+\label{tab:a7}
+\end{table*}
+The headroom explanation of \S\ref{sec:headroom} was found on the held-out data, so we tested it on new data.
+Amendment 7, registered and tagged before any request, keeps Pair A's small model, cases, faults and frozen cutoff and replaces the fallback with Qwen2.5-72B-Instruct-AWQ.
+Every Qwen3-8B request was copied from the Pair A run after checksum verification, so gate decisions are identical and every difference comes from the fallback alone.
+The registered primary prediction was that rate-limit and timeout failures stay unrescuable (at most two per fault), because the shared first call was already wrong.
+It held: the 72B model rescued \TransientC{} of the \TransientFailures{} such failures (Table~\ref{tab:a7}).
+The manipulation check failed, however: the 72B model was a weaker fallback than Qwen3-32B (\ManipEffect), so the registered tests that more headroom brings more gain were not informative (\HSevenA{} rescuable; gain difference \HSevenB).
+With the weaker fallback the gate beat matched random by \CGain{}, and at \GateC{} it was also more accurate than always falling back (\FallbackC{}): when the fallback is not uniformly better, keeping confident small retries protects them.
+ToolMisuseBench was again identical for every router.
+
 \subsection{Cost and budget}
 \label{sec:cost}
 \begin{table}[t]
