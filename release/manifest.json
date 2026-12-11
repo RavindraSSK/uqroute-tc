@@ -1,0 +1,226 @@
+{
+  "archives": {
+    "n1-dev": {
+      "bytes": 1971553,
+      "calls": 268,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 20,
+        "bfcl|transient|continuation|Qwen/Qwen3-8B": 56,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 96,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 96
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/n1/dev/n1-dev-calls.zip",
+      "registration_tag": "prereg-n1",
+      "scored_files": {
+        "n1/dev/manifest.json": "6704fa21eb8efe8f0bb2c57e1bc14ab489b7ea2067d763f7437ab9568849ec75",
+        "n1/dev/run-summary.json": "ec3abffbb94eb00b1a517326a3b90310adbf127afd6660e99b7fd163e6840517",
+        "n1/dev/transient-rows.json": "e913c68411eafc27a6f4752b799139ced39b10a800901b898b6d0761eafe5402"
+      },
+      "sha256": "e7986f0f5800e0f2c0401e7d6a1e6b70a61239c22bc0e50b42a69bbb2b8aaa99",
+      "split": "development",
+      "study": "N1 stripped error text"
+    },
+    "n1-eval": {
+      "bytes": 7451213,
+      "calls": 1003,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 78,
+        "bfcl|transient|continuation|Qwen/Qwen3-8B": 197,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 364,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 364
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/n1/eval/n1-eval-calls.zip",
+      "registration_tag": "freeze-cutoff-n1",
+      "scored_files": {
+        "n1/eval/bfcl-summary.json": "a06037ac5b8071f19b13ed5df38d253b52ddbe022e08b5ba9dc9d88d71af359d",
+        "n1/eval/manifest.json": "eebeabeea241ccda07e58b8b32e1f326fd0c81f4810eebf96ebab8670a18441f",
+        "n1/eval/run-summary.json": "ab83337be4ec00bb97217774bf33e9b367d91bee6bd00cd8bc4232e936383d3a",
+        "n1/eval/transient-rows.json": "021953365e8225d7bf90afa4962f109a0cb5c8959653f7147eadd79c095f6e36"
+      },
+      "sha256": "386dca0f5d2a53b7312f7f9eeb12d2057a7b3035af92db99a568ae53db3ee7ba",
+      "split": "evaluation",
+      "study": "N1 stripped error text"
+    },
+    "pairA-dev": {
+      "bytes": 4088310,
+      "calls": 577,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 20,
+        "bfcl|transient|continuation|Qwen/Qwen3-8B": 65,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 192,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 192,
+        "toolmisusebench|None|initial|Qwen/Qwen3-8B": 60,
+        "toolmisusebench|None|retry|Qwen/Qwen3-8B": 48
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment6/dev/A/A-calls.zip",
+      "registration_tag": "prereg-amendment-6",
+      "scored_files": {
+        "amendment6/dev/A/manifest.json": "421a93070dc5da9c59331787d58b8eb9312f8f7bf3e71bef2a40130a11a91fd4",
+        "amendment6/dev/A/run-summary.json": "1e5865e2c0da89374b62e7ad9cfff41d377de67ebdec3ca9729e43789fed95f1",
+        "amendment6/dev/A/transient-rows.json": "b3a3e7edb17b0e5e84aa19f25d45f61f6a95c0a3bb1302737655f616b72f84c7"
+      },
+      "sha256": "d810dd80e74720359c26d7d8102413b07d902832f5e581e45ba16360bb7ca878",
+      "split": "development",
+      "study": "Pair A"
+    },
+    "pairA-eval": {
+      "bytes": 14828747,
+      "calls": 2077,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 78,
+        "bfcl|transient|continuation|Qwen/Qwen3-8B": 231,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 728,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 728,
+        "toolmisusebench|None|fallback|Qwen/Qwen3-32B-AWQ": 96,
+        "toolmisusebench|None|initial|Qwen/Qwen3-8B": 120,
+        "toolmisusebench|None|retry|Qwen/Qwen3-8B": 96
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment6/eval/A/A-calls.zip",
+      "registration_tag": "freeze-cutoff-pair-a",
+      "scored_files": {
+        "amendment6/eval/A/bfcl-rows.json": "4f06481ffafc7048a5821b6d2823a9be45b4e384992e4f152804780496a34195",
+        "amendment6/eval/A/bfcl-summary.json": "fd6dd00353f2cf90668a0f59b85c56bfbc4eae51f02abc795969efa7bdcbd58f",
+        "amendment6/eval/A/manifest.json": "da217f7f347d92e16be5b9ae1d0d9dc6a50ad0e47235b43b8e9166ecbf84a23e",
+        "amendment6/eval/A/run-summary.json": "bb391820bf7d168c1dcf00e14e73923a8816cbb6c3e2758ef8eaeb9cdc6c202b",
+        "amendment6/eval/A/toolmisusebench-records.json": "99a0219e9fab445a7bff3a35c725c0a05c03183dbcca22b2757fe959df0c4ee9",
+        "amendment6/eval/A/toolmisusebench-summary.json": "530f61145210e67d16116e89194819e49f0b3d6b235e2a6506f0d5b705e30c3a"
+      },
+      "sha256": "4c3334bd06daf5e864af4bb1e479dda78b7df8a162699760aaaa8048752d1d86",
+      "split": "evaluation",
+      "study": "Pair A"
+    },
+    "pairB-dev": {
+      "bytes": 3378891,
+      "calls": 344,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|meta-llama/Llama-3.1-8B-Instruct": 20,
+        "bfcl|persistent|continuation|meta-llama/Llama-3.1-8B-Instruct": 41,
+        "bfcl|persistent|fallback|google/gemma-3-27b-it": 77,
+        "bfcl|persistent|small|meta-llama/Llama-3.1-8B-Instruct": 77,
+        "bfcl|transient|continuation|meta-llama/Llama-3.1-8B-Instruct": 41,
+        "bfcl|transient|fallback|google/gemma-3-27b-it": 44,
+        "bfcl|transient|small|meta-llama/Llama-3.1-8B-Instruct": 44
+      },
+      "models": [
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "google/gemma-3-27b-it"
+      ],
+      "path": "docs/evidence/amendment6/dev/B/B-calls.zip",
+      "registration_tag": "prereg-amendment-6",
+      "scored_files": {
+        "amendment6/dev/B/manifest.json": "55cb467f4429c6d2939e6258f8d310e3c7dbc110175102e5bc1af021dfe3e0b4",
+        "amendment6/dev/B/persistent-rows.json": "6d95885d8ccd22436eb9dad09f2c461eacec0ebccce09d0886fc6244bbc9aaed",
+        "amendment6/dev/B/run-summary.json": "291bbefe4151ec8bddef08f2f2517f551968ae11bea213d61bfa5c249c0b4231",
+        "amendment6/dev/B/transient-rows.json": "77e23470f38eb82ba2f8039edb7491396248c8cc6e05b59a1816c6b58cfcf5af"
+      },
+      "sha256": "fa449b1d6125f31441918612df2984094b4ae4c63c679a8e8aef3aa466567b0f",
+      "split": "development",
+      "study": "Pair B"
+    },
+    "pairB-eval": {
+      "bytes": 8385827,
+      "calls": 737,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|meta-llama/Llama-3.1-8B-Instruct": 78,
+        "bfcl|persistent|continuation|meta-llama/Llama-3.1-8B-Instruct": 125,
+        "bfcl|persistent|fallback|google/gemma-3-27b-it": 267,
+        "bfcl|persistent|small|meta-llama/Llama-3.1-8B-Instruct": 267
+      },
+      "models": [
+        "meta-llama/Llama-3.1-8B-Instruct",
+        "google/gemma-3-27b-it"
+      ],
+      "path": "docs/evidence/amendment6/eval/B/B-calls.zip",
+      "registration_tag": "freeze-cutoff-pair-b",
+      "scored_files": {
+        "amendment6/eval/B/bfcl-rows.json": "9e1ea2159b7962d56aa36f3de1645809101bcebe76679ef1616d7f18db0823a2",
+        "amendment6/eval/B/bfcl-summary.json": "f89dddc99620e99bc54909b52025a867d784b8de795926ff2216dcd052be34d5",
+        "amendment6/eval/B/manifest.json": "c18ca4be987b51fb53a22d849b9f9d0412aae6bdb72c67c455bde349bb647746",
+        "amendment6/eval/B/run-summary.json": "6432cdb65db602a22bc20bfdc8022427804e1cdba0f3da3168dad1096a9233b3"
+      },
+      "sha256": "98c046e5acbb107a939047c125e4e814839ac39ce34cc5224b156baf6b3c26f9",
+      "split": "evaluation",
+      "study": "Pair B"
+    },
+    "pairC-eval": {
+      "bytes": 14481485,
+      "calls": 2060,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 78,
+        "bfcl|transient|continuation|Qwen/Qwen3-8B": 214,
+        "bfcl|transient|fallback|Qwen/Qwen2.5-72B-Instruct-AWQ": 728,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 728,
+        "toolmisusebench|None|fallback|Qwen/Qwen2.5-72B-Instruct-AWQ": 96,
+        "toolmisusebench|None|initial|Qwen/Qwen3-8B": 120,
+        "toolmisusebench|None|retry|Qwen/Qwen3-8B": 96
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen2.5-72B-Instruct-AWQ"
+      ],
+      "path": "docs/evidence/amendment7/eval/C/C-calls.zip",
+      "registration_tag": "prereg-amendment-7",
+      "scored_files": {
+        "amendment7/eval/C/bfcl-rows.json": "77115c30de6ebe1037537af5dcf67ea2f23f00d2faa3e4d33687bda238ca9520",
+        "amendment7/eval/C/bfcl-summary.json": "5d8483170f60f971eb1d0a34d9a156a60f3b39da243e67860a354f94ab63bc3e",
+        "amendment7/eval/C/manifest.json": "5c276856b9fcf002ef0b73c2ca87c42a2619e01166d90c64343b3efcd5218900",
+        "amendment7/eval/C/run-summary.json": "d1545afd9956f7cabe23d594d74b66c81f49c175bdd12db79b616fe8cb8cff8c",
+        "amendment7/eval/C/toolmisusebench-records.json": "c7f44825f55c49d53a63177d2bc68face933e96799e8c7c98bff12fee3a20fad",
+        "amendment7/eval/C/toolmisusebench-summary.json": "8dfb270f407f2927298f623d937b59bb0867758015cc199a6f371f842a62ce94"
+      },
+      "sha256": "7103b2ff572d9419f5bc4e120a3d8412d54533ab36e30f17b492b18e0ef16c43",
+      "split": "evaluation",
+      "study": "Pair C (Amendment 7)"
+    }
+  },
+  "datasheet": "release/DATASHEET.md",
+  "description": "Every model call of the UQRoute-TC preregistered BFCL multi-turn post-fault recovery study (Pairs A, B, C and the N1 ablation), with prompts, responses, parsed tool calls, token log probabilities and mean token NLL, plus the scored episode outcomes.",
+  "licenses": {
+    "bfcl_prompts": "Berkeley Function Calling Leaderboard multi-turn data, Apache-2.0",
+    "code": "see the repository's LICENSE (to be chosen by the authors before release)",
+    "model_outputs": {
+      "Qwen/Qwen2.5-72B-Instruct-AWQ": "Qwen License",
+      "Qwen/Qwen3-32B-AWQ": "Apache-2.0",
+      "Qwen/Qwen3-8B": "Apache-2.0",
+      "google/gemma-3-27b-it": "Gemma Terms of Use",
+      "meta-llama/Llama-3.1-8B-Instruct": "Llama 3.1 Community License"
+    },
+    "toolmisusebench_prompts": "ToolMisuseBench (Baral and Sigdel, 2026), CC BY 4.0"
+  },
+  "loader": "tools/release/calls.py",
+  "name": "uqroute-tc-calls-v1",
+  "record_checksums": "each calls/<key>.json in an archive has a calls/<key>.json.sha256",
+  "total_calls": 7066,
+  "unique_calls": {
+    "by_model": {
+      "Qwen/Qwen2.5-72B-Instruct-AWQ": 824,
+      "Qwen/Qwen3-32B-AWQ": 1476,
+      "Qwen/Qwen3-8B": 2107,
+      "google/gemma-3-27b-it": 388,
+      "meta-llama/Llama-3.1-8B-Instruct": 693
+    },
+    "shared": {
+      "pairA-dev+n1-dev": 76,
+      "pairA-eval+n1-eval": 2,
+      "pairA-eval+pairC-eval": 968,
+      "pairA-eval+pairC-eval+n1-eval": 266
+    },
+    "total": 5488
+  }
+}

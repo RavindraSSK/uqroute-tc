@@ -17,7 +17,7 @@ PyPI). No other package is needed.
 | 1 | Every committed evidence file under `docs/evidence/` matches its `.sha256` sidecar. |
 | 2 | Downloads `bfcl-eval==2026.3.23` into `inputs/amendment6/` and checks its SHA-256 (`3bb6dfa5…3a0a`). |
 | 3 | Recomputes the main held-out table from the committed per-episode rows (`bfcl-rows.json`): fault-macro success of every policy and the registered paired group-bootstrap intervals (2,000 draws, seed 42). Both must equal the committed `bfcl-summary.json`. |
-| 4 | Re-runs every secondary, exploratory and post-hoc analysis from the saved calls and requires byte-identical output to the committed evidence: cost and budget curve, token-price sensitivity, N1 error-message ablation, Amendment 7 (72B fallback), signal comparison, per-fault breakdown, rescuability, cross-study headroom (original study and Pairs A, B, C), N2 risk-controlled cutoff. |
+| 4 | Re-runs every secondary, exploratory and post-hoc analysis from the saved calls and requires byte-identical output to the committed evidence: cost and budget curve, token-price sensitivity, N1 error-message ablation, Amendment 7 (72B fallback), signal comparison, per-fault breakdown, rescuability, cross-study headroom (original study and Pairs A, B, C), minimum detectable effect, N2 risk-controlled cutoff. |
 | 5 | Writes the main table to `reproduced/main_table.md` and prints it. |
 
 Exit status 0 means every number reproduced. `--skip-wheel` skips the three analyses that need
@@ -47,3 +47,11 @@ results were known and say so in their output.
 4. In the mirror, run `python -m tools.reproduce --anonymized-mirror`: a few evidence files that
    the reproduction does not read contain identity terms, and the mirror's rewriting changes
    their checksums. Every file the reproduction reads is still checked strictly.
+
+## Data release
+
+Every saved model call (7,066 records, 5,488 unique) is described in
+[`release/DATASHEET.md`](release/DATASHEET.md) and listed with checksums in
+[`release/manifest.json`](release/manifest.json). `python -m tools.release.build --check`
+re-verifies every record and fails if the manifest is stale; `--bundle dist` writes a
+byte-stable `uqroute-tc-calls-v1.tar.gz` (archives, scored files, JSON Lines export, loader).
