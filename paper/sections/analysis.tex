@@ -68,4 +68,4 @@ Taken together, the analyses name three conditions, each necessary.
 \emph{Signal}: the small model's uncertainty must rank its failures; it did for Qwen3-8B and not for Llama-3.1-8B.
 \emph{Price}: the small model must be much cheaper per token than the larger model, because the gate always pays for the small retry; the break-even ratio was \BreakEvenA{} on Pair A.
 Our primary arm met the second condition, barely met the third under GPU-seconds and missed it under the public price list, and lacked the first.
-A deterministic repair, which needs no model at all, met all three more cheaply than any router.
+The rule repair needs none of the three: on the primary arm it alone matches always-fallback (Table~\ref{tab:main}) without calling any model.
