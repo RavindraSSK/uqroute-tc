@@ -1,0 +1,157 @@
+{
+  "split": "evaluation",
+  "plan": {
+    "pair": "B",
+    "arms": [
+      "B.BFCL.original"
+    ],
+    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "models": {
+      "small": "llama8b",
+      "fallback": "gemma27b"
+    },
+    "profiles": {
+      "small": {
+        "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+        "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "dtype": "float16"
+      },
+      "fallback": {
+        "model_id": "google/gemma-3-27b-it",
+        "model_revision": "005ad3404e59d6023443cb575daa05336842228a",
+        "tokenizer_revision": "005ad3404e59d6023443cb575daa05336842228a",
+        "dtype": "bfloat16",
+        "merge_consecutive_roles": true
+      }
+    },
+    "registered_requests": {
+      "small": 1770,
+      "fallback": 944
+    },
+    "projected_seconds": {
+      "small": 6268.547038681019,
+      "fallback": 6059.279227753006
+    },
+    "eval_planned_requests": {
+      "small": 1170,
+      "fallback": 624
+    },
+    "eval_server_starts": {
+      "small": 2,
+      "fallback": 1
+    },
+    "eval_projected_seconds": {
+      "small": 4320.490567922013,
+      "fallback": 4093.4832459930044
+    }
+  },
+  "cutoffs": {
+    "B.BFCL.original": {
+      "gate": 0.11221731776795958,
+      "hybrid": 0.10829795272366027
+    }
+  },
+  "cutoff_sha256s": {
+    "B.BFCL.original": "19cdaf7ae5a63667e8e303fc92f6bc2ccf5e11c0fee79ceb23e592614a706543"
+  },
+  "bfcl_setting": "persistent",
+  "dev_run_manifest_sha256": "55cb467f4429c6d2939e6258f8d310e3c7dbc110175102e5bc1af021dfe3e0b4",
+  "freeze_tag": "freeze-cutoff-pair-b",
+  "freeze_commit": "a10daf67e7a18cd82a5869be7d5802fab7a83264",
+  "case_ids": [
+    "multi_turn_base_1",
+    "multi_turn_base_100",
+    "multi_turn_base_101",
+    "multi_turn_base_104",
+    "multi_turn_base_105",
+    "multi_turn_base_107",
+    "multi_turn_base_108",
+    "multi_turn_base_11",
+    "multi_turn_base_110",
+    "multi_turn_base_112",
+    "multi_turn_base_113",
+    "multi_turn_base_117",
+    "multi_turn_base_118",
+    "multi_turn_base_119",
+    "multi_turn_base_121",
+    "multi_turn_base_122",
+    "multi_turn_base_125",
+    "multi_turn_base_126",
+    "multi_turn_base_127",
+    "multi_turn_base_130",
+    "multi_turn_base_137",
+    "multi_turn_base_139",
+    "multi_turn_base_140",
+    "multi_turn_base_142",
+    "multi_turn_base_143",
+    "multi_turn_base_145",
+    "multi_turn_base_146",
+    "multi_turn_base_149",
+    "multi_turn_base_15",
+    "multi_turn_base_150",
+    "multi_turn_base_153",
+    "multi_turn_base_157",
+    "multi_turn_base_158",
+    "multi_turn_base_161",
+    "multi_turn_base_162",
+    "multi_turn_base_165",
+    "multi_turn_base_168",
+    "multi_turn_base_172",
+    "multi_turn_base_173",
+    "multi_turn_base_176",
+    "multi_turn_base_177",
+    "multi_turn_base_179",
+    "multi_turn_base_181",
+    "multi_turn_base_182",
+    "multi_turn_base_183",
+    "multi_turn_base_186",
+    "multi_turn_base_187",
+    "multi_turn_base_19",
+    "multi_turn_base_190",
+    "multi_turn_base_193",
+    "multi_turn_base_21",
+    "multi_turn_base_24",
+    "multi_turn_base_25",
+    "multi_turn_base_28",
+    "multi_turn_base_3",
+    "multi_turn_base_33",
+    "multi_turn_base_34",
+    "multi_turn_base_37",
+    "multi_turn_base_39",
+    "multi_turn_base_4",
+    "multi_turn_base_40",
+    "multi_turn_base_43",
+    "multi_turn_base_45",
+    "multi_turn_base_47",
+    "multi_turn_base_49",
+    "multi_turn_base_51",
+    "multi_turn_base_53",
+    "multi_turn_base_63",
+    "multi_turn_base_66",
+    "multi_turn_base_68",
+    "multi_turn_base_72",
+    "multi_turn_base_73",
+    "multi_turn_base_75",
+    "multi_turn_base_79",
+    "multi_turn_base_8",
+    "multi_turn_base_87",
+    "multi_turn_base_92",
+    "multi_turn_base_93"
+  ],
+  "panel_sha256": "2c365fbe46ce4eca84b310e3e6be2063de0113b0aa06a433594fb31cf7863b21",
+  "bfcl_wheel_sha256": "3bb6dfa5f0c68ad403c9ec50b00db2bb3b4cc9b38ab1ff33f48fe30d853d3a0a",
+  "project_revision": "a10daf67e7a18cd82a5869be7d5802fab7a83264",
+  "image": "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90",
+  "sampling": {
+    "temperature": 0.01,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "max_tokens": 256,
+    "logprobs": true,
+    "top_logprobs": 5
+  },
+  "toolmisusebench": null
+}
