@@ -1,0 +1,14 @@
+{
+  "purpose": "Token-price sensitivity for docs/research_track_v1/COST_ANALYSIS_PLAN_V1.md (Dollar conversion, Sensitivity). Fixed before the token analysis ran.",
+  "provider": "DeepInfra",
+  "url": "https://deepinfra.com/pricing",
+  "fetched": "2026-12-10",
+  "page_date": "none printed (footer: (c) 2026 DeepInfra)",
+  "units": "US dollars per 1M tokens, serverless, no cached-input discount",
+  "roles": {
+    "A.small":    {"study_model": "Qwen/Qwen3-8B (FP16)",          "priced_as": "Qwen3-14B", "input": 0.12, "output": 0.24, "match": "nearest listed size; no Qwen3-8B on the page"},
+    "A.fallback": {"study_model": "Qwen/Qwen3-32B-AWQ",            "priced_as": "Qwen3-32B", "input": 0.08, "output": 0.28, "match": "same model; provider precision may differ"},
+    "B.small":    {"study_model": "meta-llama/Llama-3.1-8B-Instruct (BF16)", "priced_as": "Meta-Llama-3.1-8B-Instruct-Turbo", "input": 0.02, "output": 0.04, "match": "same model, provider's Turbo variant; no plain Instruct listed"},
+    "B.fallback": {"study_model": "google/gemma-3-27b-it (BF16)",  "priced_as": "gemma-3-27b-it", "input": 0.08, "output": 0.16, "match": "same model"}
+  }
+}
