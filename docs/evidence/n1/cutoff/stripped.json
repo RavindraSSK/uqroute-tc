@@ -1,0 +1,29 @@
+{
+  "arm": "stripped",
+  "split": "development",
+  "fault_setting": "transient",
+  "optional_referral_fraction": 0.25,
+  "cutoffs": {
+    "gate": {
+      "cutoff": 0.0009416169857326457,
+      "eligible": 80,
+      "scored": 80,
+      "mandatory": 0,
+      "optional_target": 20,
+      "optional_realized": 20,
+      "status": "frozen"
+    },
+    "hybrid": {
+      "cutoff": 0.00021037568665386393,
+      "eligible": 16,
+      "scored": 16,
+      "mandatory": 0,
+      "optional_target": 4,
+      "optional_realized": 4,
+      "status": "frozen"
+    }
+  },
+  "source_arm_sha256": "6bb09f4935d02401108b41f2110151a3252102cd1a103c4451710b0b1eb9557f",
+  "run_manifest_sha256": "6704fa21eb8efe8f0bb2c57e1bc14ab489b7ea2067d763f7437ab9568849ec75",
+  "project_revision": "d5592d6dde1b6822616cac660fc18119ad1cda68"
+}
