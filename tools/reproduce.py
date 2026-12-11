@@ -51,6 +51,8 @@ USED = (
     "exploratory/",
     "cost/",
     "n2/",
+    "bfcl_evaluation_v1.json",
+    "held_out_summary_metrics_v1.json",
 )
 
 
@@ -139,6 +141,7 @@ def analyses(wheel):
     from tools.analysis_v1 import (
         amendment7_analysis,
         cost_analysis,
+        cross_study,
         fault_breakdown,
         n2_risk_cutoff,
         price_sensitivity,
@@ -157,6 +160,7 @@ def analyses(wheel):
         ("N2 risk-controlled cutoff (post-hoc)", "n2/risk_cutoff.json", n2_risk_cutoff.analyse),
         ("Amendment 7 (72B fallback)", "amendment7/analysis.json", amendment7_analysis.analyse),
         ("rescuability (exploratory)", "exploratory/rescuability.json", rescuability.analyse),
+        ("cross-study headroom (exploratory)", "exploratory/cross_study.json", cross_study.analyse),
     ]
     if wheel is not None:
         items += [

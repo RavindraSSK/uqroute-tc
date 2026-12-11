@@ -1,0 +1,513 @@
+{
+  "status": "exploratory (not preregistered; written after every result was known)",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "groups": "registered group list"
+  },
+  "studies": {
+    "original": {
+      "label": "Original (Qwen2.5-7B -> Qwen2.5-14B-AWQ)",
+      "tag": "results-v1 (BFCL_MULTITURN_RECOVERY_RESULTS_V1.md)",
+      "archive_sha256": "fe4ff05b73c3a1f0f9bdae080e47a563b232a1e891a598b30d52b4aaf9513a6e",
+      "arms": {
+        "original": {
+          "exposed": 304,
+          "rates": {
+            "small": 0.7072368421052632,
+            "fallback": 0.756578947368421,
+            "gate": 0.7730263157894737,
+            "matched_random": 0.7455086114192763,
+            "repair": 0.7763157894736842,
+            "hybrid": 0.8388157894736842,
+            "oracle": 0.805921052631579
+          },
+          "registered_gate_minus_matched_random": {
+            "estimate": 0.027517704370197443,
+            "ci95": [
+              0.005077776719050958,
+              0.05272973568506809
+            ]
+          },
+          "derived": {
+            "gate_minus_matched_random": 0.027517704370197404,
+            "headroom.oracle_minus_matched_random": 0.060412441212302714,
+            "capture": 0.4554973084682026,
+            "fallback_minus_small": 0.049342105263157854,
+            "rescuable": 0.09868421052631582
+          },
+          "intervals": null,
+          "intervals_note": "per-episode archive not committed; point estimates only"
+        },
+        "structured": {
+          "exposed": 304,
+          "rates": {
+            "small": 0.6381578947368421,
+            "fallback": 0.7467105263157895,
+            "gate": 0.7532894736842105,
+            "matched_random": 0.7246485457063712,
+            "repair": 0.7763157894736842,
+            "hybrid": 0.8388157894736842,
+            "oracle": 0.8125
+          },
+          "registered_gate_minus_matched_random": {
+            "estimate": 0.028640927977839334,
+            "ci95": [
+              -0.00023817455029979907,
+              0.05802005012531328
+            ]
+          },
+          "derived": {
+            "gate_minus_matched_random": 0.028640927977839348,
+            "headroom.oracle_minus_matched_random": 0.08785145429362884,
+            "capture": 0.32601541099264925,
+            "fallback_minus_small": 0.10855263157894735,
+            "rescuable": 0.17434210526315785
+          },
+          "intervals": null,
+          "intervals_note": "per-episode archive not committed; point estimates only"
+        }
+      }
+    },
+    "A": {
+      "label": "Pair A (Qwen3-8B -> Qwen3-32B-AWQ)",
+      "tag": "results-heldout-v1",
+      "arms": {
+        "original": {
+          "exposed": 312,
+          "rates": {
+            "small": 0.6858974358974359,
+            "fallback": 0.7564102564102564,
+            "gate": 0.7435897435897436,
+            "matched_random": 0.7342209072978303,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.782051282051282,
+            "oracle": 0.7692307692307692
+          },
+          "registered_gate_minus_matched_random": {
+            "estimate": 0.009368836291913216,
+            "ci95": [
+              -0.004219409282700421,
+              0.023060273060273064
+            ]
+          },
+          "derived": {
+            "gate_minus_matched_random": 0.009368836291913318,
+            "headroom.oracle_minus_matched_random": 0.03500986193293887,
+            "capture": 0.26760563380281976,
+            "fallback_minus_small": 0.07051282051282048,
+            "rescuable": 0.08333333333333326
+          },
+          "intervals": {
+            "gate_minus_matched_random": {
+              "estimate": 0.009368836291913318,
+              "ci95": [
+                -0.0042194092827004814,
+                0.02306027306027303
+              ]
+            },
+            "headroom.oracle_minus_matched_random": {
+              "estimate": 0.03500986193293887,
+              "ci95": [
+                0.024243918474687765,
+                0.04676199868507569
+              ]
+            },
+            "capture": {
+              "estimate": 0.26760563380281976,
+              "ci95": [
+                -0.11920529801324417,
+                0.6685552407931992
+              ]
+            },
+            "fallback_minus_small": {
+              "estimate": 0.07051282051282048,
+              "ci95": [
+                0.04220779220779214,
+                0.10064935064935066
+              ]
+            },
+            "rescuable": {
+              "estimate": 0.08333333333333326,
+              "ci95": [
+                0.05769230769230771,
+                0.11038961038961037
+              ]
+            }
+          }
+        },
+        "structured": {
+          "exposed": 312,
+          "rates": {
+            "small": 0.717948717948718,
+            "fallback": 0.7467948717948718,
+            "gate": 0.75,
+            "matched_random": 0.733440170940171,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7916666666666666,
+            "oracle": 0.7692307692307693
+          },
+          "registered_gate_minus_matched_random": {
+            "estimate": 0.01655982905982906,
+            "ci95": [
+              0.0014792899408284012,
+              0.032217782217782216
+            ]
+          },
+          "derived": {
+            "gate_minus_matched_random": 0.016559829059829,
+            "headroom.oracle_minus_matched_random": 0.035790598290598274,
+            "capture": 0.46268656716417766,
+            "fallback_minus_small": 0.028846153846153855,
+            "rescuable": 0.05128205128205132
+          },
+          "intervals": {
+            "gate_minus_matched_random": {
+              "estimate": 0.016559829059829,
+              "ci95": [
+                0.0014792899408283544,
+                0.032217782217782265
+              ]
+            },
+            "headroom.oracle_minus_matched_random": {
+              "estimate": 0.035790598290598274,
+              "ci95": [
+                0.022841609866926293,
+                0.04990842490842495
+              ]
+            },
+            "capture": {
+              "estimate": 0.46268656716417766,
+              "ci95": [
+                0.044117647058822165,
+                0.8673469387755091
+              ]
+            },
+            "fallback_minus_small": {
+              "estimate": 0.028846153846153855,
+              "ci95": [
+                0.0,
+                0.05769230769230771
+              ]
+            },
+            "rescuable": {
+              "estimate": 0.05128205128205132,
+              "ci95": [
+                0.028846153846153855,
+                0.07467532467532467
+              ]
+            }
+          }
+        }
+      }
+    },
+    "B": {
+      "label": "Pair B (Llama-3.1-8B -> Gemma-3-27B)",
+      "tag": "results-heldout-v1",
+      "arms": {
+        "original": {
+          "exposed": 148,
+          "rates": {
+            "small": 0.08108108108108109,
+            "fallback": 0.31081081081081086,
+            "gate": 0.25,
+            "matched_random": 0.236120356810012,
+            "repair": 0.1891891891891892,
+            "hybrid": 0.7635135135135136,
+            "oracle": 0.35135135135135137
+          },
+          "registered_gate_minus_matched_random": {
+            "estimate": 0.013879643189988019,
+            "ci95": [
+              -0.010734256423911596,
+              0.04421768707482993
+            ]
+          },
+          "derived": {
+            "gate_minus_matched_random": 0.013879643189987995,
+            "headroom.oracle_minus_matched_random": 0.11523099454133937,
+            "capture": 0.12045060658578836,
+            "fallback_minus_small": 0.22972972972972977,
+            "rescuable": 0.2702702702702703
+          },
+          "intervals": {
+            "gate_minus_matched_random": {
+              "estimate": 0.013879643189988022,
+              "ci95": [
+                -0.01073425642391157,
+                0.0442176870748299
+              ]
+            },
+            "headroom.oracle_minus_matched_random": {
+              "estimate": 0.1152309945413394,
+              "ci95": [
+                0.0741139846743295,
+                0.16250198633402196
+              ]
+            },
+            "capture": {
+              "estimate": 0.12045060658578857,
+              "ci95": [
+                -0.10005806077027289,
+                0.404303880013042
+              ]
+            },
+            "fallback_minus_small": {
+              "estimate": 0.22972972972972977,
+              "ci95": [
+                0.1640625,
+                0.3068181818181818
+              ]
+            },
+            "rescuable": {
+              "estimate": 0.2702702702702703,
+              "ci95": [
+                0.2121212121212121,
+                0.33620689655172414
+              ]
+            }
+          }
+        }
+      }
+    },
+    "C": {
+      "label": "Pair C (Qwen3-8B -> Qwen2.5-72B-Instruct-AWQ)",
+      "tag": "results-amendment-7",
+      "arms": {
+        "original": {
+          "exposed": 312,
+          "rates": {
+            "small": 0.6858974358974359,
+            "fallback": 0.7211538461538461,
+            "gate": 0.7275641025641025,
+            "matched_random": 0.7109631821170282,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.7724358974358975,
+            "oracle": 0.7403846153846154
+          },
+          "registered_gate_minus_matched_random": {
+            "estimate": 0.016600920447074296,
+            "ci95": [
+              0.003746253746253746,
+              0.029637029637029636
+            ]
+          },
+          "derived": {
+            "gate_minus_matched_random": 0.016600920447074285,
+            "headroom.oracle_minus_matched_random": 0.02942143326758717,
+            "capture": 0.5642458100558646,
+            "fallback_minus_small": 0.03525641025641024,
+            "rescuable": 0.054487179487179516
+          },
+          "intervals": {
+            "gate_minus_matched_random": {
+              "estimate": 0.016600920447074285,
+              "ci95": [
+                0.0037462537462537027,
+                0.029637029637029633
+              ]
+            },
+            "headroom.oracle_minus_matched_random": {
+              "estimate": 0.02942143326758717,
+              "ci95": [
+                0.01849112426035504,
+                0.04220779220779225
+              ]
+            },
+            "capture": {
+              "estimate": 0.5642458100558646,
+              "ci95": [
+                0.15217391304347985,
+                0.8994845360824746
+              ]
+            },
+            "fallback_minus_small": {
+              "estimate": 0.03525641025641024,
+              "ci95": [
+                0.0064102564102563875,
+                0.06730769230769229
+              ]
+            },
+            "rescuable": {
+              "estimate": 0.054487179487179516,
+              "ci95": [
+                0.03205128205128205,
+                0.08116883116883111
+              ]
+            }
+          }
+        },
+        "structured": {
+          "exposed": 312,
+          "rates": {
+            "small": 0.717948717948718,
+            "fallback": 0.733974358974359,
+            "gate": 0.7435897435897436,
+            "matched_random": 0.7266190006574622,
+            "repair": 0.7564102564102564,
+            "hybrid": 0.782051282051282,
+            "oracle": 0.7564102564102564
+          },
+          "registered_gate_minus_matched_random": {
+            "estimate": 0.016970742932281395,
+            "ci95": [
+              0.0041788380395975325,
+              0.03197013956507627
+            ]
+          },
+          "derived": {
+            "gate_minus_matched_random": 0.016970742932281402,
+            "headroom.oracle_minus_matched_random": 0.029791255752794177,
+            "capture": 0.569655172413794,
+            "fallback_minus_small": 0.01602564102564108,
+            "rescuable": 0.038461538461538436
+          },
+          "intervals": {
+            "gate_minus_matched_random": {
+              "estimate": 0.016970742932281402,
+              "ci95": [
+                0.004178838039597621,
+                0.03197013956507622
+              ]
+            },
+            "headroom.oracle_minus_matched_random": {
+              "estimate": 0.029791255752794177,
+              "ci95": [
+                0.017024642024642045,
+                0.04483016983016985
+              ]
+            },
+            "capture": {
+              "estimate": 0.569655172413794,
+              "ci95": [
+                0.1772151898734148,
+                0.8992248062015528
+              ]
+            },
+            "fallback_minus_small": {
+              "estimate": 0.01602564102564108,
+              "ci95": [
+                -0.009740259740259716,
+                0.044871794871794934
+              ]
+            },
+            "rescuable": {
+              "estimate": 0.038461538461538436,
+              "ci95": [
+                0.01898734177215189,
+                0.0641025641025641
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "robustbench_tc_postfault": {
+    "bootstrap": {
+      "draws": 2000,
+      "grouping": "benchmark_stratified_canonical_base_id",
+      "seed": 1729,
+      "weighting": "case"
+    },
+    "fallback": "Qwen2.5-14B-AWQ",
+    "models": {
+      "llama3b": {
+        "official_reference_compliance": {
+          "episodes": 258,
+          "groups": 43,
+          "small_only_correct": 126,
+          "gated_correct": 87,
+          "always_fallback_correct": 87,
+          "gated_fallback_calls": 258,
+          "gate_minus_matched_random": {
+            "estimate": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "tooleyes_relevance": {
+          "episodes": 90,
+          "groups": 15,
+          "small_only_correct": 43,
+          "gated_correct": 50,
+          "always_fallback_correct": 50,
+          "gated_fallback_calls": 90,
+          "gate_minus_matched_random": {
+            "estimate": 0,
+            "ci95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "qwen15b": {
+        "official_reference_compliance": {
+          "episodes": 234,
+          "groups": 39,
+          "small_only_correct": 19,
+          "gated_correct": 88,
+          "always_fallback_correct": 88,
+          "gated_fallback_calls": 187,
+          "gate_minus_matched_random": {
+            "estimate": -0.00641025641025641,
+            "ci95": [
+              -0.02735042735042735,
+              0.010256410256410256
+            ]
+          }
+        },
+        "tooleyes_relevance": {
+          "episodes": 90,
+          "groups": 15,
+          "small_only_correct": 61,
+          "gated_correct": 58,
+          "always_fallback_correct": 43,
+          "gated_fallback_calls": 30,
+          "gate_minus_matched_random": {
+            "estimate": 0.04777777777777778,
+            "ci95": [
+              -0.009999999999999995,
+              0.1088888888888889
+            ]
+          }
+        }
+      },
+      "qwen7b": {
+        "official_reference_compliance": {
+          "episodes": 258,
+          "groups": 43,
+          "small_only_correct": 31,
+          "gated_correct": 93,
+          "always_fallback_correct": 85,
+          "gated_fallback_calls": 203,
+          "gate_minus_matched_random": {
+            "estimate": 0.029069767441860465,
+            "ci95": [
+              0.010843023255813954,
+              0.050387596899224806
+            ]
+          }
+        },
+        "tooleyes_relevance": {
+          "episodes": 90,
+          "groups": 15,
+          "small_only_correct": 31,
+          "gated_correct": 40,
+          "always_fallback_correct": 42,
+          "gated_fallback_calls": 67,
+          "gate_minus_matched_random": {
+            "estimate": 0.012222222222222221,
+            "ci95": [
+              -0.03333333333333333,
+              0.05666666666666667
+            ]
+          }
+        }
+      }
+    }
+  }
+}
