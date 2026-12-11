@@ -1,0 +1,86 @@
+{
+  "split": "development",
+  "plan": {
+    "pair": "B",
+    "arms": [
+      "B.BFCL.original"
+    ],
+    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "models": {
+      "small": "llama8b",
+      "fallback": "gemma27b"
+    },
+    "profiles": {
+      "small": {
+        "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+        "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "tokenizer_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+        "dtype": "float16"
+      },
+      "fallback": {
+        "model_id": "google/gemma-3-27b-it",
+        "model_revision": "005ad3404e59d6023443cb575daa05336842228a",
+        "tokenizer_revision": "005ad3404e59d6023443cb575daa05336842228a",
+        "dtype": "bfloat16",
+        "merge_consecutive_roles": true
+      }
+    },
+    "registered_requests": {
+      "small": 1770,
+      "fallback": 944
+    },
+    "projected_seconds": {
+      "small": 6268.547038681019,
+      "fallback": 6059.279227753006
+    },
+    "dev_planned_requests": {
+      "small": 580,
+      "fallback": 320
+    },
+    "dev_server_starts": {
+      "small": 4,
+      "fallback": 2
+    },
+    "dev_projected_seconds": {
+      "small": 2539.1996267240065,
+      "fallback": 2486.158144882002
+    }
+  },
+  "case_ids": [
+    "multi_turn_base_102",
+    "multi_turn_base_103",
+    "multi_turn_base_109",
+    "multi_turn_base_111",
+    "multi_turn_base_114",
+    "multi_turn_base_115",
+    "multi_turn_base_116",
+    "multi_turn_base_131",
+    "multi_turn_base_138",
+    "multi_turn_base_141",
+    "multi_turn_base_144",
+    "multi_turn_base_154",
+    "multi_turn_base_164",
+    "multi_turn_base_166",
+    "multi_turn_base_167",
+    "multi_turn_base_17",
+    "multi_turn_base_191",
+    "multi_turn_base_42",
+    "multi_turn_base_88",
+    "multi_turn_base_9"
+  ],
+  "panel_sha256": "2c365fbe46ce4eca84b310e3e6be2063de0113b0aa06a433594fb31cf7863b21",
+  "bfcl_wheel_sha256": "3bb6dfa5f0c68ad403c9ec50b00db2bb3b4cc9b38ab1ff33f48fe30d853d3a0a",
+  "project_revision": "0743c6f4f5114b8b673b901466011028a34073da",
+  "image": "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90",
+  "sampling": {
+    "temperature": 0.01,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "max_tokens": 256,
+    "logprobs": true,
+    "top_logprobs": 5
+  },
+  "toolmisusebench": null
+}

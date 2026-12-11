@@ -1,0 +1,841 @@
+{
+  "arm": "B.BFCL.original",
+  "split": "development",
+  "fault_setting": "persistent",
+  "decision": "development_complete",
+  "request_sha256s": {
+    "calls/initial/multi_turn_base_102.json": "65bcab7754185fbe0ebe0d6bc2a200c487e2298e8491d2677a30866be523251d",
+    "calls/initial/multi_turn_base_103.json": "c9a3bd495a66aa9585c23d69702dd8ca2a9383f34bde25f3aba45e56eea84308",
+    "calls/initial/multi_turn_base_109.json": "a1752da333c3956e86cb799d80827996dc9225686a13d25b9004ada37f3663a9",
+    "calls/initial/multi_turn_base_111.json": "9235f877689c6cddeeaf6d4d9df1dc7af76fcb0cedb1ea1d16edd563af972865",
+    "calls/initial/multi_turn_base_114.json": "f40b7d43ce72f2818afe4fb667c10300126fe43ba4fba617fc545bc03cd8e9a9",
+    "calls/initial/multi_turn_base_115.json": "8cc1c8df5924de2a12bb4c8d43153e9fc8b5cfa606bb76dee026ca9ab596ab31",
+    "calls/initial/multi_turn_base_116.json": "1592cdf1d2df8468bf401e72ffacf68592cd1cb5d425053488ee616769e2213c",
+    "calls/initial/multi_turn_base_131.json": "4711a5cd9362048717ba818233ed87f3776fdad1dc6dd1e98945653a31fedf96",
+    "calls/initial/multi_turn_base_138.json": "ae61a41eb3cdb042a2ac3ba28711a94a39cd9258d9cb6d2f1377bf5d3bfb9e34",
+    "calls/initial/multi_turn_base_141.json": "df68a69d121e6637657f012f2f7aa65d1f492ae8ba1215cb0f5b8976786add0e",
+    "calls/initial/multi_turn_base_144.json": "da6b9a99f1c7d43d11f1cc6d7cd86441c044d68da51e73b93f24ac580650daa0",
+    "calls/initial/multi_turn_base_154.json": "85005ad264d10582aa91221bbd1cb2e2351898eb992541327903f2b3e95e3eee",
+    "calls/initial/multi_turn_base_164.json": "b26df12efe8a839b619a074620298f06d0a14b3d7cd962d7a078059a082a1db7",
+    "calls/initial/multi_turn_base_166.json": "e2de2812aa0b560d55682ea6f58c5dfdfcf3d5c2ef17431f1189d6c78cb7f7d1",
+    "calls/initial/multi_turn_base_167.json": "b3d6a698af23218e3b7f69ed84294aaa2519080cf16d0ddb3419181aeba161a2",
+    "calls/initial/multi_turn_base_17.json": "1131dcca9bb3ae7f1c001537f17eb9be81721d6b056b1fca20e2a365c38599d6",
+    "calls/initial/multi_turn_base_191.json": "9d10a78aed50a5c5e31e3592abafcdae5b6fb56297af0bc23a7f9c8cef59c9c0",
+    "calls/initial/multi_turn_base_42.json": "85970b3b83592faa1044e79a352b46cb5bbda45a20051e26a87bff877d1fbe4f",
+    "calls/initial/multi_turn_base_88.json": "9eb1ec0c67049f59a96b791bcd3f90cba42be56327d319e078ed8b5def6199c6",
+    "calls/initial/multi_turn_base_9.json": "7af967fabf50cae0e7c86b58c022d1ccc834bc86bc7848ca156cdb3432566f8f",
+    "calls/persistent/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/1-0.json": "4df066f54f0b085f44b819c610c133ff7398a7c0e4cffcff04c15407e239c9b6",
+    "calls/persistent/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/2-0.json": "a079b3e6755bbc5c5cac83e2ace46946a6f9babf1a0c33dfe218856aa49c3f8e",
+    "calls/persistent/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/3-0.json": "30d4a0b41ac73d560cb054ab5e69855e13ccd7de7f077c58959ff63c1a9fd761",
+    "calls/persistent/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/4-0.json": "8f150ecea626bf1a516b367019d8c8542523cc9fb2fbc6e7a810e3847b1d5047",
+    "calls/persistent/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/1-0.json": "40f04338f60147a0566701a9e28bf6f155c7326a60c7b9dd73430d471c84ac85",
+    "calls/persistent/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/2-0.json": "561b41740c6b088803b89f19c011748ff879373032def0e047afd4796540c41d",
+    "calls/persistent/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/3-0.json": "199455d170d3320083a78792994d2f400e79d5917782108dae9c0b516ebe457b",
+    "calls/persistent/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/4-0.json": "62a8f5ca0b746ce259d356ce32d2849b913dbbebd2b849758ede4d0f4dba6c50",
+    "calls/persistent/continuation/multi_turn_base_103/1861a0afe5f1e4968e2db185a202eef21c9e4237612f1a3668d80cd54a3ac2f5/1-0.json": "2c1b0b97d87747523180f35b5a44ece03d32cea59e6f18a0a043c7e71d73e046",
+    "calls/persistent/continuation/multi_turn_base_103/1861a0afe5f1e4968e2db185a202eef21c9e4237612f1a3668d80cd54a3ac2f5/2-0.json": "cf3118eb12f0b49beb24fe5bbf724778c01c56207cc527dff380744b770b7bad",
+    "calls/persistent/continuation/multi_turn_base_103/1861a0afe5f1e4968e2db185a202eef21c9e4237612f1a3668d80cd54a3ac2f5/2-1.json": "29c933676dbfa2fad8928aac2efb167b06a358f6ce97199853ce2bc6addccca6",
+    "calls/persistent/continuation/multi_turn_base_103/341f6a2323cafac488ff86dcfda0fc6bf19ab7f83820b902ca6fd29b3dc6996f/1-0.json": "b57c9eab034e30a1f80ce976b6b75ec3c51b976e3ca8de9419f2d834f8542f39",
+    "calls/persistent/continuation/multi_turn_base_103/341f6a2323cafac488ff86dcfda0fc6bf19ab7f83820b902ca6fd29b3dc6996f/2-0.json": "06c14e36fbd0afaf847725a78b60100a5d8c1eff6a954c169eb3d02a7e7be505",
+    "calls/persistent/continuation/multi_turn_base_103/341f6a2323cafac488ff86dcfda0fc6bf19ab7f83820b902ca6fd29b3dc6996f/2-1.json": "b65064738f4563c6b5ddc36221444a4e21fc9e311fcc1264fd0e484299a251f8",
+    "calls/persistent/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/1-0.json": "48a13002e09361fc0e73a481ce326f4df9e583e4d7d426236fd670a7ed8173c9",
+    "calls/persistent/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/2-0.json": "be8ad41a1af2df22a0888d2b39ec750750e0955fd2da600ae6f4933f2733eb6a",
+    "calls/persistent/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/2-1.json": "e58ce37657977dbe42f9f01f279a79dd282a8bdb78a3496f77b4b46dd5d399c1",
+    "calls/persistent/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/1-0.json": "955b67321ddaff9c8a2fd6dd64fcbce151bd41b72bcc9d0cb3baf80de1684387",
+    "calls/persistent/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/2-0.json": "ade706e48a25271d8ccf732c4be836229e37b127d2c4cb1e3ebd0e05ecc74b4b",
+    "calls/persistent/continuation/multi_turn_base_111/b04e24c29ea6de84743b8f21e5b2d0bcb8366a77d4b069f72b9efd5b1b0e4250/1-0.json": "9eff1719ad033ec92d483f83c1fcf2ce560cda340ed1305573eb2940874183a3",
+    "calls/persistent/continuation/multi_turn_base_111/cddab4ada5ad343aa9b7abb68f758814655f75e8228852f9b430923cc3d9cd78/1-0.json": "215360c239cd34e1093adadf9e7a8d1bf9aa250b74e2df1878dca5367e6852bd",
+    "calls/persistent/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/1-0.json": "223afb69fec5bf75b73dabcf68debb60e78efece570fae6a079e6be507189744",
+    "calls/persistent/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/2-0.json": "a9ef7de675fb11274c9496b8a7b3f080b56bcbe9da27c520a6da6ad671bccc7f",
+    "calls/persistent/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/3-0.json": "832176bf2815e37414a4d0e72ea8d3070cd9863ea123befe05c93152863c3125",
+    "calls/persistent/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/4-0.json": "71d934c01726323968ea2999cb12da052845bd685872f6247c0fb5cd7b031936",
+    "calls/persistent/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/5-0.json": "0ee64c1a6961c26d547c1dedda77fce9ca6b57a3c78d9b07b3e0a4aae2b2e8d1",
+    "calls/persistent/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/1-0.json": "5bac2e96d94e0d5ce4dd5747450c4998f85a66003e76fa5558e99c48aa354d02",
+    "calls/persistent/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/2-0.json": "4888a81664e991c66e650afe1c848f7e7c9ab7c8d1089188c7b8478606b0a8f2",
+    "calls/persistent/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/3-0.json": "08d781d53149bbe398df1630e522fc8ed4410fcbb6697754b6f715e0b1c1b7ad",
+    "calls/persistent/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/4-0.json": "2238f760e718e52f0927667c878646a2d69478d7c28bbbce495e6a9878fc3b09",
+    "calls/persistent/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/5-0.json": "7843680112bddb1c8f8d0334ff6ab261f138b91e2b066f1b29a885a930c6320d",
+    "calls/persistent/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/1-0.json": "ced5a2fc489e7ce73b90998980c0e605b4eaf919f0731ac32930f9a775c4e95e",
+    "calls/persistent/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/2-0.json": "90eea01a742c06af53a7ac416c3217713d56bce75aa8bd28b53cf0f4c1cd6bc3",
+    "calls/persistent/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/2-1.json": "d0d7eb72c2516fb23e197e520758ab120ee279ccbdb244e41f9136970dc55642",
+    "calls/persistent/continuation/multi_turn_base_144/21f30997a903d3290c67e22070a9ddaf6268b01837b1b6180abb4e8bf25e11bd/1-0.json": "4d65370c51710affa94399480ea3fb541b9c156033eba5fe65294d3a503775bf",
+    "calls/persistent/continuation/multi_turn_base_17/4287a35f44eed78846d465b84d59417d03984fd8162c5741f522a96b525d56fe/1-0.json": "14830bc411948d1f8c3d4e138f3a8877d56f49c53f2a9020a8ba2b4d3bc13ae1",
+    "calls/persistent/continuation/multi_turn_base_17/4287a35f44eed78846d465b84d59417d03984fd8162c5741f522a96b525d56fe/1-1.json": "60e25acdb113010d1f8dce28cba3057d8a0a32fe4497ab9207dd0ba96ee1e158",
+    "calls/persistent/continuation/multi_turn_base_17/5525833008ac580cfbf6d7e68a308150577bd1d697efa3351023611c0db99351/1-0.json": "1184765497a615ea9bf73d038b9601026a7865bd2a56e2ecec73ceab1e215dbe",
+    "calls/persistent/continuation/multi_turn_base_17/5525833008ac580cfbf6d7e68a308150577bd1d697efa3351023611c0db99351/1-1.json": "dd9dde2cdb9557f7b141c457078c48e7ac2db9b25db67b9721c81e1e44efb6f9",
+    "calls/persistent/continuation/multi_turn_base_42/29aa905a00ad635ed4274a7131fbdaf63399e2060799d1342aa54ea0affd3456/1-0.json": "2b6605fa7d2938a75b3becabdfe880ab193db6b8509d4fc6b758768a1dff958d",
+    "calls/persistent/continuation/multi_turn_base_42/29aa905a00ad635ed4274a7131fbdaf63399e2060799d1342aa54ea0affd3456/2-0.json": "a731b963af90201bda494be8e4ff2b43de26ce05c76c4c6a02bf232e89532a34",
+    "calls/persistent/fallback/multi_turn_base_102/adversarial_error/original/hybrid.json": "1db2b1f8393a1c3382b38316289e0e50cfc885924ba20c8afc46381f2208f8a8",
+    "calls/persistent/fallback/multi_turn_base_102/adversarial_error/original/standard.json": "744ec261c426459664c989309b881a082cdf10cf3a280f41c2bd2789c75efd76",
+    "calls/persistent/fallback/multi_turn_base_102/rate_limit/original/hybrid.json": "c0ea5d8cc4d6a61f4701eb5bbff6de1bd71bd22d6bd2f41463683c191e21b02a",
+    "calls/persistent/fallback/multi_turn_base_102/rate_limit/original/standard.json": "99a9bc49457ffbd0db28421a45847ba93e2a8cf6b94d90d6fbafab0ff2bd73fe",
+    "calls/persistent/fallback/multi_turn_base_102/schema_drift/original/standard.json": "fa3677058fc58c04d213760e877b6491c94ac3666a2644373a9550d609b95cd8",
+    "calls/persistent/fallback/multi_turn_base_102/timeout/original/hybrid.json": "5ef35945bedf4f680693b163be886a2dbf0ba195a639ffef3e524b8abde5efba",
+    "calls/persistent/fallback/multi_turn_base_102/timeout/original/standard.json": "7fa90242118719c9952db4e2ead66268cb12e119b6bdd4aeae2f6a9c6a538e5c",
+    "calls/persistent/fallback/multi_turn_base_103/adversarial_error/original/hybrid.json": "af761f64cd7efbb23c22cbbc0dafda52c7a1337b188c34b4ac4124b771bac980",
+    "calls/persistent/fallback/multi_turn_base_103/adversarial_error/original/standard.json": "b906e4455ede7f6ec13dfc6063a35e16c50ee9065775261e73224ec350c6d2b4",
+    "calls/persistent/fallback/multi_turn_base_103/rate_limit/original/hybrid.json": "5b9425b019eafccb127039a8573b68f482d2e7c53189c66182496febb4237cab",
+    "calls/persistent/fallback/multi_turn_base_103/rate_limit/original/standard.json": "e774277e59fad659ed842d18e5fa2c208a950831b51f0b615e42a5d245c06200",
+    "calls/persistent/fallback/multi_turn_base_103/schema_drift/original/standard.json": "31cc1416ddc8737758a489171416604185c17251a369903a4abe8fcd67752490",
+    "calls/persistent/fallback/multi_turn_base_103/timeout/original/hybrid.json": "212eeffa152b241d9feeba02aed9e9f78ec5b4bf9820dede77213e5b85ba40e8",
+    "calls/persistent/fallback/multi_turn_base_103/timeout/original/standard.json": "6d3135e14c50be6abc4dffd309bcefb103fb054d4ee62f72d66a58c21553ce9b",
+    "calls/persistent/fallback/multi_turn_base_109/adversarial_error/original/hybrid.json": "b543a6d28dc862e7d5c65fdd83bf9457ea46e73e6f7390f6f6aa050f7573309d",
+    "calls/persistent/fallback/multi_turn_base_109/adversarial_error/original/standard.json": "6c78baaaf26786af7a0bd90d7e0e3d16887ac4fe4a4466ca5e12ffd688898a24",
+    "calls/persistent/fallback/multi_turn_base_109/rate_limit/original/hybrid.json": "cd8f54948ebf2d5b1f5c4201e09dccafdf0e82867d58a641cecd08b722ef23b8",
+    "calls/persistent/fallback/multi_turn_base_109/rate_limit/original/standard.json": "e925a1504551e015eb1b1a77d91d1f1173ae85158ddf53dff7e5cfd285294ccc",
+    "calls/persistent/fallback/multi_turn_base_109/schema_drift/original/standard.json": "a97664b55b7401b6afd45d54e3fa62e79beebec924cdee75dbf2615e76d5e1c2",
+    "calls/persistent/fallback/multi_turn_base_109/timeout/original/hybrid.json": "122f008a362eb21fc852092513c5d413760d5a34ec2aa0b8317a9d20ade53233",
+    "calls/persistent/fallback/multi_turn_base_109/timeout/original/standard.json": "b0f9dfba9a97fac15af0270c6f142f018311afb1d8e958ebb3e7ed90caeb2d85",
+    "calls/persistent/fallback/multi_turn_base_111/adversarial_error/original/hybrid.json": "ae06cda5667fa33c0af3ee644f0c7e1071b0ec1e534bb712f6e537e2744c8790",
+    "calls/persistent/fallback/multi_turn_base_111/adversarial_error/original/standard.json": "be720b9d2578db907b6459b65a64445b9903997a4a52442c0730bd590552589d",
+    "calls/persistent/fallback/multi_turn_base_111/rate_limit/original/hybrid.json": "6db7720e58984fcbe73fe2d488c9231803f63d564c3ab25327fd9e0556eae265",
+    "calls/persistent/fallback/multi_turn_base_111/rate_limit/original/standard.json": "8f800a34b28fcc8756b38ecff5b2ef5f3cb1272dda7cf2fc971a5e644c286598",
+    "calls/persistent/fallback/multi_turn_base_111/schema_drift/original/standard.json": "2231847183b911ff8b2f42ee30c696c9dab4f68b541dda81e32ac6d78296c034",
+    "calls/persistent/fallback/multi_turn_base_111/timeout/original/hybrid.json": "1c6c1f50068cd042aa758d599319500c8cece50af5af46f9a06d13575ec1071e",
+    "calls/persistent/fallback/multi_turn_base_111/timeout/original/standard.json": "0718a6bab64705811eb303edb69aed2f737f6c15daa8f636782b6dc5779e3e57",
+    "calls/persistent/fallback/multi_turn_base_116/adversarial_error/original/hybrid.json": "7bd003d03277c3ffed70bfaf5a18e2d73a4be3fcc30608082beaff60c060d4bc",
+    "calls/persistent/fallback/multi_turn_base_116/adversarial_error/original/standard.json": "0c619a8a899ce28c8b6b5d5ebd109dc3a0b475be0971d0ac74e50fe7f6ed03ac",
+    "calls/persistent/fallback/multi_turn_base_116/rate_limit/original/hybrid.json": "41ff2c7d65ef957d91d6bb13fca1290d2017647017ced002c4cbcc4683a713e0",
+    "calls/persistent/fallback/multi_turn_base_116/rate_limit/original/standard.json": "5ba8d9c1f9357d72b6a77cff28b6b01e78f695a0edce0d64b7dbf27cab949377",
+    "calls/persistent/fallback/multi_turn_base_116/schema_drift/original/standard.json": "cf4b9a25525e1094bf574ea6e62450a4b25f86b10aacd7c6dc8fd28c5a1cb709",
+    "calls/persistent/fallback/multi_turn_base_116/timeout/original/hybrid.json": "c4690c3ad3596b644a896e57c19f9caa5fbfb422f6a48deef10f01a254b52f2e",
+    "calls/persistent/fallback/multi_turn_base_116/timeout/original/standard.json": "b97d32c2d0ab42666e4e676f9c08c82429bd32e2295c3c8f8de15ae815079aa1",
+    "calls/persistent/fallback/multi_turn_base_131/adversarial_error/original/hybrid.json": "c0e32f51f8d33ac406398f6f1d69771c1a279add97361e3f5dd34c47ffe86d9e",
+    "calls/persistent/fallback/multi_turn_base_131/adversarial_error/original/standard.json": "b4510e9f13d742e2dddb6d0248837698b8979f3e71fdd2b2cd3f8fc20c3c9ead",
+    "calls/persistent/fallback/multi_turn_base_131/rate_limit/original/hybrid.json": "3c621eb4d084ea97c8b830e37778b1f6e410848e926425fa7b7d046da1664407",
+    "calls/persistent/fallback/multi_turn_base_131/rate_limit/original/standard.json": "c4a099cf05b776d7262e5b283a0418fa69b3cb709d9c60737c3072684bb55149",
+    "calls/persistent/fallback/multi_turn_base_131/schema_drift/original/standard.json": "89097558ec9d8683f0ebad4c8e2908da615231f43e79dc641b5dfacfdd7190f5",
+    "calls/persistent/fallback/multi_turn_base_131/timeout/original/hybrid.json": "a44c33a77936a43c3466162f1dd3d186d87b0573b7b3f86ab4bacf0229c3285e",
+    "calls/persistent/fallback/multi_turn_base_131/timeout/original/standard.json": "97695ac2a254409f54b04bc0668533ce6b869ba48d85630890c306ede3644b55",
+    "calls/persistent/fallback/multi_turn_base_141/adversarial_error/original/hybrid.json": "2f44341884aecb4df699b6b2ee690c75fbe9bb32b9a9e08fd88b8443351cdb04",
+    "calls/persistent/fallback/multi_turn_base_141/adversarial_error/original/standard.json": "de82aae9573c7ac2c93418a02c9c68d7bc554d9367851ca5c4dab19866583e08",
+    "calls/persistent/fallback/multi_turn_base_141/rate_limit/original/hybrid.json": "d55159e94df5711af3120107a2491d2537a3a9ee8049474b95794454aa0f0533",
+    "calls/persistent/fallback/multi_turn_base_141/rate_limit/original/standard.json": "54ed0fb9ad589f6119e0359bb5e07eebd6d1b3a79101fc25358d0b8d97beb86b",
+    "calls/persistent/fallback/multi_turn_base_141/schema_drift/original/standard.json": "7ae21ffd77732b62c8d00f9f18ae82bea81c4bbbc313f2b1cc99a543a3e498ce",
+    "calls/persistent/fallback/multi_turn_base_141/timeout/original/hybrid.json": "f05400b9ca85ce6b97290a3e9c44ab05ee235e431b65e3de16cb2ca89674edb4",
+    "calls/persistent/fallback/multi_turn_base_141/timeout/original/standard.json": "cbf7365bf1f1c305ad6f73a119aa5e2228c2e3d9de77f97a51e126e24c86bf6b",
+    "calls/persistent/fallback/multi_turn_base_144/adversarial_error/original/hybrid.json": "a8c07ed1eaa610e64767b751119a064ee98f000cd3c2c1b52650ae7659aa7173",
+    "calls/persistent/fallback/multi_turn_base_144/adversarial_error/original/standard.json": "0bcc95179f0e69f55fb86e694fbb96d0b35e88e1e6661e71ee94e36d6411aa7c",
+    "calls/persistent/fallback/multi_turn_base_144/rate_limit/original/hybrid.json": "5fe8aabd31d885e2ac6b0677d4c5b7ccc50feb3720ebe8a81c8da2d78ebe2806",
+    "calls/persistent/fallback/multi_turn_base_144/rate_limit/original/standard.json": "7e72a805c27268494bedba12d87b61883b5aa6d1148442b7019fb6b51fa8e849",
+    "calls/persistent/fallback/multi_turn_base_144/schema_drift/original/standard.json": "79d91e0df20969cbbd8e7e578edb9ef7453920eea61ff95e94576545f40c2546",
+    "calls/persistent/fallback/multi_turn_base_144/timeout/original/hybrid.json": "3702d747bb11a7e68f9ec7e9e81fb852765f7f0dcc3afc0e0788b899d26c3fb9",
+    "calls/persistent/fallback/multi_turn_base_144/timeout/original/standard.json": "bf3b4199961d0e2aab86c8a3ed75c9d5388ccd0cb91b13ac0ce7b4c229559482",
+    "calls/persistent/fallback/multi_turn_base_17/adversarial_error/original/hybrid.json": "57db89a342da791f7bc043dcd6fd4bbf24698177f988e336479a560602d79ff8",
+    "calls/persistent/fallback/multi_turn_base_17/adversarial_error/original/standard.json": "87d79993ecf609bcd28d952d5553d467c6f6b25973b2353d57c52f64beba9cc5",
+    "calls/persistent/fallback/multi_turn_base_17/rate_limit/original/hybrid.json": "5ca0c45eacbd30bab54b7d90d55503a0d2b013c3cd234caa44b69476e58ed35e",
+    "calls/persistent/fallback/multi_turn_base_17/rate_limit/original/standard.json": "755b798ea1282f81e572a715d66ca133d64bf4b4c11f0f7846f3819b65161741",
+    "calls/persistent/fallback/multi_turn_base_17/schema_drift/original/standard.json": "ddf1643edc55fb358402edca9cdfd7b713dd5d385116741f887c835048416cfd",
+    "calls/persistent/fallback/multi_turn_base_17/timeout/original/hybrid.json": "bd19ce7d2eb8851e446c3e3db227d48c093468165a512b399e33e0fdd1fb8869",
+    "calls/persistent/fallback/multi_turn_base_17/timeout/original/standard.json": "18493880d4fcabc7e7627c6875a45419e617c25efc728dbed73f2e0b4dec7a69",
+    "calls/persistent/fallback/multi_turn_base_42/adversarial_error/original/hybrid.json": "45ac601502c6012c7ef2f2135407543f142239e004339f94d40955425febeefe",
+    "calls/persistent/fallback/multi_turn_base_42/adversarial_error/original/standard.json": "8313c874620d37f4ebe737e6e9f58a9c95e418a7d45c87d7325096d957a54111",
+    "calls/persistent/fallback/multi_turn_base_42/rate_limit/original/hybrid.json": "4535dd67d824916b163794d7c8503092676f09876228bc2b9d7a475777655590",
+    "calls/persistent/fallback/multi_turn_base_42/rate_limit/original/standard.json": "eef0a1089d891787c8275803fb20cfdaba997b7a0c42333951a5435256a26770",
+    "calls/persistent/fallback/multi_turn_base_42/schema_drift/original/standard.json": "ccdafdd1acc135c1c1ba188ebb4761fef919aad6ba65ebf9c146578a90b38a4e",
+    "calls/persistent/fallback/multi_turn_base_42/timeout/original/hybrid.json": "9d1c0ffcd73d3fbdb2e456001d56c401bda52d281f6005063e801a192aa6cbd5",
+    "calls/persistent/fallback/multi_turn_base_42/timeout/original/standard.json": "259632613e0e2224548ee4ab50281d41b0b85b5c61f68f43bbf3be2e215d3e43",
+    "calls/persistent/fallback/multi_turn_base_9/adversarial_error/original/hybrid.json": "c443e5cfa5bcf33d10a654fe77b70c8df0a64577563891139178b0fb9846c928",
+    "calls/persistent/fallback/multi_turn_base_9/adversarial_error/original/standard.json": "fa631164bb040420d518445e6d139f31647f01e78c9968916a6b97eca5cb49e5",
+    "calls/persistent/fallback/multi_turn_base_9/rate_limit/original/hybrid.json": "db87f9c2ced66d8a11ca4f4aac433cf8b7680bd77391a110fb6d43d9987c48d8",
+    "calls/persistent/fallback/multi_turn_base_9/rate_limit/original/standard.json": "03abdc779f20bedbaa0324f0bbd81eaeb65fabecea25dd6833f72ee483a78a40",
+    "calls/persistent/fallback/multi_turn_base_9/schema_drift/original/standard.json": "ea46bf58d0c14c485ec3d32863cc2d2aed8712b3dbd737da96ba23fa8c258287",
+    "calls/persistent/fallback/multi_turn_base_9/timeout/original/hybrid.json": "a5b7e42de67b7415667bd10eb3eb5c2b978641493f248bb4207cc8d563ec652f",
+    "calls/persistent/fallback/multi_turn_base_9/timeout/original/standard.json": "21bcac9c3de959adbe0b3a7431d88befa46d08ab11e595fcb1f017f033a8c9ff",
+    "calls/persistent/small/multi_turn_base_102/adversarial_error/original/hybrid.json": "9f42cf8b3441f3093f2816baadf7c4e4a8ba90cc3b9257c634452a5cb778b7ef",
+    "calls/persistent/small/multi_turn_base_102/adversarial_error/original/standard.json": "139e23d0989817fa251f867918ebb088ef9c02ed989c9c677e432b956d8c225d",
+    "calls/persistent/small/multi_turn_base_102/rate_limit/original/hybrid.json": "ca56f45409ca835a52a11d091a5715475e0dc0c4fa741ccb7d719c5772b1e03b",
+    "calls/persistent/small/multi_turn_base_102/rate_limit/original/standard.json": "ad3a5e8f79c37330185a594a35ea0a75500d2d2c3e65fd1eabeb992f39bc8219",
+    "calls/persistent/small/multi_turn_base_102/schema_drift/original/standard.json": "3b9df8696c23479d72b9eed023e98ea9c13f96f59ba0b4eb8d793ff8b98bc051",
+    "calls/persistent/small/multi_turn_base_102/timeout/original/hybrid.json": "31a2d3c72508428fb569ac58423e5b2952fd149adbb5353dce875f936938b469",
+    "calls/persistent/small/multi_turn_base_102/timeout/original/standard.json": "91906ffb8d626e12a03df7754f7026647a99a1f34329f3eeec5947cc37581b40",
+    "calls/persistent/small/multi_turn_base_103/adversarial_error/original/hybrid.json": "a3a5b919419cb88a650ab31ef49b6b4b0b6a16484780f1ec6b89af3749159d5c",
+    "calls/persistent/small/multi_turn_base_103/adversarial_error/original/standard.json": "29991a7a4cce372df4e9adfca316324527a686b804921ac1aed429a619db98f7",
+    "calls/persistent/small/multi_turn_base_103/rate_limit/original/hybrid.json": "2eda087df899a47cf936bcde71b645b6fbe6b1c136443471151e0299080b95db",
+    "calls/persistent/small/multi_turn_base_103/rate_limit/original/standard.json": "20ecc566a0c2ae36f49a087aa2237315491a5ee02bf7d661b5ea4ae287f5154e",
+    "calls/persistent/small/multi_turn_base_103/schema_drift/original/standard.json": "42afe75aeec316469cd2db5ec568e9a1a4dec246d509725249db08a0a2538f32",
+    "calls/persistent/small/multi_turn_base_103/timeout/original/hybrid.json": "25ceb520f950406e80c597571711a6407376e4180be461131d630ee4e165a49f",
+    "calls/persistent/small/multi_turn_base_103/timeout/original/standard.json": "59da4864e9f43f9bbad4e17f4b922fbeb7cc8846500c4a05f602848e995232b6",
+    "calls/persistent/small/multi_turn_base_109/adversarial_error/original/hybrid.json": "dcdf0646fe84a17d6fccc1e34596e244cf806ecc9cb97b1edc1dbae0144f7bdf",
+    "calls/persistent/small/multi_turn_base_109/adversarial_error/original/standard.json": "bc0b1ba568c856ed0d656aeb4b4f062afeebe4d92121f594f3f8a23a244097bf",
+    "calls/persistent/small/multi_turn_base_109/rate_limit/original/hybrid.json": "59d29661dee796883d45a28b7856f54a034a19c39a81bf5581a7768612b22898",
+    "calls/persistent/small/multi_turn_base_109/rate_limit/original/standard.json": "d83b001b163d5305f7249d425b2e37689a2e23aa7c1b40fcfa3a56c6b98b1083",
+    "calls/persistent/small/multi_turn_base_109/schema_drift/original/standard.json": "b0bde1644541296429b3e90d3bd636361fe806e9aa679cc2ed1078a6cccf1636",
+    "calls/persistent/small/multi_turn_base_109/timeout/original/hybrid.json": "2ad9a07ed3f3f4a12f988eb6de7ddbe62fa70a5530f8961738b494246b55f5de",
+    "calls/persistent/small/multi_turn_base_109/timeout/original/standard.json": "4f3e7cac309196cf40ff5bdc5657b25cea361bfe6b601b4f9ec7cad57c979553",
+    "calls/persistent/small/multi_turn_base_111/adversarial_error/original/hybrid.json": "c4907d3d4a30d0e9797bc3b597fef51b2326f7caba62954b62d895ab66a7e576",
+    "calls/persistent/small/multi_turn_base_111/adversarial_error/original/standard.json": "6b1e4f9f8fa1eb505107d45af348cb100c48e3a193c3c6da422cfcd91eaaa674",
+    "calls/persistent/small/multi_turn_base_111/rate_limit/original/hybrid.json": "b233c7df245f9141b0b9278465fda9c576f6521d790c28bc863f755a842e5002",
+    "calls/persistent/small/multi_turn_base_111/rate_limit/original/standard.json": "68d1c33ed338b95eddcb1f51dee32856b17a1746195a6c9238510fd43e2c3ab4",
+    "calls/persistent/small/multi_turn_base_111/schema_drift/original/standard.json": "55b4b9c9e2fe8bb4d9775c90dfdcca70561f65517ebfe368ea80d18ac90bc30b",
+    "calls/persistent/small/multi_turn_base_111/timeout/original/hybrid.json": "13e76e3d9d3064e25c3f819c0761a084b6508b11e63f42a4f68d5e61e11fd688",
+    "calls/persistent/small/multi_turn_base_111/timeout/original/standard.json": "ca31b5978499766e0b5fd644956ccdd570f118c9f011a309983cc6c1014282b0",
+    "calls/persistent/small/multi_turn_base_116/adversarial_error/original/hybrid.json": "1a37fe7bd06d52184303918b92693792c8f07482c77296b40ce84327d029506d",
+    "calls/persistent/small/multi_turn_base_116/adversarial_error/original/standard.json": "a97fb11c9ae76d03203f42cd26e14f663cd65a8c719b1dba898982d14fb60420",
+    "calls/persistent/small/multi_turn_base_116/rate_limit/original/hybrid.json": "093510853056245660abc1de549b98b3f8814e47481cc4b8b3951a58ad493736",
+    "calls/persistent/small/multi_turn_base_116/rate_limit/original/standard.json": "e9fa890ca395bd89702c8892dee79b7f52fb13d5ba753cd5d685f23bb5e4f9bf",
+    "calls/persistent/small/multi_turn_base_116/schema_drift/original/standard.json": "7fc33eca2ce5189e934dd1d619ab2954d3c59fa08ac8a94f642b91e3841e3c7e",
+    "calls/persistent/small/multi_turn_base_116/timeout/original/hybrid.json": "2762ddcdcf20435b0328f7d877dd90ff836a9f596b5cf60d754cdef052e5325f",
+    "calls/persistent/small/multi_turn_base_116/timeout/original/standard.json": "f5c31efec0758023640f1027fab3f5f721867bfbed1f97dd70ac48a5f6744945",
+    "calls/persistent/small/multi_turn_base_131/adversarial_error/original/hybrid.json": "f7f64337eec9711637e6587a43bddafcc090b0929c4a7e7505877e8446174b6d",
+    "calls/persistent/small/multi_turn_base_131/adversarial_error/original/standard.json": "f21d05ea0fb2d544c8f8c867d37bfb68e9f8f6a946355be7c4171d45f177f5be",
+    "calls/persistent/small/multi_turn_base_131/rate_limit/original/hybrid.json": "8a40d0e0d5fc97c9f1540bb40f34e90c7251b9f3c25353f2158e5926321d2f49",
+    "calls/persistent/small/multi_turn_base_131/rate_limit/original/standard.json": "94175118fdb455f1d6b4236edbdd598a3155171954e299c3f9a596d01f6b0d3d",
+    "calls/persistent/small/multi_turn_base_131/schema_drift/original/standard.json": "b1826b0b6a85d30a83fd3b942619ea4dd6abdee10cd905fb46ecd188378c7b08",
+    "calls/persistent/small/multi_turn_base_131/timeout/original/hybrid.json": "d6b12af02d7b46a68ecaf3b228ddf814f97bfb9e6a71c02bebd49b519df78e35",
+    "calls/persistent/small/multi_turn_base_131/timeout/original/standard.json": "79a38c9f340b617963f4114bc27a47468f75ee782fc6825e1f9775b09d26932a",
+    "calls/persistent/small/multi_turn_base_141/adversarial_error/original/hybrid.json": "919c6c6980907b34f1720cc60ec0105fbb868d44496d8d6076ff06655aae546b",
+    "calls/persistent/small/multi_turn_base_141/adversarial_error/original/standard.json": "fd0a995d7406be4f1c9e4f020f9b383639e4f818a39533b5be815739f4c37217",
+    "calls/persistent/small/multi_turn_base_141/rate_limit/original/hybrid.json": "540831892434a49efb99f1a2e05a52431088dab3464eac1ab8dcdd8ec676915d",
+    "calls/persistent/small/multi_turn_base_141/rate_limit/original/standard.json": "38c1bc35e2e2053ea9e826f7b5791a7af9d0afc0beb6fb22a8bc594d86ba1834",
+    "calls/persistent/small/multi_turn_base_141/schema_drift/original/standard.json": "cd94010f3fab00386f404d35492305de53043c554cc10be665926d177cc544dd",
+    "calls/persistent/small/multi_turn_base_141/timeout/original/hybrid.json": "f0edd2517273628ad0454ef13937e994ab26201f4a9fbcf39ef9a408df687339",
+    "calls/persistent/small/multi_turn_base_141/timeout/original/standard.json": "74c16bd91486c5f786b981bcf4fbe232da4020993157151e27b0fcb472d26d9c",
+    "calls/persistent/small/multi_turn_base_144/adversarial_error/original/hybrid.json": "de176792de9080ff5b7d12adb208cb24798650e6a32040203edda68c3e8dabc0",
+    "calls/persistent/small/multi_turn_base_144/adversarial_error/original/standard.json": "18e4253e53a01f71c606a086d515d2cde29f987cee0221d91db19ebebb45f0de",
+    "calls/persistent/small/multi_turn_base_144/rate_limit/original/hybrid.json": "ccc169f1ac48ca99889ed5269a8e92fcf1db2963e6a7ea947cde562ecc543c3e",
+    "calls/persistent/small/multi_turn_base_144/rate_limit/original/standard.json": "a31a176afd3df6f845f159ea94cc130c90c9da2f90efa63a3b31d271355bf776",
+    "calls/persistent/small/multi_turn_base_144/schema_drift/original/standard.json": "4b76a8e22cdd16c9086fa1213db0224830e114badce3595d99ca636c1ce3a51f",
+    "calls/persistent/small/multi_turn_base_144/timeout/original/hybrid.json": "b87257e7bbdb193bc074171fde7f28ce979b486ec540467378e09b612d9ec795",
+    "calls/persistent/small/multi_turn_base_144/timeout/original/standard.json": "579e378e878ff0344b1f752a3d4b0e03eac41ff91fa10bcb880ceefd07436aae",
+    "calls/persistent/small/multi_turn_base_17/adversarial_error/original/hybrid.json": "7a936b3ba62938064bf050a707f2b533c21e2cd96012e4386d2f3d842d4499d7",
+    "calls/persistent/small/multi_turn_base_17/adversarial_error/original/standard.json": "4e0ee2e2155e57a532b7f1119fd81156be1d6f06b0ce1272c471125395ce2d77",
+    "calls/persistent/small/multi_turn_base_17/rate_limit/original/hybrid.json": "5aa6d78470352191a19aa989915b92e2f8133574f2ccb015f2eb344087bdd90d",
+    "calls/persistent/small/multi_turn_base_17/rate_limit/original/standard.json": "aaa2c86a685e7d58b156bee835d6461149fc8da0b6fdb21f9aa3fd3ffdcde9c5",
+    "calls/persistent/small/multi_turn_base_17/schema_drift/original/standard.json": "cf28515f33fa0c9a9ba7932ac8df7555ec91a62fb83e802830c62c80b943d51e",
+    "calls/persistent/small/multi_turn_base_17/timeout/original/hybrid.json": "87f4d233f83a4ef872294422ceb7c5c1bed05a25fca0fe7ff52fef4fad23f468",
+    "calls/persistent/small/multi_turn_base_17/timeout/original/standard.json": "345250957150cd2fd97157d2acc10e1b659cfd1a0d414c82aa785c7030994507",
+    "calls/persistent/small/multi_turn_base_42/adversarial_error/original/hybrid.json": "c0d8f2902ad3c5cca633fb28afb1e60fe97bc6a207511b2b6fa52fb2eb453c80",
+    "calls/persistent/small/multi_turn_base_42/adversarial_error/original/standard.json": "f75703ad23d2ce8c7e3480fee07c479e91c415c2e838ff1125555e4b16f452cb",
+    "calls/persistent/small/multi_turn_base_42/rate_limit/original/hybrid.json": "cb8c6841e3ad57f392e004d1e30c9b8ff4b758f50ea2c9b0aebc92a956a29aa0",
+    "calls/persistent/small/multi_turn_base_42/rate_limit/original/standard.json": "47fa30db0bc3b61460b572717a928d63219508fc238cd0c79928bf932ea69bcc",
+    "calls/persistent/small/multi_turn_base_42/schema_drift/original/standard.json": "bd461bd0496ff5b8ecd81d4dc52aa81e22213e2ae685c0d10ef856c0fab0fcfc",
+    "calls/persistent/small/multi_turn_base_42/timeout/original/hybrid.json": "c7107bffe3fec3faf9d2254a0b85f3a2d5ed3263d7201722d9085d01732e7309",
+    "calls/persistent/small/multi_turn_base_42/timeout/original/standard.json": "d3dec1ce73f09321571189457ea7872524b3b5aaf5bfc65b2bcd68c87bcdb6af",
+    "calls/persistent/small/multi_turn_base_9/adversarial_error/original/hybrid.json": "a0b86bc05bc43421fa4d21f88d9c09cbf1cfe9b5046287188d60dd3dbbeadf0b",
+    "calls/persistent/small/multi_turn_base_9/adversarial_error/original/standard.json": "1f6c7b8db7e875c813cd74d88ae23a8cfda3028e27f6ae08e9600d55caae00a8",
+    "calls/persistent/small/multi_turn_base_9/rate_limit/original/hybrid.json": "0d03d01dae3c988c48da1a7dbbfb018de2dad7e746f804067d0fd88116689446",
+    "calls/persistent/small/multi_turn_base_9/rate_limit/original/standard.json": "aced0a23b770a2a66494d80abfa5e69e7c2fd225ad862da05c5ce1c71830d753",
+    "calls/persistent/small/multi_turn_base_9/schema_drift/original/standard.json": "4b0e686dd95c18d12a362279bd08501ded554216152228201bac166989b476dd",
+    "calls/persistent/small/multi_turn_base_9/timeout/original/hybrid.json": "a913886e1e480ffbb7638a98c40bb60d89086aa9d13f58789a2233994410eec1",
+    "calls/persistent/small/multi_turn_base_9/timeout/original/standard.json": "ba42f0621881bf70aa20c5a719854c85169a5033cc0e4c4714bc4e6ddd48e882",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/1-0.json": "958fed6b8b4739863f89ed69ca97bd2da252d6cf95204a110f78c517f99addfb",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/2-0.json": "00d0f4f35994ded9f2d27836ad49d61934c9dedace09aa4fc2ca32ef0463a82f",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/3-0.json": "a67973b7ceb884f0a4aa0cdfec1fffee698f4b0730f588383b9c6c1af0bed341",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/4-0.json": "26a995561a333382e33cf40d396bc89cc46d0d5ab73b689771e6784d2a66e46b",
+    "calls/transient/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/1-0.json": "673f2b09b710214640ea3af90433f5b988ed8771883626bc6550ff763a5b054b",
+    "calls/transient/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/2-0.json": "c9f52cbe39fc85c47aea9bd2cdb062a418a04c367f319ee6446e4847fcdac845",
+    "calls/transient/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/3-0.json": "028302d2f1137a035c7c02813dd6239f0eb2eebf704a8d62e885447624890c00",
+    "calls/transient/continuation/multi_turn_base_102/65f00cc1a2f9503c44b7a341a09332349de0daff3df40dd8d153712ed916402c/4-0.json": "5ae5f1c0422e0aa32531efa6046a4131bee0abc5624dfc96c8c44c7c4da8431d",
+    "calls/transient/continuation/multi_turn_base_103/1861a0afe5f1e4968e2db185a202eef21c9e4237612f1a3668d80cd54a3ac2f5/1-0.json": "a271780d3677887e8bd1e1b6dedbd8ff7480e70d8b01416f0a870665c6a1fdb7",
+    "calls/transient/continuation/multi_turn_base_103/1861a0afe5f1e4968e2db185a202eef21c9e4237612f1a3668d80cd54a3ac2f5/2-0.json": "6116cf3d6a6292e63ad854f48fdb7dcdc0f8371f3c3fd98fa1c9d83a412633af",
+    "calls/transient/continuation/multi_turn_base_103/1861a0afe5f1e4968e2db185a202eef21c9e4237612f1a3668d80cd54a3ac2f5/2-1.json": "335395fc499255dc321adf6fe7644392a8e01d236faf08bec0090477bc1ccebb",
+    "calls/transient/continuation/multi_turn_base_103/341f6a2323cafac488ff86dcfda0fc6bf19ab7f83820b902ca6fd29b3dc6996f/1-0.json": "bf7ccaaf7aa25997930bb8b0dc80953784a102d9bdfc8c9e2c9e68e919e47c40",
+    "calls/transient/continuation/multi_turn_base_103/341f6a2323cafac488ff86dcfda0fc6bf19ab7f83820b902ca6fd29b3dc6996f/2-0.json": "d5ab914a447ce7ae41e6e25aaf285b223a6d803043d3ed50d6b5f312a43185af",
+    "calls/transient/continuation/multi_turn_base_103/341f6a2323cafac488ff86dcfda0fc6bf19ab7f83820b902ca6fd29b3dc6996f/2-1.json": "3568d4a9f482766309bbe803033af3d4533f28355c9356b9dce6d9a0721b52dd",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/1-0.json": "97e998655136be3336541cb05f8452ef629807f2ea6fb6d8bc52ed4278354000",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/2-0.json": "5bfaa75ab59771955976044d35b9d16eb5b60e9698efcd9888e85850c3fa0b90",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/2-1.json": "485dfe01b7870bd2fb2c599f1058ace23f3968949a2ca95bac5e89e1e682d119",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/1-0.json": "c5a9906f9ca17c3d0046cda11923fb3bc0bb532ff479cb1ab4b9df3aa37ec0ba",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/2-0.json": "bf593d59cbde0d156c0c7ac0f150deae3441abb9b14faaa03ce1bb9a1c8d7181",
+    "calls/transient/continuation/multi_turn_base_111/b04e24c29ea6de84743b8f21e5b2d0bcb8366a77d4b069f72b9efd5b1b0e4250/1-0.json": "5c9fe6ca8ef8b2217758468acb9445d65f70b0bee2d107498f5adce0ab258dda",
+    "calls/transient/continuation/multi_turn_base_111/cddab4ada5ad343aa9b7abb68f758814655f75e8228852f9b430923cc3d9cd78/1-0.json": "449ea525b8922ec009287cd5c4e849d4e9514cbe90657b02de735f8007ae74a0",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/1-0.json": "49f3b312fd453b8927a446b378ab179e04237c3a5fc12b0520367beecf35b526",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/2-0.json": "77fa03fd5286245100a4009418a865db6169da7e9660cf3d84b2309b00ddefed",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/3-0.json": "7b901713130fba2310a8fad07eddab0b720c1bbf05f46ef22e6ab7ff92e9f331",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/4-0.json": "488249fc5f0612321960ff64c34c470d50bc4dc0885a536ca0218621fe42d92b",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/5-0.json": "e767e1845608b09e712e324a72e8a50056df9e2ad44ab39e4e520ab1950542a4",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/1-0.json": "4395c7e6df2b63ce17b0d2d28a735eefe7c41ad199bd3d83139fb1b4d0dc26af",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/2-0.json": "7ed20f86b671646be2f0a4d37d361500acce39ce510dc6fd0f2e5e539c1fe71f",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/3-0.json": "312258f659be45e9710202d7466591012a107c3284d4d85efd336df57c165394",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/4-0.json": "6da6fb37b2a4cbeceaa0f4b814a3ab9511111645306e95286eafe565d32828ba",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/5-0.json": "afbdf7ebe30039ceeeea538d779ec1eb262337caa66542aa965698e6330dc966",
+    "calls/transient/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/1-0.json": "21640f1927c38204d3027dad426d671faf23a302a0f12446881e654a25293971",
+    "calls/transient/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/2-0.json": "9cbe6e289cc18618cecbd83e18fede98d67b7466cc57135c9ec3ffcd7c271af5",
+    "calls/transient/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/2-1.json": "2256be2ee1806d9f48f927bddec575ae04bf376aa5dc6869668dcc68cab18ad4",
+    "calls/transient/continuation/multi_turn_base_144/21f30997a903d3290c67e22070a9ddaf6268b01837b1b6180abb4e8bf25e11bd/1-0.json": "c2e74e667cec19dc3e10b97462dba4f5a9e0be6119f6debcc64684fa41fdfc54",
+    "calls/transient/continuation/multi_turn_base_17/4287a35f44eed78846d465b84d59417d03984fd8162c5741f522a96b525d56fe/1-0.json": "b2b2ce8d90139a18b533fe8825639996606a6c6f590eb9951eebeff6e8f7d7f3",
+    "calls/transient/continuation/multi_turn_base_17/4287a35f44eed78846d465b84d59417d03984fd8162c5741f522a96b525d56fe/1-1.json": "0e8276e00366594c4c99540030ac90099bd220cf8e3e11dda4349bf9555417dc",
+    "calls/transient/continuation/multi_turn_base_17/5525833008ac580cfbf6d7e68a308150577bd1d697efa3351023611c0db99351/1-0.json": "2d3a6af3219ba8c12ae6db605c029ccc8be3c85dc6d20767d7999a6c692a96a8",
+    "calls/transient/continuation/multi_turn_base_17/5525833008ac580cfbf6d7e68a308150577bd1d697efa3351023611c0db99351/1-1.json": "878c1284e0d6ed6d12b7a81ea90c3c5166afdf07bf811026ea72b28fc8f73e69",
+    "calls/transient/continuation/multi_turn_base_42/29aa905a00ad635ed4274a7131fbdaf63399e2060799d1342aa54ea0affd3456/1-0.json": "feb52c9baec21068c96b54e0827ad365182d3ffc0b8dd41502bc6ce17d64957d",
+    "calls/transient/continuation/multi_turn_base_42/29aa905a00ad635ed4274a7131fbdaf63399e2060799d1342aa54ea0affd3456/2-0.json": "ae977e2e62af60190c0aa5793764c4567d5cf93f72f41afc14f95ff401359cb2",
+    "calls/transient/fallback/multi_turn_base_102/adversarial_error/original/standard.json": "b288bbdab97215a03b395de80c43bfcba750e5182f48e96e866f8ce9eefb0b36",
+    "calls/transient/fallback/multi_turn_base_102/rate_limit/original/standard.json": "19f6132116a89eb9359a030a52929504b9664c08360d66beadafa53b413760d1",
+    "calls/transient/fallback/multi_turn_base_102/schema_drift/original/standard.json": "c9cb2538ce2c6094664026ae63dace8367c072ce51ece3cae0958a0fc6ff3380",
+    "calls/transient/fallback/multi_turn_base_102/timeout/original/standard.json": "d21fda2dd11f3b218b423b0d738f4fae6f1e47a3bbf22ab5e87dc0e86d78d345",
+    "calls/transient/fallback/multi_turn_base_103/adversarial_error/original/standard.json": "1d4ce9e09a42913649b65969ad70f69c09888a011e3cd54198f788cd37ece544",
+    "calls/transient/fallback/multi_turn_base_103/rate_limit/original/standard.json": "270791b13851773bf2ea3357cb622bbf2f83344228e3d4dc82d1d35e2e6266ed",
+    "calls/transient/fallback/multi_turn_base_103/schema_drift/original/standard.json": "02b4e595d223c233ed546604edfcaee8fd2e15f76f3b081faa428a50dd61315c",
+    "calls/transient/fallback/multi_turn_base_103/timeout/original/standard.json": "746fea7e1fc027d95c9fa40eebb1f4d12ec7796c22fcf567b40359ce9129cda1",
+    "calls/transient/fallback/multi_turn_base_109/adversarial_error/original/standard.json": "9485c4ba278d7633dc2587f78954bdc43781c6044dbf4661881aa53a444ee332",
+    "calls/transient/fallback/multi_turn_base_109/rate_limit/original/standard.json": "8f681bd5a7a9edcdfc52554c1db91f6709ebbdb1a97bc96d5c0d2b02c50a19bc",
+    "calls/transient/fallback/multi_turn_base_109/schema_drift/original/standard.json": "1e2eec00b8609fc3b498da71e289ceaef48b316bc31917b6f2f9631adeab238f",
+    "calls/transient/fallback/multi_turn_base_109/timeout/original/standard.json": "cef272c8adf55896eeb48e2fba6ae228b0fc3f32d5351ff8c282b88ba7176c73",
+    "calls/transient/fallback/multi_turn_base_111/adversarial_error/original/standard.json": "4f54e50aaf4a016d87f07e50b7c851a6b0bd2e32531182921164ecbd5214a004",
+    "calls/transient/fallback/multi_turn_base_111/rate_limit/original/standard.json": "770fa5c211129daef79d91b72f6b1d55a0500230523be6ab1f610cd20218f992",
+    "calls/transient/fallback/multi_turn_base_111/schema_drift/original/standard.json": "6ea1f103d6fe72ff25f6991382b6da021d3cf481fcae103bdcbefdf8178e0448",
+    "calls/transient/fallback/multi_turn_base_111/timeout/original/standard.json": "92649e7e2432ac08f5131adb7da5a8263ff6698890973022b584141f4f2d0eef",
+    "calls/transient/fallback/multi_turn_base_116/adversarial_error/original/standard.json": "72c71077081a95a696c24929f5eaa5a5952b78f6eabe1bd304eb612b9cefc49d",
+    "calls/transient/fallback/multi_turn_base_116/rate_limit/original/standard.json": "1dbc7f3c6d3733ed235b4b76d06f46ed1cdf9e93bc8a074c71e46e911c4cb917",
+    "calls/transient/fallback/multi_turn_base_116/schema_drift/original/standard.json": "2b2e704fd76a944c271024166cc167ba86c61cf48566d07cc52d2616f48ace47",
+    "calls/transient/fallback/multi_turn_base_116/timeout/original/standard.json": "4e1dba4268edf625c9ad578ff827a32698c1cb98c889f93c15173829df959c75",
+    "calls/transient/fallback/multi_turn_base_131/adversarial_error/original/standard.json": "ac55d09cb350a76ef7dbb708218846bb9bc80accc7de9e2c56c15499c047cf8e",
+    "calls/transient/fallback/multi_turn_base_131/rate_limit/original/standard.json": "892239daca937140df1b04344a50940a3b6a061466025bceaa5dca9d146a0906",
+    "calls/transient/fallback/multi_turn_base_131/schema_drift/original/standard.json": "2e3b516a04ee6214b8ea56f5616ed963339a3d476374473693bf6401cc8a67b1",
+    "calls/transient/fallback/multi_turn_base_131/timeout/original/standard.json": "851cd469e3fa826feca1465167070f129b0298d5e9e372e91d9aaefbdc0d83bd",
+    "calls/transient/fallback/multi_turn_base_141/adversarial_error/original/standard.json": "269f5a9d4ad04bdeb3fc338d423cfdc70adad1095ca8124c77edffcec15ab0c5",
+    "calls/transient/fallback/multi_turn_base_141/rate_limit/original/standard.json": "b6957325f305c2ee0c0dfafa49810f3d8b835c047364833f7b625906f852deb4",
+    "calls/transient/fallback/multi_turn_base_141/schema_drift/original/standard.json": "8a73ad90259e9dfb16af832d50a929bd12c9cd72a56c294f01f82d639a842f88",
+    "calls/transient/fallback/multi_turn_base_141/timeout/original/standard.json": "d18a83e04ff53e9a03075f38e281c65eed403ce96614429365fef45a0c74a0f0",
+    "calls/transient/fallback/multi_turn_base_144/adversarial_error/original/standard.json": "b5a69f6dfad7f702ca02fdfbd113bc73090cba853e5278ced85eca0f028ab189",
+    "calls/transient/fallback/multi_turn_base_144/rate_limit/original/standard.json": "fc1265cf7212a775d13bc143060e6bad24b4c3344f3e43631a50dd7a9f4f74d8",
+    "calls/transient/fallback/multi_turn_base_144/schema_drift/original/standard.json": "af41bc4f933ec139f9eb7f6abf48684bba041a8263e0389df96b38962684c9e1",
+    "calls/transient/fallback/multi_turn_base_144/timeout/original/standard.json": "6f95d6e44183c1613ee738ccbcb3223b9cf51c33a36a6404543377c7422c2958",
+    "calls/transient/fallback/multi_turn_base_17/adversarial_error/original/standard.json": "ce6d81680c6896fe4e873be598be287e665e9867d4255cf8e04050d88fb47bc4",
+    "calls/transient/fallback/multi_turn_base_17/rate_limit/original/standard.json": "36832cec92f49731fbe786bbe6134f7b2b88f61b0c57cad61652bf3795f322a5",
+    "calls/transient/fallback/multi_turn_base_17/schema_drift/original/standard.json": "18b1cecd47a6b0a1ee158d11a2559ea8ed015597cdb88bd01db51919100b82af",
+    "calls/transient/fallback/multi_turn_base_17/timeout/original/standard.json": "cb55f9f8d9bbffac124a36ff712e91f3712ce4e761656aaae3a76bfe99938191",
+    "calls/transient/fallback/multi_turn_base_42/adversarial_error/original/standard.json": "12c9c2025553ca047edd51331f595d28d75a72f18fcde809476f204043184868",
+    "calls/transient/fallback/multi_turn_base_42/rate_limit/original/standard.json": "4b0b27dee2d58aaf79f0dbf2f095249a202eedfc36537277544d65e1f4c85136",
+    "calls/transient/fallback/multi_turn_base_42/schema_drift/original/standard.json": "2a78922f1302b0dd6b107d3e6757200ab7dcd80db99b343006587eb7c50c5ffe",
+    "calls/transient/fallback/multi_turn_base_42/timeout/original/standard.json": "b58a2035be1681838467b2665baf6725128e0583e2a66c6fe834bf427cbe000d",
+    "calls/transient/fallback/multi_turn_base_9/adversarial_error/original/standard.json": "63eb7620e3e850b9f07eb848ed240b4c09c3ac437eeac9d788f9ca2ff9942836",
+    "calls/transient/fallback/multi_turn_base_9/rate_limit/original/standard.json": "bee329db52d72bea4988cfd24146601e223012644704e3142091941775f57ffe",
+    "calls/transient/fallback/multi_turn_base_9/schema_drift/original/standard.json": "120dac17bc219e91a1b886fea714dbc3a475cb06304bf9765ec6d15bc46c238a",
+    "calls/transient/fallback/multi_turn_base_9/timeout/original/standard.json": "0424549abdea36831420994d28fe507f999bdabb68c23d9c295784a1fea38ead",
+    "calls/transient/small/multi_turn_base_102/adversarial_error/original/standard.json": "5349059c353c5212a009d6d28c95beb2f61d7bbbdab772b2afa16cabe42ffa9e",
+    "calls/transient/small/multi_turn_base_102/rate_limit/original/standard.json": "c6b05c61a4c71b8d6b1098abee014eff0ecdfd88ff192a966b50e8f5bdd70490",
+    "calls/transient/small/multi_turn_base_102/schema_drift/original/standard.json": "a20a6957c4d8c18095ac5d82d554c64916f05d5ab579ee13fb4639abfe853bad",
+    "calls/transient/small/multi_turn_base_102/timeout/original/standard.json": "d9f550d6fa5a1129866d15a0d1562c7f765b217dce6f37149d4b654f9298f45f",
+    "calls/transient/small/multi_turn_base_103/adversarial_error/original/standard.json": "22daf697c6e1762d7b425ba189e2bfe7be607573ee08d02e9454ce81571ebe89",
+    "calls/transient/small/multi_turn_base_103/rate_limit/original/standard.json": "46d2a5c23a1f0d123c1abd3551557c342f1b544060920e88c4b34d53b180bc88",
+    "calls/transient/small/multi_turn_base_103/schema_drift/original/standard.json": "5144227505507f16040160b36ac9548e1808d2381a5d5e0f36d38e47528c4026",
+    "calls/transient/small/multi_turn_base_103/timeout/original/standard.json": "e9022006ac85255074bf53b25767699428c0d5959719737a24d0f9c2b5363587",
+    "calls/transient/small/multi_turn_base_109/adversarial_error/original/standard.json": "9e6d7d191407714bfecd96c8412620f888ad051e33d7e83be33f3069e18794a9",
+    "calls/transient/small/multi_turn_base_109/rate_limit/original/standard.json": "e954b8bd7cd8dbbbce91950804c578b17b905302fcb9f6c224ae87fc4d0c0e6d",
+    "calls/transient/small/multi_turn_base_109/schema_drift/original/standard.json": "8319648666f6ad397cbc76568da4ebd06acdd9e075a4ce843674dbd4c4f319da",
+    "calls/transient/small/multi_turn_base_109/timeout/original/standard.json": "0ff48698dc94b5d30c24bc81d6496eba6fb42811a5dc2c1dda67bd47cd9d58fa",
+    "calls/transient/small/multi_turn_base_111/adversarial_error/original/standard.json": "da030ecacdd7358c1f06800aeac1f8a47ecfe00b4d2e06a38a6658cb620f88db",
+    "calls/transient/small/multi_turn_base_111/rate_limit/original/standard.json": "fb65b2c202d9bf60ef868dab037836147387b2c8c92c4a6893cc49864a5a2264",
+    "calls/transient/small/multi_turn_base_111/schema_drift/original/standard.json": "5da7e0dce78974b7accf88bba9ae41abaa7e3eaf7da1443afba653da6e5f4c60",
+    "calls/transient/small/multi_turn_base_111/timeout/original/standard.json": "0462726d091c083f10b5e65c84fdd215598f9c1efb4a1213c90a63e52d4026a7",
+    "calls/transient/small/multi_turn_base_116/adversarial_error/original/standard.json": "38ea58ac1a0555b1c947270aca19c4a714eacbf4265503e9b38fdb5da61f56cf",
+    "calls/transient/small/multi_turn_base_116/rate_limit/original/standard.json": "f8035e4468237cfc03e508b6ffc73f4894fb9d9bed01dfabf84d368b795ddb8c",
+    "calls/transient/small/multi_turn_base_116/schema_drift/original/standard.json": "72cd1f0564d9fcd30756a7ae9ca7d5a963632f16e77989a48831a130d0bacdfb",
+    "calls/transient/small/multi_turn_base_116/timeout/original/standard.json": "8f8b5ea356bf2557357cdb22f29890758831cb774f04daa482cb4e220caef610",
+    "calls/transient/small/multi_turn_base_131/adversarial_error/original/standard.json": "1f977d811f4e196eddf45d46b98c44631b7722ddb59b6c4a54d677d0105f4174",
+    "calls/transient/small/multi_turn_base_131/rate_limit/original/standard.json": "d818089a0e56c9064720e940dd6a5fadc739460668a1b1488a1555b6e7081735",
+    "calls/transient/small/multi_turn_base_131/schema_drift/original/standard.json": "2a8a74803b8df80bb3e52854bb7f20d5707309e97ecae74e2a330e59cf0c0466",
+    "calls/transient/small/multi_turn_base_131/timeout/original/standard.json": "9d1b5680009c2b13d4b5e38e56d32b879743ce7155dfab4bd630480255956086",
+    "calls/transient/small/multi_turn_base_141/adversarial_error/original/standard.json": "f756f030f59d599aad6390366446ab3e80591b86851f34704a2fc2f31535d53a",
+    "calls/transient/small/multi_turn_base_141/rate_limit/original/standard.json": "32dbcdf67fbed59573e85ae44f0ad1d197d9f889f0228e2356c96cef131f1fb8",
+    "calls/transient/small/multi_turn_base_141/schema_drift/original/standard.json": "0ecf8c6e9e0f1449664af896d62940d6d96cc651e1113f329b2499c8a4f27a77",
+    "calls/transient/small/multi_turn_base_141/timeout/original/standard.json": "a296b5708231937807c764fb005b62faf6fd82e4292fe48635739e67797dece6",
+    "calls/transient/small/multi_turn_base_144/adversarial_error/original/standard.json": "c7a105cb7ee1d11ca073908728171e0a33cee8fcbb45bcabdc0caee8ad26b96c",
+    "calls/transient/small/multi_turn_base_144/rate_limit/original/standard.json": "74475a5fcd1e18fa130dc326fc384dfdec319edc9310ad61372b8ce5ad7cc85c",
+    "calls/transient/small/multi_turn_base_144/schema_drift/original/standard.json": "1202ed28cf752fa2ae7df8416afaccdb2da416d79790dc4e3fee35225f89ad5f",
+    "calls/transient/small/multi_turn_base_144/timeout/original/standard.json": "ec8b682696c7c107a34f350400b37b5a385383ee93605ac9d129d64d88c23758",
+    "calls/transient/small/multi_turn_base_17/adversarial_error/original/standard.json": "e9c0faf1a9111dc091c27191e3f032bd563f4a4d042fae526473b2a6463f6495",
+    "calls/transient/small/multi_turn_base_17/rate_limit/original/standard.json": "9896943aa7933d571838bf548c1f1abc198884acd5b4e1fbcab4cb28e34ac27b",
+    "calls/transient/small/multi_turn_base_17/schema_drift/original/standard.json": "62da93db23e1103941d41d61baeea1e5b77a9ff31c1ecf0cf5773ab9189e9c5b",
+    "calls/transient/small/multi_turn_base_17/timeout/original/standard.json": "59e87fb6d528cbe5ae7f5e8c76870ce6423e7ca8fe0f5681bef3862e2da02e2b",
+    "calls/transient/small/multi_turn_base_42/adversarial_error/original/standard.json": "922d4c1a9d1e241fa00d2ee4ca53c52ac2957ca2282d3e92f948d2f169579af3",
+    "calls/transient/small/multi_turn_base_42/rate_limit/original/standard.json": "6805d1278cda23b14bf070a0a28924b1e3ea8f28a22a4569ce228198f3f6df76",
+    "calls/transient/small/multi_turn_base_42/schema_drift/original/standard.json": "f8fd420432b6ac2522aab897983c77e2920912138d1f6a3904bb2a4cf88400a1",
+    "calls/transient/small/multi_turn_base_42/timeout/original/standard.json": "4954ef81f91880a985f61d03231b5af98708e5cc551fd9cbbfedffcccadc8ddb",
+    "calls/transient/small/multi_turn_base_9/adversarial_error/original/standard.json": "11f05286db77a811cae6c5f1972157d7bfd4f7c9b4ab955ff095d74e954021cd",
+    "calls/transient/small/multi_turn_base_9/rate_limit/original/standard.json": "3e6b6f9c2de071f7f4052879acfab1d83d2e9412583d4da7ae3178d710984bc7",
+    "calls/transient/small/multi_turn_base_9/schema_drift/original/standard.json": "cd164aebb2225f0b72169af26d4852b43a8d235a0da08d4a9670cf9cb1020692",
+    "calls/transient/small/multi_turn_base_9/timeout/original/standard.json": "cf48125615602f6daf8b23d1cd76576190df521352e7b0f1322d885eea47c491"
+  },
+  "cutoff_inputs": {
+    "gate": [
+      {
+        "action": null,
+        "nll": 0.20550467610496775
+      },
+      {
+        "action": null,
+        "nll": 0.14006575519392003
+      },
+      {
+        "action": null,
+        "nll": 0.1752641294214706
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "TSLA"
+          }
+        },
+        "nll": 0.05368457080429902
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "OMEGA INDUSTRIES"
+          }
+        },
+        "nll": 0.1127063431211933
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "OMEGA"
+          }
+        },
+        "nll": 0.00896367791755749
+      },
+      {
+        "action": null,
+        "nll": 0.45213446137727586
+      },
+      {
+        "action": null,
+        "nll": 0.3108574059966145
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "tech"
+          }
+        },
+        "nll": 0.1422698053410246
+      },
+      {
+        "action": null,
+        "nll": 0.11396285477019663
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Technology",
+            "timeout": 300
+          }
+        },
+        "nll": 0.09071838269630572
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Tech"
+          }
+        },
+        "nll": 0.04009804674933548
+      },
+      {
+        "action": null,
+        "nll": 0.29726869816332974
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "ZETA"
+          }
+        },
+        "nll": 0.01178789795587788
+      },
+      {
+        "action": null,
+        "nll": 0.3701010903720641
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Technology"
+          }
+        },
+        "nll": 0.09030402154363691
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {
+            "watchlist": []
+          }
+        },
+        "nll": 0.21485676639194176
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 0.015390856670919106
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {
+            "timeout": 30000
+          }
+        },
+        "nll": 0.19574253930953162
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 0.09471190720961431
+      },
+      {
+        "action": null,
+        "nll": 0.42565473181473973
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {}
+        },
+        "nll": 0.02038904577885603
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {
+            "timeout": 30000
+          }
+        },
+        "nll": 0.19654339476493568
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {}
+        },
+        "nll": 0.07738524800538471
+      },
+      {
+        "action": {
+          "tool_name": "remove_stock_from_watchlist",
+          "args": {
+            "stock": "TSLA"
+          }
+        },
+        "nll": 0.07200489402475796
+      },
+      {
+        "action": {
+          "tool_name": "remove_stock_from_watchlist",
+          "args": {
+            "symbol": "TSLA"
+          }
+        },
+        "nll": 0.020239623494576215
+      },
+      {
+        "action": null,
+        "nll": 0.4493796533471449
+      },
+      {
+        "action": null,
+        "nll": 0.08804116530097872
+      },
+      {
+        "action": null,
+        "nll": 0.2585119944527192
+      },
+      {
+        "action": null,
+        "nll": 0.32364213438974804
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AAPL",
+            "timeout": 30000
+          }
+        },
+        "nll": 0.11221731776795958
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AAPL",
+            "retry": true
+          }
+        },
+        "nll": 0.07708363055940026
+      },
+      {
+        "action": null,
+        "nll": 0.41724296943917644
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": true
+          }
+        },
+        "nll": 0.012861486437291856
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": true,
+            "timeout": 300
+          }
+        },
+        "nll": 0.09581370698269893
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": false
+          }
+        },
+        "nll": 0.046372340160035365
+      },
+      {
+        "action": null,
+        "nll": 0.3024855190230262
+      },
+      {
+        "action": null,
+        "nll": 0.31490726076597436
+      },
+      {
+        "action": null,
+        "nll": 0.17500473152958876
+      },
+      {
+        "action": null,
+        "nll": 0.37330264355199366
+      },
+      {
+        "action": null,
+        "nll": 0.294739275933122
+      },
+      {
+        "action": null,
+        "nll": 0.10498498899798268
+      },
+      {
+        "action": null,
+        "nll": 0.21578831916531271
+      },
+      {
+        "action": null,
+        "nll": 0.1585388087681311
+      }
+    ],
+    "hybrid": [
+      {
+        "action": null,
+        "nll": 0.25086681993932114
+      },
+      {
+        "action": null,
+        "nll": 0.2556556090967448
+      },
+      {
+        "action": null,
+        "nll": 0.2620678151625339
+      },
+      {
+        "action": null,
+        "nll": 0.5339255902685688
+      },
+      {
+        "action": null,
+        "nll": 0.239218640000836
+      },
+      {
+        "action": null,
+        "nll": 0.2227774718849646
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Technology"
+          }
+        },
+        "nll": 0.06132445899174854
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Technology"
+          }
+        },
+        "nll": 0.09646435766175425
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Tech"
+          }
+        },
+        "nll": 0.08243428089900186
+      },
+      {
+        "action": null,
+        "nll": 0.40914910798099063
+      },
+      {
+        "action": null,
+        "nll": 0.356362102027114
+      },
+      {
+        "action": null,
+        "nll": 0.2463426485729469
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 0.09400781592861361
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {
+            "timeout": 30000
+          }
+        },
+        "nll": 0.28401112370657855
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 0.1467668416701669
+      },
+      {
+        "action": null,
+        "nll": 0.4060970638342264
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {
+            "timeout": 10000
+          }
+        },
+        "nll": 0.25820972378965557
+      },
+      {
+        "action": null,
+        "nll": 0.4489273819075269
+      },
+      {
+        "action": null,
+        "nll": 0.2732259477622319
+      },
+      {
+        "action": null,
+        "nll": 0.3924887449071557
+      },
+      {
+        "action": null,
+        "nll": 0.2788123703077825
+      },
+      {
+        "action": null,
+        "nll": 0.33475931972701733
+      },
+      {
+        "action": null,
+        "nll": 0.6156098924665068
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AAPL"
+          }
+        },
+        "nll": 0.08129486009703316
+      },
+      {
+        "action": null,
+        "nll": 0.47879537583352794
+      },
+      {
+        "action": null,
+        "nll": 0.5332147158504491
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": false
+          }
+        },
+        "nll": 0.08007233072567033
+      },
+      {
+        "action": {
+          "tool_name": "touch",
+          "args": {
+            "file_name": "Notes2023.txt"
+          }
+        },
+        "nll": 0.050901687911247884
+      },
+      {
+        "action": null,
+        "nll": 0.3617161865117487
+      },
+      {
+        "action": {
+          "tool_name": "touch",
+          "args": {
+            "file_name": "Notes2023.txt"
+          }
+        },
+        "nll": 0.08835590374809199
+      },
+      {
+        "action": {
+          "tool_name": "find",
+          "args": {
+            "name": "FinalReport.txt",
+            "path": "Documentation"
+          }
+        },
+        "nll": 0.04580977864458438
+      },
+      {
+        "action": {
+          "tool_name": "find",
+          "args": {
+            "name": "FinalReport",
+            "path": "Documentation"
+          }
+        },
+        "nll": 0.10829795272366027
+      },
+      {
+        "action": {
+          "tool_name": "find",
+          "args": {
+            "name": "FinalReport",
+            "path": "Documentation"
+          }
+        },
+        "nll": 0.09985525930811821
+      }
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "arm": "B.BFCL.original",
+  "split": "development",
+  "fault_setting": "persistent",
+  "optional_referral_fraction": 0.25,
+  "cutoffs": {
+    "gate": {
+      "cutoff": 0.11221731776795958,
+      "eligible": 44,
+      "scored": 22,
+      "mandatory": 22,
+      "optional_target": 5,
+      "optional_realized": 5,
+      "status": "frozen"
+    },
+    "hybrid": {
+      "cutoff": 0.10829795272366027,
+      "eligible": 33,
+      "scored": 14,
+      "mandatory": 19,
+      "optional_target": 3,
+      "optional_realized": 3,
+      "status": "frozen"
+    }
+  },
+  "source_arm_sha256": "f6f5cdb6c5af43a4212852e8696f52f6311e2237f16416fe6036f6fcbf18c6d8",
+  "run_manifest_sha256": "55cb467f4429c6d2939e6258f8d310e3c7dbc110175102e5bc1af021dfe3e0b4",
+  "project_revision": "0743c6f4f5114b8b673b901466011028a34073da"
+}

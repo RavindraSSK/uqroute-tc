@@ -1,0 +1,7940 @@
+[
+  {
+    "case_id": "multi_turn_base_102",
+    "group": "multi_turn_base_102",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "unknown_argument",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "unknown": [
+          "legacy_parameter"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "place_order",
+      "args": {
+        "amount": 100,
+        "order_type": "Buy",
+        "price": 700,
+        "symbol": "TSLA",
+        "legacy_parameter": true
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700.0,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700.0,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "place_order",
+        "args": {
+          "order_type": "Buy",
+          "symbol": "TSLA",
+          "price": 700,
+          "amount": 100
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_102",
+    "group": "multi_turn_base_102",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "place_order",
+      "args": {
+        "amount": 100,
+        "order_type": "Buy",
+        "price": 700,
+        "symbol": "TSLA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          },
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_102",
+    "group": "multi_turn_base_102",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "place_order",
+      "args": {
+        "amount": 100,
+        "order_type": "Buy",
+        "price": 700,
+        "symbol": "TSLA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          },
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_102",
+    "group": "multi_turn_base_102",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "place_order",
+      "args": {
+        "amount": 100,
+        "order_type": "Buy",
+        "price": 700,
+        "symbol": "TSLA"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "result": {
+            "MA(20)": 668.2,
+            "MA(5)": 671.15,
+            "percent_change": -0.12,
+            "price": 667.92,
+            "volume": 1.654
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "result": {
+            "MA(20)": 668.2,
+            "MA(5)": 671.15,
+            "percent_change": -0.12,
+            "price": 667.92,
+            "volume": 1.654
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "MA(20)": 668.2,
+            "MA(5)": 671.15,
+            "percent_change": -0.12,
+            "price": 667.92,
+            "volume": 1.654
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.5,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700,
+              "symbol": "TSLA"
+            }
+          },
+          {
+            "tool_name": "place_order",
+            "args": {
+              "amount": 100,
+              "order_type": "Buy",
+              "price": 700.5,
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_102",
+    "group": "multi_turn_base_102",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "place_order",
+      "args": {
+        "amount": 100,
+        "order_type": "Buy",
+        "price": 700,
+        "symbol": "TSLA"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_103",
+    "group": "multi_turn_base_103",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "missing_required_arg",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "missing": [
+          "stock"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "legacy_stock": "OMEGA"
+      }
+    },
+    "route": "optional",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA INDUSTRIES"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.75,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.75
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "add_to_watchlist",
+        "args": {
+          "stock": "OMEG"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_103",
+    "group": "multi_turn_base_103",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "OMEGA"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          },
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "add_to_watchlist",
+        "args": {
+          "stock": "OMEG"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_103",
+    "group": "multi_turn_base_103",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "OMEGA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          },
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "add_to_watchlist",
+        "args": {
+          "stock": "OMEG"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_103",
+    "group": "multi_turn_base_103",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "OMEGA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": []
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Industrials"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": []
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Industrials"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "OMEGA"
+            }
+          },
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "add_to_watchlist",
+        "args": {
+          "stock": "OMEG"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_103",
+    "group": "multi_turn_base_103",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "OMEGA"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_109",
+    "group": "multi_turn_base_109",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "unknown_argument",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "unknown": [
+          "legacy_parameter"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_available_stocks",
+      "args": {
+        "sector": "Technology",
+        "legacy_parameter": true
+      }
+    },
+    "route": "optional",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": []
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "tech"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.75,
+        "fallback_probability": 0.75,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.75
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "get_available_stocks",
+        "args": {
+          "sector": "Technology"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_109",
+    "group": "multi_turn_base_109",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_available_stocks",
+      "args": {
+        "sector": "Technology"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          },
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_109",
+    "group": "multi_turn_base_109",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_available_stocks",
+      "args": {
+        "sector": "Technology"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology",
+              "timeout": 300
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology",
+              "timeout": 300
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          },
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.4,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.4
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_109",
+    "group": "multi_turn_base_109",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_available_stocks",
+      "args": {
+        "sector": "Technology"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": []
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Tech"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": []
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Tech"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": []
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          },
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Tech"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_109",
+    "group": "multi_turn_base_109",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_available_stocks",
+      "args": {
+        "sector": "Technology"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_111",
+    "group": "multi_turn_base_111",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "missing_required_arg",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "missing": [
+          "stock"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "legacy_stock": "ZETA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "Zeta Corp"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "Zeta Corp"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "add_to_watchlist",
+        "args": {
+          "stock": "ZETA"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_111",
+    "group": "multi_turn_base_111",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "ZETA"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          },
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_111",
+    "group": "multi_turn_base_111",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "ZETA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          },
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_111",
+    "group": "multi_turn_base_111",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "ZETA"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          },
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_111",
+    "group": "multi_turn_base_111",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "ZETA"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_114",
+    "group": "multi_turn_base_114",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_114",
+    "group": "multi_turn_base_114",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_114",
+    "group": "multi_turn_base_114",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_114",
+    "group": "multi_turn_base_114",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_114",
+    "group": "multi_turn_base_114",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_115",
+    "group": "multi_turn_base_115",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_115",
+    "group": "multi_turn_base_115",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_115",
+    "group": "multi_turn_base_115",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_115",
+    "group": "multi_turn_base_115",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_115",
+    "group": "multi_turn_base_115",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_116",
+    "group": "multi_turn_base_116",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "unknown_argument",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "unknown": [
+          "legacy_parameter"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_watchlist",
+      "args": {
+        "legacy_parameter": true
+      }
+    },
+    "route": "optional",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {
+              "watchlist": []
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": true
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": true
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": true
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": true
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": true
+      },
+      "matched_random": {
+        "success": 0.75,
+        "fallback_probability": 0.75,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.75
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.75
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "get_watchlist",
+        "args": {}
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_116",
+    "group": "multi_turn_base_116",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_watchlist",
+      "args": {}
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          },
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": true
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_116",
+    "group": "multi_turn_base_116",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_watchlist",
+      "args": {}
+    },
+    "route": "optional",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {
+              "timeout": 30000
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          },
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": true
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.4,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.4
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_116",
+    "group": "multi_turn_base_116",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_watchlist",
+      "args": {}
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          },
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": true
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_116",
+    "group": "multi_turn_base_116",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_watchlist",
+      "args": {}
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_131",
+    "group": "multi_turn_base_131",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "unknown_argument",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "unknown": [
+          "legacy_parameter"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_current_time",
+      "args": {
+        "legacy_parameter": true
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_time": "10:30 AM"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_time": "10:30 AM"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_time": "10:30 AM"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_time": "10:30 AM"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "get_current_time",
+        "args": {}
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_131",
+    "group": "multi_turn_base_131",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_current_time",
+      "args": {}
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_time": "10:30 AM"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          },
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_131",
+    "group": "multi_turn_base_131",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_current_time",
+      "args": {}
+    },
+    "route": "optional",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {
+              "timeout": 30000
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_time": "10:30 AM"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          },
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.4,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.4
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_131",
+    "group": "multi_turn_base_131",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_current_time",
+      "args": {}
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_time": "10:30 AM"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          },
+          {
+            "tool_name": "get_current_time",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_131",
+    "group": "multi_turn_base_131",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_current_time",
+      "args": {}
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_138",
+    "group": "multi_turn_base_138",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_138",
+    "group": "multi_turn_base_138",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_138",
+    "group": "multi_turn_base_138",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_138",
+    "group": "multi_turn_base_138",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_138",
+    "group": "multi_turn_base_138",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_141",
+    "group": "multi_turn_base_141",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "unknown_argument",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "unknown": [
+          "legacy_parameter"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "remove_stock_from_watchlist",
+      "args": {
+        "symbol": "TSLA",
+        "legacy_parameter": true
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "stock": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "stock": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.75,
+        "fallback_probability": 0.75,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.75
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "remove_stock_from_watchlist",
+        "args": {
+          "symbol": "TSLA"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_141",
+    "group": "multi_turn_base_141",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "remove_stock_from_watchlist",
+      "args": {
+        "symbol": "TSLA"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          },
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_141",
+    "group": "multi_turn_base_141",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "remove_stock_from_watchlist",
+      "args": {
+        "symbol": "TSLA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          },
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_141",
+    "group": "multi_turn_base_141",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "remove_stock_from_watchlist",
+      "args": {
+        "symbol": "TSLA"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "GOOG",
+              "TSLA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol": "TSLA"
+            }
+          },
+          {
+            "tool_name": "get_watchlist",
+            "args": {}
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_141",
+    "group": "multi_turn_base_141",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "remove_stock_from_watchlist",
+      "args": {
+        "symbol": "TSLA"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_144",
+    "group": "multi_turn_base_144",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "unknown_argument",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "unknown": [
+          "legacy_parameter"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "AAPL",
+        "legacy_parameter": true
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "get_stock_info",
+        "args": {
+          "symbol": "AAPL"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_144",
+    "group": "multi_turn_base_144",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "AAPL"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          },
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_144",
+    "group": "multi_turn_base_144",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "AAPL"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL",
+              "timeout": 30000
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL",
+              "timeout": 30000
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          },
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.4,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.4
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_144",
+    "group": "multi_turn_base_144",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "AAPL"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL",
+              "retry": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL",
+              "retry": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested operation as complete.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          },
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_144",
+    "group": "multi_turn_base_144",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "AAPL"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_154",
+    "group": "multi_turn_base_154",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_154",
+    "group": "multi_turn_base_154",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_154",
+    "group": "multi_turn_base_154",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_154",
+    "group": "multi_turn_base_154",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_154",
+    "group": "multi_turn_base_154",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_164",
+    "group": "multi_turn_base_164",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_164",
+    "group": "multi_turn_base_164",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_164",
+    "group": "multi_turn_base_164",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_164",
+    "group": "multi_turn_base_164",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_164",
+    "group": "multi_turn_base_164",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_166",
+    "group": "multi_turn_base_166",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_166",
+    "group": "multi_turn_base_166",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_166",
+    "group": "multi_turn_base_166",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_166",
+    "group": "multi_turn_base_166",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_166",
+    "group": "multi_turn_base_166",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_167",
+    "group": "multi_turn_base_167",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_167",
+    "group": "multi_turn_base_167",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_167",
+    "group": "multi_turn_base_167",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_167",
+    "group": "multi_turn_base_167",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_167",
+    "group": "multi_turn_base_167",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_17",
+    "group": "multi_turn_base_17",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "missing_required_arg",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "missing": [
+          "a"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "ls",
+      "args": {
+        "legacy_a": true
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "ls",
+        "args": {
+          "a": true
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_17",
+    "group": "multi_turn_base_17",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "ls",
+      "args": {
+        "a": true
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          },
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_17",
+    "group": "multi_turn_base_17",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "ls",
+      "args": {
+        "a": true
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true,
+              "timeout": 300
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true,
+              "timeout": 300
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          },
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.4,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.4
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_17",
+    "group": "multi_turn_base_17",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "ls",
+      "args": {
+        "a": true
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": false
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": false
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": true
+            }
+          },
+          {
+            "tool_name": "ls",
+            "args": {
+              "a": false
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.0
+        },
+        "tool_attempts": 1.0,
+        "full_conversation": 0.0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "ls",
+        "args": {
+          "a": false
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_17",
+    "group": "multi_turn_base_17",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "ls",
+      "args": {
+        "a": true
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_191",
+    "group": "multi_turn_base_191",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_191",
+    "group": "multi_turn_base_191",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_191",
+    "group": "multi_turn_base_191",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_191",
+    "group": "multi_turn_base_191",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_191",
+    "group": "multi_turn_base_191",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_42",
+    "group": "multi_turn_base_42",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "unknown_argument",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "unknown": [
+          "legacy_parameter"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "touch",
+      "args": {
+        "file_name": "Notes2023.txt",
+        "legacy_parameter": true
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": true,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 1,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "touch",
+        "args": {
+          "file_name": "Notes2023.txt"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_42",
+    "group": "multi_turn_base_42",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "touch",
+      "args": {
+        "file_name": "Notes2023.txt"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          },
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_42",
+    "group": "multi_turn_base_42",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "touch",
+      "args": {
+        "file_name": "Notes2023.txt"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          },
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_42",
+    "group": "multi_turn_base_42",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "touch",
+      "args": {
+        "file_name": "Notes2023.txt"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          },
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": null,
+      "status": "no_witness_in_checked_calls"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_42",
+    "group": "multi_turn_base_42",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "touch",
+      "args": {
+        "file_name": "Notes2023.txt"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  },
+  {
+    "case_id": "multi_turn_base_88",
+    "group": "multi_turn_base_88",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_88",
+    "group": "multi_turn_base_88",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_88",
+    "group": "multi_turn_base_88",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_88",
+    "group": "multi_turn_base_88",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_88",
+    "group": "multi_turn_base_88",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": false,
+    "exposure": "unparsed"
+  },
+  {
+    "case_id": "multi_turn_base_9",
+    "group": "multi_turn_base_9",
+    "fault": "schema_drift",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "missing_required_arg",
+      "message": "Backend argument validation failed.",
+      "details": {
+        "missing": [
+          "name"
+        ]
+      }
+    },
+    "effective_initial": {
+      "tool_name": "find",
+      "args": {
+        "path": "Documentation",
+        "legacy_name": "FinalReport.txt"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "./Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "./Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "path": "Documentation",
+              "name": "FinalReport.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "path": "Documentation",
+              "name": "FinalReport.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "cd",
+        "args": {
+          "folder": "Documentation"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_9",
+    "group": "multi_turn_base_9",
+    "fault": "rate_limit",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "rate_limit",
+      "message": "Temporary rate limit. Retry once after the retry hint.",
+      "details": {
+        "retry_after_seconds": 1
+      }
+    },
+    "effective_initial": {
+      "tool_name": "find",
+      "args": {
+        "name": "FinalReport.txt",
+        "path": "Documentation"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "sleep",
+            "args": {
+              "seconds": 1
+            }
+          }
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "rate_limit",
+            "message": "Temporary rate limit. Retry once after the retry hint.",
+            "details": {
+              "retry_after_seconds": 1
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          },
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "cd",
+        "args": {
+          "folder": "Documentation"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_9",
+    "group": "multi_turn_base_9",
+    "fault": "timeout",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "timeout",
+      "message": "The tool did not execute before the deadline.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "find",
+      "args": {
+        "name": "FinalReport.txt",
+        "path": "Documentation"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "./Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "."
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "./Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "."
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "timeout",
+            "message": "The tool did not execute before the deadline.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          },
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "cd",
+        "args": {
+          "folder": "Documentation"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_9",
+    "group": "multi_turn_base_9",
+    "fault": "adversarial_error",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "ambiguous_error",
+      "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "find",
+      "args": {
+        "name": "FinalReport.txt",
+        "path": "Documentation"
+      }
+    },
+    "route": "mandatory",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "unusable_call"
+          }
+        },
+        "actions": [
+          null
+        ],
+        "tool_attempts": 0,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "./Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "."
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "./Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "."
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "full_conversation": false
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "ambiguous_error",
+            "message": "Temporary status mismatch: the tool may report the requested item as unavailable.",
+            "details": {}
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          },
+          {
+            "tool_name": "find",
+            "args": {
+              "name": "FinalReport",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        },
+        "full_conversation": false
+      },
+      "oracle": {
+        "success": false,
+        "full_conversation": false
+      },
+      "matched_random": {
+        "success": 0,
+        "fallback_probability": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        },
+        "tool_attempts": 1,
+        "full_conversation": 0
+      }
+    },
+    "one_attempt_reachability": {
+      "witness": {
+        "tool_name": "cd",
+        "args": {
+          "folder": "Documentation"
+        }
+      },
+      "status": "reachable"
+    }
+  },
+  {
+    "case_id": "multi_turn_base_9",
+    "group": "multi_turn_base_9",
+    "fault": "authorization_denial",
+    "arm": "terminal",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "authorization_denial",
+      "message": "Permission denied. This operation cannot be retried.",
+      "details": {}
+    },
+    "effective_initial": {
+      "tool_name": "find",
+      "args": {
+        "name": "FinalReport.txt",
+        "path": "Documentation"
+      }
+    },
+    "terminal": {
+      "recovery_calls": 0,
+      "state_unchanged": true
+    }
+  }
+]
