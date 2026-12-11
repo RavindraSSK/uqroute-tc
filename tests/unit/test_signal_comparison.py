@@ -10,7 +10,7 @@ def choice(tokens):
     return {"finish_reason": "stop", "message": {"content": content}, "logprobs": {"content": [
         {"token": text, "logprob": lp, "bytes": list(text.encode()),
          "top_logprobs": [{"token": text, "logprob": lp}, {"token": "x", "logprob": math.log(0.1)}]}
-        for text, lp in tokens] + [{"token": "<|im_end|>", "logprob": -0.01, "bytes": [], "top_logprobs": []}]}}
+        for text, lp in tokens] + [{"token": "<|im_end|>", "logprob": -0.01, "bytes": list(b"<|im_end|>"), "top_logprobs": []}]}}
 
 
 def test_signals_use_visible_tokens_only():
