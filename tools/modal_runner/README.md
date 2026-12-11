@@ -228,3 +228,18 @@ PYTHONPATH=".;src" python -m tools.modal_runner.fit_n1_cutoff --input outputs/n1
 # commit docs/evidence/n1/cutoff and tag freeze-cutoff-n1, then:
 python -m modal run tools/modal_runner/app.py --step n1-eval
 ```
+
+## Amendment 7: stronger fallback (Pair C)
+
+Registered in `docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_7_STRONGER_FALLBACK.md` (tag
+`prereg-amendment-7`). After the smoke (`--step smoke --model qwen72b`) and the committed
+allocation:
+
+```bash
+python -m modal run tools/modal_runner/app.py --step c-eval
+mkdir -p outputs/amendment7/eval
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment7/eval/C ./outputs/amendment7/eval/
+python -m tools.modal_runner.package_eval outputs/amendment7/eval/C docs/evidence/amendment7/eval/C C
+```
+
+CPU replay from the extracted calls zip: `python -m tools.modal_runner.replay_eval --pair C --input <dir>`.
