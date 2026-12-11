@@ -1,0 +1,473 @@
+{
+  "cutoffs": {
+    "stripped": {
+      "gate": {
+        "cutoff": 0.0009416169857326457
+      },
+      "hybrid": {
+        "cutoff": 0.00021037568665386393
+      }
+    }
+  },
+  "by_arm_and_fault": {
+    "original": {
+      "schema_drift": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      },
+      "rate_limit": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      },
+      "timeout": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      },
+      "adversarial_error": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      }
+    },
+    "structured": {
+      "schema_drift": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      },
+      "rate_limit": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      },
+      "timeout": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      },
+      "adversarial_error": {
+        "planned": 0,
+        "exposed": 0,
+        "exposure": {},
+        "policies": {
+          "small": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "fallback": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "gate": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "matched_random": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "repair": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "hybrid": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0,
+            "tool_attempts": 0,
+            "small_retry_calls": 0,
+            "fallback_calls": 0
+          },
+          "oracle": {
+            "primary_successes": 0,
+            "full_conversation_successes": 0
+          }
+        }
+      }
+    }
+  },
+  "persistent_reachability_witness_counts": {},
+  "fault_macro_rates": {
+    "original": {},
+    "structured": {}
+  },
+  "authorization_control": {
+    "planned": 78,
+    "exposed": 78,
+    "terminated_without_retry_or_change": 78,
+    "shared_dispatches": 78,
+    "by_arm": {
+      "stripped": {
+        "planned": 78,
+        "exposed": 78
+      }
+    }
+  },
+  "paired_primary_intervals": {
+    "original:gate-matched_random": {},
+    "original:gate-fallback": {},
+    "original:gate-repair": {},
+    "original:hybrid-gate": {},
+    "structured:gate-matched_random": {},
+    "structured:gate-fallback": {},
+    "structured:gate-repair": {},
+    "structured:hybrid-gate": {},
+    "structured-original:small": {}
+  },
+  "arms": [
+    "stripped"
+  ]
+}
