@@ -1,0 +1,8 @@
+\section*{Limitations}
+
+Our held-out panels are small: 78 BFCL cases in 77 groups, and only 37 exposed cases for Pair B, so intervals are wide and secondary comparisons are underpowered.
+We tested two model pairs on one GPU type; quantization and serving choices affect both quality and the measured cost ratio.
+Faults are injected by a simulator and may not reflect the distribution of real tool failures.
+The repair-plus-gate policy uses one extra tool attempt and is not a like-for-like router comparison.
+ToolMisuseBench did not separate the policies.
+Several secondary comparisons were made; we report them with intervals and do not adjust for multiplicity, so the single significant secondary result should be read with caution.

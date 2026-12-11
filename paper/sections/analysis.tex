@@ -1,0 +1,10 @@
+\section{Why Detection Does Not Become Gain}
+\label{sec:analysis}
+
+The NLL gate identifies failing retries well (AUROC \OriginalAUROC), yet beats random referral by about one point.
+Both facts hold because the value of a referral depends on the larger model succeeding where the small model failed.
+When the small model's retry fails, the larger model frequently fails on the same case.
+A good detector of small-model failure then routes many episodes the larger model cannot rescue, and random referral at the same budget does almost as well.
+The error-text ablation adds that the signal reflects the small model's uncertainty about its own proposed call rather than how much it learned from the message.
+% TODO(paper): per-fault breakdown (where the gate helps) and 2--3 worked examples from the saved calls.
+% TODO(paper): signal comparison (mean vs max token NLL, entropy, length baseline) if time permits.

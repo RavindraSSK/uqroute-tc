@@ -1,0 +1,19 @@
+\section{Related Work}
+
+\paragraph{Model cascades and routing.}
+FrugalGPT \citep{chen2023frugalgpt} and RouteLLM \citep{ong2024routellm} route queries between models to trade quality for cost, and AutoMix \citep{aggarwal2024automix} uses self-verification to decide when to escalate.
+These works route whole queries.
+We study a narrower decision that arises inside tool-using agents: whether to escalate one step \emph{after} an observed tool fault.
+
+\paragraph{Uncertainty as a correctness signal.}
+Language models are often reasonably calibrated about their own answers \citep{kadavath2022language}, and sampling-based measures such as semantic entropy improve on token likelihoods for free-form generation \citep{kuhn2023semantic}.
+We use the cheapest single-sample signal, mean token negative log-likelihood, because a post-fault router must decide immediately and without extra samples.
+
+\paragraph{Tool-calling benchmarks.}
+Function calling is evaluated by BFCL \citep{patil2025bfcl}, building on Gorilla \citep{patil2023gorilla}.
+We use BFCL's multi-turn base cases with an executable simulator, inject recoverable faults, and also use ToolMisuseBench \citep{toolmisusebench} for tool-misuse faults in a separate sandbox.
+
+\paragraph{Risk control.}
+Learn-then-Test \citep{angelopoulos2021ltt} calibrates decision thresholds with statistical guarantees.
+Our cutoff is a fixed referral fraction fitted on development data; we discuss risk-controlled alternatives in \S\ref{sec:conclusion}.
+% TODO(paper): add StepGate and any 2026 work on post-fault tool recovery after a literature check.
