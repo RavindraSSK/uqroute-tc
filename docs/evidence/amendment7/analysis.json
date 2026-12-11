@@ -1,0 +1,461 @@
+{
+  "registration": "docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_7_STRONGER_FALLBACK.md",
+  "arms": {
+    "original": {
+      "episodes": 312,
+      "metrics": {
+        "small": {
+          "estimate": 0.6858974358974359,
+          "ci95": [
+            0.5974025974025974,
+            0.7662337662337662
+          ]
+        },
+        "fallback.A": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6613924050632911,
+            0.842948717948718
+          ]
+        },
+        "gate.A": {
+          "estimate": 0.7435897435897436,
+          "ci95": [
+            0.6493506493506493,
+            0.8311688311688311
+          ]
+        },
+        "matched_random.A": {
+          "estimate": 0.7342209072978303,
+          "ci95": [
+            0.6420118343195266,
+            0.8171859785783836
+          ]
+        },
+        "hybrid.A": {
+          "estimate": 0.782051282051282,
+          "ci95": [
+            0.6875,
+            0.8717948717948718
+          ]
+        },
+        "repair.A": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "rescuable.A": {
+          "estimate": 0.08333333333333334,
+          "ci95": [
+            0.057692307692307696,
+            0.11038961038961038
+          ]
+        },
+        "gate_minus_random.A": {
+          "estimate": 0.009368836291913216,
+          "ci95": [
+            -0.004219409282700421,
+            0.023060273060273064
+          ]
+        },
+        "hybrid_minus_gate.A": {
+          "estimate": 0.038461538461538464,
+          "ci95": [
+            0.012658227848101266,
+            0.07371794871794872
+          ]
+        },
+        "fallback.C": {
+          "estimate": 0.7211538461538461,
+          "ci95": [
+            0.6266233766233766,
+            0.8037974683544304
+          ]
+        },
+        "gate.C": {
+          "estimate": 0.7275641025641025,
+          "ci95": [
+            0.6329113924050633,
+            0.8108974358974359
+          ]
+        },
+        "matched_random.C": {
+          "estimate": 0.7109631821170282,
+          "ci95": [
+            0.618048618048618,
+            0.7922419460881
+          ]
+        },
+        "hybrid.C": {
+          "estimate": 0.7724358974358975,
+          "ci95": [
+            0.6753246753246753,
+            0.8603896103896104
+          ]
+        },
+        "repair.C": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "rescuable.C": {
+          "estimate": 0.05448717948717949,
+          "ci95": [
+            0.03205128205128205,
+            0.08116883116883117
+          ]
+        },
+        "gate_minus_random.C": {
+          "estimate": 0.016600920447074296,
+          "ci95": [
+            0.003746253746253746,
+            0.029637029637029636
+          ]
+        },
+        "hybrid_minus_gate.C": {
+          "estimate": 0.04487179487179487,
+          "ci95": [
+            0.0189873417721519,
+            0.07142857142857142
+          ]
+        },
+        "manipulation.fallback_C_minus_A": {
+          "estimate": -0.03525641025641024,
+          "ci95": [
+            -0.06168831168831168,
+            -0.0064102564102564985
+          ]
+        },
+        "H7a.rescuable_C_minus_A": {
+          "estimate": -0.028846153846153855,
+          "ci95": [
+            -0.05128205128205127,
+            -0.006493506493506489
+          ]
+        },
+        "H7b.gain_C_minus_A": {
+          "estimate": 0.00723208415516108,
+          "ci95": [
+            -0.0071595071595071565,
+            0.02288218111002921
+          ]
+        }
+      },
+      "rescuable_counts": {
+        "A": {
+          "schema_drift": 2,
+          "rate_limit": 0,
+          "timeout": 0,
+          "adversarial_error": 24
+        },
+        "C": {
+          "schema_drift": 2,
+          "rate_limit": 0,
+          "timeout": 1,
+          "adversarial_error": 14
+        },
+        "small_failures": {
+          "schema_drift": 21,
+          "rate_limit": 19,
+          "timeout": 18,
+          "adversarial_error": 40
+        }
+      },
+      "registered_C_gate_minus_random": {
+        "difference": 0.016600920447074296,
+        "interval": [
+          0.003746253746253746,
+          0.029637029637029636
+        ],
+        "draws": 2000
+      }
+    },
+    "structured": {
+      "episodes": 312,
+      "metrics": {
+        "small": {
+          "estimate": 0.717948717948718,
+          "ci95": [
+            0.6233766233766234,
+            0.801948051948052
+          ]
+        },
+        "fallback.A": {
+          "estimate": 0.7467948717948718,
+          "ci95": [
+            0.6518987341772152,
+            0.8301282051282052
+          ]
+        },
+        "gate.A": {
+          "estimate": 0.75,
+          "ci95": [
+            0.6558441558441559,
+            0.8354430379746836
+          ]
+        },
+        "matched_random.A": {
+          "estimate": 0.733440170940171,
+          "ci95": [
+            0.6381856540084387,
+            0.8165168165168165
+          ]
+        },
+        "hybrid.A": {
+          "estimate": 0.7916666666666666,
+          "ci95": [
+            0.6962025316455697,
+            0.8782051282051282
+          ]
+        },
+        "repair.A": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "rescuable.A": {
+          "estimate": 0.05128205128205128,
+          "ci95": [
+            0.028846153846153848,
+            0.07467532467532467
+          ]
+        },
+        "gate_minus_random.A": {
+          "estimate": 0.01655982905982906,
+          "ci95": [
+            0.0014792899408284012,
+            0.032217782217782216
+          ]
+        },
+        "hybrid_minus_gate.A": {
+          "estimate": 0.04166666666666667,
+          "ci95": [
+            0.00949367088607595,
+            0.08116883116883117
+          ]
+        },
+        "fallback.C": {
+          "estimate": 0.733974358974359,
+          "ci95": [
+            0.6396103896103896,
+            0.814935064935065
+          ]
+        },
+        "gate.C": {
+          "estimate": 0.7435897435897436,
+          "ci95": [
+            0.6474358974358975,
+            0.8269230769230769
+          ]
+        },
+        "matched_random.C": {
+          "estimate": 0.7266190006574622,
+          "ci95": [
+            0.6322427572427572,
+            0.8093914118010503
+          ]
+        },
+        "hybrid.C": {
+          "estimate": 0.782051282051282,
+          "ci95": [
+            0.6875,
+            0.8717948717948718
+          ]
+        },
+        "repair.C": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "rescuable.C": {
+          "estimate": 0.038461538461538464,
+          "ci95": [
+            0.0189873417721519,
+            0.0641025641025641
+          ]
+        },
+        "gate_minus_random.C": {
+          "estimate": 0.016970742932281395,
+          "ci95": [
+            0.0041788380395975325,
+            0.03197013956507627
+          ]
+        },
+        "hybrid_minus_gate.C": {
+          "estimate": 0.038461538461538464,
+          "ci95": [
+            0.006329113924050634,
+            0.07467532467532467
+          ]
+        },
+        "manipulation.fallback_C_minus_A": {
+          "estimate": -0.012820512820512775,
+          "ci95": [
+            -0.04166666666666663,
+            0.016233766233766267
+          ]
+        },
+        "H7a.rescuable_C_minus_A": {
+          "estimate": -0.012820512820512817,
+          "ci95": [
+            -0.03205128205128205,
+            0.006493506493506496
+          ]
+        },
+        "H7b.gain_C_minus_A": {
+          "estimate": 0.00041091387245233493,
+          "ci95": [
+            -0.013986013986013984,
+            0.01598506978253814
+          ]
+        }
+      },
+      "rescuable_counts": {
+        "A": {
+          "schema_drift": 2,
+          "rate_limit": 0,
+          "timeout": 0,
+          "adversarial_error": 14
+        },
+        "C": {
+          "schema_drift": 3,
+          "rate_limit": 0,
+          "timeout": 0,
+          "adversarial_error": 9
+        },
+        "small_failures": {
+          "schema_drift": 20,
+          "rate_limit": 19,
+          "timeout": 17,
+          "adversarial_error": 32
+        }
+      },
+      "registered_C_gate_minus_random": {
+        "difference": 0.016970742932281395,
+        "interval": [
+          0.0041788380395975325,
+          0.03197013956507627
+        ],
+        "draws": 2000
+      }
+    }
+  },
+  "decisions": {
+    "H7c_primary": {
+      "counts": {
+        "rate_limit": 0,
+        "timeout": 1
+      },
+      "limit_per_fault": 2,
+      "supported": true
+    },
+    "H7a": {
+      "supported": false
+    },
+    "H7b": {
+      "supported": false
+    },
+    "H7b_alone": {
+      "supported": true
+    },
+    "manipulation_positive": false
+  },
+  "toolmisusebench": {
+    "A": {
+      "stop": {
+        "successes": 0,
+        "success_rate": 0,
+        "tool_calls": 120,
+        "fallback_calls": 0,
+        "mean_measured_component_path_seconds": 0.422458356258338
+      },
+      "error_rule": {
+        "successes": 86,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216,
+        "fallback_calls": 0,
+        "mean_measured_component_path_seconds": 0.4223929970250047
+      },
+      "small_retry": {
+        "successes": 80,
+        "success_rate": 0.6666666666666666,
+        "tool_calls": 216,
+        "fallback_calls": 0,
+        "mean_measured_component_path_seconds": 0.7561257114750046
+      },
+      "gated": {
+        "successes": 86,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216,
+        "fallback_calls": 15,
+        "mean_measured_component_path_seconds": 0.8291028135416705
+      },
+      "always_fallback": {
+        "successes": 86,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216,
+        "fallback_calls": 96,
+        "mean_measured_component_path_seconds": 1.245168586850002
+      },
+      "matched_random_expected": {
+        "successes": 86.0,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216.0,
+        "fallback_calls": 15.0,
+        "mean_measured_component_path_seconds": 0.8288598664541708
+      }
+    },
+    "C": {
+      "stop": {
+        "successes": 0,
+        "success_rate": 0,
+        "tool_calls": 120,
+        "fallback_calls": 0,
+        "mean_measured_component_path_seconds": 0.422502360308338
+      },
+      "error_rule": {
+        "successes": 86,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216,
+        "fallback_calls": 0,
+        "mean_measured_component_path_seconds": 0.4223932362500048
+      },
+      "small_retry": {
+        "successes": 80,
+        "success_rate": 0.6666666666666666,
+        "tool_calls": 216,
+        "fallback_calls": 0,
+        "mean_measured_component_path_seconds": 0.7561719484333379
+      },
+      "gated": {
+        "successes": 86,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216,
+        "fallback_calls": 15,
+        "mean_measured_component_path_seconds": 0.8968331210250032
+      },
+      "always_fallback": {
+        "successes": 86,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216,
+        "fallback_calls": 96,
+        "mean_measured_component_path_seconds": 1.7021564246666638
+      },
+      "matched_random_expected": {
+        "successes": 86.0,
+        "success_rate": 0.7166666666666667,
+        "tool_calls": 216.0,
+        "fallback_calls": 15.0,
+        "mean_measured_component_path_seconds": 0.8965060357361126
+      }
+    }
+  }
+}
