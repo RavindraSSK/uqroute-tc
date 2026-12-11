@@ -1,0 +1,152 @@
+{
+  "split": "development",
+  "plan": {
+    "pair": "A",
+    "arms": [
+      "A.BFCL.original",
+      "A.BFCL.structured",
+      "A.ToolMisuseBench.original"
+    ],
+    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "models": {
+      "small": "qwen8b",
+      "fallback": "qwen32b"
+    },
+    "profiles": {
+      "small": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "float16"
+      },
+      "fallback": {
+        "model_id": "Qwen/Qwen3-32B-AWQ",
+        "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+        "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+        "dtype": "float16"
+      }
+    },
+    "registered_requests": {
+      "small": 3782,
+      "fallback": 2008
+    },
+    "projected_seconds": {
+      "small": 3624.90260380998,
+      "fallback": 6568.0549515929815
+    },
+    "dev_planned_requests": {
+      "small": 1260,
+      "fallback": 640
+    },
+    "dev_server_starts": {
+      "small": 4,
+      "fallback": 2
+    },
+    "dev_projected_seconds": {
+      "small": 1853.4832143799933,
+      "fallback": 2477.007461361994
+    }
+  },
+  "case_ids": [
+    "multi_turn_base_102",
+    "multi_turn_base_103",
+    "multi_turn_base_109",
+    "multi_turn_base_111",
+    "multi_turn_base_114",
+    "multi_turn_base_115",
+    "multi_turn_base_116",
+    "multi_turn_base_131",
+    "multi_turn_base_138",
+    "multi_turn_base_141",
+    "multi_turn_base_144",
+    "multi_turn_base_154",
+    "multi_turn_base_164",
+    "multi_turn_base_166",
+    "multi_turn_base_167",
+    "multi_turn_base_17",
+    "multi_turn_base_191",
+    "multi_turn_base_42",
+    "multi_turn_base_88",
+    "multi_turn_base_9"
+  ],
+  "panel_sha256": "2c365fbe46ce4eca84b310e3e6be2063de0113b0aa06a433594fb31cf7863b21",
+  "bfcl_wheel_sha256": "3bb6dfa5f0c68ad403c9ec50b00db2bb3b4cc9b38ab1ff33f48fe30d853d3a0a",
+  "project_revision": "1a3e3827e81e88ee3b7f00ec94113280c62e86d4",
+  "image": "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90",
+  "sampling": {
+    "temperature": 0.01,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "max_tokens": 256,
+    "logprobs": true,
+    "top_logprobs": 5
+  },
+  "toolmisusebench": {
+    "notebook_sha256": "6b1f03300d75226e72c8a5e0431d715d813565333bd139dcff5d557aae2eefd2",
+    "evaluator_revision": "b6ee3412f98d2058ee487e182a72b26c58046d51",
+    "development_ids": [
+      "dev_v2_crud_adversarial_error_hard_relaxed_00701",
+      "dev_v2_crud_adversarial_error_hard_standard_00052",
+      "dev_v2_crud_adversarial_error_medium_tight_00264",
+      "dev_v2_crud_authz_easy_tight_00036",
+      "dev_v2_crud_authz_hard_tight_00474",
+      "dev_v2_crud_authz_medium_relaxed_00041",
+      "dev_v2_crud_rate_limit_hard_relaxed_00890",
+      "dev_v2_crud_rate_limit_medium_relaxed_00671",
+      "dev_v2_crud_rate_limit_medium_standard_00022",
+      "dev_v2_crud_schema_drift_easy_relaxed_00029",
+      "dev_v2_crud_schema_drift_easy_relaxed_00245",
+      "dev_v2_crud_schema_drift_hard_tight_00897",
+      "dev_v2_crud_timeout_easy_tight_00441",
+      "dev_v2_crud_timeout_medium_standard_00229",
+      "dev_v2_crud_timeout_medium_standard_00445",
+      "dev_v2_files_adversarial_error_easy_relaxed_00587",
+      "dev_v2_files_adversarial_error_hard_standard_00592",
+      "dev_v2_files_adversarial_error_hard_tight_00807",
+      "dev_v2_files_authz_easy_standard_00361",
+      "dev_v2_files_authz_hard_tight_00150",
+      "dev_v2_files_authz_medium_standard_00580",
+      "dev_v2_files_rate_limit_easy_standard_00775",
+      "dev_v2_files_rate_limit_medium_standard_00130",
+      "dev_v2_files_rate_limit_medium_tight_00777",
+      "dev_v2_files_schema_drift_easy_relaxed_00353",
+      "dev_v2_files_schema_drift_medium_relaxed_00572",
+      "dev_v2_files_schema_drift_medium_tight_00570",
+      "dev_v2_files_timeout_easy_standard_00550",
+      "dev_v2_files_timeout_easy_tight_00333",
+      "dev_v2_files_timeout_hard_standard_00556",
+      "dev_v2_retrieval_adversarial_error_easy_standard_00316",
+      "dev_v2_retrieval_adversarial_error_hard_standard_00754",
+      "dev_v2_retrieval_adversarial_error_hard_tight_00753",
+      "dev_v2_retrieval_authz_easy_standard_00739",
+      "dev_v2_retrieval_authz_hard_relaxed_00098",
+      "dev_v2_retrieval_authz_hard_tight_00528",
+      "dev_v2_retrieval_rate_limit_easy_standard_00505",
+      "dev_v2_retrieval_rate_limit_hard_standard_00295",
+      "dev_v2_retrieval_rate_limit_hard_tight_00294",
+      "dev_v2_retrieval_schema_drift_medium_standard_00085",
+      "dev_v2_retrieval_schema_drift_medium_standard_00301",
+      "dev_v2_retrieval_schema_drift_medium_tight_00300",
+      "dev_v2_retrieval_timeout_easy_standard_00064",
+      "dev_v2_retrieval_timeout_hard_standard_00502",
+      "dev_v2_retrieval_timeout_medium_relaxed_00284",
+      "dev_v2_scheduling_adversarial_error_hard_standard_00214",
+      "dev_v2_scheduling_adversarial_error_hard_standard_00646",
+      "dev_v2_scheduling_adversarial_error_medium_standard_00859",
+      "dev_v2_scheduling_authz_hard_relaxed_00206",
+      "dev_v2_scheduling_authz_hard_relaxed_00638",
+      "dev_v2_scheduling_authz_hard_standard_00853",
+      "dev_v2_scheduling_rate_limit_easy_relaxed_00614",
+      "dev_v2_scheduling_rate_limit_hard_standard_00835",
+      "dev_v2_scheduling_rate_limit_medium_relaxed_00833",
+      "dev_v2_scheduling_schema_drift_easy_tight_00837",
+      "dev_v2_scheduling_schema_drift_hard_relaxed_00845",
+      "dev_v2_scheduling_schema_drift_hard_standard_00196",
+      "dev_v2_scheduling_timeout_easy_tight_00387",
+      "dev_v2_scheduling_timeout_medium_relaxed_00176",
+      "dev_v2_scheduling_timeout_medium_standard_00391"
+    ]
+  }
+}

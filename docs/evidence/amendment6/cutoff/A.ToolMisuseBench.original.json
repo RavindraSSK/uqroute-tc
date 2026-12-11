@@ -1,0 +1,20 @@
+{
+  "arm": "A.ToolMisuseBench.original",
+  "split": "development",
+  "fault_setting": "original",
+  "optional_referral_fraction": 0.25,
+  "cutoffs": {
+    "gate": {
+      "cutoff": 0.0005641842260947882,
+      "eligible": 48,
+      "scored": 48,
+      "mandatory": 0,
+      "optional_target": 12,
+      "optional_realized": 12,
+      "status": "frozen"
+    }
+  },
+  "source_arm_sha256": "0f0c3f51ca934b5a464585a311ed09aeba6b5609845c9c06852c6866a7682b73",
+  "run_manifest_sha256": "421a93070dc5da9c59331787d58b8eb9312f8f7bf3e71bef2a40130a11a91fd4",
+  "project_revision": "1a3e3827e81e88ee3b7f00ec94113280c62e86d4"
+}

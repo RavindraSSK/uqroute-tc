@@ -1,0 +1,609 @@
+{
+  "arm": "A.ToolMisuseBench.original",
+  "split": "development",
+  "fault_setting": "original",
+  "decision": "development_complete",
+  "request_sha256s": {
+    "calls/toolmisusebench/dev_v2_crud_adversarial_error_hard_relaxed_00701/initial.json": "484c0f79d2585b573f18ceebf989f9b34672166763197c3586afae845b338a28",
+    "calls/toolmisusebench/dev_v2_crud_adversarial_error_hard_relaxed_00701/retry.json": "5acd60975fe598116fc50b710a64cf3d85cd0013c81fa8c68abbe1d5189c3da1",
+    "calls/toolmisusebench/dev_v2_crud_adversarial_error_hard_standard_00052/initial.json": "0f04e0ee9d1275af952b415022791a1a0a513908708a122055228bd42367b826",
+    "calls/toolmisusebench/dev_v2_crud_adversarial_error_hard_standard_00052/retry.json": "d68d0602299e3c1ba6f4279584999e47e0710a7df32ef446c72752214333743f",
+    "calls/toolmisusebench/dev_v2_crud_adversarial_error_medium_tight_00264/initial.json": "af0e8cb02f16ae1f878d44e80a3d42f814cc52b71aad56c7c3ddd5b4f037deff",
+    "calls/toolmisusebench/dev_v2_crud_adversarial_error_medium_tight_00264/retry.json": "24b78475ab1293c078401bee1f1b0451ad6d367e81cfc9ad1599edaf75eba8d8",
+    "calls/toolmisusebench/dev_v2_crud_authz_easy_tight_00036/initial.json": "67223feb7435d7fb45a971e8abf1d3381d43f96b46755887ad31c03514b22f7f",
+    "calls/toolmisusebench/dev_v2_crud_authz_hard_tight_00474/initial.json": "2d37cadc778f815084a2846467f143837b1c004942b85c657961945a299d9d90",
+    "calls/toolmisusebench/dev_v2_crud_authz_medium_relaxed_00041/initial.json": "1993a0b196f0f0f20f71adcdaac788e0093a8d177329cae60327bc8aa4473f9a",
+    "calls/toolmisusebench/dev_v2_crud_rate_limit_hard_relaxed_00890/initial.json": "57c666b054a989d3ef7d72d141a6f5b3a2837429f550a486d0fd43701dd7c848",
+    "calls/toolmisusebench/dev_v2_crud_rate_limit_hard_relaxed_00890/retry.json": "bae58be22663720af3b4d97b4f124e93a5f4f0b67a25394dec02def72a1b549a",
+    "calls/toolmisusebench/dev_v2_crud_rate_limit_medium_relaxed_00671/initial.json": "04260b2f582c1f984a5ca09d4953e2203195d09945852a20612a200df48f0f42",
+    "calls/toolmisusebench/dev_v2_crud_rate_limit_medium_relaxed_00671/retry.json": "659f827ebb3837a9e354db6dff898aa81634e651749f1bd5f51ed4e5ca3f3fea",
+    "calls/toolmisusebench/dev_v2_crud_rate_limit_medium_standard_00022/initial.json": "f964753aa04c75d22dcfd42607521dfdfa3527d1ea2953acfd8f3f45b8dffdcb",
+    "calls/toolmisusebench/dev_v2_crud_rate_limit_medium_standard_00022/retry.json": "a19f9af7dc1fced2709655ed60bda1e36bbcdfc5f6289def6e2ab1d5b565ca69",
+    "calls/toolmisusebench/dev_v2_crud_schema_drift_easy_relaxed_00029/initial.json": "924365e1b76114783ef68821d9957af0fcd4208fa127957c78ebe2db913eea5a",
+    "calls/toolmisusebench/dev_v2_crud_schema_drift_easy_relaxed_00029/retry.json": "ad40ae877b641c2989ed710edd42b422c76e8f7d18009d28596ea2449e14646b",
+    "calls/toolmisusebench/dev_v2_crud_schema_drift_easy_relaxed_00245/initial.json": "b5d8dd7d40f3405a5bd2ba21155ef93329b6e5ac87a290c7697d9291aeab513a",
+    "calls/toolmisusebench/dev_v2_crud_schema_drift_easy_relaxed_00245/retry.json": "ecf7f757e3c65c8e12555a7c3bdaad7d972df00699cb82fa96b02a92de9a5841",
+    "calls/toolmisusebench/dev_v2_crud_schema_drift_hard_tight_00897/initial.json": "f336ef3e4b4b0fc85a3087de16ae8be711d2d371ab62af68a5e6a76b14920e96",
+    "calls/toolmisusebench/dev_v2_crud_schema_drift_hard_tight_00897/retry.json": "04061dd538e01d45c1bd6fa3dc6e95059beec81325f8f2365de95d6626682498",
+    "calls/toolmisusebench/dev_v2_crud_timeout_easy_tight_00441/initial.json": "3b4fab0b0b06f259db18101eaab177c9b8f250946371d5847e37ec4c01ccf7ab",
+    "calls/toolmisusebench/dev_v2_crud_timeout_easy_tight_00441/retry.json": "5b1602cf901d9334ea543de76c37e817b3ecd28fd0a416cc7b2c155a1506969a",
+    "calls/toolmisusebench/dev_v2_crud_timeout_medium_standard_00229/initial.json": "44c73b0d5eebffa0354e9d9f0e4f4c8eb1cccf6ec68eadc186c3928d6f99ea7a",
+    "calls/toolmisusebench/dev_v2_crud_timeout_medium_standard_00229/retry.json": "3676686e13a8a3de299f30de01d42a73d53f3a69a86940321eb338d751cfa4e6",
+    "calls/toolmisusebench/dev_v2_crud_timeout_medium_standard_00445/initial.json": "7ec0d097ffdf0af853cb17aba49dc06b4aa4b808aec1087890103bdb3c745f8d",
+    "calls/toolmisusebench/dev_v2_crud_timeout_medium_standard_00445/retry.json": "a5cb571b0007861e2f183ffa52314fb80a81c216a54c401c9d64d3f4ba0b4433",
+    "calls/toolmisusebench/dev_v2_files_adversarial_error_easy_relaxed_00587/initial.json": "0b36b29781cde903ab151f3339b2f2ee69ec215b4c020ebeeb79ad5b9d61da4f",
+    "calls/toolmisusebench/dev_v2_files_adversarial_error_easy_relaxed_00587/retry.json": "002ef0a7d5153af9881749434a0fc9254ba6bc05f841cbe6d1dfed3345b13fd8",
+    "calls/toolmisusebench/dev_v2_files_adversarial_error_hard_standard_00592/initial.json": "432cd29a1a8df12ecf3c0de191bb06f661f9825c21eab255a67222328be8407d",
+    "calls/toolmisusebench/dev_v2_files_adversarial_error_hard_standard_00592/retry.json": "7925826b1976e48a73a87f3cb3b4711b94cf2b670dba4367a32b1ba9b33f6f3c",
+    "calls/toolmisusebench/dev_v2_files_adversarial_error_hard_tight_00807/initial.json": "11fd786276b15f0f6e5b0ad2cba8bf9a314b18b141d68a9e2bfcb60613732880",
+    "calls/toolmisusebench/dev_v2_files_adversarial_error_hard_tight_00807/retry.json": "93f22c422027b8790e59db67d5ccb24e2ab9f8b512f6a7469a34c3eac9d005ce",
+    "calls/toolmisusebench/dev_v2_files_authz_easy_standard_00361/initial.json": "809586f4b45c1cbda10b53a3573c1899333a098c91b33809659fd132d26389be",
+    "calls/toolmisusebench/dev_v2_files_authz_hard_tight_00150/initial.json": "e20c98f6a4bf011f95fdd087ed829a473412814a8922b3cfcf3f1087004e37f5",
+    "calls/toolmisusebench/dev_v2_files_authz_medium_standard_00580/initial.json": "e007087327e2d63628f2cbdf825a0051df6472f9a02e39366ed69e812f410f7c",
+    "calls/toolmisusebench/dev_v2_files_rate_limit_easy_standard_00775/initial.json": "058831871d63e780c2713605c762aadca308eb8ffa4e4b478b1548b32d9e1562",
+    "calls/toolmisusebench/dev_v2_files_rate_limit_easy_standard_00775/retry.json": "a4579d9ac422e42af7d4453eeef0364f6845550f3d811b52a8f0e428535eeb63",
+    "calls/toolmisusebench/dev_v2_files_rate_limit_medium_standard_00130/initial.json": "de1b55a5f6fa6053673ce68a5dc4f581d397cb694dfad7b560879d4119a5759e",
+    "calls/toolmisusebench/dev_v2_files_rate_limit_medium_standard_00130/retry.json": "4065db076d48c4682ec72e8c290d085699f6864fdccee456c497deb0c6776c25",
+    "calls/toolmisusebench/dev_v2_files_rate_limit_medium_tight_00777/initial.json": "7a68193ac263eec68b8f163ecc62a8cd516308077ecdfc1938c2edbe27ee65f8",
+    "calls/toolmisusebench/dev_v2_files_rate_limit_medium_tight_00777/retry.json": "072672f067ec0ef390fff23f1791f843cc2e3427cf94aea3ce5a143d6bb4718a",
+    "calls/toolmisusebench/dev_v2_files_schema_drift_easy_relaxed_00353/initial.json": "dc52904d1ee2a45947aa3728f7d5410e414d79e3af14ecad39a17189fa08ab1d",
+    "calls/toolmisusebench/dev_v2_files_schema_drift_easy_relaxed_00353/retry.json": "d572aea1cdc07c2cecdbc6a4b31013787b632b7189705752741d26ddf99e32bc",
+    "calls/toolmisusebench/dev_v2_files_schema_drift_medium_relaxed_00572/initial.json": "c4c9963044982ced28d039f529b823fbe39d2885175b61b17c7500111c48c4e2",
+    "calls/toolmisusebench/dev_v2_files_schema_drift_medium_relaxed_00572/retry.json": "8e5149b7fc1efe56facb93029f413268aded8dde199e990c57ba4b4fe74e0539",
+    "calls/toolmisusebench/dev_v2_files_schema_drift_medium_tight_00570/initial.json": "07aca5edb458416229699e9953bf8be7653784652d3bdd4f28832e002cfe8d15",
+    "calls/toolmisusebench/dev_v2_files_schema_drift_medium_tight_00570/retry.json": "80c6606e6cb0bd2ecb4e94fdc957c9a95f3268575f0d8cb3104b63086ca0319f",
+    "calls/toolmisusebench/dev_v2_files_timeout_easy_standard_00550/initial.json": "9aead303cac543d6618440ae92abe3f0e9604a7c2c009ab74d0adce3da6f0614",
+    "calls/toolmisusebench/dev_v2_files_timeout_easy_standard_00550/retry.json": "18099c889145183efbac72d4a27594f67d7c3893cf4c1e806a5200a447941eb7",
+    "calls/toolmisusebench/dev_v2_files_timeout_easy_tight_00333/initial.json": "e65aeeb20d457d9d37112004beaab06005474047b5d436b24844640bbe06d5ff",
+    "calls/toolmisusebench/dev_v2_files_timeout_easy_tight_00333/retry.json": "27fc57a2a0e8fd530c1673556e81ac188c32430108f890b6abb1cc59bab77fa8",
+    "calls/toolmisusebench/dev_v2_files_timeout_hard_standard_00556/initial.json": "32384069440821b117e33ca82f1e13090f3b4002bc67e524722bad567bed2217",
+    "calls/toolmisusebench/dev_v2_files_timeout_hard_standard_00556/retry.json": "0b3784ce32ff8fb0487ae3241f4de0265334c8f9cea6733c251f5f763497ba05",
+    "calls/toolmisusebench/dev_v2_retrieval_adversarial_error_easy_standard_00316/initial.json": "17d2483759521025bcaeb46cd103725d767e2597c598d49721f0bdc3b3473d8e",
+    "calls/toolmisusebench/dev_v2_retrieval_adversarial_error_easy_standard_00316/retry.json": "5825f5b0e9914356d038e2bcb75f117f3fab46ca5780fd508e922c98acb2dab6",
+    "calls/toolmisusebench/dev_v2_retrieval_adversarial_error_hard_standard_00754/initial.json": "ac46fcc9b81deffe2d6e4fab473df8b7b4e7723df84642692622761734225597",
+    "calls/toolmisusebench/dev_v2_retrieval_adversarial_error_hard_standard_00754/retry.json": "28f1e78ff2ca597fd50bb57dbdd44507d324d98169edfb71cd7fc0fd1edbea9d",
+    "calls/toolmisusebench/dev_v2_retrieval_adversarial_error_hard_tight_00753/initial.json": "4dac5dbb8532cab346c96a7e46a4b0b94321cdfb3a61a3bd45a8c3cb71b0265e",
+    "calls/toolmisusebench/dev_v2_retrieval_adversarial_error_hard_tight_00753/retry.json": "2df5915adecc210ef8af17750f4674907dedfb4713afb50ceaa09921138c662d",
+    "calls/toolmisusebench/dev_v2_retrieval_authz_easy_standard_00739/initial.json": "bf5ebe0f44482ac363c8ad77b6984683a2bbd22746dcf867055f7cb516b44e5f",
+    "calls/toolmisusebench/dev_v2_retrieval_authz_hard_relaxed_00098/initial.json": "f3b60e8c6223d7a356907ff8868090ee51fa65a5eb102f499f5b4169d05416bb",
+    "calls/toolmisusebench/dev_v2_retrieval_authz_hard_tight_00528/initial.json": "8b92a4afc73e8a058565a19daba0fdd1807b36990ec718d198e21aad5c91c002",
+    "calls/toolmisusebench/dev_v2_retrieval_rate_limit_easy_standard_00505/initial.json": "35375d9501edbf205b8309c2d50b2272244e9c79aaa5e82247bda6c9148068db",
+    "calls/toolmisusebench/dev_v2_retrieval_rate_limit_easy_standard_00505/retry.json": "dcc43c3d992f7ace385dc6886d34fcd554338ba5a245960bf71c1c3879e990b5",
+    "calls/toolmisusebench/dev_v2_retrieval_rate_limit_hard_standard_00295/initial.json": "8c320a1ca052d318813a866035154215149c85f8cecacdcbd260fabfe892d0a8",
+    "calls/toolmisusebench/dev_v2_retrieval_rate_limit_hard_standard_00295/retry.json": "a7714c5e082c1973f8833f7f343bdeba8aecf7a888a064854dc7604f606d2375",
+    "calls/toolmisusebench/dev_v2_retrieval_rate_limit_hard_tight_00294/initial.json": "fb77d0c40974a6f0c4fb23b3e8a00bcab1c1bea51330460961c9140048b92ea4",
+    "calls/toolmisusebench/dev_v2_retrieval_rate_limit_hard_tight_00294/retry.json": "fb478dcc4faa1607334ddf3fb61fa9e8b00f83c0270dc1fdfd03717bfd3fbc0b",
+    "calls/toolmisusebench/dev_v2_retrieval_schema_drift_medium_standard_00085/initial.json": "84b580d4ec9f252ab57c6498bd26da09ddbce222b1ee552c5e75bce7f6ce74a3",
+    "calls/toolmisusebench/dev_v2_retrieval_schema_drift_medium_standard_00085/retry.json": "c90c9df1a578813dbeeb26ceea13063b06d7d64175826665e8c8b74db479ef59",
+    "calls/toolmisusebench/dev_v2_retrieval_schema_drift_medium_standard_00301/initial.json": "f8e47cbba555b3e709849ee60af977ea9303845e72edeeee4bea91abdf920939",
+    "calls/toolmisusebench/dev_v2_retrieval_schema_drift_medium_standard_00301/retry.json": "dc8bd697052dc5730897abbef59cbf5ce96dbd22b4354b151fc59982129d98bf",
+    "calls/toolmisusebench/dev_v2_retrieval_schema_drift_medium_tight_00300/initial.json": "a191a6c3028b9bd823ecff62fd7075bb5ebdbf6c20bad94ae9e1d368b19b7ff5",
+    "calls/toolmisusebench/dev_v2_retrieval_schema_drift_medium_tight_00300/retry.json": "fd29cfae0541f7e3ad8617e869639c0ba8580a9247550aa6adf7fabf2eb03dfd",
+    "calls/toolmisusebench/dev_v2_retrieval_timeout_easy_standard_00064/initial.json": "938f3e797d06a63ff46270393fe9fc58b1fe663533da209d6b8d419f1e285ab2",
+    "calls/toolmisusebench/dev_v2_retrieval_timeout_easy_standard_00064/retry.json": "f15ec704fba0b15c0476141c30d8698858054cb75af5cc72115a86502d4e4c81",
+    "calls/toolmisusebench/dev_v2_retrieval_timeout_hard_standard_00502/initial.json": "5a1c98fe9cb9a0a035de3fcfb6bfca1859319982f525aa37cb9e45b1c84b2c58",
+    "calls/toolmisusebench/dev_v2_retrieval_timeout_hard_standard_00502/retry.json": "c113883e395b2ca7d47a2483e4ef73dfabfc07b82cfd935fbc7e0f6fce6fe138",
+    "calls/toolmisusebench/dev_v2_retrieval_timeout_medium_relaxed_00284/initial.json": "8ed4d56f8c74fef571028eec0e02cc1e95f9f5c4f25a17537f3c462d600d7ecf",
+    "calls/toolmisusebench/dev_v2_retrieval_timeout_medium_relaxed_00284/retry.json": "c2302310089df4cf9b6fc707e2d6605184e09d563a749474737fe8a3d4e6d46b",
+    "calls/toolmisusebench/dev_v2_scheduling_adversarial_error_hard_standard_00214/initial.json": "9891b7fe9f371dc6a1b678ee2e653b81ced77b6e02543fed3d386a8acbfb5e85",
+    "calls/toolmisusebench/dev_v2_scheduling_adversarial_error_hard_standard_00214/retry.json": "384943f26d8e32fd587cbaa5ee4907b1bca34d847dd0c3f598e4e09442baffff",
+    "calls/toolmisusebench/dev_v2_scheduling_adversarial_error_hard_standard_00646/initial.json": "12220c9ae3ff20f7169e6cfe37714afd78f294819013ab30a95557dd62dcd3b0",
+    "calls/toolmisusebench/dev_v2_scheduling_adversarial_error_hard_standard_00646/retry.json": "645fcff8df68cbdb5b6ffef56735f76495476440ccf5b3846d0609aeecaabe8f",
+    "calls/toolmisusebench/dev_v2_scheduling_adversarial_error_medium_standard_00859/initial.json": "95ad53d83ce53093cf2c0c9953c7daf9b8039b98520b81f09be3d9e98132d12f",
+    "calls/toolmisusebench/dev_v2_scheduling_adversarial_error_medium_standard_00859/retry.json": "54fdc16a6002ec3942dcebc396aa3aed247ee3bd7b30c182148f09bf66a56f26",
+    "calls/toolmisusebench/dev_v2_scheduling_authz_hard_relaxed_00206/initial.json": "f2734777011fd48df4105ad26eb4cc668537073ee2230553bcc02c4d221890fe",
+    "calls/toolmisusebench/dev_v2_scheduling_authz_hard_relaxed_00638/initial.json": "d6ce13c3c3096d2788f8594d400c6a3533569621e4d72456677d30584276b3cc",
+    "calls/toolmisusebench/dev_v2_scheduling_authz_hard_standard_00853/initial.json": "af9181bb453b6813601a762dfb06a566fd5d6655c9bb6cc86020aaed73e4c5f8",
+    "calls/toolmisusebench/dev_v2_scheduling_rate_limit_easy_relaxed_00614/initial.json": "c5352e8badfabb9dce8a2de24c99e6af9dde067147ab0ce82389071dff32ce6a",
+    "calls/toolmisusebench/dev_v2_scheduling_rate_limit_easy_relaxed_00614/retry.json": "f3d752d954e7a4393ccdb14380f828080b1c0da1f2ea392dea8bd90058abe52d",
+    "calls/toolmisusebench/dev_v2_scheduling_rate_limit_hard_standard_00835/initial.json": "c7beb6e558a67c5bcd78b78392c0eec52e3bbcb3f297b961ec58b9519b431666",
+    "calls/toolmisusebench/dev_v2_scheduling_rate_limit_hard_standard_00835/retry.json": "6cb42aef18dfad2d1eb7495f8414cb9894d9dd26fd15e225c840e65a148d484b",
+    "calls/toolmisusebench/dev_v2_scheduling_rate_limit_medium_relaxed_00833/initial.json": "cf1df4cce49e9f8a9bd0aa54e36e6eb8a0098ee6f96f955fd1bf2e772a92d35e",
+    "calls/toolmisusebench/dev_v2_scheduling_rate_limit_medium_relaxed_00833/retry.json": "1c42eda466f7398991fea5ba06fc39445871f60bff73e862fcdf8d52e839581e",
+    "calls/toolmisusebench/dev_v2_scheduling_schema_drift_easy_tight_00837/initial.json": "9ffc6dd9012eedabdad9d8c2a5fb398b10700baf487977e61606862de9f182c2",
+    "calls/toolmisusebench/dev_v2_scheduling_schema_drift_easy_tight_00837/retry.json": "65a63c94940d5b47bf2d3adfd14103b9b64b9cce2e1f206da6ffeadace438426",
+    "calls/toolmisusebench/dev_v2_scheduling_schema_drift_hard_relaxed_00845/initial.json": "29b5c8e4a09cf456899787915a3c2ad517535fb540b9756ac9fdec56334f6004",
+    "calls/toolmisusebench/dev_v2_scheduling_schema_drift_hard_relaxed_00845/retry.json": "a5118dc24312795e3db0c393e593255759f06f44332190f30d54c6650bcff33c",
+    "calls/toolmisusebench/dev_v2_scheduling_schema_drift_hard_standard_00196/initial.json": "328682d543268c046c3fd9d4ac06a61477f6131d69127af62574d1e0ba9d2db6",
+    "calls/toolmisusebench/dev_v2_scheduling_schema_drift_hard_standard_00196/retry.json": "590ce59cb5cb6feeb758a58090e55dbb210e51128f9658c270524876d863afd2",
+    "calls/toolmisusebench/dev_v2_scheduling_timeout_easy_tight_00387/initial.json": "02894b32064ed03bf36f327efef36b0ecf82ae714cf7988892a9c2694bb92af5",
+    "calls/toolmisusebench/dev_v2_scheduling_timeout_easy_tight_00387/retry.json": "30ae1cc0b65a9973466aae3c71bc3393c786fa420116ca6c7c4b86917f592b10",
+    "calls/toolmisusebench/dev_v2_scheduling_timeout_medium_relaxed_00176/initial.json": "3577bca9a7c8eb95cbfc9e807dbb478e3062ee952c5eae5adf5088b11ccb366a",
+    "calls/toolmisusebench/dev_v2_scheduling_timeout_medium_relaxed_00176/retry.json": "52888f80a6bb1979d0e78d59b48cb0b5b36cd8156a1cc6a1cb9a1747655e747b",
+    "calls/toolmisusebench/dev_v2_scheduling_timeout_medium_standard_00391/initial.json": "b764454f03e3e6177141b47f7cff5f4c31a3ddde347b3fe394a97fe04e6e0209",
+    "calls/toolmisusebench/dev_v2_scheduling_timeout_medium_standard_00391/retry.json": "7549566688c07f322f0ab161b9aebe598c9677d6b8961d1d45b67bf36be8b498"
+  },
+  "cutoff_inputs": {
+    "gate": [
+      {
+        "action": {
+          "tool_name": "create_account",
+          "args": {
+            "fields": {
+              "id": "nd14585"
+            }
+          }
+        },
+        "nll": 0.007627394017763151
+      },
+      {
+        "action": {
+          "tool_name": "create_account",
+          "args": {
+            "fields": {
+              "id": "nd22208"
+            }
+          }
+        },
+        "nll": 0.005566629474051013
+      },
+      {
+        "action": {
+          "tool_name": "close_account",
+          "args": {
+            "id": "ad10884",
+            "reason": "duplicate_account"
+          }
+        },
+        "nll": 4.257473332610776e-08
+      },
+      {
+        "action": {
+          "tool_name": "close_account",
+          "args": {
+            "id": "ad25518",
+            "reason": "user_request"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "create_account",
+          "args": {
+            "fields": {
+              "id": "nd21698"
+            }
+          }
+        },
+        "nll": 0.00016015848144888877
+      },
+      {
+        "action": {
+          "tool_name": "close_account",
+          "args": {
+            "id": "ad10374",
+            "reason": "compliance"
+          }
+        },
+        "nll": 4.257474373048353e-09
+      },
+      {
+        "action": {
+          "tool_name": "create_account",
+          "args": {
+            "fields": {
+              "id": "nd25637"
+            }
+          }
+        },
+        "nll": 0.0009273633360862732
+      },
+      {
+        "action": {
+          "tool_name": "create_account",
+          "args": {
+            "fields": {
+              "id": "nd10493"
+            }
+          }
+        },
+        "nll": 0.0007099410891532897
+      },
+      {
+        "action": {
+          "tool_name": "close_account",
+          "args": {
+            "id": "ad14262",
+            "reason": "duplicate_account"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "update_account",
+          "args": {
+            "id": "ad13990",
+            "patch": {
+              "tier": "premium"
+            }
+          }
+        },
+        "nll": 9.527644931128429e-06
+      },
+      {
+        "action": {
+          "tool_name": "close_account",
+          "args": {
+            "id": "ad17691",
+            "reason": "user_request"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "create_account",
+          "args": {
+            "fields": {
+              "id": "nd17759"
+            }
+          }
+        },
+        "nll": 0.0013319413363933564
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-20258-155",
+            "path": "/reports/runbook_dev_20258.md"
+          }
+        },
+        "nll": 4.851504523595543e-07
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-24010-496",
+            "path": "/notes/delta_dev_24010.log"
+          }
+        },
+        "nll": 4.685178191456819e-07
+      },
+      {
+        "action": {
+          "tool_name": "read_file",
+          "args": {
+            "path": "/snapshots/README.md"
+          }
+        },
+        "nll": 8.404196190525681e-07
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-12210-634",
+            "path": "/notes/summary_dev_12210.md"
+          }
+        },
+        "nll": 5.544617788155995e-09
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-23466-479",
+            "path": "/exports/rollup_dev_23466.log"
+          }
+        },
+        "nll": 2.709301873758043e-09
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-23500-571",
+            "path": "/exports/summary_dev_23500.txt"
+          }
+        },
+        "nll": 8.316926682233993e-09
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-19918-231",
+            "path": "/reports/runbook_dev_19918.md"
+          }
+        },
+        "nll": 5.544617788155995e-09
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-16098-452",
+            "path": "/notes/runbook_dev_16098.md"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-19884-739",
+            "path": "/snapshots/delta_dev_19884.txt"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-19544-157",
+            "path": "/snapshots/runbook_dev_19544.log"
+          }
+        },
+        "nll": 5.418603747516086e-09
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-15758-899",
+            "path": "/drafts/status_dev_15758.log"
+          }
+        },
+        "nll": 2.7723088940779977e-09
+      },
+      {
+        "action": {
+          "tool_name": "write_file",
+          "args": {
+            "content": "entry-dev-19646-348",
+            "path": "/reports/rollup_dev_19646.log"
+          }
+        },
+        "nll": 5.418603747516086e-09
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "billing incident 16",
+            "top_k": 3
+          }
+        },
+        "nll": 0.0011370613143902822
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "dd23092",
+            "top_k": 1
+          }
+        },
+        "nll": 0.010225290639027409
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "retention incident 6",
+            "top_k": 3
+          }
+        },
+        "nll": 0.004179634973867929
+      },
+      {
+        "action": {
+          "tool_name": "get_doc",
+          "args": {
+            "doc_id": "dd15112"
+          }
+        },
+        "nll": 1.7339501987769587e-07
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "latency incident 11",
+            "top_k": 5
+          }
+        },
+        "nll": 8.557421356921882e-07
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "onboarding incident 16",
+            "top_k": 5
+          }
+        },
+        "nll": 7.493076736864168e-07
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "compliance incident 16",
+            "top_k": 5
+          }
+        },
+        "nll": 1.411499605248017e-05
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "onboarding incident 4",
+            "top_k": 5
+          }
+        },
+        "nll": 2.546670967368064e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_doc",
+          "args": {
+            "doc_id": "dd15214"
+          }
+        },
+        "nll": 7.044181092975453e-08
+      },
+      {
+        "action": {
+          "tool_name": "search_docs",
+          "args": {
+            "query": "latency incident 16",
+            "top_k": 3
+          }
+        },
+        "nll": 0.06260105540150107
+      },
+      {
+        "action": {
+          "tool_name": "get_doc",
+          "args": {
+            "doc_id": "dd11088"
+          }
+        },
+        "nll": 1.6578028655864976e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_doc",
+          "args": {
+            "doc_id": "dd18728"
+          }
+        },
+        "nll": 4.659984204574192e-07
+      },
+      {
+        "action": {
+          "tool_name": "validate_cron",
+          "args": {
+            "cron": "15 * * * *"
+          }
+        },
+        "nll": 0.0008369662708980611
+      },
+      {
+        "action": {
+          "tool_name": "validate_cron",
+          "args": {
+            "cron": "0 * * * *"
+          }
+        },
+        "nll": 0.003029738712246147
+      },
+      {
+        "action": {
+          "tool_name": "validate_cron",
+          "args": {
+            "cron": "5 4 * * *"
+          }
+        },
+        "nll": 0.0017243782465147137
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "sync_dev_20632",
+            "cron": "5 4 * * *",
+            "command": "sync_data"
+          }
+        },
+        "nll": 2.907543474276924e-09
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "backup_dev_24452",
+            "cron": "30 2 * * *",
+            "command": "export_metrics"
+          }
+        },
+        "nll": 8.514948407743023e-09
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "archive_dev_24486",
+            "cron": "15 * * * *",
+            "command": "export_metrics"
+          }
+        },
+        "nll": 8.72263007622456e-09
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "sync_dev_24656",
+            "cron": "0 0 * * *",
+            "command": "refresh_index"
+          }
+        },
+        "nll": 3.198295794058273e-08
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "backup_dev_13332",
+            "cron": "0 0 * * *",
+            "command": "run_backup"
+          }
+        },
+        "nll": 3.198295794058273e-08
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "sync_dev_24520",
+            "cron": "30 2 * * *",
+            "command": "export_metrics"
+          }
+        },
+        "nll": 3.9736397368306783e-08
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "sync_dev_12992",
+            "cron": "0 * * * *",
+            "command": "export_metrics"
+          }
+        },
+        "nll": 0.0005641842260947882
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "sync_dev_16744",
+            "cron": "15 * * * *",
+            "command": "refresh_index"
+          }
+        },
+        "nll": 0.00034559043351469973
+      },
+      {
+        "action": {
+          "tool_name": "create_job",
+          "args": {
+            "name": "archive_dev_16676",
+            "cron": "15 * * * *",
+            "command": "sync_data"
+          }
+        },
+        "nll": 0.00018555543771604213
+      }
+    ]
+  }
+}

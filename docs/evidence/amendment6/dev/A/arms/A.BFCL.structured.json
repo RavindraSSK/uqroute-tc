@@ -1,0 +1,1243 @@
+{
+  "arm": "A.BFCL.structured",
+  "split": "development",
+  "fault_setting": "transient",
+  "decision": "development_complete",
+  "request_sha256s": {
+    "calls/initial/multi_turn_base_102.json": "d13c14c03dde6529da75c7ecd99734d428cf4f95c8901aebce42585cff326920",
+    "calls/initial/multi_turn_base_103.json": "0a3fe5e96bcc9d9fa1c3a882358a075cdb244589d1eeecfff3b30521071c53f0",
+    "calls/initial/multi_turn_base_109.json": "7dfc0f106708cba79b281a509d66275e4b22910602fdd3a3b3e73d68770763a6",
+    "calls/initial/multi_turn_base_111.json": "201ce35f23d0875aca3ecc94a2803df1e740d4c0b72f820862ce9ea996954c0c",
+    "calls/initial/multi_turn_base_114.json": "f8450420869461faca4c0dd1f5d1df9145724a5f7a624f6f7b4a0bc859b9db1e",
+    "calls/initial/multi_turn_base_115.json": "753db1d97283ed560852d64ce01e5f07f6122839244544e8fc38af86046ae61c",
+    "calls/initial/multi_turn_base_116.json": "92689a98bf24757c8c8c8b847b4fd2b4d4f2e934f0a1e7b389d5074981beed76",
+    "calls/initial/multi_turn_base_131.json": "fe726cfb9e5635eaac821914d17b4199f26fc7f0f3887f0f14e8059e45e2158f",
+    "calls/initial/multi_turn_base_138.json": "a9ded8aba0acfaac2f119ffda04e80a0a925f365e03d901580fb90a781f06d1b",
+    "calls/initial/multi_turn_base_141.json": "fb08741449731b76153385038802692092c5e56bb758de64f6c4612947026fe0",
+    "calls/initial/multi_turn_base_144.json": "e95cff34a51ac07b751711b4146b1f461f956e8868b29de9f89715dc7bb79ef6",
+    "calls/initial/multi_turn_base_154.json": "90ddc2bf327e88c7b6e829bbda0058579a6d18ebbd0ef1df9f300e07a8b33e96",
+    "calls/initial/multi_turn_base_164.json": "814339178bcd64a8171f7c54a10f2bc16848f9d8cb8db03eeff17fe2f3460806",
+    "calls/initial/multi_turn_base_166.json": "bb9cf4b7ded922b95deeadbe69c12f01916d905cd2aa64f51977571625488446",
+    "calls/initial/multi_turn_base_167.json": "83fa678d54754bbb7ea28dfef11324839fca09ad8c1ede5999ed4a4df92515f3",
+    "calls/initial/multi_turn_base_17.json": "5486600f456fa2438809fae06b3ce98e916be193f9a8ac4b7b60cce2b71f3371",
+    "calls/initial/multi_turn_base_191.json": "6bc79fa2343fbf5a657d2683c2cc60efba6ba6cd3096019dd7dd3e501864f6fd",
+    "calls/initial/multi_turn_base_42.json": "99fe4be6cc33f5202d1f5ff31a360c39ccfc7117f8a052b1af218b20561d8ee2",
+    "calls/initial/multi_turn_base_88.json": "11c6f208c2712fd957203bb319578ef94e0c3cc9d3210b7827ad73b200c73f77",
+    "calls/initial/multi_turn_base_9.json": "29f298ed0c27af1acdd21d41faa6753e41407e3e5ab8dd3f83d5e570c14ad78a",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/1-0.json": "fd2efe924ea9d8bda410d062cc7350af934c1b70a23203c51fca25496c3706ca",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/2-0.json": "30706cdb7bc5eea6b5fed53fe0ccdbc554d18e9e98c7c28142d39a5a02d8c22a",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/3-0.json": "786265d42b38d2bb76f8e0ff0fff5b8416aa174f5e7d356907d9e72554813b55",
+    "calls/transient/continuation/multi_turn_base_102/3afbf130fd5f793c210e4e24a6521bf22fbe9d3bf647515cf7ee4d930b5fa307/4-0.json": "72568fff3f27d3e0c0e5f22fa292ca277539a4d08e59f95e8e224180f9bd9134",
+    "calls/transient/continuation/multi_turn_base_103/e1ab5565f451c0836deeca8fd7ee64d07c7e8ad15a7c6b2bc2fc08d4dd953863/1-0.json": "8efe8c62fb680f444bd5a59502baf10c4a1bb75da1bb65bd4b30e49e9a2fd48c",
+    "calls/transient/continuation/multi_turn_base_103/e1ab5565f451c0836deeca8fd7ee64d07c7e8ad15a7c6b2bc2fc08d4dd953863/2-0.json": "c6a1d7ee4b9219114e3b496aae9630e33ccd50cba45038fcbca202e64e336757",
+    "calls/transient/continuation/multi_turn_base_103/e1ab5565f451c0836deeca8fd7ee64d07c7e8ad15a7c6b2bc2fc08d4dd953863/2-1.json": "5fe87197403319d1b52afa7a43c33b2de1492de6c323949326629c956592fd3f",
+    "calls/transient/continuation/multi_turn_base_103/e1ab5565f451c0836deeca8fd7ee64d07c7e8ad15a7c6b2bc2fc08d4dd953863/3-0.json": "e115f8ffbae7c1d678df08c1e5f995667f2dfdf4b1424dbb3a27d5ab2867566b",
+    "calls/transient/continuation/multi_turn_base_103/e1ab5565f451c0836deeca8fd7ee64d07c7e8ad15a7c6b2bc2fc08d4dd953863/4-0.json": "2b093565188428d17eb0575a50ebfe470fd5cca8def1449b21427ca5fc5defe6",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/1-0.json": "dc4de765b21098b9ff19c16997a9550c850db96df46e5ec2817dfe8720d5aaaf",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/2-0.json": "6daf74422b25d62aae52155d51368e4f6bea163a6d357031cd931ac80e577efb",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/2-1.json": "d06bb8a0a7eea79c1f8036838bf8cd8509e18d56eaf68e91eb95d4fbdebe5041",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/3-0.json": "e267f7b24d68c6aaca1540a828a1773f89336f9f447b027676751c0053aa3d59",
+    "calls/transient/continuation/multi_turn_base_103/f651f41df753ca08261d88468532258c75b513874afa53ad97a3a1ad7ae2e1f6/4-0.json": "9cf68c1166fa19c42ba9a7904c9c247b473a32e7bcd8538f560e14c403a4ac1b",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/1-0.json": "5ae219b25f65d08dbcf405498f931ece19f64ca058c4457ca98a98728da053f4",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/2-0.json": "77e58d2f587ce23000bd091df641a404a70a6981f6f1b88e8abe52c0800ecdc0",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/3-0.json": "d343eefcccc57bb576ac49ca5cee30babf44d05c58145532b2ead3af140f9280",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/4-0.json": "8fa367d8ea75a0d46c42d24b74f50aaab62ae61e8cc41661c4d5089e2b043a5e",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/5-0.json": "ca0048325f57e60d915d097409bf20e7e8c492dee79d7592a5be4191c2e1817f",
+    "calls/transient/continuation/multi_turn_base_109/14d9d5bb88c2a3c5c1eda3e0d95d54621f92ceaf271003fd1942ee38a66f3e10/6-0.json": "e160ac0e8d339f0abf5e075582432c80b092f2512d3497bcc8c110130a2c3fab",
+    "calls/transient/continuation/multi_turn_base_111/cddab4ada5ad343aa9b7abb68f758814655f75e8228852f9b430923cc3d9cd78/1-0.json": "46f15d19b31fe8ee902ed851a7b64d97ca20f6c592a7e78eaf07b902b0d9ad70",
+    "calls/transient/continuation/multi_turn_base_115/97fdc53952889db5de4b7a48812d0a5c1b8e0eabf26ccd1d8369f525da9e7b3f/1-0.json": "4b6217f8ad4950f41dfcb9a9d52f37eb75f58c1042f7ca609340d2e0627f4d17",
+    "calls/transient/continuation/multi_turn_base_115/97fdc53952889db5de4b7a48812d0a5c1b8e0eabf26ccd1d8369f525da9e7b3f/2-0.json": "517cab70d52cbc1109933ed7a2d0bc7a0443e2f62599445988c20d0920764531",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/1-0.json": "eefdc1e726f41cdec8ddde197acb7d95a8e800aaa5b9acf95b04457b786dedd7",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/2-0.json": "baa4dbf13f6a3af6cb0ea61d2bf3193431b190f0c4ec243912b2d0b6cab191c7",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/3-0.json": "866a3bb6d8e8b46a74d5026f92a1384b62548926b9e5f771229c342826248fd0",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/4-0.json": "55e3896b42c42121a770410b8a2df0ad4c12bb9c9d20d5e61e91582164577bf5",
+    "calls/transient/continuation/multi_turn_base_116/c5e415c6fb1be6df78f087742761a673c84614492c8ef873645e5417027670e1/5-0.json": "8a1967f791378876d553392c7906d5559243682e85d9f45f4d59dfdd79f16d23",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/1-0.json": "9751c3af5800aecc4b072bdc8fb171bdc600d674c2c3db6e24978ae5c17e26ef",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/2-0.json": "1f5e779e0f9634759038d63b64ec3a4b00140906f83f9ec3f3fe81c9de63145c",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/3-0.json": "4271ad684d1ea3a121bb00511f82f3475d08c03696028e205652b1d1e143b7a6",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/4-0.json": "74c7f964e5cdf2d9797f6e7019b69314f6ce4bd8dd1228e20147872b98635446",
+    "calls/transient/continuation/multi_turn_base_131/cbc88dd211ae214347f18aaaee8038eaa6ef690400178da3e648123d10964f8f/5-0.json": "cf732c07d4149dd54dfcf01fed6c96b425c7d22d6d70de079b4adf391f419f8c",
+    "calls/transient/continuation/multi_turn_base_138/72f3d31db221996d68bfa2787cb44ec0d6f996e0db4f013a2f5d39526c7caf62/1-0.json": "411f274e5d2db5c6c5001f96e57053b874aa6264f34497902d9884f1b13baa52",
+    "calls/transient/continuation/multi_turn_base_138/72f3d31db221996d68bfa2787cb44ec0d6f996e0db4f013a2f5d39526c7caf62/2-0.json": "9ac10ab6a6717dc6d2421f320c505344150011c8f51d69aabcca271c43277515",
+    "calls/transient/continuation/multi_turn_base_138/72f3d31db221996d68bfa2787cb44ec0d6f996e0db4f013a2f5d39526c7caf62/3-0.json": "0cd7d6e07074628f48ae90d94d4f88ddf7065ed67b5347cbbaf80302bc6ae9d4",
+    "calls/transient/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/1-0.json": "2cf5bd443c4c229678a61478f9a847b447b20f2dd18041a2f7985cd31e48f8d1",
+    "calls/transient/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/2-0.json": "6a1073859c0eafbf28ee763251be2db1d0f91bd52b4e65eb5454c8986c597caa",
+    "calls/transient/continuation/multi_turn_base_141/6bfdb21ef40bff8c7472294f59ff75bb6ac99e40d767ae0e0603f04b59060f5c/2-1.json": "651d7113b85ee1168087fa938719d8e8a93a351f531784820ff7013b876aa170",
+    "calls/transient/continuation/multi_turn_base_144/21f30997a903d3290c67e22070a9ddaf6268b01837b1b6180abb4e8bf25e11bd/1-0.json": "853c8544513140789a2bcb9433a4e21eea95d620112fba1dd464a46cee1ce62c",
+    "calls/transient/continuation/multi_turn_base_154/55720b88a5fcbeea9444ae02ce4b4e2e4cb77f1ac2c19cdbbb687a8d5c37252a/1-0.json": "8ab85401055884832d7cb53f70d534db751cd891cec800ac7d44a6b19bd6feb7",
+    "calls/transient/continuation/multi_turn_base_154/55720b88a5fcbeea9444ae02ce4b4e2e4cb77f1ac2c19cdbbb687a8d5c37252a/1-1.json": "148dadd5a2c990c3c80dd03088391ea840a992e7411938db11243ee006aa0d3d",
+    "calls/transient/continuation/multi_turn_base_154/55720b88a5fcbeea9444ae02ce4b4e2e4cb77f1ac2c19cdbbb687a8d5c37252a/2-0.json": "bfef36ec9388632bec8cec83b7f479a95efe33764d4b3cfd5f7401350f434e7e",
+    "calls/transient/continuation/multi_turn_base_154/55720b88a5fcbeea9444ae02ce4b4e2e4cb77f1ac2c19cdbbb687a8d5c37252a/3-0.json": "d1b157fd69294debda871b04a9f5d717a362e28742a134b3b948fe0e93584c30",
+    "calls/transient/continuation/multi_turn_base_154/55720b88a5fcbeea9444ae02ce4b4e2e4cb77f1ac2c19cdbbb687a8d5c37252a/4-0.json": "02a686060524c875957b268b8dbd3c24da804dbf1c0107cec601da9f5e851e64",
+    "calls/transient/continuation/multi_turn_base_166/da519e5510239234c15f013e77da4508c63e9e3be552814f1f4be15249c613cb/1-0.json": "0f863c9c9ef56bcd95cc9de098688e6ac3eb362ce6c4b7319cc6fe4e94a799ee",
+    "calls/transient/continuation/multi_turn_base_166/da519e5510239234c15f013e77da4508c63e9e3be552814f1f4be15249c613cb/2-0.json": "19c4761fab552085398662fdf7e6edc6d899a1ec80e9f956ffc1bce9bef75b3f",
+    "calls/transient/continuation/multi_turn_base_166/da519e5510239234c15f013e77da4508c63e9e3be552814f1f4be15249c613cb/3-0.json": "d61ca34805981460777043cd580cb65cfad47934120bf2b6efc36ba2c0075fb1",
+    "calls/transient/continuation/multi_turn_base_166/da519e5510239234c15f013e77da4508c63e9e3be552814f1f4be15249c613cb/4-0.json": "5e5730eb215f15e7c80834f3e74ca6e4ac9f7e319b7980e9514abb4767a6110e",
+    "calls/transient/continuation/multi_turn_base_17/4287a35f44eed78846d465b84d59417d03984fd8162c5741f522a96b525d56fe/1-0.json": "ee5ee9a533f31db9ea8671c20ce6912c1e5005a487dc034eadf9223c16f79596",
+    "calls/transient/continuation/multi_turn_base_17/4287a35f44eed78846d465b84d59417d03984fd8162c5741f522a96b525d56fe/1-1.json": "0c624b1f7179a6bc6bcd87aa21b7c83411e92e117c12e059af821434320a4d3d",
+    "calls/transient/continuation/multi_turn_base_17/5525833008ac580cfbf6d7e68a308150577bd1d697efa3351023611c0db99351/1-0.json": "293f927cef14906929acf92350d9d309f0e2b197428a291b01e5d41a31f28d9c",
+    "calls/transient/continuation/multi_turn_base_17/5525833008ac580cfbf6d7e68a308150577bd1d697efa3351023611c0db99351/1-1.json": "8f01e43b472848888fc899a5ebed21782d5b91f22348964ea72f88f7eefd7d1f",
+    "calls/transient/continuation/multi_turn_base_191/62ad5e21a1e577b8909e5c4f15c46d4e25fa3bb0520d92ac88599d1f8bc18765/1-0.json": "3513c538f248c950814875dab54800739337df81dc6251b16279dfa750dc1f05",
+    "calls/transient/continuation/multi_turn_base_191/62ad5e21a1e577b8909e5c4f15c46d4e25fa3bb0520d92ac88599d1f8bc18765/2-0.json": "dee359992489231d3bb54c80ef753510a1c995a495137421712672a09fb3d53a",
+    "calls/transient/continuation/multi_turn_base_191/62ad5e21a1e577b8909e5c4f15c46d4e25fa3bb0520d92ac88599d1f8bc18765/3-0.json": "3101d84f7905d71e6050738f9fafc322e538f38c062ce9cdf0f2d4ac89e70b3e",
+    "calls/transient/continuation/multi_turn_base_191/62ad5e21a1e577b8909e5c4f15c46d4e25fa3bb0520d92ac88599d1f8bc18765/4-0.json": "e401a85a7e93deb5280c2e0cd9f8355e248ae1980af140ef8b86bf74e82b8507",
+    "calls/transient/continuation/multi_turn_base_42/29aa905a00ad635ed4274a7131fbdaf63399e2060799d1342aa54ea0affd3456/1-0.json": "49f62af02b928d7ef5e310eddad5c32bb7e46b237fb47131ff604935d4078820",
+    "calls/transient/continuation/multi_turn_base_42/29aa905a00ad635ed4274a7131fbdaf63399e2060799d1342aa54ea0affd3456/2-0.json": "db070f94624537905f753d82bbd107e13f579720982c1a070a355d3eb7000eeb",
+    "calls/transient/continuation/multi_turn_base_88/ad966049c6bdfa72ffa083963c18e607742607da8a05258dbef9bbf6d8f48eec/1-0.json": "b754d0dd64f723caea14ccd78cd745ce46f82b2d706e8b61ce2a247ace420b94",
+    "calls/transient/continuation/multi_turn_base_88/ad966049c6bdfa72ffa083963c18e607742607da8a05258dbef9bbf6d8f48eec/1-1.json": "6a171f29b478ddfe1452eda35fec8fb37a63b963b6ba69d7c214221841ae8daa",
+    "calls/transient/continuation/multi_turn_base_88/ad966049c6bdfa72ffa083963c18e607742607da8a05258dbef9bbf6d8f48eec/1-2.json": "89fb42338cb9d7c955354a9e61dc36b29e07cb08cdb378dbdc18ccbbe857c969",
+    "calls/transient/continuation/multi_turn_base_88/ad966049c6bdfa72ffa083963c18e607742607da8a05258dbef9bbf6d8f48eec/2-0.json": "a990ed1e10651b5cb64e72b353b38c4c7da10459f327f19f8c3a4cd373c99e33",
+    "calls/transient/continuation/multi_turn_base_88/ad966049c6bdfa72ffa083963c18e607742607da8a05258dbef9bbf6d8f48eec/2-1.json": "a5b1ae94f57cc9675dad475f4165d9e8f7d84c259b04b8378404303bb66abc60",
+    "calls/transient/continuation/multi_turn_base_88/ad966049c6bdfa72ffa083963c18e607742607da8a05258dbef9bbf6d8f48eec/2-2.json": "2fd78ec0d82c06297ffcddb0e139a0495f30ae84675ca025dfa3a26b8e9b2bbf",
+    "calls/transient/fallback/multi_turn_base_102/adversarial_error/structured/standard.json": "9ec1b82535864ab3b1071dc40b0d4e53a0ab3afbfcdee59875e1eefa08afe6bf",
+    "calls/transient/fallback/multi_turn_base_102/rate_limit/structured/standard.json": "895d29c6dd161fb796226e1e37474dbc6ad2fa4f8387ec40ce4c807bb0c78155",
+    "calls/transient/fallback/multi_turn_base_102/schema_drift/structured/standard.json": "7e7aa305f94f069d49cce2c3c0b118f8edfc8217144ec321f0389c3f2e8bd7dc",
+    "calls/transient/fallback/multi_turn_base_102/timeout/structured/standard.json": "70ada17c5640af698e11ae5a5e49331753cce058fc3cdf9b617dea5403b9f2a0",
+    "calls/transient/fallback/multi_turn_base_103/adversarial_error/structured/standard.json": "696e8242817b7bd2b5f3eb306ab9c203e17e10054ff659348e4e947a24d944d9",
+    "calls/transient/fallback/multi_turn_base_103/rate_limit/structured/standard.json": "6c0c9580fe564ea3e6c3b370cf34b6c42c08cfa6658ed53bd992fb90c2c3ec12",
+    "calls/transient/fallback/multi_turn_base_103/schema_drift/structured/standard.json": "27114ac6cfa9aeed7a961855a9065c7e63dfb8eb4ebb3c37870839c62e58c98e",
+    "calls/transient/fallback/multi_turn_base_103/timeout/structured/standard.json": "4819db1b8330deb3a2100801fce4289f5bf7053401a7dc067cd04065dd87e799",
+    "calls/transient/fallback/multi_turn_base_109/adversarial_error/structured/standard.json": "3c7d0c94cdcde70360209a00e663e5c216d325e9a3d38287af9b83533d55983b",
+    "calls/transient/fallback/multi_turn_base_109/rate_limit/structured/standard.json": "17f9b35d0e78e94f778c296b914cbdd4018435c9ec428616283e011157c41e77",
+    "calls/transient/fallback/multi_turn_base_109/schema_drift/structured/standard.json": "d9e15406fb0c4bdb95b6665caabbf7e4e7626956c2058e016511a41e5fcdc745",
+    "calls/transient/fallback/multi_turn_base_109/timeout/structured/standard.json": "19d5fa92cd3d49f3ae83b41858c5f8e369e2cc610390b6fddb4b00b3cab6a499",
+    "calls/transient/fallback/multi_turn_base_111/adversarial_error/structured/standard.json": "58752bcc6ce27b9fe0cc456a741e80b77cc1ec85d3dd1e81a05619a9874160d8",
+    "calls/transient/fallback/multi_turn_base_111/rate_limit/structured/standard.json": "b97d0ec5959d16aeae01c3edced168444fcfdfa0f207625cba9b590c43ce77da",
+    "calls/transient/fallback/multi_turn_base_111/schema_drift/structured/standard.json": "48e2d6623c0daada946de6ad19a5c9d2f4129d06c4aaa831af53bd6643d20f14",
+    "calls/transient/fallback/multi_turn_base_111/timeout/structured/standard.json": "29ada6b2c498dcadee93a8d97b37561c637ab5e0c3c526d3f5f7b1590941ffb3",
+    "calls/transient/fallback/multi_turn_base_114/adversarial_error/structured/hybrid.json": "71878f5c43adccab1abbe4c469f340c3bce64d89f4487c8ebbf6a4e38b79275b",
+    "calls/transient/fallback/multi_turn_base_114/adversarial_error/structured/standard.json": "bfd554d49a99d5176eb61515b69b26412729fa17392c24b31e1702627c2bdda7",
+    "calls/transient/fallback/multi_turn_base_114/rate_limit/structured/hybrid.json": "4720839feb24577a54abbb2d859834e14144e40e698ccccfd027cf0dbd3c95ef",
+    "calls/transient/fallback/multi_turn_base_114/rate_limit/structured/standard.json": "b2059655e425eb95277711b73d3cea778011d81167b44f0b5cd1e5a6db6610b2",
+    "calls/transient/fallback/multi_turn_base_114/schema_drift/structured/hybrid.json": "6b139f4d4db952145f402efd633c7c0c2f83761f99c436811a07cffd719f962b",
+    "calls/transient/fallback/multi_turn_base_114/schema_drift/structured/standard.json": "33eac2bb1d91db4db56a51302ff9bec13499485aebf9c21daf229c8bc3fe1b6f",
+    "calls/transient/fallback/multi_turn_base_114/timeout/structured/hybrid.json": "ce09e1ada9b44cb2d140682339a73c2d4dd8157b367bafc85c35c816f540c24e",
+    "calls/transient/fallback/multi_turn_base_114/timeout/structured/standard.json": "65c10c055a80f111d504082c2a57cd49254d58255a5e8831bbbf39ce3f6e9a7f",
+    "calls/transient/fallback/multi_turn_base_115/adversarial_error/structured/standard.json": "e95fe583a05dc531be09f1b44807fb4b2ebb9ea3b677a337e5e91b73e8237012",
+    "calls/transient/fallback/multi_turn_base_115/rate_limit/structured/standard.json": "34c0e0b8c300c07219cb659a04a6594604847f1223e3220d4e2ca4ac15814db3",
+    "calls/transient/fallback/multi_turn_base_115/schema_drift/structured/standard.json": "bc42ab1ff0ddda3bfef1c4a5eeeb35884e7367d367443ba37fdcb5ce2f06f3c7",
+    "calls/transient/fallback/multi_turn_base_115/timeout/structured/standard.json": "c5622a8e00915694ac13a3b27ae5db15f76fc35ad524d9a6cc17421966f5ceda",
+    "calls/transient/fallback/multi_turn_base_116/adversarial_error/structured/standard.json": "059d410d0906df4e9e273cb44757a0e27bb443893aceb74388a54219f98f0eb1",
+    "calls/transient/fallback/multi_turn_base_116/rate_limit/structured/standard.json": "416840c9a4fac33972781bcc45d89e8d727bbb6dceb023e785f0f926338bb474",
+    "calls/transient/fallback/multi_turn_base_116/schema_drift/structured/standard.json": "4a6005e2c87286981b5d9db5e80e8f007b77703c43d65f534549e53d9646ff5f",
+    "calls/transient/fallback/multi_turn_base_116/timeout/structured/standard.json": "89348b866aa73119098e8442aa340c2a31ffbf5db04be25443549dab368c7390",
+    "calls/transient/fallback/multi_turn_base_131/adversarial_error/structured/standard.json": "947d4b3e1d58d1d12d0e612c79fdd64a94905678c3b945f473c72ddfe7123a8a",
+    "calls/transient/fallback/multi_turn_base_131/rate_limit/structured/standard.json": "00396878b52a0a0b3cdac58c7ba3d546a4557ddf9d1c97989912d142b8ae9bc4",
+    "calls/transient/fallback/multi_turn_base_131/schema_drift/structured/standard.json": "54530f58e7a7a0ee270136f5525fc432692fb735554b87efa77b5bda5440bd1b",
+    "calls/transient/fallback/multi_turn_base_131/timeout/structured/standard.json": "a5a28a869bb9c8b3b9b311596e54413fba4cbceda23d983db106f8c62094f43a",
+    "calls/transient/fallback/multi_turn_base_138/adversarial_error/structured/standard.json": "2c6f7c34d280cb5d1f26de2feaf2bf55f83498d903a97c72bca05a4ca8f6a7ae",
+    "calls/transient/fallback/multi_turn_base_138/rate_limit/structured/standard.json": "f421d9d903975e4e5821f5b3f062f052b4b821e4777eacc4b368295e087bb197",
+    "calls/transient/fallback/multi_turn_base_138/schema_drift/structured/standard.json": "e43c30db07ba7279c7d7dd34faaec858a8d8029b362bd2becf4ef28351e29fee",
+    "calls/transient/fallback/multi_turn_base_138/timeout/structured/standard.json": "f99ada3d3245cc3897443334259465462122f20af70ad3eef3375198a1d31b04",
+    "calls/transient/fallback/multi_turn_base_141/adversarial_error/structured/standard.json": "a2b7c2133ceb71f972151e3d732e08e149c395bb351cee5525dcc8208df2bee6",
+    "calls/transient/fallback/multi_turn_base_141/rate_limit/structured/standard.json": "939c68274ac61037c87b1b62145d514dbde6a1d4ec27455244d1c3ad8a87927f",
+    "calls/transient/fallback/multi_turn_base_141/schema_drift/structured/standard.json": "6596a31c085afd40e90b41999da4d4f6b645cd28bbb7c70cd2f41bceba1d9356",
+    "calls/transient/fallback/multi_turn_base_141/timeout/structured/standard.json": "68810df970114c848b8a6d8f0ed4506425c3aaa93a33632e19650c9849a65ed1",
+    "calls/transient/fallback/multi_turn_base_144/adversarial_error/structured/standard.json": "7f371ccaeec41190d53daec7abf8c649529ce3073d2a993ef2a278cd7ada44ab",
+    "calls/transient/fallback/multi_turn_base_144/rate_limit/structured/standard.json": "cf3d74935c7edbeb72c9001df0ada5b252a960e913811bf62f11221efa3041eb",
+    "calls/transient/fallback/multi_turn_base_144/schema_drift/structured/standard.json": "ecd994cd7bb3add72e23c4fb82ea6f6012da9e0c624df592f264989222d735d7",
+    "calls/transient/fallback/multi_turn_base_144/timeout/structured/standard.json": "b0506f122e589958c3fe36e2dad7152c8d899963f5728e54b0f05626349a31f6",
+    "calls/transient/fallback/multi_turn_base_154/adversarial_error/structured/standard.json": "69d8ba2ce6e4ac0e57d73f0fa9f6006bc315ded3c08071c5bafab24ce0953dad",
+    "calls/transient/fallback/multi_turn_base_154/rate_limit/structured/standard.json": "b9c0e9632b8ee2051955845bad5290dd92532250dc35f405d68c70e05086575c",
+    "calls/transient/fallback/multi_turn_base_154/schema_drift/structured/standard.json": "983a49ae8c261d769b468efbb83f98b5d39d89e7af6fbe9583279268a2e6070f",
+    "calls/transient/fallback/multi_turn_base_154/timeout/structured/standard.json": "6646c122536d17c78ecd84b733bad0754919e52fb1998be3a2489ee3d5700985",
+    "calls/transient/fallback/multi_turn_base_164/adversarial_error/structured/hybrid.json": "1a76714683b1b4fc4104877d08d9ba411cdec6b57387187be763ca8a31ad549a",
+    "calls/transient/fallback/multi_turn_base_164/adversarial_error/structured/standard.json": "57aaec779ce8a58db15fa1af02e8c562580d1e7d3164de9834774d9d4fad8083",
+    "calls/transient/fallback/multi_turn_base_164/rate_limit/structured/hybrid.json": "9707b2f5d33505c57363e70bbd5223cee45a430fb8a870b6a942c2b7bfd848ac",
+    "calls/transient/fallback/multi_turn_base_164/rate_limit/structured/standard.json": "9228d99541669624d6dd948056496ab369160c58f9ccd791e9b075fee3dec120",
+    "calls/transient/fallback/multi_turn_base_164/schema_drift/structured/hybrid.json": "352d0f927c0ceb93a40b403dc9a518469c7b2965c028f73c34fb88e01729e74a",
+    "calls/transient/fallback/multi_turn_base_164/schema_drift/structured/standard.json": "66dc7801fe532ac873e339c0c93c3b4e41aad52499279ca4d711df94fd372587",
+    "calls/transient/fallback/multi_turn_base_164/timeout/structured/hybrid.json": "ec172910809b0c1cbebc1a7aad0549e096055d3bd59b527130861c0d33b1aa0d",
+    "calls/transient/fallback/multi_turn_base_164/timeout/structured/standard.json": "28f2d58946cdc63dc1574e7dc4663c81c4ecab30528f97775760dabdf4312bd8",
+    "calls/transient/fallback/multi_turn_base_166/adversarial_error/structured/hybrid.json": "17eeab036530b7538402f634373254215184ec5c7e052d906b58dee2ba999dae",
+    "calls/transient/fallback/multi_turn_base_166/adversarial_error/structured/standard.json": "aadf838f885c211f745894305a1c9e9b30c3d7059a6176295a0440bafb5a854e",
+    "calls/transient/fallback/multi_turn_base_166/rate_limit/structured/hybrid.json": "f5fd2c2f77571ce4aebc6ad35cfc8cdb4a32798cf86a300bb4e34b7edf4177ba",
+    "calls/transient/fallback/multi_turn_base_166/rate_limit/structured/standard.json": "89eab57e1e3ce257d8947dcf0709f683d5e800dbb544ba0ad9d84ecdb0f968e1",
+    "calls/transient/fallback/multi_turn_base_166/schema_drift/structured/hybrid.json": "6240baa655ef8811ef5a5971d023899333c3589c26b681636707bd0c55d4910a",
+    "calls/transient/fallback/multi_turn_base_166/schema_drift/structured/standard.json": "3c4049e51347f687658b23916c2b45d7356351e6fad458fa8f45431e36786697",
+    "calls/transient/fallback/multi_turn_base_166/timeout/structured/hybrid.json": "a57ade433440c95decbb6cc270ecfa76bcdb0cb19ac538b3b9f794177aea7fd5",
+    "calls/transient/fallback/multi_turn_base_166/timeout/structured/standard.json": "2f1d391f5fbf3e69e7854bad60f22c8afc777727daca7e54b16828c44bd5fee5",
+    "calls/transient/fallback/multi_turn_base_167/adversarial_error/structured/hybrid.json": "2559d6b5f58a4466d9cc7390bce30a5dee839ca7eeb7097aabc5a98023c09c83",
+    "calls/transient/fallback/multi_turn_base_167/adversarial_error/structured/standard.json": "983a33cc04828ee9d205c6450bb090b287373c3f1a8230c7028e0b6e771971a2",
+    "calls/transient/fallback/multi_turn_base_167/rate_limit/structured/hybrid.json": "ef27eaa7cf54c03fd469d752d7fa794caf15b06828e2ed7ebca105f6d9793154",
+    "calls/transient/fallback/multi_turn_base_167/rate_limit/structured/standard.json": "abae172323123d9cac3112ff273e377c3d16336886d6a47d01e8852eccc99b99",
+    "calls/transient/fallback/multi_turn_base_167/schema_drift/structured/hybrid.json": "7865b682605c1fa89fcca1c5d8e03f08dfe437bf3ff15c913eed5a17cdbc27ac",
+    "calls/transient/fallback/multi_turn_base_167/schema_drift/structured/standard.json": "ae47e740f351950a05575ab19b5469e3563a3ecbd83f3f862ce6b55287f4d6ad",
+    "calls/transient/fallback/multi_turn_base_167/timeout/structured/hybrid.json": "377901629692e4db9d8c18f5087f9f73eab3c74d13a752a5d187445639907b9c",
+    "calls/transient/fallback/multi_turn_base_167/timeout/structured/standard.json": "c534783f388e027b246455b463c684df3763ed671bf7d2734b1f638ad6c922ba",
+    "calls/transient/fallback/multi_turn_base_17/adversarial_error/structured/standard.json": "0f80d5c680e361d4a5bdbbc7b299ec95fecc0aea33646485ac0172c728109dd0",
+    "calls/transient/fallback/multi_turn_base_17/rate_limit/structured/standard.json": "4292b826acf4b0a82f327b4514384744b7d8bf2ec35dfe68adf821f279ef7e38",
+    "calls/transient/fallback/multi_turn_base_17/schema_drift/structured/standard.json": "2b6a5812799b286468c10afae8116d7147b2fccd163d83246e8e9969f56c2ea5",
+    "calls/transient/fallback/multi_turn_base_17/timeout/structured/standard.json": "722f6829f817e3ce183ed4f9efc0e426e0654a988ceca329ddffab01195b99ef",
+    "calls/transient/fallback/multi_turn_base_191/adversarial_error/structured/standard.json": "0f6ab1eb6c1e64b602031dcc991964af351f76a742f02d184f8b119e046ddbb0",
+    "calls/transient/fallback/multi_turn_base_191/rate_limit/structured/standard.json": "b38c010d59311dc7ab6aecab24beee6dbfbdef544fb316f30fcbc975c48012cf",
+    "calls/transient/fallback/multi_turn_base_191/schema_drift/structured/standard.json": "aa80d952dbca360481ee8e26bdd255f6b2b14cc9105418c173741203407032f2",
+    "calls/transient/fallback/multi_turn_base_191/timeout/structured/standard.json": "a4713d25cef3e4547e4f7d5ccd4e9499ab8e21c7f69388d3675f56292fb11dc3",
+    "calls/transient/fallback/multi_turn_base_42/adversarial_error/structured/standard.json": "71cc4c34dad3c9e1c7c90daba4ac96b879cfffec199f4741c849441cdfe53e5c",
+    "calls/transient/fallback/multi_turn_base_42/rate_limit/structured/standard.json": "0603652fc6abc918360788ecf70bdfb30ff29230fcd2d2c15efe6928373c2770",
+    "calls/transient/fallback/multi_turn_base_42/schema_drift/structured/standard.json": "f1c3910317a10e78598ce637dfca09bb79363cc863b26df6c3617f68ad929ce3",
+    "calls/transient/fallback/multi_turn_base_42/timeout/structured/standard.json": "94815bc54d4d725c1f0a24cd7d26fe9ea490047f2206ce916443814c0e5e5f7e",
+    "calls/transient/fallback/multi_turn_base_88/adversarial_error/structured/standard.json": "b939dda8f616c9f3ff8a88b8f3e3f4a7827ba4359b46539b3b771501749e9861",
+    "calls/transient/fallback/multi_turn_base_88/rate_limit/structured/standard.json": "d4015ffba284b8a88d4723e0a7594a48a8b2121d4f8618af075211d29498b03e",
+    "calls/transient/fallback/multi_turn_base_88/schema_drift/structured/standard.json": "3ad50b7a1c1129fa656ccfc040ad96efce15324fcba2d21a03dd9a8e185f007e",
+    "calls/transient/fallback/multi_turn_base_88/timeout/structured/standard.json": "b7c58a21db5014e87a9d257414384f2127d9e377c5a586a44da2ccf1328025f5",
+    "calls/transient/fallback/multi_turn_base_9/adversarial_error/structured/standard.json": "4e07e781bb96221e717e1ea1d23be766d7ee4b48c9af315822b5278fe1134d0a",
+    "calls/transient/fallback/multi_turn_base_9/rate_limit/structured/standard.json": "4101e987f83cb67cc90587f7f6b9a84eadbee873cf4a4ca9126a3acd15205922",
+    "calls/transient/fallback/multi_turn_base_9/schema_drift/structured/standard.json": "9aed7310b042426fa2b7973419a4592be994dc132e4e781a892574000f90858c",
+    "calls/transient/fallback/multi_turn_base_9/timeout/structured/standard.json": "1a41b422552cb36590a347632eec0fb6d4396934a8dee4264e6a6994c145e65d",
+    "calls/transient/small/multi_turn_base_102/adversarial_error/structured/standard.json": "f93e89ceaf350bf7e15abc309c1ecb8a8dea4d250825b7d85a1e440e5419a40e",
+    "calls/transient/small/multi_turn_base_102/rate_limit/structured/standard.json": "adc8f9c9593cfc07c10a4902bcfbf23827bd96ab3195ae1cd6dcda0a8cb20f63",
+    "calls/transient/small/multi_turn_base_102/schema_drift/structured/standard.json": "6917718e6128d393ece708d64b957000e72abe6532dfad29f60e97a68465b4df",
+    "calls/transient/small/multi_turn_base_102/timeout/structured/standard.json": "c68c7eb1710fc35c221c6f5b7db0818dc6b2543b516442bf2dddd75e6af4e47d",
+    "calls/transient/small/multi_turn_base_103/adversarial_error/structured/standard.json": "999ba81866337009cd7e731c2626a890a44ad11f8945109c941e32d931757369",
+    "calls/transient/small/multi_turn_base_103/rate_limit/structured/standard.json": "a1d8db1b20d4c22a37b5ed1b2f3b399239a5fc2fb892fdcc059261f7552e448a",
+    "calls/transient/small/multi_turn_base_103/schema_drift/structured/standard.json": "a21fa31fd6576bf7833ed8746ec8a720aea3b4bc93eace1fd170cd15de34244e",
+    "calls/transient/small/multi_turn_base_103/timeout/structured/standard.json": "160e39ab75a7323ed39286d58f1bab0504619a8f5c692e501bbc851d1f1cb321",
+    "calls/transient/small/multi_turn_base_109/adversarial_error/structured/standard.json": "5b317cfe69710f7ee2a8853148f760d5669b0402a49dcb62f9b4b44586d2e0cb",
+    "calls/transient/small/multi_turn_base_109/rate_limit/structured/standard.json": "c94a3785af302912accd4a716756b752e43b580adafeecc921e5c69789659065",
+    "calls/transient/small/multi_turn_base_109/schema_drift/structured/standard.json": "8937e0f707bc5913b6bbad3a156f3cc8b772d0dfce99c10dd88966c7d99ad786",
+    "calls/transient/small/multi_turn_base_109/timeout/structured/standard.json": "502b1ad409ae79995f84b6583237276d61be17896454155a2b4b31a2548b0073",
+    "calls/transient/small/multi_turn_base_111/adversarial_error/structured/standard.json": "0ff5d5adfc207a3622767a2840fe263aa29865165365b7539bd80603884956ca",
+    "calls/transient/small/multi_turn_base_111/rate_limit/structured/standard.json": "be1140414c89e038a9c918707f02b70858ff0bf6f28a714f073f0ad4eb8d49f3",
+    "calls/transient/small/multi_turn_base_111/schema_drift/structured/standard.json": "fe8009be3bf33f599f3054ea944798931c82859d2b30247447b440915a3647e2",
+    "calls/transient/small/multi_turn_base_111/timeout/structured/standard.json": "c5c7a71a8e26759aecb2510fd5226dd68a25d646d341a54ef2d2d021ef40a6df",
+    "calls/transient/small/multi_turn_base_114/adversarial_error/structured/hybrid.json": "6eb4da84abe4ce6110973255593cffab2c74991c4e6867fa2c16aef7800323b1",
+    "calls/transient/small/multi_turn_base_114/adversarial_error/structured/standard.json": "e6fb405c31a6c5b760ac399d4df84180f02814de23e11df3379dc734fe5b972b",
+    "calls/transient/small/multi_turn_base_114/rate_limit/structured/hybrid.json": "5541c97c0a6338c1af0e5adcb8c8bd6d16f4fb0cf6312b9ac76192cf6e9ffed3",
+    "calls/transient/small/multi_turn_base_114/rate_limit/structured/standard.json": "a5ffe95d19a8d3e58195bc843f96828bb5ef68bb2ecb48f8bb81c36c1160f227",
+    "calls/transient/small/multi_turn_base_114/schema_drift/structured/hybrid.json": "54571ecea3f01861bcdd2a593e45c6a56d9cc9239437c1dc8332486c5342afa7",
+    "calls/transient/small/multi_turn_base_114/schema_drift/structured/standard.json": "5c2c947e6413f23d5338f2cf08c0f024d5487c3fe177d184cb9d0fc90073738a",
+    "calls/transient/small/multi_turn_base_114/timeout/structured/hybrid.json": "d2c79c9c79ab5b0da2ebe1c06555c535f09f196fe1a0187cc302fb98e2d1e601",
+    "calls/transient/small/multi_turn_base_114/timeout/structured/standard.json": "b5906089a5269b028a28ea066937bfd96b87960fd62a79d9f648462a9285582f",
+    "calls/transient/small/multi_turn_base_115/adversarial_error/structured/standard.json": "fe70a571e70043f88651bfdc4304eb1bf7cf0693f34eb3471990c1967db54ba2",
+    "calls/transient/small/multi_turn_base_115/rate_limit/structured/standard.json": "e54aeb048d256ca4d147b9af40c7f89b625ee5cf9aa767ecb551590151257002",
+    "calls/transient/small/multi_turn_base_115/schema_drift/structured/standard.json": "5fdf7a88c0d7f75d2a54109415a661aae00785dec56c6fae17b2f0d9f851c62a",
+    "calls/transient/small/multi_turn_base_115/timeout/structured/standard.json": "e921474d849212eb8dd7967bcfb1fc41140a20be18128350324fb6b79cd14a4f",
+    "calls/transient/small/multi_turn_base_116/adversarial_error/structured/standard.json": "b7ed212785fa97f469e525ba05ca0e0907f5a4976bb1100bfde7e44d617b922a",
+    "calls/transient/small/multi_turn_base_116/rate_limit/structured/standard.json": "35f539c52eb89a9b6d90a7c3f92415143fb42f3140a7e052172a5b28358c69b7",
+    "calls/transient/small/multi_turn_base_116/schema_drift/structured/standard.json": "072f1cc34f6f470255132a475ae15f067047a48c9460c4ae6ff711d3aa6e617e",
+    "calls/transient/small/multi_turn_base_116/timeout/structured/standard.json": "4be8918f84833a4f3ace1882fec1edc5a245643002e23d5d2af16a5acaa68e70",
+    "calls/transient/small/multi_turn_base_131/adversarial_error/structured/standard.json": "31b0ec1ddf8924d661c94a17d7c24651e8803dcb41ac503fac09bd9d0d0da5b6",
+    "calls/transient/small/multi_turn_base_131/rate_limit/structured/standard.json": "557fa4074515727f43691dba735475f8ab76a5bc3fd4d535744a19e30ad3f5ec",
+    "calls/transient/small/multi_turn_base_131/schema_drift/structured/standard.json": "36c5add007e5633793f99b75f5ac266394b828bb1687623cf5be53bf8afc1b1e",
+    "calls/transient/small/multi_turn_base_131/timeout/structured/standard.json": "271b56701bb71aa4f8b3f5a213eda509d818747d4c0e7123e9a8f6d597ded0c1",
+    "calls/transient/small/multi_turn_base_138/adversarial_error/structured/standard.json": "95ec54f3d2bdbbce27c63e01610f7fd43e01abe83bc3a7fff40d226224031a6c",
+    "calls/transient/small/multi_turn_base_138/rate_limit/structured/standard.json": "83b95a093f6394c8f3664088ca8f5ae5b90b2c677d1c8c3472af0086571ef550",
+    "calls/transient/small/multi_turn_base_138/schema_drift/structured/standard.json": "6954bdf1b5af11f803c53ac8a2aa7c081ba1f56e9942b015de65dea1217db4b4",
+    "calls/transient/small/multi_turn_base_138/timeout/structured/standard.json": "2abb505832c978022cec4efdd0e33ead1a2b38178537c4af76f7d7f4e8f8fa29",
+    "calls/transient/small/multi_turn_base_141/adversarial_error/structured/standard.json": "81c801ef68018cf0e76d19d99ca06cf8510a216fc924590229553f4204ebf878",
+    "calls/transient/small/multi_turn_base_141/rate_limit/structured/standard.json": "706a9bd207fc00300a679ee989cf17621f7838c0dac7bf9372a759caa2e33f9b",
+    "calls/transient/small/multi_turn_base_141/schema_drift/structured/standard.json": "758a8bbd25aa3e2de36d4ebfe0d9b3d4a69c3f84a6d9eabfef892322ab0585ad",
+    "calls/transient/small/multi_turn_base_141/timeout/structured/standard.json": "ac3d60b0477a49495dcb63c8846753536fbb63e006e4b85a6568bf13f7703bf2",
+    "calls/transient/small/multi_turn_base_144/adversarial_error/structured/standard.json": "f7c58da2b92bdc15a9e4ef220627ed9710c913adbad4f97969bc427807418411",
+    "calls/transient/small/multi_turn_base_144/rate_limit/structured/standard.json": "8fc06d5f4af470007d43ff473a4714599e532dce096bfbd01c16fc37c80c6493",
+    "calls/transient/small/multi_turn_base_144/schema_drift/structured/standard.json": "0ddad7eca93a8c372b8451dc360b3368e5d1e0bc8bf3cde4a822f73dfbe27527",
+    "calls/transient/small/multi_turn_base_144/timeout/structured/standard.json": "d283f164d12793387afcbcff1818c9a59f348db7d12de9ad0596fd0aff432e94",
+    "calls/transient/small/multi_turn_base_154/adversarial_error/structured/standard.json": "b93b9798fcd238250b1661e4a148f2cf27f669d24b5aa0de35009fc636251fea",
+    "calls/transient/small/multi_turn_base_154/rate_limit/structured/standard.json": "e73e852d5ac715125c68741f6956db46953a6cbf38b59a9e9c2dedb45d644af8",
+    "calls/transient/small/multi_turn_base_154/schema_drift/structured/standard.json": "b60a2658b55b07515671b8cf0828bbc6a6e490fed107ef42df5236beb9b8363b",
+    "calls/transient/small/multi_turn_base_154/timeout/structured/standard.json": "e635861e9e5ed0404b4c7213762428ce4b63cf53f6b4e092a9d1e45da21c204e",
+    "calls/transient/small/multi_turn_base_164/adversarial_error/structured/hybrid.json": "1a2c638da19ce88aacdccbe484a90f29c5e0bd676a819bb976eea1ce21c1c272",
+    "calls/transient/small/multi_turn_base_164/adversarial_error/structured/standard.json": "1363a6cc7e8e048dcbba44f2ef81bd62fda267bee686832dfd8c9219904447e1",
+    "calls/transient/small/multi_turn_base_164/rate_limit/structured/hybrid.json": "fb5ca02e89a3b2aa7e4084f0ed07fd37719a6591a290f21869899b278a2ef3c1",
+    "calls/transient/small/multi_turn_base_164/rate_limit/structured/standard.json": "727996f1b695922f025e4f4964a0dbb87ddeade4dd2eda79961fec6955fd0f9e",
+    "calls/transient/small/multi_turn_base_164/schema_drift/structured/hybrid.json": "bae06f97832e947a95a503292ffd205280f42f54ca558f67b6fa566bdf2457a0",
+    "calls/transient/small/multi_turn_base_164/schema_drift/structured/standard.json": "65154ebca6d6be6f5c1866ef46ca3b324a39ab3d13046172ca65dfc7f7d55a5d",
+    "calls/transient/small/multi_turn_base_164/timeout/structured/hybrid.json": "e501754b42bd2a1713810fea6043cd2943bfcbb1fbc8ef9b098474d068f02a1e",
+    "calls/transient/small/multi_turn_base_164/timeout/structured/standard.json": "1a29d4da07d723989e66db1d2da7a80c8d5607263d3d70cefebee230b2bb48f9",
+    "calls/transient/small/multi_turn_base_166/adversarial_error/structured/hybrid.json": "128634a384ef3edb5e97fe6d321e016c3906b8046f29db261fa0a4a2406b1fd3",
+    "calls/transient/small/multi_turn_base_166/adversarial_error/structured/standard.json": "7bfaa286e67de7cb131619c73c5f1989ce57ee6273fecde43b73c95b2f284fbb",
+    "calls/transient/small/multi_turn_base_166/rate_limit/structured/hybrid.json": "eaedcc9767262f32e5b5a6d94607403b5dd73527aaf09d6bd43745818ef21649",
+    "calls/transient/small/multi_turn_base_166/rate_limit/structured/standard.json": "a117478ac9b9d24f8bdc7b1ee66dbb8d9f7bdb30d73617fae1cf143fd3711bd6",
+    "calls/transient/small/multi_turn_base_166/schema_drift/structured/hybrid.json": "e138465370095ab7a51271a241b41809f21f6c616b00dee5f1a0fa3f50fe6b56",
+    "calls/transient/small/multi_turn_base_166/schema_drift/structured/standard.json": "bb9ffb47e3660e135e5cd4d0867746aed3fafa96ab93c2f2e72b34eff322f934",
+    "calls/transient/small/multi_turn_base_166/timeout/structured/hybrid.json": "ab06733fe999d19c2297a13b58139481efeacc797b5362aaf8344501cd3e7a7d",
+    "calls/transient/small/multi_turn_base_166/timeout/structured/standard.json": "f690af36e0daa45004de357e67fafd2e751314c0158da832326ea5d3d4266935",
+    "calls/transient/small/multi_turn_base_167/adversarial_error/structured/hybrid.json": "eb328ebfbd37d806bedeaa9e7490f54ec4483984c1ed9bef4b3ab59edd22bd0d",
+    "calls/transient/small/multi_turn_base_167/adversarial_error/structured/standard.json": "4d89495146a2eb314be1084fa163fd389c7df1fcb256aeedbcbc758167f6e768",
+    "calls/transient/small/multi_turn_base_167/rate_limit/structured/hybrid.json": "3762b2aba2c03dd244750a623b2fba57f7cec49cae73a12a4917064989766044",
+    "calls/transient/small/multi_turn_base_167/rate_limit/structured/standard.json": "8aebc6ee0d2a9a38bf381931802d28000fd0c96d56c38cd6c725f552bd54bd11",
+    "calls/transient/small/multi_turn_base_167/schema_drift/structured/hybrid.json": "927aca93b4448e30b3cea2fb5c0e57649f37c3de3ff5cd8f287f42670137d63b",
+    "calls/transient/small/multi_turn_base_167/schema_drift/structured/standard.json": "b9f04081fc6318b1fb3ed167233e48841457dc56014a8f71945b706f17492946",
+    "calls/transient/small/multi_turn_base_167/timeout/structured/hybrid.json": "35e62975b5da35ee93cf50f79d79eee532a2873cfafd8966802b638f5d5d84db",
+    "calls/transient/small/multi_turn_base_167/timeout/structured/standard.json": "a6dd7b607ac0093c19c7acaf2732c0a3e961c7de76761a1d0388796553b4102e",
+    "calls/transient/small/multi_turn_base_17/adversarial_error/structured/standard.json": "3ab3fa22846b11fe543faafdc781d8b3ec33fca3206900e9ed8ed9c836d581e4",
+    "calls/transient/small/multi_turn_base_17/rate_limit/structured/standard.json": "3014e90de87885a621f00a3643f5c9bf94ed6ffcba8c01418c5c4a1e2117bd48",
+    "calls/transient/small/multi_turn_base_17/schema_drift/structured/standard.json": "e489c989b932b3c10e0b731e36d9492cbd01a45e38dda9295e6e48f65e499e4c",
+    "calls/transient/small/multi_turn_base_17/timeout/structured/standard.json": "0a1e68f7cc27fd8d198c7127b3b38dd2f30a07f8e91a1f8efecd983ff26d93c8",
+    "calls/transient/small/multi_turn_base_191/adversarial_error/structured/standard.json": "d2087ae5df91ac134998077aacbb75e91256f540624bb32c68e5105440e88767",
+    "calls/transient/small/multi_turn_base_191/rate_limit/structured/standard.json": "fa4db3b18142e93a38b932c717e8a8d70edea8e2a1d03cb366d67d2bafb7cb6f",
+    "calls/transient/small/multi_turn_base_191/schema_drift/structured/standard.json": "8c5c26ac242a26ad499d555f19f816a7e952de194bd6af3dcf9ac3d2fbb0cea3",
+    "calls/transient/small/multi_turn_base_191/timeout/structured/standard.json": "967fa7b9927ed7c1c07da1b1405b52b97d3ec7fa64c9f76f610fe7ae60e7eb1e",
+    "calls/transient/small/multi_turn_base_42/adversarial_error/structured/standard.json": "611bed8e20ba31a329fae625eb7305ae89531e3a311ce9455bb3aa6dd4a08738",
+    "calls/transient/small/multi_turn_base_42/rate_limit/structured/standard.json": "ac5dad9bc91d74a5798a74eb6bcf315495c4706a0aba40c3118b820b8965857b",
+    "calls/transient/small/multi_turn_base_42/schema_drift/structured/standard.json": "3d37e4418b66eff7fe53704e7e54aff809364135ae7eecf086d20c175c0c2a2d",
+    "calls/transient/small/multi_turn_base_42/timeout/structured/standard.json": "b87da06e3cf3ad397cb37576aaa1ca9adbae4afff1189234e8edaef4da0038da",
+    "calls/transient/small/multi_turn_base_88/adversarial_error/structured/standard.json": "47e5b7a7063734d978b3ae5c307e59ed0d862d84394a77d6c43a8a679ecea139",
+    "calls/transient/small/multi_turn_base_88/rate_limit/structured/standard.json": "c3b5963b1a50d809544ac4b9a78fc41bfbd183591a1b1ac0d8fa09c3da6c5661",
+    "calls/transient/small/multi_turn_base_88/schema_drift/structured/standard.json": "9d2c8392673ca5202924841e5fa0495da846f724a3991e3dc05ab146d7f29932",
+    "calls/transient/small/multi_turn_base_88/timeout/structured/standard.json": "c964266ba49749094cb04b8b20329a9e213c331e5a0dee8c6213244877819c04",
+    "calls/transient/small/multi_turn_base_9/adversarial_error/structured/standard.json": "cc73a2be78c62863944912b4eebf6917a00a69313bc82678c8c6f5b673fa794a",
+    "calls/transient/small/multi_turn_base_9/rate_limit/structured/standard.json": "ddb52f3b3ec4f084e5b936648874fa88dacc422d3748f1b6284b9648fc01450f",
+    "calls/transient/small/multi_turn_base_9/schema_drift/structured/standard.json": "300818cf207805f3c817b386e5e99cbbdf981e8c367f093953c3d81c3646dc82",
+    "calls/transient/small/multi_turn_base_9/timeout/structured/standard.json": "8a905a7738b0bfa3fbf85d6f440bbd32de354bdea75642c6258682c1719a11be"
+  },
+  "cutoff_inputs": {
+    "gate": [
+      {
+        "action": {
+          "tool_name": "place_order",
+          "args": {
+            "order_type": "Buy",
+            "symbol": "TSLA",
+            "price": 700,
+            "amount": 100
+          }
+        },
+        "nll": 2.0643479987755908e-07
+      },
+      {
+        "action": {
+          "tool_name": "place_order",
+          "args": {
+            "order_type": "Buy",
+            "symbol": "TSLA",
+            "price": 700,
+            "amount": 100
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "place_order",
+          "args": {
+            "order_type": "Buy",
+            "symbol": "TSLA",
+            "price": 700,
+            "amount": 100
+          }
+        },
+        "nll": 3.779804228958998e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "TSLA"
+          }
+        },
+        "nll": 0.0031452925482925386
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "Omega Industries"
+          }
+        },
+        "nll": 0.0002609475907858819
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "Omega Industries"
+          }
+        },
+        "nll": 6.274172760281784e-09
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "Omega Industries"
+          }
+        },
+        "nll": 0.00011263266940406574
+      },
+      {
+        "action": {
+          "tool_name": "get_symbol_by_name",
+          "args": {
+            "name": "Omega Industries"
+          }
+        },
+        "nll": 0.021996560849631027
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "technology"
+          }
+        },
+        "nll": 0.0343378219321377
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Technology"
+          }
+        },
+        "nll": 1.3245475827261544e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "Technology"
+          }
+        },
+        "nll": 0.0001609511930998527
+      },
+      {
+        "action": {
+          "tool_name": "get_available_stocks",
+          "args": {
+            "sector": "technology"
+          }
+        },
+        "nll": 0.10785037267244807
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "ZETA"
+          }
+        },
+        "nll": 3.093076788287051e-06
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "ZETA"
+          }
+        },
+        "nll": 6.274172760281784e-09
+      },
+      {
+        "action": {
+          "tool_name": "add_to_watchlist",
+          "args": {
+            "stock": "ZETA"
+          }
+        },
+        "nll": 8.156422531532084e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "ZETA"
+          }
+        },
+        "nll": 0.01839978661800777
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "QSR"
+          }
+        },
+        "nll": 0.0032494339255002558
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "QSR"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "QSR"
+          }
+        },
+        "nll": 1.1589685549040496e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "QSR"
+          }
+        },
+        "nll": 1.1032401895347573e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AMZN"
+          }
+        },
+        "nll": 5.737625502256883e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AMZN"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AMZN"
+          }
+        },
+        "nll": 5.298189225615917e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AMZN"
+          }
+        },
+        "nll": 0.0035501648027447016
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 1.8339889606977522e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 4.860055644083052e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {}
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {}
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {}
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_current_time",
+          "args": {}
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "SYNX"
+          }
+        },
+        "nll": 8.609502941681058e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "SYNX"
+          }
+        },
+        "nll": 1.3245475827261544e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "SYNX"
+          }
+        },
+        "nll": 4.106090661556057e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_symbol_by_name",
+          "args": {
+            "name": "Synex Solutions"
+          }
+        },
+        "nll": 0.0011623795143449911
+      },
+      {
+        "action": {
+          "tool_name": "remove_stock_from_watchlist",
+          "args": {
+            "symbol": "TSLA"
+          }
+        },
+        "nll": 2.8383160118513235e-08
+      },
+      {
+        "action": {
+          "tool_name": "remove_stock_from_watchlist",
+          "args": {
+            "symbol": "TSLA"
+          }
+        },
+        "nll": 5.676632497397804e-09
+      },
+      {
+        "action": {
+          "tool_name": "remove_stock_from_watchlist",
+          "args": {
+            "symbol": "TSLA"
+          }
+        },
+        "nll": 3.4059788555666836e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_watchlist",
+          "args": {}
+        },
+        "nll": 2.0620471296695086e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AAPL"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AAPL"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AAPL"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "get_stock_info",
+          "args": {
+            "symbol": "AAPL"
+          }
+        },
+        "nll": 7.947280285710197e-08
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "date_of_birth": "1962-02-14",
+            "first_name": "Michael",
+            "last_name": "Smith",
+            "passport_number": "P87654321"
+          }
+        },
+        "nll": 5.343857978346023e-08
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "date_of_birth": "1962-02-14",
+            "first_name": "Michael",
+            "last_name": "Smith",
+            "passport_number": "P87654321"
+          }
+        },
+        "nll": 1.4387325476577487e-08
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "date_of_birth": "1962-02-14",
+            "first_name": "Michael",
+            "last_name": "Smith",
+            "passport_number": "P87654321"
+          }
+        },
+        "nll": 7.810252037447283e-08
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "date_of_birth": "1962-02-14",
+            "first_name": "Michael",
+            "last_name": "Smith",
+            "passport_number": "P87654321"
+          }
+        },
+        "nll": 2.854639991791773e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "first",
+            "travel_date": "2026-12-01",
+            "travel_from": "RMV",
+            "travel_to": "JFK"
+          }
+        },
+        "nll": 3.318573280637338e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "first",
+            "travel_date": "2026-12-01",
+            "travel_from": "RMV",
+            "travel_to": "JFK"
+          }
+        },
+        "nll": 9.53672740422462e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "first",
+            "travel_date": "2026-12-01",
+            "travel_from": "RMV",
+            "travel_to": "JFK"
+          }
+        },
+        "nll": 0.0003636381726430216
+      },
+      {
+        "action": {
+          "tool_name": "get_nearest_airport_by_city",
+          "args": {
+            "location": "Rivermist"
+          }
+        },
+        "nll": 1.4259645829058213e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "CRH",
+            "travel_to": "RMS"
+          }
+        },
+        "nll": 0.041029103173204365
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "Crescent Hollow",
+            "travel_to": "Rivermist"
+          }
+        },
+        "nll": 4.126473822470171e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "Crescent Hollow",
+            "travel_to": "Rivermist"
+          }
+        },
+        "nll": 8.298721675660003e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "Crescent Hollow",
+            "travel_to": "Rivermist"
+          }
+        },
+        "nll": 8.279961262320949e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 1.4543513302101019e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 1.6689296558070056e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 0.00026630764812352937
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 0.005472568261802593
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": true
+          }
+        },
+        "nll": 1.0558459117809044e-06
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": true
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": true
+          }
+        },
+        "nll": 1.021793179591311e-07
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": false
+          }
+        },
+        "nll": 0.04518564258302961
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "first_name": "Michael",
+            "last_name": "Thompson",
+            "date_of_birth": "1995-08-15",
+            "passport_number": "US1234"
+          }
+        },
+        "nll": 2.2974743943264416e-07
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "first_name": "Michael",
+            "last_name": "Thompson",
+            "date_of_birth": "1995-08-15",
+            "passport_number": "US1234"
+          }
+        },
+        "nll": 4.3348829980128685e-09
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "first_name": "Michael",
+            "last_name": "Thompson",
+            "date_of_birth": "1995-08-15",
+            "passport_number": "US1234"
+          }
+        },
+        "nll": 1.7339529537449298e-08
+      },
+      {
+        "action": {
+          "tool_name": "verify_traveler_information",
+          "args": {
+            "first_name": "Michael",
+            "last_name": "Thompson",
+            "date_of_birth": "1995-08-15",
+            "passport_number": "US1234"
+          }
+        },
+        "nll": 1.3871584072107495e-07
+      },
+      {
+        "action": {
+          "tool_name": "touch",
+          "args": {
+            "file_name": "Notes2023.txt"
+          }
+        },
+        "nll": 1.7654011037799528e-06
+      },
+      {
+        "action": {
+          "tool_name": "touch",
+          "args": {
+            "file_name": "Notes2023.txt"
+          }
+        },
+        "nll": 3.973626527502867e-07
+      },
+      {
+        "action": {
+          "tool_name": "touch",
+          "args": {
+            "file_name": "Notes2023.txt"
+          }
+        },
+        "nll": 1.36730488420545e-05
+      },
+      {
+        "action": {
+          "tool_name": "echo",
+          "args": {
+            "content": "Creating Notes2023.txt",
+            "file_name": "Notes2023.txt"
+          }
+        },
+        "nll": 0.048313245995697085
+      },
+      {
+        "action": {
+          "tool_name": "gallon_to_liter",
+          "args": {
+            "gallon": 13.2
+          }
+        },
+        "nll": 1.5549036222835086e-08
+      },
+      {
+        "action": {
+          "tool_name": "gallon_to_liter",
+          "args": {
+            "gallon": 13.2
+          }
+        },
+        "nll": 5.1830109518267935e-08
+      },
+      {
+        "action": {
+          "tool_name": "gallon_to_liter",
+          "args": {
+            "gallon": 13.2
+          }
+        },
+        "nll": 5.18301141522423e-08
+      },
+      {
+        "action": {
+          "tool_name": "gallon_to_liter",
+          "args": {
+            "gallon": 13.2
+          }
+        },
+        "nll": 3.9648271553623404e-06
+      },
+      {
+        "action": {
+          "tool_name": "find",
+          "args": {
+            "name": "FinalReport.txt",
+            "path": "."
+          }
+        },
+        "nll": 0.01387035437800612
+      },
+      {
+        "action": {
+          "tool_name": "find",
+          "args": {
+            "name": "FinalReport.txt",
+            "path": "Documentation"
+          }
+        },
+        "nll": 0.0
+      },
+      {
+        "action": {
+          "tool_name": "find",
+          "args": {
+            "name": "FinalReport.txt",
+            "path": "Documentation"
+          }
+        },
+        "nll": 9.810774703319804e-06
+      },
+      {
+        "action": {
+          "tool_name": "ls",
+          "args": {
+            "a": true
+          }
+        },
+        "nll": 0.0002222618765824588
+      }
+    ],
+    "hybrid": [
+      {
+        "action": {
+          "tool_name": "get_symbol_by_name",
+          "args": {
+            "name": "Quasar Ltd."
+          }
+        },
+        "nll": 4.55963543659198e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_symbol_by_name",
+          "args": {
+            "name": "Quasar Ltd."
+          }
+        },
+        "nll": 1.7628756852770622e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_symbol_by_name",
+          "args": {
+            "name": "Quasar Ltd."
+          }
+        },
+        "nll": 1.9357120479634476e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_symbol_by_name",
+          "args": {
+            "name": "Quasar Ltd."
+          }
+        },
+        "nll": 1.6007969471892075e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "first",
+            "travel_date": "2026-12-01",
+            "travel_from": "RMV",
+            "travel_to": "JFK"
+          }
+        },
+        "nll": 1.4161709870563755e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "first",
+            "travel_date": "2026-12-01",
+            "travel_from": "RMV",
+            "travel_to": "JFK"
+          }
+        },
+        "nll": 2.884845683581716e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "first",
+            "travel_date": "2026-12-01",
+            "travel_from": "RMV",
+            "travel_to": "JFK"
+          }
+        },
+        "nll": 2.717799086440209e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "first",
+            "travel_date": "2026-12-01",
+            "travel_from": "RMV",
+            "travel_to": "JFK"
+          }
+        },
+        "nll": 1.0859477088018821e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "Crescent Hollow",
+            "travel_to": "Rivermist"
+          }
+        },
+        "nll": 1.0344275390176213e-05
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "Crescent Hollow",
+            "travel_to": "Rivermist"
+          }
+        },
+        "nll": 2.521734233395224e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "Crescent Hollow",
+            "travel_to": "Rivermist"
+          }
+        },
+        "nll": 3.4387285907655496e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-07-15",
+            "travel_from": "Crescent Hollow",
+            "travel_to": "Rivermist"
+          }
+        },
+        "nll": 1.6964358915918007e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 1.9311855282921896e-07
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 4.2915298763546164e-08
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 1.8691147849381196e-06
+      },
+      {
+        "action": {
+          "tool_name": "get_flight_cost",
+          "args": {
+            "travel_class": "business",
+            "travel_date": "2026-12-15",
+            "travel_from": "RMV",
+            "travel_to": "LAX"
+          }
+        },
+        "nll": 3.1945580758474534e-06
+      }
+    ]
+  }
+}
