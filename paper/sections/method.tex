@@ -6,22 +6,49 @@ A small model makes the first tool call of a multi-turn task.
 If the call is parsed and the tool is available, we inject one fault (\S\ref{sec:setup}) and return the tool's error to the model as feedback.
 The small model proposes one recovery call.
 A policy then decides which recovery call is executed.
+All policies share the same first call and the same feedback, so they differ only in the recovery step.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\small},
+  box/.style={draw, rounded corners=2pt, align=center, inner sep=3pt, minimum height=7mm},
+  dec/.style={draw, diamond, aspect=2.2, align=center, inner sep=1pt}, ->, >=stealth]
+\node[box] (first) {Small model:\\first call};
+\node[box, right=of first] (fault) {Injected fault\\$\Rightarrow$ error text};
+\node[box, right=of fault] (retry) {Small model:\\retry + NLL};
+\node[dec, below=6mm of retry] (gate) {NLL $>$ cutoff\\or unscored?};
+\node[box, left=9mm of gate] (keep) {Execute\\small retry};
+\node[box, below=6mm of gate] (refer) {Execute larger\\model's retry};
+\node[box, left=9mm of refer, fill=gray!10] (repair) {Rule repair\\(no model)};
+\draw (first) -- (fault);
+\draw (fault) -- (retry);
+\draw (retry) -- (gate);
+\draw (gate) -- node[above, font=\scriptsize]{no} (keep);
+\draw (gate) -- node[right, font=\scriptsize]{yes} (refer);
+\draw[dashed] (fault.south) |- (repair.west);
+\end{tikzpicture}}
+\caption{A post-fault episode. All policies share the first call and the error feedback and differ only in which recovery call is executed. Matched random replaces the NLL test with a coin of the same per-fault bias; repair + gate tries the rule repair first.}
+\label{fig:episode}
+\end{figure}
 
 \paragraph{Policies.}
 \textbf{Small only} executes the small model's retry.
-\textbf{Always fallback} sends the same feedback to the larger model and executes its call.
-\textbf{NLL gate} computes the mean negative log-likelihood of the small retry's generated tokens; if it exceeds a cutoff, the larger model's call is executed instead.
+\textbf{Always fallback} sends the same history to the larger model and executes its call.
+\textbf{NLL gate} computes the mean negative log-likelihood of the small retry's generated tokens (the visible call, up to the end-of-turn token); if it exceeds a cutoff, the larger model's call is executed instead.
 Retries with no parsed call, an unadvertised tool or no finite NLL are referred unconditionally (\emph{mandatory} referrals).
-\textbf{Matched random} refers the gate's number of optional retries at random within each fault type; we report its expected success.
-\textbf{Rule repair} applies a deterministic fix derived from the error code and the visible schema, with no model call.
-\textbf{Repair + gate} first executes the rule repair and, if it still fails, applies the gate to the next retry; it can therefore use one more tool attempt than the other policies.
+\textbf{Matched random} refers exactly the gate's share of optional retries, at random within each fault type, and always makes the gate's mandatory referrals; we report its expected success, so it carries no sampling noise of its own.
+\textbf{Rule repair} applies a deterministic fix derived only from the error code and the visible schema (drop an unknown argument, restore a missing one from the renamed field the error points to, cast a mistyped one, or repeat the call unchanged after a timeout, rate limit or ambiguous error), with no model call.
+\textbf{Repair + gate} first executes the rule repair and, if it still fails, applies the gate to the next model retry; it can therefore use one more tool attempt than the other policies.
+The \textbf{oracle}, which takes whichever of the two models' retries succeeds, is a bound and not a policy.
 
 \paragraph{Cutoff.}
 On development data only, the cutoff is set so that the top 25\% of scored small retries by NLL are referred.
-The cutoff is committed with its hash and tagged before any held-out request.
+The cutoff is committed with its hash and tagged before any held-out request; the fault setting (below) is frozen with it.
 
-\paragraph{Endpoints.}
+\paragraph{Endpoints and statistics.}
 The primary endpoint is executable recovery: the executed call reproduces the reference result and simulator state for the faulted turn.
 A secondary endpoint requires the full conversation to complete.
 Rates are fault-macro averages over exposed episodes.
-Intervals are 2,000-draw paired percentile bootstraps that resample whole groups of connected cases, with shared draws across faults and policies.
+Intervals are 2,000-draw paired percentile bootstraps (seed 42) that resample whole groups of connected cases, with shared draws across faults and policies.
+The registered primary test is gate $-$ matched random on the primary arm; it is supported only if its 95\% interval lies above zero.

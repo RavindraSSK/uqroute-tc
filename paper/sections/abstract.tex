@@ -1,10 +1,12 @@
 \begin{abstract}
 When a tool call fails, a small language model can retry on its own or hand the step to a larger model.
-A natural signal for this choice is the small model's own token uncertainty on its retry.
-We test it in a preregistered study of post-fault recovery on multi-turn BFCL and ToolMisuseBench, with two model pairs, frozen development cutoffs and held-out evaluation.
-The mean-token-NLL gate detects failing retries well (AUROC \OriginalAUROC), yet its primary advantage over matched random referral at the same budget is small and not significant: \PrimaryEffect.
-It retains \GainRetained{} of the larger model's gain while calling it on \GateFallbackRate{} of failures, but measured recovery time falls only to \RelativeCost{} of always using the larger model.
-A preregistered ablation that removes the error text from the feedback finds no detected dependence of the gate on that text.
-Pairing a deterministic schema repair with the gate gives the highest recovery rate, with a caveat about its extra tool attempt.
-We release all requests, frozen cutoffs and a CPU replay that reproduces every reported number.
+A natural signal for this choice is the small model's token uncertainty on its own retry.
+We test it in a preregistered study of post-fault recovery on multi-turn BFCL and ToolMisuseBench, with two model pairs, development-frozen cutoffs and held-out evaluation, against a matched random referral baseline with the same budget.
+The mean-token-NLL gate detects failing retries well (AUROC \OriginalAUROC), yet its primary advantage over matched random referral is small and not significant: \PrimaryEffect.
+The reason is headroom: of \SmallFailures{} failed small-model retries, the larger model could fix only \Rescuable, and the gate found \RescuedTotal{} of them.
+A preregistered ablation that removes the error text finds no detected dependence of the gate on that text.
+The gate keeps \GainRetained{} of the larger model's gain with \GateFallbackRate{} of its calls, but measured recovery time only falls to \RelativeCost{} of always falling back, and on public token prices it saves money only when the small model costs less than \BreakEvenA{} of the larger one per token.
+A risk-controlled cutoff certifies few silent failures, but only by referring most retries.
+A deterministic schema repair before the gate gives the highest recovery rate.
+All requests, frozen cutoffs and a one-command CPU reproduction are released.
 \end{abstract}

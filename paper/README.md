@@ -12,4 +12,4 @@ cd paper && latexmk -pdf main.tex      # needs a TeX install (MiKTeX/TeX Live) o
 Update rule: when evidence changes (a new tagged result), rerun `make_assets`, rebuild, and commit
 `generated/` and `figures/` together with the text change.
 
-Open items are marked `TODO(paper)` in the sections and `TODO-verify` in `custom.bib`.
+Open items are marked `TODO(paper)` in the sections. Bibliography entries were checked against publisher or arXiv pages on 2026-12-11.
