@@ -1,0 +1,208 @@
+{
+  "status": "exploratory (not preregistered; written after every result was known)",
+  "method": {
+    "alpha": 0.05,
+    "sides": 2,
+    "power": [
+      0.8,
+      0.9
+    ],
+    "approximation": "normal, se from the registered paired group bootstrap",
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 42
+    }
+  },
+  "studies": {
+    "original": {
+      "original:gate-matched_random": {
+        "observed": 0.027517704370197443,
+        "ci95": [
+          0.005077776719050958,
+          0.05272973568506809
+        ],
+        "exposed_groups": 77,
+        "se_note": "approximated from the committed interval: width / (2 * 1.96)",
+        "se": 0.01215633535664168,
+        "mde80": 0.034057009441591374,
+        "mde90": 0.03940495009059789,
+        "groups_for_observed": 117.94494805494918
+      },
+      "original:hybrid-gate": {
+        "observed": 0.06578947368421052,
+        "ci95": [
+          0.02531645569620253,
+          0.11538461538461539
+        ],
+        "exposed_groups": 77,
+        "se_note": "approximated from the committed interval: width / (2 * 1.96)",
+        "se": 0.022976993556733445,
+        "mde80": 0.06437200550522133,
+        "mde90": 0.07448028190834638,
+        "groups_for_observed": 73.71773460068334
+      },
+      "structured:gate-matched_random": {
+        "observed": 0.028640927977839334,
+        "ci95": [
+          -0.00023817455029979907,
+          0.05802005012531328
+        ],
+        "exposed_groups": 77,
+        "se_note": "approximated from the committed interval: width / (2 * 1.96)",
+        "se": 0.014862065103018863,
+        "mde80": 0.04163734190325024,
+        "mde90": 0.04817561513780614,
+        "groups_for_observed": 162.73559201795226
+      },
+      "structured:hybrid-gate": {
+        "observed": 0.08552631578947367,
+        "ci95": [
+          0.03571428571428571,
+          0.14285714285714285
+        ],
+        "exposed_groups": 77,
+        "se_note": "approximated from the committed interval: width / (2 * 1.96)",
+        "se": 0.027332863763820745,
+        "mde80": 0.0765753470894158,
+        "mde90": 0.08859990291877032,
+        "groups_for_observed": 61.7261435396876
+      }
+    },
+    "A": {
+      "original:gate-matched_random": {
+        "observed": 0.009368836291913216,
+        "ci95": [
+          -0.004219409282700421,
+          0.023060273060273064
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.006959551837767292,
+        "mde80": 0.019497777553379787,
+        "mde90": 0.02255949550374291,
+        "groups_for_observed": 333.49524583423596
+      },
+      "original:hybrid-gate": {
+        "observed": 0.038461538461538464,
+        "ci95": [
+          0.012658227848101266,
+          0.07371794871794872
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.015874561773289737,
+        "mde80": 0.04447393760806972,
+        "mde90": 0.05145763883889811,
+        "groups_for_observed": 102.9552709896279
+      },
+      "structured:gate-matched_random": {
+        "observed": 0.01655982905982906,
+        "ci95": [
+          0.0014792899408284012,
+          0.032217782217782216
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.007933222663909846,
+        "mde80": 0.022225599347208608,
+        "mde90": 0.02571566462734777,
+        "groups_for_observed": 138.70304286908026
+      },
+      "structured:hybrid-gate": {
+        "observed": 0.04166666666666667,
+        "ci95": [
+          0.00949367088607595,
+          0.08116883116883117
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.018809381411618205,
+        "mde80": 0.0526960849246384,
+        "mde90": 0.060970902333233656,
+        "groups_for_observed": 123.16006495389426
+      }
+    },
+    "B": {
+      "original:gate-matched_random": {
+        "observed": 0.013879643189988019,
+        "ci95": [
+          -0.010734256423911596,
+          0.04421768707482993
+        ],
+        "exposed_groups": 36,
+        "draws": 2000,
+        "se": 0.014520202905828495,
+        "mde80": 0.04067958582497008,
+        "mde90": 0.04706746350962745,
+        "groups_for_observed": 309.2423340667662
+      },
+      "original:hybrid-gate": {
+        "observed": 0.5135135135135135,
+        "ci95": [
+          0.3888888888888889,
+          0.6283783783783784
+        ],
+        "exposed_groups": 36,
+        "draws": 2000,
+        "se": 0.06291313578816637,
+        "mde80": 0.1762565112492609,
+        "mde90": 0.20393390796192867,
+        "groups_for_observed": 4.2412032568794595
+      }
+    },
+    "C": {
+      "original:gate-matched_random": {
+        "observed": 0.016600920447074296,
+        "ci95": [
+          0.003746253746253746,
+          0.029637029637029636
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.006548715965404804,
+        "mde80": 0.018346785846298494,
+        "mde90": 0.021227764634947313,
+        "groups_for_observed": 94.04730861489425
+      },
+      "original:hybrid-gate": {
+        "observed": 0.04487179487179487,
+        "ci95": [
+          0.0189873417721519,
+          0.07142857142857142
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.013517265347730874,
+        "mde80": 0.03786977078751347,
+        "mde90": 0.04381642581929008,
+        "groups_for_observed": 54.844009177953296
+      },
+      "structured:gate-matched_random": {
+        "observed": 0.016970742932281395,
+        "ci95": [
+          0.0041788380395975325,
+          0.03197013956507627
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.007060779230131517,
+        "mde80": 0.019781374719495523,
+        "mde90": 0.022887625670186068,
+        "groups_for_observed": 104.61692605242318
+      },
+      "structured:hybrid-gate": {
+        "observed": 0.038461538461538464,
+        "ci95": [
+          0.006329113924050634,
+          0.07467532467532467
+        ],
+        "exposed_groups": 77,
+        "draws": 2000,
+        "se": 0.01785648139378211,
+        "mde80": 0.05002645432032922,
+        "mde90": 0.057882062107742015,
+        "groups_for_observed": 130.2677364557842
+      }
+    }
+  }
+}

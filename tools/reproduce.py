@@ -144,6 +144,7 @@ def analyses(wheel):
         cross_study,
         fault_breakdown,
         n2_risk_cutoff,
+        power,
         price_sensitivity,
         rescuability,
         signal_comparison,
@@ -161,6 +162,7 @@ def analyses(wheel):
         ("Amendment 7 (72B fallback)", "amendment7/analysis.json", amendment7_analysis.analyse),
         ("rescuability (exploratory)", "exploratory/rescuability.json", rescuability.analyse),
         ("cross-study headroom (exploratory)", "exploratory/cross_study.json", cross_study.analyse),
+        ("minimum detectable effect (exploratory)", "exploratory/power.json", power.analyse),
     ]
     if wheel is not None:
         items += [
