@@ -8,18 +8,19 @@ from tools.bfcl_recovery_v1.amendment2_smoke import REGISTERED_ARMS
 from .dev_plan import verified_digest
 
 
-def validate_case_ids(case_ids, allowed, held_out):
+def validate_case_ids(case_ids, allowed, excluded, stage="development"):
     ids = set(case_ids)
-    if ids & held_out:
-        raise ValueError("A held-out case ID was supplied to development collection.")
+    if ids & excluded:
+        other = "held-out" if stage == "development" else "development"
+        raise ValueError(f"A {other} case ID was supplied to {stage} collection.")
     if not ids <= allowed:
-        raise ValueError("A case ID is outside the registered development panel.")
+        raise ValueError(f"A case ID is outside the registered {stage} panel.")
 
 
-def validate_request_key(key, partitions):
+def validate_request_key(key, partitions, stage="development"):
     parts = key.split("/")
     if any(part in {"", ".", ".."} or "\\" in part for part in parts):
-        raise ValueError("Invalid development request key.")
+        raise ValueError(f"Invalid {stage} request key.")
     if parts[0] == "toolmisusebench" and len(parts) == 3:
         benchmark, case_id = parts[0], parts[1]
     elif parts[0] == "initial" and len(parts) == 2:
@@ -27,10 +28,10 @@ def validate_request_key(key, partitions):
     elif parts[0] in run.PHASES and len(parts) in {5, 6}:
         benchmark, case_id = "bfcl", parts[2]
     else:
-        raise ValueError("Unknown development request stage.")
+        raise ValueError(f"Unknown {stage} request stage.")
     if benchmark not in partitions:
-        raise ValueError("This benchmark is outside the retained development plan.")
-    validate_case_ids([case_id], *partitions[benchmark])
+        raise ValueError(f"This benchmark is outside the retained {stage} plan.")
+    validate_case_ids([case_id], *partitions[benchmark], stage=stage)
 
 
 def archive_empty_incompatible_attempt(output, binding):
@@ -55,6 +56,8 @@ def archive_empty_incompatible_attempt(output, binding):
 
 
 class DevLedger(run.Ledger):
+    stage = "development"
+
     def __init__(self, output, budget, binding, partitions):
         super().__init__(output, lambda _: budget.checkpoint(), binding, include_evidence=True)
         self.partitions = partitions
@@ -63,7 +66,7 @@ class DevLedger(run.Ledger):
         self.call_paths = {}
 
     def request(self, key, profile, messages, infer=None):
-        validate_request_key(key, self.partitions)
+        validate_request_key(key, self.partitions, self.stage)
         self.budget.check()
         path = self.output / "calls" / (key + ".json")
         exists = path.exists()
@@ -92,10 +95,16 @@ class DevLedger(run.Ledger):
             if relevant:
                 records[path.relative_to(self.output).as_posix()] = verified_digest(path)
         return {
-            "arm": arm, "split": "development", "fault_setting": setting, "decision": decision,
+            "arm": arm, "split": self.stage, "fault_setting": setting, "decision": decision,
             "request_sha256s": records,
             "cutoff_inputs": {
                 gate: [{"action": item["action"], "nll": item["nll"]} for item in values if item is not None]
                 for gate, values in cutoff_inputs.items()
             },
         }
+
+
+class EvalLedger(DevLedger):
+    """Held-out requests only: every key must name a frozen evaluation case."""
+
+    stage = "evaluation"

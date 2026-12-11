@@ -144,7 +144,57 @@ python -m tools.modal_runner.fit_dev_cutoffs --pair A --input outputs/amendment6
 python -m tools.modal_runner.fit_dev_cutoffs --pair B --input outputs/amendment6/dev/B
 ```
 
-The held-out evaluation step is still reserved for later implementation.
+## Amendment 6 held-out evaluation
+
+Evaluation never fits anything. It runs only after the pair's cutoffs are
+committed and tagged `freeze-cutoff-pair-a` (or `-b`). Before any GPU is
+allocated, the local command checks that the tag exists, is an ancestor of
+`HEAD`, and that `docs/evidence/amendment6/cutoff` and
+`docs/evidence/amendment6/dev/<pair>` are unchanged since the tag with no
+local edits. Inside the container it verifies every cutoff against the
+committed development run, refuses any development case ID, and uses the
+BFCL fault setting frozen in development. Server order is small → fallback →
+small continuation, one server at a time. ToolMisuseBench uses the frozen
+study's small and fallback records and its analysis.
+
+Stage the pinned ToolMisuseBench held-out file once (Pair A only):
+
+```bash
+curl -fL https://huggingface.co/datasets/sigdelakshey/ToolMisuseBench/resolve/98eb28718b0393e029088ce80604c48807216de4/data/v0_2_large/test_public.jsonl -o inputs/amendment6/test_public.jsonl
+sha256sum inputs/amendment6/test_public.jsonl   # 12c5e1e93926f4089dfc8d0c60cea53b556057360562375510744858fc6f1161
+MSYS_NO_PATHCONV=1 python -m modal volume put uqroute \
+  inputs/amendment6/test_public.jsonl /inputs/toolmisusebench-data/test_public.jsonl
+```
+
+Run one pair at a time. The same command resumes without resending saved requests.
+
+```bash
+python -m modal run tools/modal_runner/app.py --step eval --pair A
+python -m modal run tools/modal_runner/app.py --step eval --pair B
+```
+
+The budget guard stops cleanly at 1.25× the pair's held-out projection
+(Amendment 6 rule, two small and one fallback server starts).
+
+Download with `--force` (Modal's Windows download needs it) into the parent folder:
+
+```bash
+mkdir -p outputs/amendment6/eval
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment6/eval/A ./outputs/amendment6/eval/
+```
+
+Outputs: `bfcl-rows.json`, `bfcl-summary.json` (registered fault-macro rates
+and paired group-bootstrap intervals), and for Pair A
+`toolmisusebench-records.json` and `toolmisusebench-summary.json`, each with a
+SHA-256 sidecar, plus `run-summary.json` and the raw `calls/`.
+
+Re-score on CPU from the saved calls (no GPU, no model requests). It fails
+if any recomputed output differs from the saved one. For Pair A, copy the
+held-out file to `inputs/amendment6/toolmisusebench-data/test_public.jsonl` first.
+
+```bash
+PYTHONPATH=".;src" python -m tools.modal_runner.replay_eval --pair A --input outputs/amendment6/eval/A
+```
 
 ## Cost and spend
 

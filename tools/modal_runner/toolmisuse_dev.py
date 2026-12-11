@@ -39,9 +39,20 @@ def toolmisuse_ids():
 
 @contextmanager
 def development_tasks(inputs):
+    with frozen_tasks(inputs, "development") as loaded:
+        yield loaded
+
+
+@contextmanager
+def frozen_tasks(inputs, stage):
+    """Load one frozen ToolMisuseBench panel (development or evaluation) with the pinned evaluator."""
+    if stage not in {"development", "evaluation"}:
+        raise ValueError("Unknown ToolMisuseBench panel.")
     frozen = notebook_inputs()
-    rows = json.loads(frozen["panels.json"])["development"]
-    allowed, held_out = toolmisuse_ids()
+    rows = json.loads(frozen["panels.json"])[stage]
+    development, evaluation = toolmisuse_ids()
+    allowed, excluded = (development, evaluation) if stage == "development" else (evaluation, development)
+    split = "pilot" if stage == "development" else "test"
     bundle = inputs / "toolmisusebench.bundle"
     if not bundle.is_file():
         raise FileNotFoundError("Stage the pinned ToolMisuseBench evaluator bundle before collection.")
@@ -58,17 +69,18 @@ def development_tasks(inputs):
         try:
             spec.loader.exec_module(study)
             cache = inputs / "toolmisusebench-data"
-            if not (cache / study.SPLITS["pilot"][0]).is_file():
-                raise FileNotFoundError("Stage the pinned ToolMisuseBench dev.jsonl before collection.")
-            selected = [task for task in study.fetch_data(cache, "pilot") if task.task_id in allowed]
+            filename = study.SPLITS[split][0]
+            if not (cache / filename).is_file():
+                raise FileNotFoundError(f"Stage the pinned ToolMisuseBench {filename} before collection.")
+            selected = [task for task in study.fetch_data(cache, split) if task.task_id in allowed]
             if {task.task_id for task in selected} != allowed or len(selected) != len(allowed):
-                raise ValueError("ToolMisuseBench development inputs differ from the frozen panel.")
+                raise ValueError(f"ToolMisuseBench {stage} inputs differ from the frozen panel.")
             tasks = {task.task_id: task for task in selected}
             for row in rows:
                 task = tasks[row["task_id"]]
-                if (task.task_id in held_out
+                if (task.task_id in excluded
                         or study.messages_sha256(study.first_messages(task)) != row["prompt_sha256"]):
-                    raise ValueError("Invalid frozen ToolMisuseBench development prompt.")
+                    raise ValueError(f"Invalid frozen ToolMisuseBench {stage} prompt.")
             yield study, [tasks[row["task_id"]] for row in rows]
         finally:
             sys.path.pop(0)
@@ -86,3 +98,34 @@ def collect_original(study, tasks, ledger, profile, infer):
         if retry is not None:
             candidates.append(ledger.request(f"{key}/retry", profile, retry, infer))
     return candidates
+
+
+def _keyed_call(ledger, profile, infer, task_id, stages):
+    """Name the frozen study's successive model calls for one task with fixed Ledger keys."""
+    names = iter(stages)
+
+    def call(messages):
+        try:
+            stage = next(names)
+        except StopIteration:
+            raise ValueError(f"Unexpected extra model call for ToolMisuseBench task {task_id}.") from None
+        return ledger.request(f"toolmisusebench/{task_id}/{stage}", profile, messages, infer)
+
+    return call
+
+
+def collect_small_evaluation(study, tasks, ledger, profile, infer, cutoff):
+    """Run the frozen study's small-model record (initial, retry, frozen gate) on held-out tasks."""
+    if type(cutoff) not in (int, float):
+        raise ValueError("A frozen numeric ToolMisuseBench cutoff is required for evaluation.")
+    return [study.small_record(task, _keyed_call(ledger, profile, infer, task.task_id, ("initial", "retry")),
+                               cutoff)
+            for task in tasks]
+
+
+def collect_fallback_evaluation(study, tasks, records, ledger, profile, infer):
+    """Run the frozen study's fallback record for every held-out task with a recovery context."""
+    if [task.task_id for task in tasks] != [record["task_id"] for record in records]:
+        raise ValueError("ToolMisuseBench fallback tasks differ from the small-model records.")
+    return [study.fallback_record(task, record, _keyed_call(ledger, profile, infer, task.task_id, ("fallback",)))
+            for task, record in zip(tasks, records, strict=True)]

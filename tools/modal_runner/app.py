@@ -19,6 +19,8 @@ from tools.bfcl_recovery_v1.run import write_checksum
 from tools.modal_runner.dev_budget import FUNCTION_TIMEOUT
 from tools.modal_runner.dev_collection import collect_development
 from tools.modal_runner.dev_plan import load_pair
+from tools.modal_runner.eval_collection import collect_evaluation
+from tools.modal_runner.eval_plan import load_eval_pair, verify_freeze
 
 IMAGE = (
     "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
@@ -33,6 +35,7 @@ CACHE = VOLUME_ROOT / "hf"
 CATALOG = VOLUME_ROOT / "inputs/development-prompts.json"
 OUTPUTS = VOLUME_ROOT / "outputs/amendment4"
 DEV_OUTPUTS = VOLUME_ROOT / "outputs/amendment6/dev"
+EVAL_OUTPUTS = VOLUME_ROOT / "outputs/amendment6/eval"
 MODELS = tuple(registered.MODELS)
 
 
@@ -170,8 +173,16 @@ def dev(pair, revision):
     )
 
 
-def eval(model):
-    raise NotImplementedError("Amendment 4 held-out collection is not implemented.")
+def eval(pair, revision, freeze_commit):
+    started = monotonic()
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    volume.reload()
+    plan = load_eval_pair(pair)
+    return collect_evaluation(
+        plan, VOLUME_ROOT / "inputs", EVAL_OUTPUTS / pair, image=IMAGE, revision=revision,
+        commit=volume.commit, verify_weights=verify_cached_weights, started=started,
+        freeze_commit=freeze_commit,
+    )
 
 
 def main(model: str = "", step: str = "smoke", pair: str = ""):
@@ -187,7 +198,17 @@ def main(model: str = "", step: str = "smoke", pair: str = ""):
         result = dev.remote(pair, revision)
         print(json.dumps(result, indent=2))
     elif step == "eval":
-        eval(model)
+        if model:
+            raise ValueError("Use --pair instead of --model for evaluation.")
+        freeze_commit = verify_freeze(pair)
+        plan = load_eval_pair(pair)
+        revision = subprocess.check_output(
+            ["git", "-C", str(registered.ROOT), "rev-parse", "HEAD"], text=True,
+        ).strip()
+        for name in plan["models"].values():
+            download_weights.remote(name)
+        result = eval.remote(pair, revision, freeze_commit)
+        print(json.dumps(result, indent=2))
     elif step == "smoke":
         model_profile(model)
         download_weights.remote(model)
@@ -233,6 +254,8 @@ if modal is not None:
                         f"{remote}/docs/evidence/{preflight.name}.sha256")
         .add_local_dir(smoke_reports, f"{remote}/docs/evidence/amendment4/smoke",
                        ignore=["*.log", "*.attempt*"])
+        .add_local_dir(repo / "docs/evidence/amendment6", f"{remote}/docs/evidence/amendment6",
+                       ignore=["*.log", "*.zip", "*.zip.sha256"])
     )
     download_weights = app.function(
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, secrets=[secret],
@@ -246,4 +269,8 @@ if modal is not None:
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=FUNCTION_TIMEOUT, max_containers=1,
     )(dev)
+    eval = app.function(
+        image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
+        timeout=FUNCTION_TIMEOUT, max_containers=1,
+    )(eval)
     main = app.local_entrypoint()(main)
