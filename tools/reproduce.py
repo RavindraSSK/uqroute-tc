@@ -44,6 +44,8 @@ MAIN = (("A", "original"), ("A", "structured"), ("B", "original"))
 USED = (
     "amendment6/dev/",
     "amendment6/eval/",
+    "amendment7/eval/",
+    "amendment7/analysis.json",
     "n1/eval/",
     "n1/analysis.json",
     "exploratory/",
@@ -135,10 +137,12 @@ def main_table():
 def analyses(wheel):
     """(name, committed evidence, producer) for every analysis that is re-run byte for byte."""
     from tools.analysis_v1 import (
+        amendment7_analysis,
         cost_analysis,
         fault_breakdown,
         n2_risk_cutoff,
         price_sensitivity,
+        rescuability,
         signal_comparison,
     )
     from tools.modal_runner import n1_analysis
@@ -151,6 +155,8 @@ def analyses(wheel):
         ),
         ("token-price sensitivity", "cost/price_sensitivity.json", price_sensitivity.analyse),
         ("N2 risk-controlled cutoff (post-hoc)", "n2/risk_cutoff.json", n2_risk_cutoff.analyse),
+        ("Amendment 7 (72B fallback)", "amendment7/analysis.json", amendment7_analysis.analyse),
+        ("rescuability (exploratory)", "exploratory/rescuability.json", rescuability.analyse),
     ]
     if wheel is not None:
         items += [

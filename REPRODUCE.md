@@ -17,7 +17,7 @@ PyPI). No other package is needed.
 | 1 | Every committed evidence file under `docs/evidence/` matches its `.sha256` sidecar. |
 | 2 | Downloads `bfcl-eval==2026.3.23` into `inputs/amendment6/` and checks its SHA-256 (`3bb6dfa5…3a0a`). |
 | 3 | Recomputes the main held-out table from the committed per-episode rows (`bfcl-rows.json`): fault-macro success of every policy and the registered paired group-bootstrap intervals (2,000 draws, seed 42). Both must equal the committed `bfcl-summary.json`. |
-| 4 | Re-runs every secondary, exploratory and post-hoc analysis from the saved calls and requires byte-identical output to the committed evidence: cost and budget curve, token-price sensitivity, N1 error-message ablation, signal comparison, per-fault breakdown, N2 risk-controlled cutoff. |
+| 4 | Re-runs every secondary, exploratory and post-hoc analysis from the saved calls and requires byte-identical output to the committed evidence: cost and budget curve, token-price sensitivity, N1 error-message ablation, Amendment 7 (72B fallback), signal comparison, per-fault breakdown, rescuability, N2 risk-controlled cutoff. |
 | 5 | Writes the main table to `reproduced/main_table.md` and prints it. |
 
 Exit status 0 means every number reproduced. `--skip-wheel` skips the three analyses that need
@@ -35,8 +35,8 @@ the BFCL wheel.
 
 Every registered decision is a git tag made before the data it governs:
 `prereg-amendment-2` … `prereg-amendment-6`, `freeze-cutoff-pair-a`, `freeze-cutoff-pair-b`,
-`prereg-n1`, `freeze-cutoff-n1`, `plan-cost-analysis`. Results are tagged `results-heldout-v1`
-and `results-n1-v1`. Analyses marked exploratory or post-hoc were written after the held-out
+`prereg-n1`, `freeze-cutoff-n1`, `plan-cost-analysis`, `prereg-amendment-7`. Results are tagged
+`results-heldout-v1`, `results-n1-v1` and `results-amendment-7`. Analyses marked exploratory or post-hoc were written after the held-out
 results were known and say so in their output.
 
 ## Anonymous mirror (authors only)
