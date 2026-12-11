@@ -5,5 +5,6 @@ We tested two model pairs from 8B to 32B on one GPU type; quantization and servi
 Faults are injected by a simulator and may not reflect the distribution of real tool failures; the adversarial error is one fixed family of misleading messages.
 The repair-plus-gate policy uses one extra tool attempt and is not a like-for-like router comparison.
 ToolMisuseBench did not separate the policies.
-The headroom, signal and risk-control analyses (\S\ref{sec:analysis}) are exploratory or post-hoc, the token-price sensitivity uses one provider's list and prices the 8B Qwen model as the nearest listed size, and the risk-control guarantee assumes held-out case groups exchangeable with only 20 development groups.
+Amendment 7 reused the same held-out cases, so it is new evidence on the fallback, not on new tasks; its larger model turned out to be a weaker fallback, so it could not test whether more headroom brings more gain.
+The headroom, signal, rescuability and risk-control analyses (\S\ref{sec:analysis}) are exploratory or post-hoc, the token-price sensitivity uses one provider's list and prices the 8B Qwen model as the nearest listed size, and the risk-control guarantee assumes held-out case groups exchangeable with only 20 development groups.
 We report many secondary comparisons with intervals and do not adjust for multiplicity, so the single secondary interval that excludes zero should be read with caution.
