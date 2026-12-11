@@ -2,6 +2,8 @@
 
 **Uncertainty-Gated Routing and Recovery for Reliable Tool Calling**
 
+> **Reproduce the paper's numbers:** `python -m tools.reproduce` (CPU, about two minutes). See [`REPRODUCE.md`](REPRODUCE.md).
+
 ## Project overview
 
 UQRoute-TC studies whether a language model can recognize when its proposed tool call may be unreliable. Tool-calling models must select the correct tool and generate valid arguments, but changes to instructions, tool descriptions, schemas, observations, or runtime responses can cause incorrect calls even when the model appears confident.

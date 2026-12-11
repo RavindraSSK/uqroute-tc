@@ -55,3 +55,7 @@ desktop.ini
 *.egg-info/
 build/
 dist/
+# Third-party inputs (pinned wheel, datasets) and local reproduction output
+inputs/
+reproduced/
+.anon-terms
