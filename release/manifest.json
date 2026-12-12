@@ -1,5 +1,51 @@
 {
   "archives": {
+    "a9-dev": {
+      "bytes": 487450,
+      "calls": 64,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 20,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 22,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 22
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment9/dev/A9-dev-calls.zip",
+      "registration_tag": "prereg-amendment-9",
+      "scored_files": {
+        "amendment9/dev/manifest.json": "408faa45f4a2a7395e2e135541550a1348cc762c11d0b8e7149769ce0b8824c2",
+        "amendment9/dev/run-summary.json": "639aa931ef0abee7091ddc0da83d3979d5caa8bbb292a6cbc3bb0c202d3dc136",
+        "amendment9/dev/transient-rows.json": "d0218578d4c513fb4cd731dd44db5e09ec23143740da96071176fc7fab0b81d8"
+      },
+      "sha256": "d55f991cf43d7f8758f35ba04328b79e93892199bf77414d0aab17ab7be51afe",
+      "split": "development",
+      "study": "Amendment 9 changed-call fault"
+    },
+    "a9-eval": {
+      "bytes": 1820440,
+      "calls": 242,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 78,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 82,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 82
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment9/eval/A9-calls.zip",
+      "registration_tag": "prereg-amendment-9",
+      "scored_files": {
+        "amendment9/eval/manifest.json": "fc1961160c5301b2db6eb51ab107e8d0ac7823376fbf5290d80bb7f619dbbc1d",
+        "amendment9/eval/run-summary.json": "e7635d512d81588cd6dbc2103897153c02ac6079191feea4c388d9a90bd239a9",
+        "amendment9/eval/transient-rows.json": "acf170da42e65b3be14e9be3b064d9e2d0f76b350ecf455d8ffa1a549fe0a1a1"
+      },
+      "sha256": "1e38d3f50a1abd192211f4ea66e58f32c30f5e2614a831345d4f04baf284865e",
+      "split": "evaluation",
+      "study": "Amendment 9 changed-call fault"
+    },
     "n1-dev": {
       "bytes": 1971553,
       "calls": 268,
@@ -226,23 +272,25 @@
   "loader": "tools/release/calls.py",
   "name": "uqroute-tc-calls-v1",
   "record_checksums": "each calls/<key>.json in an archive has a calls/<key>.json.sha256",
-  "total_calls": 8828,
+  "total_calls": 9134,
   "unique_calls": {
     "by_model": {
       "Qwen/Qwen2.5-14B-Instruct-AWQ": 720,
       "Qwen/Qwen2.5-72B-Instruct-AWQ": 824,
       "Qwen/Qwen2.5-7B-Instruct": 1042,
-      "Qwen/Qwen3-32B-AWQ": 1476,
-      "Qwen/Qwen3-8B": 2107,
+      "Qwen/Qwen3-32B-AWQ": 1580,
+      "Qwen/Qwen3-8B": 2211,
       "google/gemma-3-27b-it": 388,
       "meta-llama/Llama-3.1-8B-Instruct": 693
     },
     "shared": {
-      "pairA-dev+n1-dev": 76,
+      "pairA-dev+n1-dev": 56,
+      "pairA-dev+n1-dev+a9-dev": 20,
       "pairA-eval+n1-eval": 2,
       "pairA-eval+pairC-eval": 968,
-      "pairA-eval+pairC-eval+n1-eval": 266
+      "pairA-eval+pairC-eval+n1-eval": 188,
+      "pairA-eval+pairC-eval+n1-eval+a9-eval": 78
     },
-    "total": 7250
+    "total": 7458
   }
 }

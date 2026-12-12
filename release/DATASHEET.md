@@ -16,7 +16,7 @@ authority if the two ever disagree.
 
 ## Composition
 
-- **Size.** 8,828 call records in 8 archives; 7,250 unique calls (registered reuse, such as
+- **Size.** 9,134 call records in 10 archives; 7,458 unique calls (registered reuse, such as
   Pair C's small-model calls seeded from Pair A, is stored in both archives).
 - **Model pairs (small → fallback).**
   - Original study: Qwen2.5-7B-Instruct → Qwen2.5-14B-Instruct-AWQ (same 78 evaluation cases).
@@ -24,10 +24,12 @@ authority if the two ever disagree.
   - Pair B: Llama-3.1-8B-Instruct → Gemma-3-27B-it (persistent faults).
   - Pair C: Qwen3-8B → Qwen2.5-72B-Instruct-AWQ.
   - N1: Pair A with the error text stripped from the fault message.
+  - Amendment 9: Pair A with one more fault, `interface_change`, that a re-send cannot pass.
 - **Tasks.**
   - BFCL multi-turn base: all 98 eligible cases, 20 for development and 78 for evaluation.
   - Four recoverable faults are injected after the first tool call: schema drift, rate limit,
-    timeout and adversarial error. Authorization denial is a terminal control.
+    timeout and adversarial error. Authorization denial is a terminal control. Amendment 9 adds
+    `interface_change` (an argument renamed in the backend; every call with the old name fails).
   - ToolMisuseBench: the frozen task panel of Pairs A and C.
 - **One record (one call).**
   - Identity: the call key (setting, role, case, fault, arm, variant), the model and the SHA-256 of

@@ -84,6 +84,20 @@ ARCHIVES = {
         "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
         "tag": "freeze-cutoff-n1",
     },
+    "a9-dev": {
+        "path": EVIDENCE / "amendment9/dev/A9-dev-calls.zip",
+        "split": "development",
+        "study": "Amendment 9 changed-call fault",
+        "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
+        "tag": "prereg-amendment-9",
+    },
+    "a9-eval": {
+        "path": EVIDENCE / "amendment9/eval/A9-calls.zip",
+        "split": "evaluation",
+        "study": "Amendment 9 changed-call fault",
+        "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
+        "tag": "prereg-amendment-9",
+    },
 }
 
 
