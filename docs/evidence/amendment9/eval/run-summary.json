@@ -1,0 +1,45 @@
+{
+  "study": "amendment9_changed_call_v1",
+  "split": "evaluation",
+  "arm": "original",
+  "fault": "interface_change",
+  "status": "complete",
+  "run_manifest_sha256": "fc1961160c5301b2db6eb51ab107e8d0ac7823376fbf5290d80bb7f619dbbc1d",
+  "request_counts_this_invocation": {
+    "reused": 78,
+    "new": 164
+  },
+  "saved_requests": 242,
+  "gpu_seconds_cumulative": 406.11781133299996,
+  "budget_limit_seconds": 1298.8545044812472,
+  "planned_requests": {
+    "small": 156,
+    "fallback": 156
+  },
+  "projected_seconds": {
+    "small": 318.37987303999915,
+    "fallback": 720.7037305449986
+  },
+  "collection_seconds_this_invocation": 383.928124248,
+  "software": {
+    "vllm": "0.30.0",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.17.0",
+    "cuda": "13.0",
+    "hardware": [
+      [
+        "NVIDIA A100-SXM4-80GB",
+        "81920",
+        "620.70.06"
+      ]
+    ],
+    "git": "git version 2.43.0"
+  },
+  "image": "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90",
+  "project_revision": "178b4431c1410b15f9d4c642f991b7bb1e92e8a1",
+  "failures": [],
+  "output_sha256s": {
+    "transient-rows.json": "acf170da42e65b3be14e9be3b064d9e2d0f76b350ecf455d8ffa1a549fe0a1a1",
+    "checks.json": "21bf236518b4bb485532280e137c99be16658b590df85256d897c79082db96a6"
+  }
+}
