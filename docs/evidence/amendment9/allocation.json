@@ -1,0 +1,16 @@
+{
+  "modal_remaining_quota_seconds": 20000,
+  "availability_evidence": "Modal workspace rmedicharla, Starter plan, Usage & billing page read 2026-12-12 (UTC), before any Amendment 9 request: $19.90 credits left, total spend $0.00, spend limit $0. Planning rate ~$3.39 per A100-80GB container-hour (as in docs/evidence/amendment7/allocation.json). ($19.90 - $1.00 reserved for CPU downloads and storage) / $3.39 per hour = 5.58 h = 20,070 s, recorded as 20,000 s.",
+  "projected_seconds_v6": {
+    "development": {
+      "small": 213,
+      "fallback": 354
+    },
+    "evaluation": {
+      "small": 318,
+      "fallback": 721
+    },
+    "total": 1606
+  },
+  "note": "Upper bound: two retries per case and role; first calls are copied from the committed Pair A runs, and episodes whose rule repair succeeds send no repair + gate retry."
+}
