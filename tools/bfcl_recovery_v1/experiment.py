@@ -81,6 +81,16 @@ def repair_action(episode):
             args[name] = casts[kind](args[name])
         except (KeyError, TypeError, ValueError, OverflowError):
             return None
+    elif code == "interface_changed":
+        # Visible information only: the prompt's tool schema and the error's updated schema.
+        schema = episode.simulator.schemas[action["tool_name"]][1]
+        old = schema.get("parameters", {}).get("properties", {})
+        new = details["updated_schema"].get("parameters", {}).get("properties", {})
+        added = sorted(new.keys() - old.keys())
+        name = details["rejected_argument"]
+        if len(added) != 1 or name not in args:
+            return None
+        args[added[0]] = args.pop(name)
     elif code not in {"timeout", "rate_limit", "ambiguous_error"}:
         return None
     return action

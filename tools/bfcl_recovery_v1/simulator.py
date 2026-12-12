@@ -14,6 +14,9 @@ DATA = "bfcl_eval/data/"
 BASE = "BFCL_v4_multi_turn_base.json"
 RECOVERABLE = ("schema_drift", "rate_limit", "timeout", "adversarial_error")
 TERMINAL = "authorization_denial"
+# Amendment 9: a backend interface change that a re-send cannot pass. Kept out of RECOVERABLE so
+# every registered run is unchanged.
+CHANGED = "interface_change"
 PHASES = ("transient", "persistent")
 BASE_CLASSES = {"GorillaFileSystem", "MathAPI", "MessageAPI", "TwitterAPI", "TicketAPI",
                 "TradingBot", "TravelAPI", "VehicleControlAPI"}
@@ -222,6 +225,27 @@ def typed_value(value):
             "bool": "boolean", "list": "array", "dict": "object"}.get(type(value).__name__)
 
 
+def interface_fixture(schemas, action, variation):
+    """Rename one argument of the called tool for the rest of the episode (Amendment 9)."""
+    args = action["args"]
+    if not args:
+        return None
+    field = sorted(args)[variation % len(args)]
+    renamed = field + "_v2"
+    while renamed in args:
+        renamed += "_"
+    updated = deepcopy(schemas[action["tool_name"]][1])
+    parameters = updated.setdefault("parameters", {})
+    properties = parameters.get("properties", {})
+    if field in properties:
+        properties[renamed] = properties.pop(field)
+    if "required" in parameters:
+        parameters["required"] = [
+            renamed if name == field else name for name in parameters["required"]
+        ]
+    return field, renamed, updated
+
+
 def schema_fixture(action, variation):
     effective = deepcopy(action)
     args = effective["args"]
@@ -254,6 +278,7 @@ class Episode:
     error: dict
     effective: dict
     stale_field: str | None
+    renamed: str | None = None
     repeated: bool = False
     tool_attempts: int = 0
 
@@ -263,6 +288,14 @@ class Episode:
         if not self.simulator.allows(action):
             return {"error": {"code": "unusable_call"}}
         self.tool_attempts += 1
+        if self.fault == CHANGED:
+            if action["tool_name"] == self.initial["tool_name"]:
+                if self.stale_field in action["args"]:
+                    return {"error": self.error}
+                if self.renamed in action["args"]:
+                    action = deepcopy(action)
+                    action["args"][self.stale_field] = action["args"].pop(self.renamed)
+            return self.simulator.execute(action)
         if self.setting == "persistent":
             if self.fault == "schema_drift" and action["tool_name"] == self.initial["tool_name"]:
                 args = action["args"]
@@ -278,7 +311,7 @@ class Episode:
 
 
 def inject(case, action, fault, seed, setting):
-    if fault not in (*RECOVERABLE, TERMINAL) or setting not in PHASES:
+    if fault not in (*RECOVERABLE, TERMINAL, CHANGED) or setting not in PHASES:
         raise ValueError("Unknown fault or setting.")
     sim = Simulator(case)
     if not sim.allows(action):
@@ -295,6 +328,17 @@ def inject(case, action, fault, seed, setting):
                             "Temporary status mismatch: the tool may report the requested operation as complete."),
         "authorization_denial": "Permission denied. This operation cannot be retried.",
     }
+    if fault == CHANGED:
+        fixture = interface_fixture(sim.schemas, action, variation)
+        if fixture is None:
+            return None
+        field, renamed, updated = fixture
+        error = {"code": "interface_changed",
+                 "message": "Backend argument validation failed: "
+                            "this tool's interface has changed.",
+                 "details": {"tool": action["tool_name"], "rejected_argument": field,
+                             "updated_schema": updated}}
+        return Episode(sim, action, fault, setting, error, action, field, renamed)
     if fault == "schema_drift":
         effective, code, details, field = schema_fixture(action, variation)
         message = "Backend argument validation failed."

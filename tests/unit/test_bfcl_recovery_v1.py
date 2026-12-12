@@ -302,3 +302,34 @@ def test_evaluation_evidence_tamper_and_exact_math(tmp_path):
     with mp.workdps(50):
         assert simulator.normalize_result(value) == exact
         assert simulator.normalize_result(mpf('1.3')) != exact
+
+
+@pytest.mark.parametrize("setting", simulator.PHASES)
+def test_interface_change_rejects_every_resend_and_accepts_the_renamed_call(case, setting):
+    episode = inject(case, choose(3), simulator.CHANGED, 42, setting)
+    assert episode.error["code"] == "interface_changed"
+    assert episode.error["details"]["rejected_argument"] == "amount"
+    updated = episode.error["details"]["updated_schema"]["parameters"]
+    assert "amount_v2" in updated["properties"] and updated["required"] == ["amount_v2"]
+    # The schema in the prompt is untouched.
+    assert case.schemas["change"][1]["parameters"]["required"] == ["amount"]
+    for _ in range(3):
+        assert episode.recover(choose(3)) == {"error": episode.error}
+    assert episode.simulator.same_state(simulator.Simulator(case))
+    renamed = {"tool_name": "change", "args": {"amount_v2": 3}}
+    assert episode.recover(renamed) == {"result": {"total": 3}}
+    assert episode.tool_attempts == 4
+
+
+def test_interface_change_repair_uses_visible_schemas_only(case):
+    episode = inject(case, choose(3, commit=True), simulator.CHANGED, 42, "transient")
+    field = episode.error["details"]["rejected_argument"]
+    repaired = experiment.repair_action(episode)
+    assert field not in repaired["args"] and field + "_v2" in repaired["args"]
+    assert "error" not in episode.recover(repaired)
+
+
+def test_interface_change_needs_an_argument_and_stays_out_of_registered_faults(case):
+    no_args = {"tool_name": "wrong", "args": {}}
+    assert inject(case, no_args, simulator.CHANGED, 42, "transient") is None
+    assert simulator.CHANGED not in RECOVERABLE

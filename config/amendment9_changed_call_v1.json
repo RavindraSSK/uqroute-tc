@@ -1,0 +1,30 @@
+{
+  "name": "amendment9_changed_call_v1",
+  "registration": "docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_9_CHANGED_CALL.md",
+  "status": "registered before any Amendment 9 request, including its development check",
+  "pair": "A",
+  "models": {"small": "qwen8b", "fallback": "qwen32b"},
+  "first_calls": "copied from the committed Pair A held-out run (and development run for the check) after checksum verification",
+  "fault": {
+    "name": "interface_change",
+    "rename": "<argument>_v2, argument chosen by the registered digest of case_id:fault:seed",
+    "persistence": "every call that carries the old argument fails; a call with the new name is translated and executed",
+    "exposure": "first call parsed, tool advertised, at least one argument"
+  },
+  "arms": {"A9.BFCL.original": "primary (original error text)"},
+  "cutoffs": {"source": "freeze-cutoff-pair-a", "refit": false},
+  "cases": "the 78 held-out BFCL cases of Pair A; the 20 development cases for the check only",
+  "endpoint": "registered primary endpoint (faulted-turn recovery) only",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "resampling": "whole connected case groups, registered group list, draws shared with the committed A.BFCL.original rows"
+  },
+  "predictions": {
+    "H9a_primary": "rescuable share on interface_change minus fault-macro rescuable share on A.BFCL.original: 95% interval above zero",
+    "H9b": "gate - matched random on interface_change: 95% interval above zero"
+  },
+  "construction_check": "an exact re-send of the first call fails in every exposed episode",
+  "dev_stop_rule": "stop only if a server fails to start or more than half of small or fallback retries are unparsed; no setting changes on success rates",
+  "budget_rule": "run only if docs/evidence/amendment9/allocation.json records remaining Modal seconds covering the projection"
+}
