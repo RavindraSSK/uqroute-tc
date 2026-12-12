@@ -23,6 +23,7 @@ from tools.modal_runner.eval_collection import collect_evaluation
 from tools.modal_runner.eval_plan import load_eval_pair, verify_freeze, verify_tag
 from tools.modal_runner import n1_collection as n1
 from tools.modal_runner import pair_c
+from tools.modal_runner import amendment9 as a9
 
 IMAGE = (
     "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
@@ -40,6 +41,7 @@ DEV_OUTPUTS = VOLUME_ROOT / "outputs/amendment6/dev"
 EVAL_OUTPUTS = VOLUME_ROOT / "outputs/amendment6/eval"
 N1_OUTPUTS = VOLUME_ROOT / "outputs/n1"
 C_OUTPUTS = VOLUME_ROOT / "outputs/amendment7/eval/C"
+A9_OUTPUTS = VOLUME_ROOT / "outputs/amendment9"
 MODELS = tuple(registered.MODELS)
 
 
@@ -220,6 +222,21 @@ def c_eval(revision, tag_commit):
     )
 
 
+def a9_run(stage, revision, tag_commit):
+    started = monotonic()
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    volume.reload()
+    plan = a9.a9_plan()
+    folder = a9.STAGES[stage][1]
+    source = (DEV_OUTPUTS if stage == "development" else EVAL_OUTPUTS) / "A"
+    a9.check_seed_source(source, a9.AMENDMENT6 / folder / "A" / "manifest.json")
+    return a9.collect(
+        stage, plan, VOLUME_ROOT / "inputs", A9_OUTPUTS / folder, source=source, image=IMAGE,
+        revision=revision, commit=volume.commit, verify_weights=verify_cached_weights,
+        started=started, tag_commit=tag_commit,
+    )
+
+
 def check_committed(paths, root=registered.ROOT):
     """Smoke and allocation evidence must be committed and unchanged before a GPU is allocated."""
     for path in paths:
@@ -289,12 +306,32 @@ def main(model: str = "", step: str = "smoke", pair: str = ""):
         for name in plan["models"].values():
             download_weights.remote(name)
         print(json.dumps(c_eval.remote(revision, tag_commit), indent=2))
+    elif step in {"a9-dev", "a9-eval"}:
+        stage = "development" if step == "a9-dev" else "evaluation"
+        tag_commit = verify_tag(a9.PREREG_TAG, a9.FROZEN_PATHS,
+                                what="merge and tag the Amendment 9 registration first")
+        evidence = [a9.ALLOCATION, a9.ALLOCATION.with_suffix(".json.sha256")]
+        if stage == "evaluation":
+            evidence += [a9.DEV_SUMMARY, a9.DEV_SUMMARY.with_suffix(".json.sha256")]
+        check_committed([p.relative_to(registered.ROOT).as_posix() for p in evidence])
+        plan = a9.a9_plan()
+        a9.check_allocation(plan)
+        if stage == "evaluation":
+            a9.check_dev_complete()
+        revision = subprocess.check_output(
+            ["git", "-C", str(registered.ROOT), "rev-parse", "HEAD"], text=True,
+        ).strip()
+        for name in plan["models"].values():
+            download_weights.remote(name)
+        print(json.dumps(a9_run.remote(stage, revision, tag_commit), indent=2))
     elif step == "smoke":
         model_profile(model)
         download_weights.remote(model)
         smoke.remote(model)
     else:
-        raise ValueError("Choose one of: smoke, dev, eval, n1-dev, n1-eval, c-eval.")
+        raise ValueError(
+            "Choose one of: smoke, dev, eval, n1-dev, n1-eval, c-eval, a9-dev, a9-eval."
+        )
 
 
 if modal is not None:
@@ -343,6 +380,8 @@ if modal is not None:
                         f"{remote}/config/amendment7_stronger_fallback_v1.json")
         .add_local_dir(repo / "docs/evidence/amendment7", f"{remote}/docs/evidence/amendment7",
                        ignore=["*.log", "*.zip", "*.zip.sha256", "eval/**"])
+        .add_local_file(repo / "config/amendment9_changed_call_v1.json",
+                        f"{remote}/config/amendment9_changed_call_v1.json")
         .add_local_file(repo / "docs/evidence/amendment6/eval/A/manifest.json",
                         f"{remote}/docs/evidence/amendment6/eval/A/manifest.json")
         .add_local_file(repo / "docs/evidence/amendment6/eval/A/manifest.json.sha256",
@@ -368,6 +407,10 @@ if modal is not None:
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=FUNCTION_TIMEOUT, max_containers=1,
     )(n1_run)
+    a9_run = app.function(
+        image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
+        timeout=FUNCTION_TIMEOUT, max_containers=1,
+    )(a9_run)
     c_eval = app.function(
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=FUNCTION_TIMEOUT, max_containers=1,

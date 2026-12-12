@@ -118,7 +118,10 @@ class Ledger:
 
 
 class Development:
-    def __init__(self, panel, cases, ledger, generation, *, arms=ARMS):
+    def __init__(self, panel, cases, ledger, generation, *, arms=ARMS, faults=RECOVERABLE,
+                 terminal=True):
+        self.faults = faults
+        self.terminal = terminal
         self.panel = panel
         self.cases = cases
         self.ledger = ledger
@@ -139,7 +142,7 @@ class Development:
         records = {}
         for case in self.cases:
             initial = initials[case.case_id]
-            for fault in RECOVERABLE:
+            for fault in self.faults:
                 for arm in self.arms:
                     for hybrid in (False, True):
                         history = request_history(case, initial, fault, setting, arm, hybrid, self.seed)
@@ -172,7 +175,7 @@ class Development:
         rows = []
         for case in self.cases:
             case_id = case.case_id
-            for fault in RECOVERABLE:
+            for fault in self.faults:
                 for arm in self.arms:
                     key = (case_id, fault, arm)
                     pair = {
@@ -188,7 +191,9 @@ class Development:
                         row["one_attempt_reachability"] = persistent_reachability(
                             case, initials[case_id], fault, self.seed, proposed)
                     rows.append(row)
-            rows.append(recovery_results(case, initials[case_id], TERMINAL, setting, "terminal", {}, {}, self.seed))
+            if self.terminal:
+                rows.append(recovery_results(case, initials[case_id], TERMINAL, setting,
+                                             "terminal", {}, {}, self.seed))
         return rows, cutoffs
 
     def secondary(self, setting, initials, rows, infer=None):
