@@ -339,6 +339,9 @@ def macros(data):
             f"FCRuleGate{name}": pp(m["fault_rule_minus_gate"]),
         }
     values |= {"HeadroomCIA": head_ci("A"), "HeadroomCIEarlier": head_ci("original")}
+    capture = cross["A"]["arms"]["original"]["intervals"]["capture"]
+    lo, hi = capture["ci95"]
+    values["CaptureCIA"] = f"{100 * capture['estimate']:.0f}\\% [{100 * lo:.0f}, {100 * hi:.0f}]"
     values |= {
         "EarlierGain": f"{100 * earlier['estimate']:+.2f}~pp [{100 * earlier['ci95'][0]:+.2f}, "
                        f"{100 * earlier['ci95'][1]:+.2f}]",

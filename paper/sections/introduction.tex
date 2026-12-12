@@ -18,17 +18,17 @@ We study this comparison under preregistration: cutoffs are fitted on developmen
 
 An earlier preregistered study with Qwen2.5-7B and a 14B fallback found a clear gain over matched random, \EarlierGain.
 We replicated it on the same held-out cases with two newer model pairs and, for the primary pair, a second fallback.
-The gain shrank: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, and between +1.4 and +1.7 points for the others (Figure~\ref{fig:detection-rescue}a).
-By a post-hoc power calculation the panel would detect a gain of about \MDEA{} points with 80\% power, so the primary result says that any gain is small, not that the study was blind to it.
+The gain was smaller: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, and between +1.4 and +1.7 points for the others (Figure~\ref{fig:detection-rescue}a).
+We did not test the difference between the studies, and the primary interval still allows a gain of up to 2.3 points; by a post-hoc power calculation the panel detects about \MDEA{} points with 80\% power, so it rules out large gains, not small ones.
 
-Figure~\ref{fig:detection-rescue} shows why.
+Figure~\ref{fig:detection-rescue} suggests why (exploratory).
 The signal is not the problem: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
 The problem is what the larger model can do with them.
 Of \SmallFailures{} failed retries on the primary arm, the 32B fallback fixes only \Rescuable, and none of the rate-limit or timeout failures, because there the first call was already wrong and both models almost always repeat it (Figure~\ref{fig:detection-rescue}b).
 This follows from what our faults are.
 They are spurious: each fails once and then clears, so re-sending a correct first call recovers.
 Recovery therefore asks whether the agent keeps a correct call through a misleading error, and whether escalation restores one it abandoned; it is bounded by the first call.
-In \FCCorrectA{} primary-arm episodes the first call was correct; the fallback restored \FCRestoredA{} of those the small model abandoned, but fixed only \FCWrongFixedA{} wrong first calls.
+In an exploratory split, \FCCorrectA{} primary-arm episodes had a correct first call; the fallback restored \FCRestoredA{} of those the small model abandoned, but fixed only \FCWrongFixedA{} wrong first calls.
 A perfect router would therefore add only \HeadroomA{} points over random referral, against \EarlierHeadroom{} in the earlier study.
 A preregistered follow-up that swaps in a Qwen2.5-72B fallback confirmed the prediction that these failures stay unrescuable (\TransientC{} of \TransientFailures), and the 72B model could rescue fewer failures than the 32B one (\RescuableC{} against \Rescuable); always falling back to it changed completion by \ManipEffect.
 A good failure detector can be a weak router, because routing gains are bounded by what the fallback can rescue.

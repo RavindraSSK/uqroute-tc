@@ -3,11 +3,11 @@ When a small language model's tool call fails, should its retry be handed to a l
 A natural rule escalates when the small model is uncertain about its own retry.
 We test this rule in preregistered studies of post-fault recovery on multi-turn BFCL, always against matched random referral that spends the same budget.
 An earlier study with Qwen2.5-7B and a 14B fallback found a gain of \EarlierGain.
-Replicated on the same held-out cases with two newer model pairs and a second fallback, the gain shrinks to \PrimaryEffect{} for the primary pair (Qwen3-8B to Qwen3-32B) and to between +1.4 and +1.7 points for the others.
+Replicated on the same held-out cases with two newer model pairs and a second fallback, the gain is smaller: \PrimaryEffect{} for the primary pair (Qwen3-8B to Qwen3-32B) and to between +1.4 and +1.7 points for the others.
 The uncertainty signal itself works: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
 But detection is not rescue.
-Our faults are spurious errors that clear on a retry, so recovery mostly means keeping or restoring a call that was already correct: the 32B fallback restored \FCRestoredA{} abandoned correct calls but fixed only \FCWrongFixedA{} wrong ones.
-Even a perfect router would add only \HeadroomA{} points over random referral, and a preregistered follow-up with a 72B fallback confirmed that rate-limit and timeout failures stay unrescuable (\TransientC{} of \TransientFailures).
+Our faults are spurious errors that clear on a retry, so recovery mostly means keeping or restoring a call that was already correct; in exploratory analyses, the 32B fallback restored \FCRestoredA{} abandoned correct calls but fixed only \FCWrongFixedA{} wrong ones.
+Even a perfect router would add about \HeadroomA{} points over random referral, and a preregistered follow-up with a 72B fallback confirmed that rate-limit and timeout failures stay unrescuable (\TransientC{} of \TransientFailures).
 A deterministic re-send before the gate adds \HybridGainA{} with fewer model calls.
 Evaluations of escalation should report what the fallback can rescue, not only how well failures are detected.
 We release every model call, the frozen cutoffs and a one-command CPU reproduction.

@@ -21,7 +21,7 @@ The first call was itself wrong, the fault only delayed it, and no recovery step
 On Pair B the headroom lies mostly in schema drift, where the gate misses a quarter of the rescuable cases, consistent with its weak signal (\S\ref{sec:signals}).
 
 Matched random referral at the gate's budget already captures a share of the small rescuable pool, so the gate's advantage is bounded by what is left.
-Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling.
+Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling (bootstrap capture \CaptureCIA, so anything from none to two-thirds).
 The ceiling was \HeadroomCIEarlier{} points in the earlier study against \HeadroomCIA{} here (95\% intervals); the intervals overlap, so the shrinking headroom is suggestive, not established.
 The primary test was thus run where the largest possible effect was small.
 This is why a detector with AUROC \OriginalAUROC{} beats random by about one point: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
@@ -61,10 +61,5 @@ The rule was found after seeing the data and is exploratory; we state it as a hy
 
 \subsection{When would a post-fault gate pay off?}
 \label{sec:when}
-Taken together, the analyses name three conditions, each necessary.
-\emph{Headroom}: the larger model must succeed on a meaningful share of the small model's failures; on our faults that share was a quarter, almost all on one fault type.
-\emph{Signal}: the small model's uncertainty must rank its failures; it did for Qwen3-8B and not for Llama-3.1-8B.
-\emph{Price}: the small model must be much cheaper per token than the larger model, because the gate always pays for the small retry; the break-even ratio was \BreakEvenA{} on Pair A.
-Amendment 7 adds a fourth, implicit condition: the fallback must actually be stronger on the failures, which a larger model was not.
-Our primary arm met the second condition, barely met the third under GPU-seconds and missed it under the public price list, and lacked the first.
-The rule repair needs none of the three: on the primary arm it alone matches always-fallback (Table~\ref{tab:main}) without calling any model, because re-sending a correct first call is all that most episodes need (\S\ref{sec:firstcall}).
+Three conditions are each necessary: \emph{headroom} (the larger model succeeds on a meaningful share of the small model's failures), \emph{signal} (the small model's uncertainty ranks its failures) and \emph{price} (the small model is much cheaper per token, since the gate always pays for its retry).
+Our primary arm had the signal, met the price condition only in GPU-seconds, and lacked the headroom; Amendment 7 adds that the fallback must be stronger on those failures, which a larger model was not.
