@@ -28,6 +28,7 @@ INPUTS = {
     "a7": EVIDENCE / "amendment7/analysis.json",
     "resc": EVIDENCE / "exploratory/rescuability.json",
     "cross": EVIDENCE / "exploratory/cross_study.json",
+    "power": EVIDENCE / "exploratory/power.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
           ("adversarial_error", "Adversarial"))
@@ -302,6 +303,30 @@ def macros(data):
         chg = r["cells"]["adversarial_error|changes"]
         values[f"AdvChangeRescued{name}"] = f"{chg['rescued']} of {chg['referred']}"
     values["GateRef"] = f"{pct(data['resc']['pairs']['A']['metrics']['gate.referral']['estimate'], 0)}\\%"
+    cross = data["cross"]["studies"]
+    power = data["power"]["studies"]
+
+    def head(study, arm="original"):
+        return f"{100 * cross[study]['arms'][arm]['derived']['headroom.oracle_minus_matched_random']:.1f}"
+
+    earlier = cross["original"]["arms"]["original"]["registered_gate_minus_matched_random"]
+    a_rows = data["A"]["by_arm_and_fault"]["original"]
+
+    def total(policy, key):
+        return sum(v["policies"][policy][key] or 0 for v in a_rows.values())
+
+    values |= {
+        "EarlierGain": f"{100 * earlier['estimate']:+.2f}~pp [{100 * earlier['ci95'][0]:+.2f}, "
+                       f"{100 * earlier['ci95'][1]:+.2f}]",
+        "EarlierHeadroom": head("original"), "HeadroomA": head("A"), "HeadroomC": head("C"),
+        "HeadroomB": head("B"),
+        "MDEA": f"{100 * power['A']['original:gate-matched_random']['mde80']:.2f}",
+        "MDEEarlier": f"{100 * power['original']['original:gate-matched_random']['mde80']:.2f}",
+        "GateCallsA": str(total("gate", "small_retry_calls") + total("gate", "fallback_calls")),
+        "HybridCallsA": str(total("hybrid", "small_retry_calls") + total("hybrid", "fallback_calls")),
+        "GateToolA": str(total("gate", "tool_attempts")),
+        "HybridToolA": str(total("hybrid", "tool_attempts")),
+    }
     return "\n".join(f"\\newcommand{{\\{name}}}{{{text}}}" for name, text in values.items())
 
 

@@ -1,13 +1,14 @@
 \begin{abstract}
-When a tool call fails, a small language model can retry on its own or hand the step to a larger model.
-A natural signal for this choice is the small model's token uncertainty on its own retry.
-We test it in a preregistered study of post-fault recovery on multi-turn BFCL and ToolMisuseBench, with two model pairs, development-frozen cutoffs and held-out evaluation, against a matched random referral baseline with the same budget.
-The mean-token-NLL gate detects failing retries well (AUROC \OriginalAUROC), yet its primary advantage over matched random referral is small and not significant: \PrimaryEffect.
-The reason is headroom: of \SmallFailures{} failed small-model retries, the larger model could fix only \Rescuable, and the gate found \RescuedTotal{} of them.
-A preregistered follow-up with a Qwen2.5-72B fallback confirms the prediction that rate-limit and timeout failures stay unrescuable (\TransientC{} of \TransientFailures rescued); that larger model was a weaker fallback, and with it the gate beat matched random by \CGain.
-A preregistered ablation that removes the error text finds no detected dependence of the gate on that text.
-The gate keeps \GainRetained{} of the larger model's gain with \GateFallbackRate{} of its calls, but measured recovery time only falls to \RelativeCost{} of always falling back, and on public token prices it saves money only when the small model costs less than \BreakEvenA{} of the larger one per token.
-A risk-controlled cutoff can bound the silent failures the gate lets through, but only by referring most retries.
-A deterministic schema repair before the gate gives the highest recovery rate on BFCL, and, in an exploratory analysis, skipping referral when the retry merely repeats the failed call cuts referrals by a third at equal success.
-All requests, frozen cutoffs and a one-command CPU reproduction are released.
+When a small language model's tool call fails, should its retry be handed to a larger model?
+A natural rule escalates when the small model is uncertain about its own retry.
+We test this rule in preregistered studies of post-fault recovery on multi-turn BFCL, always against matched random referral that spends the same budget.
+An earlier study with Qwen2.5-7B and a 14B fallback found a gain of \EarlierGain.
+Replicated with three newer model pairs on the same held-out cases, the gain shrinks to \PrimaryEffect{} for the primary pair (Qwen3-8B to Qwen3-32B) and to between +1.4 and +1.7 points for the others.
+The uncertainty signal itself works: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
+But detection is not rescue.
+Of \SmallFailures{} failed retries, the larger model can fix only \Rescuable, and no rate-limit or timeout failure, so even a perfect router would add only \HeadroomA{} points over random referral.
+A preregistered follow-up with a 72B fallback confirms that those failures stay unrescuable (\TransientC{} of \TransientFailures) and rescues fewer failures than the 32B model.
+A deterministic repair before the gate adds \HybridGainA{} over the gate alone, with \HybridCallsA{} instead of \GateCallsA{} model calls but more tool attempts.
+Evaluations of escalation should therefore report what the fallback can rescue, not only how well failures are detected.
+We release every model call, the frozen cutoffs and a one-command CPU reproduction.
 \end{abstract}
