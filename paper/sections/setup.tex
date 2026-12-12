@@ -2,13 +2,13 @@
 \label{sec:setup}
 
 \paragraph{Benchmarks.}
-From BFCL multi-turn base \citep{patil2025bfcl} we use a frozen panel of 98 cases in connected groups: 20 development and 78 held-out cases (77 groups), with no shared normalized user turns or tool-set signatures across the split.
+From BFCL multi-turn base \citep{patil2025bfcl} we use a frozen panel of 98 cases in connected groups: 20 development and 78 held-out cases (77 groups), with no shared normalized user turns across the split; eleven advertised tool-set signatures occur in both, as the registered group definition allows.
 We inject four recoverable faults: schema drift (unknown, missing or mistyped argument), rate limit, timeout, and an adversarial ambiguous error.
 An authorization denial is a terminal control outside the recovery denominator.
 Faults are injected after every parsed first call, correct or not.
 They are \emph{transient} unless development saturates, in which case the registered rule switches to \emph{persistent} faults; the setting is frozen with the cutoff.
 A transient fault fails once and then clears: rate limits and timeouts pass on retry, the adversarial message misleads but changes nothing, and the schema-drift error reports a change that the simulator, not the model, applied to the call, so re-sending the model's own call succeeds.
-In the persistent setting an exact repeat of the failed call fails exactly once more.
+In the persistent setting a rate limit, timeout or adversarial error fails once more on an exact repeat of the first call, while any changed call, even a cosmetic change, passes; schema drift keeps rejecting only calls that carry the simulator's changed field, so the model's own first call passes when re-sent.
 These faults therefore test whether an agent keeps a correct call through a spurious error, or abandons it, and whether escalation restores it; they do not test repairing a call that needs a different call, and recovery is bounded by the first call's correctness (\S\ref{sec:firstcall}).
 ToolMisuseBench \citep{baral2026toolmisusebench} contributes 120 held-out tasks (60 development) with its own pinned evaluator and fault plans.
 

@@ -26,7 +26,7 @@ Among the secondary comparisons, the intervals of the structured arm and of both
 
 \paragraph{Pair B.}
 Llama-3.1-8B's first call was unparsed in 41 of 78 held-out cases, which leaves 37 exposed cases per fault and wide intervals.
-Development saturated under transient faults, so the registered rule froze the persistent setting, in which an exact repeat of the failed call fails once more.
+Development saturated under transient faults, so the registered rule froze the persistent setting (\S\ref{sec:setup}), in which an exact repeat of the first call fails once more except under schema drift.
 Pair B is therefore a stress case with a different fault mechanism, not a third replication.
 
 \paragraph{Full conversations.}
@@ -78,7 +78,7 @@ By the registered rule this is \emph{no detected dependence}; the interval is wi
 \caption{Amendment 7 on the primary arm: the same Qwen3-8B retries and frozen gate with two fallbacks. Success in \%; differences with paired 95\% group-bootstrap intervals.}
 \label{tab:a7}
 \end{table*}
-The headroom explanation of \S\ref{sec:headroom} was found on the held-out data, so we tested it on new data.
+The headroom explanation of \S\ref{sec:headroom} was found on the held-out data, so we tested a prediction from it on new fallback calls for the same cases.
 Amendment 7, registered and tagged before any request, keeps Pair A's small model, cases, faults and frozen cutoff and replaces the fallback with Qwen2.5-72B-Instruct-AWQ.
 Every Qwen3-8B request was copied from the Pair A run after checksum verification, so gate decisions are identical and every difference comes from the fallback alone.
 The registered primary prediction was that rate-limit and timeout failures stay unrescuable (at most two per fault), because the shared first call was already wrong.

@@ -38,7 +38,7 @@ All policies share the same first call and the same feedback, so they differ onl
 \textbf{NLL gate} computes the mean negative log-likelihood of the small retry's generated tokens (the visible call, up to the end-of-turn token); if it exceeds a cutoff, the larger model's call is executed instead.
 Retries with no parsed call, an unadvertised tool or no finite NLL are referred unconditionally (\emph{mandatory} referrals).
 \textbf{Matched random} refers exactly the gate's share of optional retries, at random within each fault type, and always makes the gate's mandatory referrals; we report its expected success, so it carries no sampling noise of its own.
-\textbf{Rule repair} applies a deterministic fix derived only from the error code and the visible schema (drop an unknown argument, restore a missing one from the renamed field the error points to, cast a mistyped one, or repeat the call unchanged after a timeout, rate limit or ambiguous error), with no model call.
+\textbf{Rule repair} undoes the change the error names on the call as the backend received it (drop the unknown argument, rename the legacy field back, cast the mistyped value) or repeats the call unchanged after a timeout, rate limit or ambiguous error, with no model call. Because the backend, not the model, made the change, this amounts to re-sending the model's own first call.
 \textbf{Repair + gate} first executes the rule repair and, if it still fails, applies the gate to the next model retry; it can therefore use one more tool attempt than the other policies.
 The \textbf{oracle}, which takes whichever of the two models' retries succeeds, is a bound and not a policy.
 
