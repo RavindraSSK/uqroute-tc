@@ -16,9 +16,10 @@ authority if the two ever disagree.
 
 ## Composition
 
-- **Size.** 7,066 call records in 7 archives; 5,488 unique calls (registered reuse, such as
+- **Size.** 8,828 call records in 8 archives; 7,250 unique calls (registered reuse, such as
   Pair C's small-model calls seeded from Pair A, is stored in both archives).
 - **Model pairs (small → fallback).**
+  - Original study: Qwen2.5-7B-Instruct → Qwen2.5-14B-Instruct-AWQ (same 78 evaluation cases).
   - Pair A: Qwen3-8B → Qwen3-32B-AWQ.
   - Pair B: Llama-3.1-8B-Instruct → Gemma-3-27B-it (persistent faults).
   - Pair C: Qwen3-8B → Qwen2.5-72B-Instruct-AWQ.
@@ -44,7 +45,9 @@ authority if the two ever disagree.
   development) holds the policies' actions and success on the registered primary endpoint, plus
   the gate's route. `bfcl-summary.json` holds the registered fault-macro rates and intervals.
 - **Integrity.** Each record has its own `.sha256` sidecar inside the archive, and each archive and
-  scored file has a committed sidecar. The loader verifies them on every read.
+  scored file has a committed sidecar. The loader verifies them on every read. The original
+  study's archive predates per-record sidecars: it is verified as a whole, against its committed
+  sidecar and the SHA-256 that its scored summary recorded, and holds its own rows and summary.
 - **Personal or sensitive data.** None. Tools are simulated (file systems, trading, travel and
   similar BFCL/ToolMisuseBench environments) and no human participants were involved. Some
   adversarial-error faults contain deliberately misleading error text: that is the experimental
@@ -56,8 +59,9 @@ authority if the two ever disagree.
   0.30.0 from a pinned image digest, context 8192, tensor parallel 1.
 - **Sampling.** Temperature 0.01, top-p 0.8, top-k 20, repetition penalty 1.05, seed 42, at most
   256 new tokens. The system prompt asks for exactly one JSON object with `name` and `parameters`.
-- **Order and preregistration.** Every run follows a plan whose git tag predates its data (see
-  `registration_tag` per archive in the manifest). Development runs came first. Cutoffs were frozen
+- **Order and preregistration.** Every run of Pairs A, B, C and N1 follows a plan whose git tag
+  predates its data (see `registration_tag` per archive in the manifest). The original study ran
+  at the project revision recorded in its manifest, before git tags were used. Development runs came first. Cutoffs were frozen
   and tagged before any evaluation call. Evaluation results were not viewed before their plan was
   tagged.
 - **Model revisions.** Pinned Hugging Face revisions. Each run's `manifest.json` (listed under

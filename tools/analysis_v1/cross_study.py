@@ -11,16 +11,18 @@ Per BFCL arm, over exposed recoverable episodes (fault-macro, as registered):
   headroom     oracle - matched random: what a perfect router would add over random referral
   capture      (gate - matched random) / headroom
   rescuable    small retry fails and the fallback succeeds
-For Pairs A, B and C the per-episode rows are committed, so headroom, capture and rescuable get
-2,000 paired group-bootstrap intervals (seed 42, the registered group list). The original study's
-per-episode archive is not in the repository (its SHA-256 is pinned in its summary), so it gets
-point estimates only, recomputed from the committed per-fault counts.
+Every study's per-episode rows are committed, so headroom, capture and rescuable get 2,000 paired
+group-bootstrap intervals (seed 42, the registered group list). The original study's rows come
+from its archive (docs/evidence/original), which must match the SHA-256 its pinned summary
+recorded and must contain that same summary.
 
 It also copies, unchanged, the earlier RobustBench-TC post-fault results (held-out v1; a different
 endpoint, panel and bootstrap seed 1729) so the paper has one source for every earlier study.
 """
 
 import argparse
+import json
+import zipfile
 from pathlib import Path
 
 from tools.analysis_v1.cost_analysis import bootstrap, macro
@@ -36,6 +38,7 @@ TOLERANCE = 1e-12
 # Files without a committed sidecar are pinned here (SHA-256 of the committed bytes).
 ORIGINAL = EVIDENCE / "bfcl_evaluation_v1.json"
 ORIGINAL_SHA256 = "8880541c1a4f5bba4fd118d13515cf2e1b249a9e7857a0219ebdc89237c1c532"
+ARCHIVE = EVIDENCE / "original/uqroute_bfcl_evaluation.zip"
 HELD_OUT = EVIDENCE / "held_out_summary_metrics_v1.json"
 HELD_OUT_SHA256 = "faf33c02b6ff5596a7e4ba6137c44788297536ed6aff31e824865bba465d0535"
 
@@ -133,31 +136,31 @@ def row_metrics(records):
     return {f"{p}.success": v for p, v in rates.items()} | derived(rates)
 
 
-def original_study(study):
+def original_archive():
+    """The original study's committed archive: its sidecar must match the SHA-256 that the
+    pinned summary recorded, and its own summary must equal the pinned one."""
+    sidecar = ARCHIVE.with_suffix(ARCHIVE.suffix + ".sha256")
+    digest = run.digest(ARCHIVE.read_bytes())
+    if sidecar.read_text(encoding="utf-8") != f"{digest}  {ARCHIVE.name}\n":
+        raise ValueError(f"{ARCHIVE.name}: sidecar does not match the archive")
     summary = pinned(ORIGINAL, ORIGINAL_SHA256)
-    arms = {}
-    for arm in study["arms"]:
-        rates = summary_rates(summary, arm)
-        gate = registered(summary, arm)
-        arms[arm] = {
-            "exposed": sum(v["exposed"] for v in summary["by_arm_and_fault"][arm].values()),
-            "rates": rates,
-            "registered_gate_minus_matched_random": gate,
-            "derived": derived(rates, gate["estimate"]),
-            "intervals": None,
-            "intervals_note": "per-episode archive not committed; point estimates only",
-        }
-    return {"archive_sha256": summary["archive"]["sha256"], "arms": arms}
+    if digest != summary["archive"]["sha256"]:
+        raise ValueError(f"{ARCHIVE.name}: not the archive the pinned summary was scored from")
+    with zipfile.ZipFile(ARCHIVE) as archive:
+        inner = json.loads(archive.read("transient-summary.json"))
+        rows = json.loads(archive.read("transient-rows.json"))
+    for key in ("fault_macro_rates", "paired_primary_intervals", "by_arm_and_fault"):
+        if inner[key] != summary[key]:
+            raise ValueError(f"{ARCHIVE.name}: its {key} differs from the pinned summary")
+    return summary, rows
 
 
-def replication(study):
-    folder = EVIDENCE / study["folder"]
-    summary_path = folder / "bfcl-summary.json"
-    rows_path = folder / "bfcl-rows.json"
-    verified_digest(summary_path)
-    verified_digest(rows_path)
-    summary = run.read(summary_path)
-    rows = run.read(rows_path)
+def original_study(study):
+    summary, rows = original_archive()
+    return {"archive_sha256": summary["archive"]["sha256"], "arms": arms_from(study, summary, rows)}
+
+
+def arms_from(study, summary, rows):
     groups = {r["group"] for r in rows}
     arms = {}
     for arm in study["arms"]:
@@ -175,7 +178,16 @@ def replication(study):
             "derived": derived(rates, gate["estimate"]),
             "intervals": {k: v for k, v in intervals.items() if not k.endswith(".success")},
         }
-    return {"arms": arms}
+    return arms
+
+
+def replication(study):
+    folder = EVIDENCE / study["folder"]
+    summary_path = folder / "bfcl-summary.json"
+    rows_path = folder / "bfcl-rows.json"
+    verified_digest(summary_path)
+    verified_digest(rows_path)
+    return {"arms": arms_from(study, run.read(summary_path), run.read(rows_path))}
 
 
 def robustbench_tc():

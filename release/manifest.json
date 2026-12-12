@@ -49,6 +49,26 @@
       "split": "evaluation",
       "study": "N1 stripped error text"
     },
+    "original-eval": {
+      "bytes": 13274395,
+      "calls": 1762,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen2.5-7B-Instruct": 78,
+        "bfcl|transient|continuation|Qwen/Qwen2.5-7B-Instruct": 244,
+        "bfcl|transient|fallback|Qwen/Qwen2.5-14B-Instruct-AWQ": 720,
+        "bfcl|transient|small|Qwen/Qwen2.5-7B-Instruct": 720
+      },
+      "models": [
+        "Qwen/Qwen2.5-7B-Instruct",
+        "Qwen/Qwen2.5-14B-Instruct-AWQ"
+      ],
+      "path": "docs/evidence/original/uqroute_bfcl_evaluation.zip",
+      "registration_tag": "project revision feb557341a9b97d88699beb9a066cae28fc29048 (before git tags)",
+      "scored_files": {},
+      "sha256": "fe4ff05b73c3a1f0f9bdae080e47a563b232a1e891a598b30d52b4aaf9513a6e",
+      "split": "evaluation",
+      "study": "Original study (results v1)"
+    },
     "pairA-dev": {
       "bytes": 4088310,
       "calls": 577,
@@ -206,10 +226,12 @@
   "loader": "tools/release/calls.py",
   "name": "uqroute-tc-calls-v1",
   "record_checksums": "each calls/<key>.json in an archive has a calls/<key>.json.sha256",
-  "total_calls": 7066,
+  "total_calls": 8828,
   "unique_calls": {
     "by_model": {
+      "Qwen/Qwen2.5-14B-Instruct-AWQ": 720,
       "Qwen/Qwen2.5-72B-Instruct-AWQ": 824,
+      "Qwen/Qwen2.5-7B-Instruct": 1042,
       "Qwen/Qwen3-32B-AWQ": 1476,
       "Qwen/Qwen3-8B": 2107,
       "google/gemma-3-27b-it": 388,
@@ -221,6 +243,6 @@
       "pairA-eval+pairC-eval": 968,
       "pairA-eval+pairC-eval+n1-eval": 266
     },
-    "total": 5488
+    "total": 7250
   }
 }

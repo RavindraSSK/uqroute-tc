@@ -83,7 +83,7 @@ def test_committed_result_matches_registered_gains():
     assert original["exposed"] == 304
     gain = original["registered_gate_minus_matched_random"]["estimate"]
     assert gain == pytest.approx(0.027517704370197443)
-    assert original["intervals"] is None
+    assert original["intervals"]["headroom.oracle_minus_matched_random"]["ci95"][0] > 0
     c = result["studies"]["C"]["arms"]["original"]
     assert c["intervals"]["capture"]["ci95"][0] > 0
     assert set(result["studies"]) == {"original", "A", "B", "C"}

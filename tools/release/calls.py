@@ -28,6 +28,13 @@ EVIDENCE = ROOT / "docs/evidence"
 
 # id: archive, split, study, small model, fallback model, registration tag of the plan it ran under
 ARCHIVES = {
+    "original-eval": {
+        "path": EVIDENCE / "original/uqroute_bfcl_evaluation.zip",
+        "split": "evaluation",
+        "study": "Original study (results v1)",
+        "models": ["Qwen/Qwen2.5-7B-Instruct", "Qwen/Qwen2.5-14B-Instruct-AWQ"],
+        "tag": "project revision feb557341a9b97d88699beb9a066cae28fc29048 (before git tags)",
+    },
     "pairA-dev": {
         "path": EVIDENCE / "amendment6/dev/A/A-calls.zip",
         "split": "development",
@@ -143,14 +150,27 @@ def flatten(archive_id, saved, keep_logprobs=False):
 
 
 def records(path, archive_id=None, verify=True, keep_logprobs=False):
-    """Yield one flat record per saved call, in key order; verify each record's sidecar."""
+    """Yield one flat record per saved call (calls/*.json), in key order.
+
+    Archives that carry a .sha256 sidecar per record have each record checked; an archive
+    written before per-record sidecars existed (the original study) is checked as a whole
+    against its committed archive sidecar instead."""
     path = Path(path)
     archive_id = archive_id or path.stem
     with zipfile.ZipFile(path) as archive:
-        names = sorted(n for n in archive.namelist() if n.endswith(".json"))
+        members = set(archive.namelist())
+        names = sorted(n for n in members if n.startswith("calls/") and n.endswith(".json"))
+        per_record = any(n + ".sha256" in members for n in names)
+        if verify and not per_record:
+            sidecar = path.with_suffix(path.suffix + ".sha256")
+            expected = f"{sha256(path.read_bytes())}  {path.name}\n"
+            if not sidecar.is_file() or sidecar.read_text(encoding="utf-8") != expected:
+                raise ValueError(
+                    f"{path.name}: no per-record sidecars and no matching archive sidecar"
+                )
         for name in names:
             data = archive.read(name)
-            if verify:
+            if verify and per_record:
                 expected = f"{sha256(data)}  {Path(name).name}\n".encode()
                 if archive.read(name + ".sha256") != expected:
                     raise ValueError(f"{path.name}:{name}: record checksum does not match")

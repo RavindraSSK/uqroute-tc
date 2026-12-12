@@ -60,7 +60,7 @@ def test_records_verify_each_sidecar(tmp_path):
 def test_committed_manifest_is_current():
     value = build.manifest()
     assert build.MANIFEST.read_text(encoding="utf-8") == build.render(value)
-    assert value["total_calls"] == 7066 and value["unique_calls"]["total"] == 5488
+    assert value["total_calls"] == 8828 and value["unique_calls"]["total"] == 7250
 
 
 def test_bundle_is_deterministic(tmp_path, monkeypatch):

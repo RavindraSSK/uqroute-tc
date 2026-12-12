@@ -36,8 +36,43 @@
             "fallback_minus_small": 0.049342105263157854,
             "rescuable": 0.09868421052631582
           },
-          "intervals": null,
-          "intervals_note": "per-episode archive not committed; point estimates only"
+          "intervals": {
+            "gate_minus_matched_random": {
+              "estimate": 0.027517704370197404,
+              "ci95": [
+                0.005077776719050964,
+                0.052729735685068
+              ]
+            },
+            "headroom.oracle_minus_matched_random": {
+              "estimate": 0.060412441212302714,
+              "ci95": [
+                0.02968954942639146,
+                0.09634567676465189
+              ]
+            },
+            "capture": {
+              "estimate": 0.4554973084682026,
+              "ci95": [
+                0.11985977851379148,
+                0.7091873190177129
+              ]
+            },
+            "fallback_minus_small": {
+              "estimate": 0.049342105263157854,
+              "ci95": [
+                -0.006172839506172867,
+                0.10576923076923073
+              ]
+            },
+            "rescuable": {
+              "estimate": 0.09868421052631582,
+              "ci95": [
+                0.0576923076923076,
+                0.14610389610389607
+              ]
+            }
+          }
         },
         "structured": {
           "exposed": 304,
@@ -64,8 +99,43 @@
             "fallback_minus_small": 0.10855263157894735,
             "rescuable": 0.17434210526315785
           },
-          "intervals": null,
-          "intervals_note": "per-episode archive not committed; point estimates only"
+          "intervals": {
+            "gate_minus_matched_random": {
+              "estimate": 0.028640927977839348,
+              "ci95": [
+                -0.00023817455029973011,
+                0.058020050125313305
+              ]
+            },
+            "headroom.oracle_minus_matched_random": {
+              "estimate": 0.08785145429362884,
+              "ci95": [
+                0.060039819944598394,
+                0.1170429362880886
+              ]
+            },
+            "capture": {
+              "estimate": 0.32601541099264925,
+              "ci95": [
+                -0.0037773727448016958,
+                0.6231201086760517
+              ]
+            },
+            "fallback_minus_small": {
+              "estimate": 0.10855263157894735,
+              "ci95": [
+                0.04166666666666674,
+                0.17763157894736836
+              ]
+            },
+            "rescuable": {
+              "estimate": 0.17434210526315785,
+              "ci95": [
+                0.1233333333333333,
+                0.23026315789473684
+              ]
+            }
+          }
         }
       }
     },

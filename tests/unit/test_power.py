@@ -44,4 +44,4 @@ def test_committed_panel_reproduces_registered_intervals():
     a = result["studies"]["A"]["original:gate-matched_random"]
     assert a["exposed_groups"] == 77 and a["draws"] == 2000
     assert 0.015 < a["mde80"] < 0.025
-    assert "se_note" in result["studies"]["original"]["original:gate-matched_random"]
+    assert result["studies"]["original"]["original:gate-matched_random"]["draws"] == 2000

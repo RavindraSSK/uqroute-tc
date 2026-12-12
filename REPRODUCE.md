@@ -50,7 +50,7 @@ results were known and say so in their output.
 
 ## Data release
 
-Every saved model call (7,066 records, 5,488 unique) is described in
+Every saved model call (8,828 records, 7,250 unique, including the original study's archive) is described in
 [`release/DATASHEET.md`](release/DATASHEET.md) and listed with checksums in
 [`release/manifest.json`](release/manifest.json). `python -m tools.release.build --check`
 re-verifies every record and fails if the manifest is stale; `--bundle dist` writes a

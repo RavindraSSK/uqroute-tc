@@ -14,8 +14,8 @@ hybrid - gate), per arm:
   groups_for_observed
                case groups the same design would need for 80% power at the observed difference,
                assuming se shrinks as 1/sqrt(groups): groups * (mde80 / observed)^2
-The original Qwen2.5-7B -> 14B study has no committed per-episode rows, so its se is approximated
-from the committed interval as width / (2 * 1.96) and marked as such.
+The original Qwen2.5-7B -> 14B study is rebuilt the same way from the rows in its committed
+archive (docs/evidence/original), and must reproduce its committed intervals exactly too.
 """
 
 import argparse
@@ -24,7 +24,7 @@ from collections import defaultdict
 from pathlib import Path
 from random import Random
 
-from tools.analysis_v1.cross_study import ORIGINAL, ORIGINAL_SHA256, pinned
+from tools.analysis_v1.cross_study import original_archive
 from tools.bfcl_recovery_v1 import run
 from tools.bfcl_recovery_v1.simulator import RECOVERABLE, TERMINAL
 from tools.modal_runner.dev_plan import verified_digest
@@ -81,13 +81,7 @@ def power_summary(observed, se, groups):
     return out
 
 
-def replication(folder, arms):
-    rows_path = EVIDENCE / folder / "bfcl-rows.json"
-    summary_path = EVIDENCE / folder / "bfcl-summary.json"
-    verified_digest(rows_path)
-    verified_digest(summary_path)
-    rows = run.read(rows_path)
-    registered = run.read(summary_path)["paired_primary_intervals"]
+def contrasts(rows, registered, arms, label):
     out = {}
     for arm in arms:
         for treatment, comparison in CONTRASTS:
@@ -98,7 +92,7 @@ def replication(folder, arms):
             saved = registered[key]["overall"]
             if observed != saved["difference"] or interval != saved["interval"]:
                 raise ValueError(
-                    f"{folder} {key}: rebuilt draws do not reproduce the registered interval"
+                    f"{label} {key}: rebuilt draws do not reproduce the registered interval"
                 )
             out[key] = {
                 "observed": observed,
@@ -109,28 +103,21 @@ def replication(folder, arms):
     return out
 
 
-def original_study():
-    """Same 78 cases as the replications; their group map comes from Pair A's committed rows."""
-    summary = pinned(ORIGINAL, ORIGINAL_SHA256)
-    rows_path = EVIDENCE / "amendment6/eval/A/bfcl-rows.json"
+def replication(folder, arms):
+    rows_path = EVIDENCE / folder / "bfcl-rows.json"
+    summary_path = EVIDENCE / folder / "bfcl-summary.json"
     verified_digest(rows_path)
-    group_of = {r["case_id"]: r["group"] for r in run.read(rows_path)}
-    if set(summary["case_ids"]) != set(group_of):
-        raise ValueError("the original study's cases are not the replication panel")
-    groups = len({group_of[c] for c in summary["case_ids"]})
-    out = {}
-    for arm in ("original", "structured"):
-        for treatment, comparison in CONTRASTS:
-            key = f"{arm}:{treatment}-{comparison}"
-            saved = summary["paired_primary_intervals"][key]["overall"]
-            lo, hi = saved["interval"]
-            out[key] = {
-                "observed": saved["difference"],
-                "ci95": saved["interval"],
-                "exposed_groups": groups,
-                "se_note": "approximated from the committed interval: width / (2 * 1.96)",
-            } | power_summary(saved["difference"], (hi - lo) / (2 * Z_ALPHA), groups)
-    return out
+    verified_digest(summary_path)
+    registered = run.read(summary_path)["paired_primary_intervals"]
+    return contrasts(run.read(rows_path), registered, arms, folder)
+
+
+def original_study():
+    """Same draws as the replications, from the original archive's committed rows."""
+    summary, rows = original_archive()
+    return contrasts(
+        rows, summary["paired_primary_intervals"], ("original", "structured"), "original"
+    )
 
 
 def analyse():
