@@ -1,0 +1,97 @@
+{
+  "study": "amendment9_changed_call_v1",
+  "split": "development",
+  "arm": "original",
+  "fault": "interface_change",
+  "plan": {
+    "pair": "A",
+    "arm": "original",
+    "source_arm": "A.BFCL.original",
+    "fault": "interface_change",
+    "models": {
+      "small": "qwen8b",
+      "fallback": "qwen32b"
+    },
+    "profiles": {
+      "small": {
+        "model_id": "Qwen/Qwen3-8B",
+        "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+        "dtype": "float16"
+      },
+      "fallback": {
+        "model_id": "Qwen/Qwen3-32B-AWQ",
+        "model_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+        "tokenizer_revision": "0499c3ac83fdef8810b907a23894ba91e95eddd8",
+        "dtype": "float16"
+      }
+    },
+    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "setting": "transient",
+    "cutoff": {
+      "gate": 2.466010882358205e-05,
+      "hybrid": 3.7620758119771833e-06
+    },
+    "cutoff_sha256": "f0f970d92b27c6e58155808e6bbbe068a8b4ccda795b554ab7b701950d362b1f",
+    "dev_run_manifest_sha256": "421a93070dc5da9c59331787d58b8eb9312f8f7bf3e71bef2a40130a11a91fd4",
+    "planned_requests": {
+      "development": {
+        "small": 40,
+        "fallback": 40
+      },
+      "evaluation": {
+        "small": 156,
+        "fallback": 156
+      }
+    },
+    "projected_seconds": {
+      "development": {
+        "small": 212.60032621999977,
+        "fallback": 354.45494996099967
+      },
+      "evaluation": {
+        "small": 318.37987303999915,
+        "fallback": 720.7037305449986
+      }
+    },
+    "total_projected_seconds": 1606.1388797659972,
+    "freeze_tag": "prereg-amendment-9"
+  },
+  "case_ids": [
+    "multi_turn_base_102",
+    "multi_turn_base_103",
+    "multi_turn_base_109",
+    "multi_turn_base_111",
+    "multi_turn_base_114",
+    "multi_turn_base_115",
+    "multi_turn_base_116",
+    "multi_turn_base_131",
+    "multi_turn_base_138",
+    "multi_turn_base_141",
+    "multi_turn_base_144",
+    "multi_turn_base_154",
+    "multi_turn_base_164",
+    "multi_turn_base_166",
+    "multi_turn_base_167",
+    "multi_turn_base_17",
+    "multi_turn_base_191",
+    "multi_turn_base_42",
+    "multi_turn_base_88",
+    "multi_turn_base_9"
+  ],
+  "panel_sha256": "2c365fbe46ce4eca84b310e3e6be2063de0113b0aa06a433594fb31cf7863b21",
+  "bfcl_wheel_sha256": "3bb6dfa5f0c68ad403c9ec50b00db2bb3b4cc9b38ab1ff33f48fe30d853d3a0a",
+  "image": "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90",
+  "sampling": {
+    "temperature": 0.01,
+    "top_p": 0.8,
+    "top_k": 20,
+    "repetition_penalty": 1.05,
+    "seed": 42,
+    "max_tokens": 256,
+    "logprobs": true,
+    "top_logprobs": 5
+  },
+  "freeze_commit": "59be41ce0abb073c5ad5ed38b316a3591535887d",
+  "project_revision": "72655e1eec8035b3fec6495840e6f7940ae77f80"
+}

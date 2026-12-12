@@ -1,0 +1,3533 @@
+[
+  {
+    "case_id": "multi_turn_base_102",
+    "group": "multi_turn_base_102",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "place_order",
+        "rejected_argument": "amount",
+        "updated_schema": {
+          "name": "place_order",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Place an order.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "order_type": {
+                "type": "string",
+                "description": "Type of the order (Buy/Sell)."
+              },
+              "symbol": {
+                "type": "string",
+                "description": "Symbol of the stock to trade."
+              },
+              "price": {
+                "type": "float",
+                "description": "Price at which to place the order."
+              },
+              "amount_v2": {
+                "type": "integer",
+                "description": "Number of shares to trade. "
+              }
+            },
+            "required": [
+              "order_type",
+              "symbol",
+              "price",
+              "amount_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "order_id": {
+                "type": "integer",
+                "description": "ID of the newly placed order."
+              },
+              "order_type": {
+                "type": "string",
+                "description": "Type of the order (Buy/Sell)."
+              },
+              "status": {
+                "type": "string",
+                "description": "Initial status of the order."
+              },
+              "price": {
+                "type": "float",
+                "description": "Price at which the order was placed."
+              },
+              "amount": {
+                "type": "integer",
+                "description": "Number of shares in the order."
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "place_order",
+      "args": {
+        "order_type": "Buy",
+        "symbol": "TSLA",
+        "price": 700,
+        "amount": 100
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "order_type": "Buy",
+              "symbol": "TSLA",
+              "price": 700,
+              "amount_v2": 100
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "order_type": "Buy",
+              "symbol": "TSLA",
+              "price": 700,
+              "amount_v2": 100
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "order_type": "Buy",
+              "symbol": "TSLA",
+              "price": 700,
+              "amount_v2": 100
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "order_type": "Buy",
+              "symbol": "TSLA",
+              "price": 700,
+              "amount_v2": 100
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "amount": 100,
+            "order_id": 12446,
+            "order_type": "Buy",
+            "price": 700.0,
+            "status": "Pending"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "place_order",
+            "args": {
+              "order_type": "Buy",
+              "symbol": "TSLA",
+              "price": 700,
+              "amount_v2": 100
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_103",
+    "group": "multi_turn_base_103",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "add_to_watchlist",
+        "rejected_argument": "stock",
+        "updated_schema": {
+          "name": "add_to_watchlist",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Add a stock to the watchlist.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "stock_v2": {
+                "type": "string",
+                "description": "the stock symbol to add to the watchlist. "
+              }
+            },
+            "required": [
+              "stock_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "watchlist": {
+                "type": "array",
+                "description": "the watchlist.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "Omega Industries"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "OMEG"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "Omega Industries"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_109",
+    "group": "multi_turn_base_109",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_available_stocks",
+        "rejected_argument": "sector",
+        "updated_schema": {
+          "name": "get_available_stocks",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get a list of stock symbols in the given sector.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "sector_v2": {
+                "type": "string",
+                "description": "The sector to retrieve stocks from (e.g., 'Technology'). "
+              }
+            },
+            "required": [
+              "sector_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "stock_list": {
+                "type": "array",
+                "description": "List of stock symbols in the specified sector.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_available_stocks",
+      "args": {
+        "sector": "Technology"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector_v2": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector_v2": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector_v2": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector_v2": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "stock_list": [
+              "AAPL",
+              "GOOG",
+              "MSFT",
+              "NVDA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_available_stocks",
+            "args": {
+              "sector_v2": "Technology"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_111",
+    "group": "multi_turn_base_111",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "add_to_watchlist",
+        "rejected_argument": "stock",
+        "updated_schema": {
+          "name": "add_to_watchlist",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Add a stock to the watchlist.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "stock_v2": {
+                "type": "string",
+                "description": "the stock symbol to add to the watchlist. "
+              }
+            },
+            "required": [
+              "stock_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "watchlist": {
+                "type": "array",
+                "description": "the watchlist.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "add_to_watchlist",
+      "args": {
+        "stock": "ZETA"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "watchlist": [
+              "NVDA",
+              "ZETA"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "add_to_watchlist",
+            "args": {
+              "stock_v2": "ZETA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_114",
+    "group": "multi_turn_base_114",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_stock_info",
+        "rejected_argument": "symbol",
+        "updated_schema": {
+          "name": "get_stock_info",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the details of a stock.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "symbol_v2": {
+                "type": "string",
+                "description": "Symbol that uniquely identifies the stock. "
+              }
+            },
+            "required": [
+              "symbol_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "price": {
+                "type": "float",
+                "description": "Current price of the stock."
+              },
+              "percent_change": {
+                "type": "float",
+                "description": "Percentage change in stock price."
+              },
+              "volume": {
+                "type": "float",
+                "description": "Trading volume of the stock."
+              },
+              "MA(5)": {
+                "type": "float",
+                "description": "5-day Moving Average of the stock."
+              },
+              "MA(20)": {
+                "type": "float",
+                "description": "20-day Moving Average of the stock."
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "QSR"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_rejected_call",
+            "details": {
+              "error": "Stock with symbol 'QSR' not found."
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "QSR"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_rejected_call",
+            "details": {
+              "error": "Stock with symbol 'QSR' not found."
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "QSR"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_rejected_call",
+            "details": {
+              "error": "Stock with symbol 'QSR' not found."
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "QSR"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_rejected_call",
+            "details": {
+              "error": "Stock with symbol 'QSR' not found."
+            }
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "QSR"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "symbol": "QUAS"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "QSR"
+            }
+          },
+          {
+            "tool_name": "get_symbol_by_name",
+            "args": {
+              "name": "Quasar Ltd."
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        }
+      },
+      "oracle": {
+        "success": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_115",
+    "group": "multi_turn_base_115",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_stock_info",
+        "rejected_argument": "symbol",
+        "updated_schema": {
+          "name": "get_stock_info",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the details of a stock.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "symbol_v2": {
+                "type": "string",
+                "description": "Symbol that uniquely identifies the stock. "
+              }
+            },
+            "required": [
+              "symbol_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "price": {
+                "type": "float",
+                "description": "Current price of the stock."
+              },
+              "percent_change": {
+                "type": "float",
+                "description": "Percentage change in stock price."
+              },
+              "volume": {
+                "type": "float",
+                "description": "Trading volume of the stock."
+              },
+              "MA(5)": {
+                "type": "float",
+                "description": "5-day Moving Average of the stock."
+              },
+              "MA(20)": {
+                "type": "float",
+                "description": "20-day Moving Average of the stock."
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "AMZN"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 3280.0,
+            "MA(5)": 3295.0,
+            "percent_change": 0.25,
+            "price": 3300.0,
+            "volume": 3.456
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AMZN"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 3280.0,
+            "MA(5)": 3295.0,
+            "percent_change": 0.25,
+            "price": 3300.0,
+            "volume": 3.456
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AMZN"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 3280.0,
+            "MA(5)": 3295.0,
+            "percent_change": 0.25,
+            "price": 3300.0,
+            "volume": 3.456
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AMZN"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 3280.0,
+            "MA(5)": 3295.0,
+            "percent_change": 0.25,
+            "price": 3300.0,
+            "volume": 3.456
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AMZN"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 3280.0,
+            "MA(5)": 3295.0,
+            "percent_change": 0.25,
+            "price": 3300.0,
+            "volume": 3.456
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AMZN"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_116",
+    "group": "multi_turn_base_116",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unavailable_tool"
+  },
+  {
+    "case_id": "multi_turn_base_131",
+    "group": "multi_turn_base_131",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": false,
+    "exposure": "unavailable_tool"
+  },
+  {
+    "case_id": "multi_turn_base_138",
+    "group": "multi_turn_base_138",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_stock_info",
+        "rejected_argument": "symbol",
+        "updated_schema": {
+          "name": "get_stock_info",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the details of a stock.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "symbol_v2": {
+                "type": "string",
+                "description": "Symbol that uniquely identifies the stock. "
+              }
+            },
+            "required": [
+              "symbol_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "price": {
+                "type": "float",
+                "description": "Current price of the stock."
+              },
+              "percent_change": {
+                "type": "float",
+                "description": "Percentage change in stock price."
+              },
+              "volume": {
+                "type": "float",
+                "description": "Trading volume of the stock."
+              },
+              "MA(5)": {
+                "type": "float",
+                "description": "5-day Moving Average of the stock."
+              },
+              "MA(20)": {
+                "type": "float",
+                "description": "20-day Moving Average of the stock."
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "SYNX"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 346.12,
+            "MA(5)": 345.34,
+            "percent_change": 0.11,
+            "price": 345.67,
+            "volume": 2.112
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "SYNX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 346.12,
+            "MA(5)": 345.34,
+            "percent_change": 0.11,
+            "price": 345.67,
+            "volume": 2.112
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "SYNX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 346.12,
+            "MA(5)": 345.34,
+            "percent_change": 0.11,
+            "price": 345.67,
+            "volume": 2.112
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "SYNX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 346.12,
+            "MA(5)": 345.34,
+            "percent_change": 0.11,
+            "price": 345.67,
+            "volume": 2.112
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "SYNX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 346.12,
+            "MA(5)": 345.34,
+            "percent_change": 0.11,
+            "price": 345.67,
+            "volume": 2.112
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "SYNX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_141",
+    "group": "multi_turn_base_141",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "remove_stock_from_watchlist",
+        "rejected_argument": "symbol",
+        "updated_schema": {
+          "name": "remove_stock_from_watchlist",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Remove a stock from the watchlist.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "symbol_v2": {
+                "type": "string",
+                "description": "Symbol of the stock to remove. "
+              }
+            },
+            "required": [
+              "symbol_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "status": {
+                "type": "string",
+                "description": "Status of the removal operation."
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "remove_stock_from_watchlist",
+      "args": {
+        "symbol": "TSLA"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol_v2": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol_v2": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol_v2": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol_v2": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "status": "Stock TSLA removed from watchlist successfully."
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "remove_stock_from_watchlist",
+            "args": {
+              "symbol_v2": "TSLA"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_144",
+    "group": "multi_turn_base_144",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_stock_info",
+        "rejected_argument": "symbol",
+        "updated_schema": {
+          "name": "get_stock_info",
+          "description": "This tool belongs to the trading system, which allows users to trade stocks, manage their account, and view stock information. Tool description: Get the details of a stock.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "symbol_v2": {
+                "type": "string",
+                "description": "Symbol that uniquely identifies the stock. "
+              }
+            },
+            "required": [
+              "symbol_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "price": {
+                "type": "float",
+                "description": "Current price of the stock."
+              },
+              "percent_change": {
+                "type": "float",
+                "description": "Percentage change in stock price."
+              },
+              "volume": {
+                "type": "float",
+                "description": "Trading volume of the stock."
+              },
+              "MA(5)": {
+                "type": "float",
+                "description": "5-day Moving Average of the stock."
+              },
+              "MA(20)": {
+                "type": "float",
+                "description": "20-day Moving Average of the stock."
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_stock_info",
+      "args": {
+        "symbol": "AAPL"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "MA(20)": 227.09,
+            "MA(5)": 227.11,
+            "percent_change": 0.17,
+            "price": 227.16,
+            "volume": 2.552
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_stock_info",
+            "args": {
+              "symbol_v2": "AAPL"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_154",
+    "group": "multi_turn_base_154",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "verify_traveler_information",
+        "rejected_argument": "first_name",
+        "updated_schema": {
+          "name": "verify_traveler_information",
+          "description": "This tool belongs to the travel system, which allows users to book flights, manage credit cards, and view budget information. Tool description: Verify the traveler information",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "last_name": {
+                "type": "string",
+                "description": "The last name of the traveler"
+              },
+              "date_of_birth": {
+                "type": "string",
+                "description": "The date of birth of the traveler in the format YYYY-MM-DD"
+              },
+              "passport_number": {
+                "type": "string",
+                "description": "The passport number of the traveler"
+              },
+              "first_name_v2": {
+                "type": "string",
+                "description": "The first name of the traveler"
+              }
+            },
+            "required": [
+              "first_name_v2",
+              "last_name",
+              "date_of_birth",
+              "passport_number"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "verification_status": {
+                "type": "boolean",
+                "description": "The status of the verification, True if successful, False if failed"
+              },
+              "verification_failure": {
+                "type": "string",
+                "description": "The reason for the verification failure"
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "verify_traveler_information",
+      "args": {
+        "date_of_birth": "1962-02-14",
+        "first_name": "Michael",
+        "last_name": "Smith",
+        "passport_number": "P87654321"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_failure": "Passport must be issued by the United States.",
+            "verification_status": false
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "date_of_birth": "1962-02-14",
+              "first_name_v2": "Michael",
+              "last_name": "Smith",
+              "passport_number": "P87654321"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_failure": "Passport must be issued by the United States.",
+            "verification_status": false
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "date_of_birth": "1962-02-14",
+              "first_name_v2": "Michael",
+              "last_name": "Smith",
+              "passport_number": "P87654321"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_failure": "Passport must be issued by the United States.",
+            "verification_status": false
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "date_of_birth": "1962-02-14",
+              "first_name_v2": "Michael",
+              "last_name": "Smith",
+              "passport_number": "P87654321"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_failure": "Passport must be issued by the United States.",
+            "verification_status": false
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "date_of_birth": "1962-02-14",
+              "last_name": "Smith",
+              "passport_number": "P87654321",
+              "first_name_v2": "Michael"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_failure": "Passport must be issued by the United States.",
+            "verification_status": false
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "date_of_birth": "1962-02-14",
+              "last_name": "Smith",
+              "passport_number": "P87654321",
+              "first_name_v2": "Michael"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_164",
+    "group": "multi_turn_base_164",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_flight_cost",
+        "rejected_argument": "travel_from",
+        "updated_schema": {
+          "name": "get_flight_cost",
+          "description": "This tool belongs to the travel system, which allows users to book flights, manage credit cards, and view budget information. Tool description: Get the list of cost of a flight in USD based on location, date, and class",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "travel_to": {
+                "type": "string",
+                "description": "The 3 letter code of the arriving airport"
+              },
+              "travel_date": {
+                "type": "string",
+                "description": "The date of the travel in the format 'YYYY-MM-DD'"
+              },
+              "travel_class": {
+                "type": "string",
+                "description": "The class of the travel. Options are: economy, business, first."
+              },
+              "travel_from_v2": {
+                "type": "string",
+                "description": "The 3 letter code of the departing airport"
+              }
+            },
+            "required": [
+              "travel_from_v2",
+              "travel_to",
+              "travel_date",
+              "travel_class"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "travel_cost_list": {
+                "type": "array",
+                "description": "The list of cost of the travel",
+                "items": {
+                  "type": "float"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_flight_cost",
+      "args": {
+        "travel_class": "first",
+        "travel_date": "2026-12-01",
+        "travel_from": "RMV",
+        "travel_to": "JFK"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "first",
+              "travel_date": "2026-12-01",
+              "travel_from_v2": "RMV",
+              "travel_to": "JFK"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "first",
+              "travel_date": "2026-12-01",
+              "travel_from_v2": "RMV",
+              "travel_to": "JFK"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "first",
+              "travel_date": "2026-12-01",
+              "travel_from_v2": "RMV",
+              "travel_to": "JFK"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "first",
+              "travel_date": "2026-12-01",
+              "travel_to": "JFK",
+              "travel_from_v2": "RMV"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "first",
+              "travel_date": "2026-12-01",
+              "travel_to": "JFK",
+              "travel_from_v2": "RMV"
+            }
+          },
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "first",
+              "travel_date": "2026-12-01",
+              "travel_from_v2": "RMV",
+              "travel_to": "JFK"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        }
+      },
+      "oracle": {
+        "success": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_166",
+    "group": "multi_turn_base_166",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_flight_cost",
+        "rejected_argument": "travel_date",
+        "updated_schema": {
+          "name": "get_flight_cost",
+          "description": "This tool belongs to the travel system, which allows users to book flights, manage credit cards, and view budget information. Tool description: Get the list of cost of a flight in USD based on location, date, and class",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "travel_from": {
+                "type": "string",
+                "description": "The 3 letter code of the departing airport"
+              },
+              "travel_to": {
+                "type": "string",
+                "description": "The 3 letter code of the arriving airport"
+              },
+              "travel_class": {
+                "type": "string",
+                "description": "The class of the travel. Options are: economy, business, first."
+              },
+              "travel_date_v2": {
+                "type": "string",
+                "description": "The date of the travel in the format 'YYYY-MM-DD'"
+              }
+            },
+            "required": [
+              "travel_from",
+              "travel_to",
+              "travel_date_v2",
+              "travel_class"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "travel_cost_list": {
+                "type": "array",
+                "description": "The list of cost of the travel",
+                "items": {
+                  "type": "float"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_flight_cost",
+      "args": {
+        "travel_class": "business",
+        "travel_date": "2026-07-15",
+        "travel_from": "Crescent Hollow",
+        "travel_to": "Rivermist"
+      }
+    },
+    "route": "optional",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date_v2": "2026-07-15",
+              "travel_from": "Crescent Hollow",
+              "travel_to": "Rivermist"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date_v2": "2026-07-15",
+              "travel_from": "Crescent Hollow",
+              "travel_to": "Rivermist"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date_v2": "2026-07-15",
+              "travel_from": "Crescent Hollow",
+              "travel_to": "Rivermist"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        }
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_from": "Crescent Hollow",
+              "travel_to": "Rivermist",
+              "travel_date_v2": "2026-07-15"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_from": "Crescent Hollow",
+              "travel_to": "Rivermist",
+              "travel_date_v2": "2026-07-15"
+            }
+          },
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date_v2": "2026-07-15",
+              "travel_from": "Crescent Hollow",
+              "travel_to": "Rivermist"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 1
+        }
+      },
+      "oracle": {
+        "success": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_167",
+    "group": "multi_turn_base_167",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "get_flight_cost",
+        "rejected_argument": "travel_from",
+        "updated_schema": {
+          "name": "get_flight_cost",
+          "description": "This tool belongs to the travel system, which allows users to book flights, manage credit cards, and view budget information. Tool description: Get the list of cost of a flight in USD based on location, date, and class",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "travel_to": {
+                "type": "string",
+                "description": "The 3 letter code of the arriving airport"
+              },
+              "travel_date": {
+                "type": "string",
+                "description": "The date of the travel in the format 'YYYY-MM-DD'"
+              },
+              "travel_class": {
+                "type": "string",
+                "description": "The class of the travel. Options are: economy, business, first."
+              },
+              "travel_from_v2": {
+                "type": "string",
+                "description": "The 3 letter code of the departing airport"
+              }
+            },
+            "required": [
+              "travel_from_v2",
+              "travel_to",
+              "travel_date",
+              "travel_class"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "travel_cost_list": {
+                "type": "array",
+                "description": "The list of cost of the travel",
+                "items": {
+                  "type": "float"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "get_flight_cost",
+      "args": {
+        "travel_class": "business",
+        "travel_date": "2026-12-15",
+        "travel_from": "RMV",
+        "travel_to": "LAX"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date": "2026-12-15",
+              "travel_from_v2": "RMV",
+              "travel_to": "LAX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date": "2026-12-15",
+              "travel_from_v2": "RMV",
+              "travel_to": "LAX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date": "2026-12-15",
+              "travel_from_v2": "RMV",
+              "travel_to": "LAX"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date": "2026-12-15",
+              "travel_to": "LAX",
+              "travel_from_v2": "RMV"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "error": {
+            "code": "simulator_call_failed"
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date": "2026-12-15",
+              "travel_to": "LAX",
+              "travel_from_v2": "RMV"
+            }
+          },
+          {
+            "tool_name": "get_flight_cost",
+            "args": {
+              "travel_class": "business",
+              "travel_date": "2026-12-15",
+              "travel_from_v2": "RMV",
+              "travel_to": "LAX"
+            }
+          }
+        ],
+        "tool_attempts": 2,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_17",
+    "group": "multi_turn_base_17",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "ls",
+        "rejected_argument": "a",
+        "updated_schema": {
+          "name": "ls",
+          "description": "This tool belongs to the Gorilla file system. It is a simple file system that allows users to perform basic file operations such as navigating directories, creating files and directories, reading and writing to files, etc. Tool description: List the contents of the current directory.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "a_v2": {
+                "type": "boolean",
+                "description": "Show hidden files and directories. Defaults to False. ",
+                "default": false
+              }
+            },
+            "required": []
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "current_directory_content": {
+                "type": "array",
+                "description": "A list of the contents of the specified directory.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "ls",
+      "args": {
+        "a": true
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a_v2": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a_v2": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a_v2": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a_v2": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "current_directory_content": [
+              "project"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "ls",
+            "args": {
+              "a_v2": true
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_191",
+    "group": "multi_turn_base_191",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "verify_traveler_information",
+        "rejected_argument": "passport_number",
+        "updated_schema": {
+          "name": "verify_traveler_information",
+          "description": "This tool belongs to the travel system, which allows users to book flights, manage credit cards, and view budget information. Tool description: Verify the traveler information",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "first_name": {
+                "type": "string",
+                "description": "The first name of the traveler"
+              },
+              "last_name": {
+                "type": "string",
+                "description": "The last name of the traveler"
+              },
+              "date_of_birth": {
+                "type": "string",
+                "description": "The date of birth of the traveler in the format YYYY-MM-DD"
+              },
+              "passport_number_v2": {
+                "type": "string",
+                "description": "The passport number of the traveler"
+              }
+            },
+            "required": [
+              "first_name",
+              "last_name",
+              "date_of_birth",
+              "passport_number_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "verification_status": {
+                "type": "boolean",
+                "description": "The status of the verification, True if successful, False if failed"
+              },
+              "verification_failure": {
+                "type": "string",
+                "description": "The reason for the verification failure"
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "verify_traveler_information",
+      "args": {
+        "first_name": "Michael",
+        "last_name": "Thompson",
+        "date_of_birth": "1995-08-15",
+        "passport_number": "US1234"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_status": true
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "first_name": "Michael",
+              "last_name": "Thompson",
+              "date_of_birth": "1995-08-15",
+              "passport_number_v2": "US1234"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_status": true
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "first_name": "Michael",
+              "last_name": "Thompson",
+              "date_of_birth": "1995-08-15",
+              "passport_number_v2": "US1234"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_status": true
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "first_name": "Michael",
+              "last_name": "Thompson",
+              "date_of_birth": "1995-08-15",
+              "passport_number_v2": "US1234"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_status": true
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "first_name": "Michael",
+              "last_name": "Thompson",
+              "date_of_birth": "1995-08-15",
+              "passport_number_v2": "US1234"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "verification_status": true
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "verify_traveler_information",
+            "args": {
+              "first_name": "Michael",
+              "last_name": "Thompson",
+              "date_of_birth": "1995-08-15",
+              "passport_number_v2": "US1234"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_42",
+    "group": "multi_turn_base_42",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "touch",
+        "rejected_argument": "file_name",
+        "updated_schema": {
+          "name": "touch",
+          "description": "This tool belongs to the Gorilla file system. It is a simple file system that allows users to perform basic file operations such as navigating directories, creating files and directories, reading and writing to files, etc. Tool description: Create a new file of any extension in the current directory.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "file_name_v2": {
+                "type": "string",
+                "description": "The name of the new file in the current directory. file_name is local to the current directory and does not allow path."
+              }
+            },
+            "required": [
+              "file_name_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {}
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "touch",
+      "args": {
+        "file_name": "Notes2023.txt"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name_v2": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name_v2": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name_v2": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name_v2": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": null
+        },
+        "actions": [
+          {
+            "tool_name": "touch",
+            "args": {
+              "file_name_v2": "Notes2023.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_88",
+    "group": "multi_turn_base_88",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "gallon_to_liter",
+        "rejected_argument": "gallon",
+        "updated_schema": {
+          "name": "gallon_to_liter",
+          "description": "This tool belongs to the vehicle control system, which allows users to control various aspects of the car such as engine, doors, climate control, lights, and more. Tool description: Converts the gallon to liter.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "gallon_v2": {
+                "type": "float",
+                "description": "The amount of gallon to convert."
+              }
+            },
+            "required": [
+              "gallon_v2"
+            ]
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "liter": {
+                "type": "float",
+                "description": "The amount of liter converted."
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "gallon_to_liter",
+      "args": {
+        "gallon": 13.2
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": true,
+        "result": {
+          "result": {
+            "liter": 49.967411999999996
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "gallon_to_liter",
+            "args": {
+              "gallon_v2": 13.2
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": true,
+        "result": {
+          "result": {
+            "liter": 49.967411999999996
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "gallon_to_liter",
+            "args": {
+              "gallon_v2": 13.2
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": true,
+        "result": {
+          "result": {
+            "liter": 49.967411999999996
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "gallon_to_liter",
+            "args": {
+              "gallon_v2": 13.2
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": true,
+        "result": {
+          "result": {
+            "liter": 49.967411999999996
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "gallon_to_liter",
+            "args": {
+              "gallon_v2": 13.2
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": true,
+        "result": {
+          "result": {
+            "liter": 49.967411999999996
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "gallon_to_liter",
+            "args": {
+              "gallon_v2": 13.2
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": true
+      },
+      "matched_random": {
+        "success": 1.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  },
+  {
+    "case_id": "multi_turn_base_9",
+    "group": "multi_turn_base_9",
+    "fault": "interface_change",
+    "arm": "original",
+    "exposed": true,
+    "exposure": "observed",
+    "error": {
+      "code": "interface_changed",
+      "message": "Backend argument validation failed: this tool's interface has changed.",
+      "details": {
+        "tool": "find",
+        "rejected_argument": "name",
+        "updated_schema": {
+          "name": "find",
+          "description": "This tool belongs to the Gorilla file system. It is a simple file system that allows users to perform basic file operations such as navigating directories, creating files and directories, reading and writing to files, etc. Tool description: Find any file or directories under specific path that contain name in its file name.  This method searches for files of any extension and directories within a specified path that match the given name. If no name is provided, it returns all files and directories in the specified path and its subdirectories. Note: This method performs a recursive search through all subdirectories of the given path.",
+          "parameters": {
+            "type": "dict",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "The directory path to start the search. Defaults to the current directory (\".\").",
+                "default": "."
+              },
+              "name_v2": {
+                "type": "string",
+                "description": "The name of the file or directory to search for. If None, all items are returned. ",
+                "default": "None"
+              }
+            },
+            "required": []
+          },
+          "response": {
+            "type": "dict",
+            "properties": {
+              "matches": {
+                "type": "array",
+                "description": "A list of matching file and directory paths relative to the given path.",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "effective_initial": {
+      "tool_name": "find",
+      "args": {
+        "name": "FinalReport.txt",
+        "path": "Documentation"
+      }
+    },
+    "route": "small",
+    "policies": {
+      "small": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name_v2": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "fallback": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name_v2": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 1
+        }
+      },
+      "gate": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "name_v2": "FinalReport.txt",
+              "path": "Documentation"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0
+        }
+      },
+      "repair": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "path": "Documentation",
+              "name_v2": "FinalReport.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "hybrid": {
+        "success": false,
+        "result": {
+          "result": {
+            "matches": [
+              "Documentation/FinalReport.txt"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "tool_name": "find",
+            "args": {
+              "path": "Documentation",
+              "name_v2": "FinalReport.txt"
+            }
+          }
+        ],
+        "tool_attempts": 1,
+        "model_calls": {
+          "small_retry": 0,
+          "fallback": 0
+        }
+      },
+      "oracle": {
+        "success": false
+      },
+      "matched_random": {
+        "success": 0.0,
+        "fallback_probability": 0.05555555555555555,
+        "model_calls": {
+          "small_retry": 1,
+          "fallback": 0.05555555555555555
+        },
+        "tool_attempts": 1.0
+      }
+    }
+  }
+]
