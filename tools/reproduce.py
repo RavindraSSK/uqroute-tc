@@ -146,7 +146,9 @@ def main_table():
 def analyses(wheel):
     """(name, committed evidence, producer) for every analysis that is re-run byte for byte."""
     from tools.analysis_v1 import (
+        a9_retry_edits,
         amendment7_analysis,
+        amendment9_analysis,
         cost_analysis,
         cross_study,
         fault_breakdown,
@@ -172,6 +174,10 @@ def analyses(wheel):
         ("cross-study headroom (exploratory)", "exploratory/cross_study.json", cross_study.analyse),
         ("minimum detectable effect (exploratory)", "exploratory/power.json", power.analyse),
         ("first-call split (exploratory)", "exploratory/first_call.json", first_call.analyse),
+        ("Amendment 9 (changed-call fault)", "amendment9/analysis.json",
+         amendment9_analysis.analyse),
+        ("Amendment 9 retry edits (exploratory)", "exploratory/a9_retry_edits.json",
+         a9_retry_edits.analyse),
     ]
     if wheel is not None:
         items += [

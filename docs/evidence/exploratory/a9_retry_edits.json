@@ -1,0 +1,29 @@
+{
+  "status": "exploratory (not preregistered; written after the registered Amendment 9 analysis)",
+  "roles": {
+    "small": {
+      "correct_first.episodes": 50,
+      "correct_first.rest_unchanged": 50,
+      "correct_first.success": 50,
+      "episodes": 69,
+      "renamed": 69,
+      "rest_unchanged": 68,
+      "same_tool": 69,
+      "wrong_first.episodes": 19,
+      "wrong_first.rest_unchanged": 18,
+      "wrong_first.success": 0
+    },
+    "fallback": {
+      "correct_first.episodes": 50,
+      "correct_first.rest_unchanged": 50,
+      "correct_first.success": 50,
+      "episodes": 69,
+      "renamed": 69,
+      "rest_unchanged": 69,
+      "same_tool": 69,
+      "wrong_first.episodes": 19,
+      "wrong_first.rest_unchanged": 19,
+      "wrong_first.success": 0
+    }
+  }
+}

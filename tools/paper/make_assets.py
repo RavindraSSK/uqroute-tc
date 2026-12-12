@@ -30,6 +30,8 @@ INPUTS = {
     "cross": EVIDENCE / "exploratory/cross_study.json",
     "power": EVIDENCE / "exploratory/power.json",
     "first": EVIDENCE / "exploratory/first_call.json",
+    "a9": EVIDENCE / "amendment9/analysis.json",
+    "a9edits": EVIDENCE / "exploratory/a9_retry_edits.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
           ("adversarial_error", "Adversarial"))
@@ -339,6 +341,22 @@ def macros(data):
             f"FCRuleGate{name}": pp(m["fault_rule_minus_gate"]),
         }
     values |= {"HeadroomCIA": head_ci("A"), "HeadroomCIEarlier": head_ci("original")}
+    a9, edits = data["a9"], data["a9edits"]["roles"]
+    m9, c9 = a9["metrics"], a9["counts"]
+    values |= {
+        "AnineExposed": str(c9["exposed"]),
+        "AnineCorrect": str(c9["correct_first"]["episodes"]),
+        "AnineWrong": str(c9["wrong_first"]["episodes"]),
+        "AnineSuccess": f"{100 * m9['all.small']['estimate']:.1f}\\%",
+        "AnineRescuable": f"{c9['correct_first']['rescuable'] + c9['wrong_first']['rescuable']}",
+        "AnineHa": pp(m9["H9a.rescuable_A9_minus_A"]),
+        "AnineGateRand": pp(m9["all.gate_minus_random"]),
+        "AnineAUROC": f"{m9['all.auroc']['estimate']:.2f}",
+        "AnineHybridWrong": f"{c9['wrong_first']['hybrid']} of {c9['wrong_first']['episodes']}",
+        "AnineRenamed": f"{edits['fallback']['renamed']} of {edits['fallback']['episodes']}",
+        "AnineKeptFallback": f"{edits['fallback']['rest_unchanged']} of {edits['fallback']['episodes']}",
+        "AnineKeptSmall": f"{edits['small']['rest_unchanged']} of {edits['small']['episodes']}",
+    }
     capture = cross["A"]["arms"]["original"]["intervals"]["capture"]
     lo, hi = capture["ci95"]
     values["CaptureCIA"] = f"{100 * capture['estimate']:.0f}\\% [{100 * lo:.0f}, {100 * hi:.0f}]"
@@ -419,6 +437,7 @@ FIG1_ROWS = (("original", "original", "Earlier: 7B $\\to$ 14B", False),
              ("A", "structured", "A, structured", False),
              ("C", "original", "C: 8B $\\to$ 72B", False),
              ("C", "structured", "C, structured", False),
+             ("A9", "original", "A, changed call", False),
              ("B", "original", "B: Llama $\\to$ Gemma", False))
 FOCAL, LIGHT, GREY, ALARM, CEILING = "#1f4e79", "#9dc3e6", "#d9d9d9", "#c55a11", "#eadfcd"
 
@@ -440,9 +459,14 @@ def detection_rescue_figure(data):
     # (a) registered gate - matched random (point, 95% CI) over perfect-router headroom (bar)
     ys = list(range(len(FIG1_ROWS)))[::-1]
     for y, (study, arm, label, primary) in zip(ys, FIG1_ROWS):
-        row = studies[study]["arms"][arm]
-        gain = row["registered_gate_minus_matched_random"]
-        head = row["derived"]["headroom.oracle_minus_matched_random"]
+        if study == "A9":  # Amendment 9: one fault, registered analysis
+            m = data["a9"]["metrics"]
+            gain = m["all.gate_minus_random"]
+            head = m["all.oracle_minus_random"]["estimate"]
+        else:
+            row = studies[study]["arms"][arm]
+            gain = row["registered_gate_minus_matched_random"]
+            head = row["derived"]["headroom.oracle_minus_matched_random"]
         ax_a.barh(y, 100 * head, height=0.62, color=CEILING, zorder=1)
         lo, hi = (100 * v for v in gain["ci95"])
         color = FOCAL if primary else "#4a4a4a"
@@ -457,7 +481,7 @@ def detection_rescue_figure(data):
     ax_a.set_xlabel("Gain over matched random (pp)")
     ax_a.set_xlim(-3, 12.5)
     ax_a.set_ylim(-0.6, len(FIG1_ROWS) - 0.4)
-    ax_a.set_title("Gate gains fall short of what a\nperfect router could add", loc="left")
+    ax_a.set_title("Gate gains are bounded by what a\nperfect router could add", loc="left")
     ax_a.text(12.3, ys[1], "bar: perfect router\ndot: gate (95% CI)",
               ha="right", va="center", fontsize=7, color="#4a4a4a")
     ax_a.text(-0.40, 1.13, "a", transform=ax_a.transAxes, fontsize=9, fontweight="bold")

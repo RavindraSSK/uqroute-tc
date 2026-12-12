@@ -3,7 +3,7 @@
 Our held-out panels are small: 78 BFCL cases in 77 groups, and only 37 exposed cases for Pair B, so intervals are wide and secondary comparisons are underpowered.
 We tested two model pairs from 8B to 32B on one GPU type; quantization and serving choices affect both quality and the measured cost ratio, and larger gaps between the two models may leave more headroom.
 Faults are injected by a simulator and may not reflect the distribution of real tool failures; the adversarial error is one fixed family of misleading messages.
-Most importantly, our transient faults clear on a retry, so a correct first call needs only to be re-sent: the testbed measures whether an agent keeps or restores a correct call after a spurious error, not whether it can repair a call that must change, and its conclusions about headroom should not be carried over to faults of that kind.
+Most importantly, the registered faults clear on a retry, so a correct first call needs only to be re-sent; Amendment 9 adds one fault that does not clear, but its error names the change required, so repairs that the error leaves unstated remain untested.
 Calls are plain JSON parsed strictly rather than a native tool-calling interface, the system prompt asks the model to repair the call after an error, tool errors are returned as user messages, and decoding uses a repetition penalty of 1.05; each choice can change how often a model abandons a correct call.
 The repair-plus-gate policy uses one extra tool attempt and is not a like-for-like router comparison.
 ToolMisuseBench did not separate the policies.

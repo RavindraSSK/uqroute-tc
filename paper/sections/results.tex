@@ -87,6 +87,16 @@ The manipulation check failed, however: the 72B model was a weaker fallback than
 With the weaker fallback the gate beat matched random by \CGain{}, and at \GateC{} it was also more accurate than always falling back (\FallbackC{}): when the fallback is not uniformly better, keeping confident small retries protects them.
 ToolMisuseBench was again identical for every router.
 
+\subsection{A fault that a re-send cannot pass (Amendment 9)}
+\label{sec:a9}
+Every registered fault clears on a retry (\S\ref{sec:setup}), so we registered and tagged, before any request, one more fault on Pair A: the backend renames one argument of the first call for the rest of the episode, every call that still uses the old name fails, and the error carries the updated schema.
+Pair A's models, first calls (copied), frozen cutoff and original error text were kept; \AnineExposed{} of the 78 held-out first calls had an argument and were exposed.
+Both registered predictions failed: the fallback rescued \AnineRescuable{} failures, fewer than on the registered faults (H9a, primary: \AnineHa), and the gate equalled matched random (H9b: \AnineGateRand).
+Every policy recovered \AnineSuccess{} of episodes: all \AnineCorrect{} with a correct first call and none of the \AnineWrong{} with a wrong one (repair + gate: \AnineHybridWrong).
+Both models made the change the fault demanded, renaming the argument in \AnineRenamed{} retries, and otherwise copied the first call (\AnineKeptFallback{} for the fallback, \AnineKeptSmall{} for the small model; exploratory).
+Even when a re-send cannot pass, recovery was bounded by the first call.
+The error names the required change, so this fault does not test repairs that the error leaves unstated.
+
 \subsection{Cost and budget}
 \label{sec:cost}
 \begin{table}[t]

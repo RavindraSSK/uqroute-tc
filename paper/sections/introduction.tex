@@ -3,7 +3,7 @@
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/detection_rescue.pdf}
-\caption{Detection is not rescue. (a) Gain of the uncertainty gate over matched random referral (dot, 95\% paired group-bootstrap interval) against the gain of a perfect router that refers exactly the rescuable failures (bar), on the same 78 held-out BFCL cases. Above the dotted line: the earlier Qwen2.5-7B$\rightarrow$14B study. Blue: the preregistered primary comparison, Qwen3-8B$\rightarrow$Qwen3-32B with the original error text. C uses a Qwen2.5-72B fallback; B (Llama-3.1-8B$\rightarrow$Gemma-3-27B) has persistent faults and 37 exposed cases. (b) The \SmallFailures{} failed small-model retries of the primary arm, 78 episodes per fault: rescued by the gate, rescuable by the fallback but not referred, and not rescuable by any referral. In adversarial errors three referrals replaced a correct retry with a wrong call.}
+\caption{Detection is not rescue. (a) Gain of the uncertainty gate over matched random referral (dot, 95\% paired group-bootstrap interval) against the gain of a perfect router that refers exactly the rescuable failures (bar), on the same 78 held-out BFCL cases. Above the dotted line: the earlier Qwen2.5-7B$\rightarrow$14B study. Blue: the preregistered primary comparison, Qwen3-8B$\rightarrow$Qwen3-32B with the original error text. C uses a Qwen2.5-72B fallback; ``changed call'' is Amendment 9, a fault that a re-send cannot pass (\S\ref{sec:a9}); B (Llama-3.1-8B$\rightarrow$Gemma-3-27B) has persistent faults and 37 exposed cases. (b) The \SmallFailures{} failed small-model retries of the primary arm, 78 episodes per fault: rescued by the gate, rescuable by the fallback but not referred, and not rescuable by any referral. In adversarial errors three referrals replaced a correct retry with a wrong call.}
 \label{fig:detection-rescue}
 \end{figure*}
 
@@ -29,6 +29,7 @@ This follows from what our faults are.
 They are spurious: each fails once and then clears, so re-sending a correct first call recovers.
 Recovery therefore asks whether the agent keeps a correct call through a misleading error, and whether escalation restores one it abandoned; it is bounded by the first call.
 In an exploratory split, \FCCorrectA{} primary-arm episodes had a correct first call; the fallback restored \FCRestoredA{} of those the small model abandoned, but fixed only \FCWrongFixedA{} wrong first calls.
+To test whether this bound is only a property of spurious faults, we registered one more fault that a re-send cannot pass (\S\ref{sec:a9}): both models made the required change in all \AnineExposed{} episodes but kept the rest of their first call, and the fallback rescued none of the failures.
 A perfect router would therefore add only \HeadroomA{} points over random referral, against \EarlierHeadroom{} in the earlier study.
 A preregistered follow-up that swaps in a Qwen2.5-72B fallback confirmed the prediction that these failures stay unrescuable (\TransientC{} of \TransientFailures), and the 72B model could rescue fewer failures than the 32B one (\RescuableC{} against \Rescuable); always falling back to it changed completion by \ManipEffect.
 A good failure detector can be a weak router, because routing gains are bounded by what the fallback can rescue.
@@ -40,5 +41,5 @@ Around this core, a preregistered ablation finds no detected dependence of the s
 
 Our contributions are:
 (i) a preregistered, matched-budget protocol for post-fault routing in tool-using agents, applied to an original study and its replication with two newer pairs and a second fallback;
-(ii) a rescue analysis showing that detection quality and routing value come apart, with a preregistered test of its central prediction on a second fallback; and
+(ii) a rescue analysis showing that detection quality and routing value come apart, with preregistered tests on a second fallback and on a fault that a re-send cannot pass; and
 (iii) every model call, frozen cutoff and preregistration tag, with one command that reproduces all reported numbers on a CPU.

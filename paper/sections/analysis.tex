@@ -25,22 +25,12 @@ Even a perfect router, the oracle, would beat matched random by only \OracleGap{
 The ceiling was \HeadroomCIEarlier{} points in the earlier study against \HeadroomCIA{} here (95\% intervals); the intervals overlap, so the shrinking headroom is suggestive, not established.
 The primary test was thus run where the largest possible effect was small.
 This is why a detector with AUROC \OriginalAUROC{} beats random by about one point: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
-Router evaluations should therefore report the rescuable headroom next to detection quality.
-
-\paragraph{Examples.}
-Appendix~\ref{app:examples} shows four held-out episodes chosen by a fixed rule (the shortest of each kind): a rescue, a referral in vain, a miss and a referral that breaks a correct small retry.
+Router evaluations should therefore report the rescuable headroom next to detection quality (Appendix~\ref{app:examples} shows one held-out episode of each kind).
 
 \subsection{Other single-sample signals}
 \label{sec:signals}
-\begin{table}[t]
-\centering
-\small
-\resizebox{\columnwidth}{!}{\input{generated/signal_table}}
-\caption{AUROC of single-sample retry signals for predicting small-retry failure (exploratory). $n$: scored retries (failures).}
-\label{tab:signals}
-\end{table}
 Is mean NLL the wrong score?
-Table~\ref{tab:signals} compares it with the maximum token NLL, the summed NLL, the mean entropy of the top-5 alternatives and a length-only baseline, all from the same saved retry.
+Appendix Table~\ref{tab:signals} compares it with the maximum token NLL, the summed NLL, the mean entropy of the top-5 alternatives and a length-only baseline, all from the same saved retry.
 On Pair A every token score reaches about the same AUROC, and length alone is near chance (\LengthAUROC), so the signal is not a length artifact and choosing another score would not have changed the primary result.
 On Pair B no score separates failures (mean NLL \PairBAUROC): there the gate's small gain comes from its mandatory referrals of unparsed retries, not from uncertainty.
 ToolMisuseBench has the strongest detector (\TMBAUROC) and still no routing gain (\S\ref{sec:results}), the clearest case of detection without headroom.
@@ -51,15 +41,6 @@ A post-hoc Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds these 
 
 \subsection{Predicting rescuability}
 \label{sec:rescue}
-If detection is not the limit, a router should predict \emph{rescuability} instead: whether the larger model will succeed where the small one fails.
-One feature known before any fallback call stands out: whether the small retry simply repeats the failed first call.
-On adversarial errors such referrals rescued \AdvRepeatRescuedA{} with the 32B fallback and \AdvRepeatRescuedC{} with the 72B, against \AdvChangeRescuedA{} and \AdvChangeRescuedC{} when the retry changed the call.
-A repeated call that fails again means the first call was wrong, and the larger model usually repeats it too.
-Referring only gate-flagged retries that change the call lowers the referral rate from \GateRef{} to \RepeatRefA{} with unchanged success (\RepeatDeltaA{} with the 32B fallback, \RepeatDeltaC{} with the 72B).
-A cell rule learned by five-fold cross-validation over case groups on fault type and this feature gives the same picture (\CellDeltaA{} and \CellDeltaC{}).
-The rule was found after seeing the data and is exploratory; we state it as a hypothesis for a preregistered test, not as a result.
+If detection is not the limit, a router should predict \emph{rescuability}: whether the larger model will succeed where the small one fails.
+One feature known before any fallback call predicts it: not referring gate-flagged retries that merely repeat the failed first call lowered the referral rate from \GateRef{} to \RepeatRefA{} with unchanged success (\RepeatDeltaA; exploratory, Appendix~\ref{app:rescue}).
 
-\subsection{When would a post-fault gate pay off?}
-\label{sec:when}
-Three conditions are each necessary: \emph{headroom} (the larger model succeeds on a meaningful share of the small model's failures), \emph{signal} (the small model's uncertainty ranks its failures) and \emph{price} (the small model is much cheaper per token, since the gate always pays for its retry).
-Our primary arm had the signal, met the price condition only in GPU-seconds, and lacked the headroom; Amendment 7 adds that the fallback must be stronger on those failures, which a larger model was not.

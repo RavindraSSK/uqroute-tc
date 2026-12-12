@@ -1,8 +1,8 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-A small model's token uncertainty after a tool fault is a good failure detector but, in our preregistered held-out tests, a weak router: its advantage over matched random referral is small and not significant on the primary arm.
-The limit is the headroom, not the detector.
-Our faults are spurious errors that clear on a retry, so escalation can mostly only restore a correct call the small model abandoned; failures whose first call was wrong stay failures for both models, and a preregistered follow-up with a 72B fallback confirmed this for rate limits and timeouts.
-For evaluation, we recommend three habits: compare a router with matched random referral at the same budget, report the rescuable headroom next to AUROC, and fix cutoffs before held-out data.
-Future routers should predict \emph{rescuability}, whether the larger model will succeed where the small one fails, and be tested on faults that require a different call, where escalation has more to offer than a re-send.
+A small model's token uncertainty after a tool fault is a good failure detector but, in our preregistered held-out tests, a weak router.
+The limit is the headroom: failures whose first call was wrong stayed failures for both models after spurious faults, with a 72B fallback, and on a fault that a re-send cannot pass, where both models made the required change but kept the rest of the first call.
+A post-fault gate pays off only when the larger model rescues a meaningful share of failures, the small model's uncertainty ranks them, and the small model is much cheaper per token; our primary arm had the signal but not the headroom.
+We recommend comparing routers with matched random referral at the same budget, reporting rescuable headroom next to AUROC, and fixing cutoffs before held-out data.
+Future routers should predict \emph{rescuability}, and escalation should be tested on repairs that the error does not spell out.

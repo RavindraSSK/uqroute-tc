@@ -6,7 +6,7 @@ An earlier study with Qwen2.5-7B and a 14B fallback found a gain of \EarlierGain
 Replicated on the same held-out cases with two newer model pairs and a second fallback, the gain is smaller: \PrimaryEffect{} for the primary pair (Qwen3-8B to Qwen3-32B) and to between +1.4 and +1.7 points for the others.
 The uncertainty signal itself works: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
 But detection is not rescue.
-Our faults are spurious errors that clear on a retry, so recovery mostly means keeping or restoring a call that was already correct; in exploratory analyses, the 32B fallback restored \FCRestoredA{} abandoned correct calls but fixed only \FCWrongFixedA{} wrong ones.
+Recovery is bounded by the first call: on our spurious faults the 32B fallback restored \FCRestoredA{} abandoned correct calls but fixed only \FCWrongFixedA{} wrong ones (exploratory), and on a preregistered fault that a re-send cannot pass both models made the required change in every episode but kept the rest of the first call, so the fallback rescued none.
 Even a perfect router would add about \HeadroomA{} points over random referral, and a preregistered follow-up with a 72B fallback confirmed that rate-limit and timeout failures stay unrescuable (\TransientC{} of \TransientFailures).
 A deterministic re-send before the gate adds \HybridGainA{} with fewer model calls.
 Evaluations of escalation should report what the fallback can rescue, not only how well failures are detected.
