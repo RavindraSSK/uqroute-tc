@@ -13,7 +13,8 @@ import zipfile
 from pathlib import Path
 
 OUTPUTS = ("bfcl-rows.json", "bfcl-summary.json", "toolmisusebench-records.json",
-           "toolmisusebench-summary.json", "manifest.json", "run-summary.json", "gpu-budget.json")
+           "toolmisusebench-summary.json", "manifest.json", "run-summary.json", "gpu-budget.json",
+           "transient-rows.json", "checks.json")  # the last two: Amendment 9
 
 
 def sha(path):

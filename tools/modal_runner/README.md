@@ -243,3 +243,26 @@ python -m tools.modal_runner.package_eval outputs/amendment7/eval/C docs/evidenc
 ```
 
 CPU replay from the extracted calls zip: `python -m tools.modal_runner.replay_eval --pair C --input <dir>`.
+
+## Amendment 9: a fault that a re-send cannot pass
+
+Registered in `docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_9_CHANGED_CALL.md` (tag
+`prereg-amendment-9`). Commit `docs/evidence/amendment9/allocation.json` first. Then the
+development check (pipeline only; it stops the amendment only if a server fails or more than half
+of the retries are unparsed):
+
+```bash
+python -m modal run tools/modal_runner/app.py --step a9-dev
+mkdir -p outputs/amendment9
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment9/dev ./outputs/amendment9/
+python -m tools.modal_runner.package_eval outputs/amendment9/dev docs/evidence/amendment9/dev A9-dev
+```
+
+Commit the development evidence, then the held-out run:
+
+```bash
+python -m modal run tools/modal_runner/app.py --step a9-eval
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment9/eval ./outputs/amendment9/
+python -m tools.modal_runner.package_eval outputs/amendment9/eval docs/evidence/amendment9/eval A9
+```
+
