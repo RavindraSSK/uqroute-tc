@@ -1,0 +1,313 @@
+{
+  "registration": "docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_9_CHANGED_CALL.md",
+  "status": "registered analysis (H9a primary, H9b); the rest descriptive",
+  "checks": {
+    "exposed": 69,
+    "construction": {
+      "resend_passed": [],
+      "valid": true
+    },
+    "unparsed": {
+      "small": {
+        "retries": 69,
+        "unparsed": 0
+      },
+      "fallback": {
+        "retries": 69,
+        "unparsed": 0
+      }
+    },
+    "stop": false
+  },
+  "counts": {
+    "exposed": 69,
+    "correct_first": {
+      "small": 50,
+      "fallback": 50,
+      "gate": 50,
+      "matched_random": 50,
+      "repair": 50,
+      "hybrid": 50,
+      "oracle": 50,
+      "rescuable": 0,
+      "episodes": 50
+    },
+    "wrong_first": {
+      "small": 0,
+      "fallback": 0,
+      "gate": 0,
+      "matched_random": 0,
+      "repair": 0,
+      "hybrid": 1,
+      "oracle": 0,
+      "rescuable": 0,
+      "episodes": 19
+    }
+  },
+  "metrics": {
+    "rescuable.A": {
+      "estimate": 0.08333333333333334,
+      "ci95": [
+        0.057692307692307696,
+        0.11038961038961038
+      ]
+    },
+    "all.small": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.fallback": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.gate": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.matched_random": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.repair": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.hybrid": {
+      "estimate": 0.7391304347826086,
+      "ci95": [
+        0.6333333333333333,
+        0.835820895522388
+      ]
+    },
+    "all.oracle": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.rescuable": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "all.gate_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "all.oracle_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "all.hybrid_minus_gate": {
+      "estimate": 0.014492753623188406,
+      "ci95": [
+        0.0,
+        0.046153846153846156
+      ]
+    },
+    "correct_first.small": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.fallback": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.gate": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.matched_random": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.repair": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.hybrid": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.oracle": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.rescuable": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "correct_first.gate_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "correct_first.oracle_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "correct_first.hybrid_minus_gate": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.small": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.fallback": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.gate": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.matched_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.repair": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.hybrid": {
+      "estimate": 0.05263157894736842,
+      "ci95": [
+        0.0,
+        0.18181818181818182
+      ]
+    },
+    "wrong_first.oracle": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.rescuable": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.gate_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.oracle_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.hybrid_minus_gate": {
+      "estimate": 0.05263157894736842,
+      "ci95": [
+        0.0,
+        0.18181818181818182
+      ]
+    },
+    "all.capture": {
+      "estimate": null,
+      "ci95": null
+    },
+    "all.auroc": {
+      "estimate": 0.6073684210526316,
+      "ci95": [
+        0.4559948979591837,
+        0.7521929824561403
+      ]
+    },
+    "H9a.rescuable_A9_minus_A": {
+      "estimate": -0.08333333333333334,
+      "ci95": [
+        -0.11038961038961038,
+        -0.057692307692307696
+      ]
+    }
+  },
+  "decisions": {
+    "H9a_primary": {
+      "supported": false
+    },
+    "H9b": {
+      "supported": false
+    }
+  }
+}
