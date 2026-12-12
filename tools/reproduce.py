@@ -150,6 +150,7 @@ def analyses(wheel):
         cost_analysis,
         cross_study,
         fault_breakdown,
+        first_call,
         n2_risk_cutoff,
         power,
         price_sensitivity,
@@ -170,6 +171,7 @@ def analyses(wheel):
         ("rescuability (exploratory)", "exploratory/rescuability.json", rescuability.analyse),
         ("cross-study headroom (exploratory)", "exploratory/cross_study.json", cross_study.analyse),
         ("minimum detectable effect (exploratory)", "exploratory/power.json", power.analyse),
+        ("first-call split (exploratory)", "exploratory/first_call.json", first_call.analyse),
     ]
     if wheel is not None:
         items += [

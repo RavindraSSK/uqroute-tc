@@ -1,0 +1,726 @@
+{
+  "status": "exploratory (not preregistered; written after every result was known)",
+  "first_call_label": "rule repair success (a lone re-send of the first call)",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "groups": "registered group list"
+  },
+  "excluded": "Pair B: persistent faults fail once more on an exact repeat",
+  "arms": {
+    "original.original": {
+      "counts": {
+        "episodes": 304,
+        "correct_first": 236,
+        "correct_first_kept_by_small": 209,
+        "correct_first_restored_by_fallback": 19,
+        "wrong_first_fixed_by_fallback": 17,
+        "wrong_first_fixed_by_small": 6,
+        "broken_by_gate": 2,
+        "fault_rule_referrals": 76
+      },
+      "intervals": {
+        "share_correct_first": {
+          "estimate": 0.7763157894736842,
+          "ci95": [
+            0.6835443037974683,
+            0.8666666666666667
+          ]
+        },
+        "correct.small": {
+          "estimate": 0.885593220338983,
+          "ci95": [
+            0.8318181818181818,
+            0.9318181818181818
+          ]
+        },
+        "correct.fallback": {
+          "estimate": 0.902542372881356,
+          "ci95": [
+            0.8588709677419355,
+            0.9419642857142857
+          ]
+        },
+        "correct.gate": {
+          "estimate": 0.9491525423728814,
+          "ci95": [
+            0.9137931034482759,
+            0.9795081967213115
+          ]
+        },
+        "correct.matched_random": {
+          "estimate": 0.9265571883212383,
+          "ci95": [
+            0.8847400031610557,
+            0.9605579598331605
+          ]
+        },
+        "correct.oracle": {
+          "estimate": 0.9661016949152542,
+          "ci95": [
+            0.9375,
+            0.9880952380952381
+          ]
+        },
+        "wrong.small": {
+          "estimate": 0.08823529411764706,
+          "ci95": [
+            0.016666666666666666,
+            0.17647058823529413
+          ]
+        },
+        "wrong.fallback": {
+          "estimate": 0.25,
+          "ci95": [
+            0.075,
+            0.4375
+          ]
+        },
+        "wrong.gate": {
+          "estimate": 0.16176470588235295,
+          "ci95": [
+            0.05,
+            0.2833333333333333
+          ]
+        },
+        "wrong.matched_random": {
+          "estimate": 0.11716355040658447,
+          "ci95": [
+            0.03516674569306148,
+            0.21360459689979142
+          ]
+        },
+        "wrong.oracle": {
+          "estimate": 0.25,
+          "ci95": [
+            0.075,
+            0.4375
+          ]
+        },
+        "correct.gate_minus_random": {
+          "estimate": 0.022595354051643035,
+          "ci95": [
+            0.0029323220679844386,
+            0.04425807386333702
+          ]
+        },
+        "broken_by_gate": {
+          "estimate": 0.006578947368421052,
+          "ci95": [
+            0.0,
+            0.01644736842105263
+          ]
+        },
+        "fault_rule.success": {
+          "estimate": 0.6907894736842105,
+          "ci95": [
+            0.61,
+            0.7668918918918919
+          ]
+        },
+        "fault_rule_minus_gate": {
+          "estimate": -0.08223684210526316,
+          "ci95": [
+            -0.1201298701298702,
+            -0.04729729729729726
+          ]
+        }
+      }
+    },
+    "original.structured": {
+      "counts": {
+        "episodes": 304,
+        "correct_first": 236,
+        "correct_first_kept_by_small": 183,
+        "correct_first_restored_by_fallback": 44,
+        "wrong_first_fixed_by_fallback": 12,
+        "wrong_first_fixed_by_small": 11,
+        "broken_by_gate": 9,
+        "fault_rule_referrals": 76
+      },
+      "intervals": {
+        "share_correct_first": {
+          "estimate": 0.7763157894736842,
+          "ci95": [
+            0.6835443037974683,
+            0.8666666666666667
+          ]
+        },
+        "correct.small": {
+          "estimate": 0.7754237288135594,
+          "ci95": [
+            0.7098214285714286,
+            0.8375
+          ]
+        },
+        "correct.fallback": {
+          "estimate": 0.9110169491525424,
+          "ci95": [
+            0.8620689655172413,
+            0.9508928571428571
+          ]
+        },
+        "correct.gate": {
+          "estimate": 0.9152542372881356,
+          "ci95": [
+            0.8679245283018868,
+            0.9549180327868853
+          ]
+        },
+        "correct.matched_random": {
+          "estimate": 0.8820725542670235,
+          "ci95": [
+            0.8382067874604544,
+            0.9202334465195247
+          ]
+        },
+        "correct.oracle": {
+          "estimate": 0.961864406779661,
+          "ci95": [
+            0.9267241379310345,
+            0.9875
+          ]
+        },
+        "wrong.small": {
+          "estimate": 0.16176470588235295,
+          "ci95": [
+            0.05357142857142857,
+            0.28125
+          ]
+        },
+        "wrong.fallback": {
+          "estimate": 0.17647058823529413,
+          "ci95": [
+            0.038461538461538464,
+            0.3333333333333333
+          ]
+        },
+        "wrong.gate": {
+          "estimate": 0.19117647058823528,
+          "ci95": [
+            0.0625,
+            0.3333333333333333
+          ]
+        },
+        "wrong.matched_random": {
+          "estimate": 0.17829463364293086,
+          "ci95": [
+            0.0831469298245614,
+            0.28400062656641606
+          ]
+        },
+        "wrong.oracle": {
+          "estimate": 0.29411764705882354,
+          "ci95": [
+            0.13333333333333333,
+            0.47058823529411764
+          ]
+        },
+        "correct.gate_minus_random": {
+          "estimate": 0.03318168302111213,
+          "ci95": [
+            0.007255309325946424,
+            0.060813753132832105
+          ]
+        },
+        "broken_by_gate": {
+          "estimate": 0.029605263157894735,
+          "ci95": [
+            0.009615384615384616,
+            0.05448717948717949
+          ]
+        },
+        "fault_rule.success": {
+          "estimate": 0.6480263157894737,
+          "ci95": [
+            0.5756578947368421,
+            0.722972972972973
+          ]
+        },
+        "fault_rule_minus_gate": {
+          "estimate": -0.10526315789473684,
+          "ci95": [
+            -0.14802631578947367,
+            -0.0625
+          ]
+        }
+      }
+    },
+    "A.original": {
+      "counts": {
+        "episodes": 312,
+        "correct_first": 236,
+        "correct_first_kept_by_small": 210,
+        "correct_first_restored_by_fallback": 23,
+        "wrong_first_fixed_by_fallback": 4,
+        "wrong_first_fixed_by_small": 4,
+        "broken_by_gate": 3,
+        "fault_rule_referrals": 78
+      },
+      "intervals": {
+        "share_correct_first": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "correct.small": {
+          "estimate": 0.8898305084745762,
+          "ci95": [
+            0.8560606060606061,
+            0.9221311475409836
+          ]
+        },
+        "correct.fallback": {
+          "estimate": 0.9830508474576272,
+          "ci95": [
+            0.9649122807017544,
+            0.9959677419354839
+          ]
+        },
+        "correct.gate": {
+          "estimate": 0.9661016949152542,
+          "ci95": [
+            0.9419642857142857,
+            0.9866071428571429
+          ]
+        },
+        "correct.matched_random": {
+          "estimate": 0.954367666232073,
+          "ci95": [
+            0.9358974358974359,
+            0.9703846153846153
+          ]
+        },
+        "correct.oracle": {
+          "estimate": 0.9872881355932204,
+          "ci95": [
+            0.9708333333333333,
+            1.0
+          ]
+        },
+        "wrong.small": {
+          "estimate": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.11904761904761904
+          ]
+        },
+        "wrong.fallback": {
+          "estimate": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.11842105263157894
+          ]
+        },
+        "wrong.gate": {
+          "estimate": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.14583333333333334
+          ]
+        },
+        "wrong.matched_random": {
+          "estimate": 0.05060728744939271,
+          "ci95": [
+            0.008771929824561403,
+            0.11509324009324008
+          ]
+        },
+        "wrong.oracle": {
+          "estimate": 0.09210526315789473,
+          "ci95": [
+            0.023809523809523808,
+            0.18333333333333332
+          ]
+        },
+        "correct.gate_minus_random": {
+          "estimate": 0.011734028683181186,
+          "ci95": [
+            -0.004507211538461564,
+            0.026985111662531036
+          ]
+        },
+        "broken_by_gate": {
+          "estimate": 0.009615384615384616,
+          "ci95": [
+            0.0,
+            0.022435897435897436
+          ]
+        },
+        "fault_rule.success": {
+          "estimate": 0.7532051282051282,
+          "ci95": [
+            0.657051282051282,
+            0.840625
+          ]
+        },
+        "fault_rule_minus_gate": {
+          "estimate": 0.009615384615384581,
+          "ci95": [
+            -0.0032467532467532756,
+            0.022727272727272707
+          ]
+        }
+      }
+    },
+    "A.structured": {
+      "counts": {
+        "episodes": 312,
+        "correct_first": 236,
+        "correct_first_kept_by_small": 220,
+        "correct_first_restored_by_fallback": 13,
+        "wrong_first_fixed_by_fallback": 6,
+        "wrong_first_fixed_by_small": 4,
+        "broken_by_gate": 2,
+        "fault_rule_referrals": 78
+      },
+      "intervals": {
+        "share_correct_first": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "correct.small": {
+          "estimate": 0.9322033898305084,
+          "ci95": [
+            0.8983050847457628,
+            0.9605263157894737
+          ]
+        },
+        "correct.fallback": {
+          "estimate": 0.961864406779661,
+          "ci95": [
+            0.93359375,
+            0.984375
+          ]
+        },
+        "correct.gate": {
+          "estimate": 0.9703389830508474,
+          "ci95": [
+            0.9444444444444444,
+            0.990909090909091
+          ]
+        },
+        "correct.matched_random": {
+          "estimate": 0.9493698392003477,
+          "ci95": [
+            0.9244893524554542,
+            0.969053934571176
+          ]
+        },
+        "correct.oracle": {
+          "estimate": 0.9872881355932204,
+          "ci95": [
+            0.9666666666666667,
+            1.0
+          ]
+        },
+        "wrong.small": {
+          "estimate": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.13043478260869565
+          ]
+        },
+        "wrong.fallback": {
+          "estimate": 0.07894736842105263,
+          "ci95": [
+            0.0,
+            0.18181818181818182
+          ]
+        },
+        "wrong.gate": {
+          "estimate": 0.06578947368421052,
+          "ci95": [
+            0.0,
+            0.1590909090909091
+          ]
+        },
+        "wrong.matched_random": {
+          "estimate": 0.0629217273954116,
+          "ci95": [
+            0.0,
+            0.14673913043478262
+          ]
+        },
+        "wrong.oracle": {
+          "estimate": 0.09210526315789473,
+          "ci95": [
+            0.0,
+            0.21052631578947367
+          ]
+        },
+        "correct.gate_minus_random": {
+          "estimate": 0.02096914385049975,
+          "ci95": [
+            0.005494505494505475,
+            0.0365826702033597
+          ]
+        },
+        "broken_by_gate": {
+          "estimate": 0.00641025641025641,
+          "ci95": [
+            0.0,
+            0.016233766233766232
+          ]
+        },
+        "fault_rule.success": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6602564102564102,
+            0.8409090909090909
+          ]
+        },
+        "fault_rule_minus_gate": {
+          "estimate": 0.0064102564102563875,
+          "ci95": [
+            -0.009615384615384581,
+            0.022435897435897356
+          ]
+        }
+      }
+    },
+    "C.original": {
+      "counts": {
+        "episodes": 312,
+        "correct_first": 236,
+        "correct_first_kept_by_small": 210,
+        "correct_first_restored_by_fallback": 15,
+        "wrong_first_fixed_by_fallback": 5,
+        "wrong_first_fixed_by_small": 4,
+        "broken_by_gate": 4,
+        "fault_rule_referrals": 78
+      },
+      "intervals": {
+        "share_correct_first": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "correct.small": {
+          "estimate": 0.8898305084745762,
+          "ci95": [
+            0.8560606060606061,
+            0.9221311475409836
+          ]
+        },
+        "correct.fallback": {
+          "estimate": 0.9322033898305084,
+          "ci95": [
+            0.9027777777777778,
+            0.9605263157894737
+          ]
+        },
+        "correct.gate": {
+          "estimate": 0.940677966101695,
+          "ci95": [
+            0.9137931034482759,
+            0.967741935483871
+          ]
+        },
+        "correct.matched_random": {
+          "estimate": 0.9239461103867883,
+          "ci95": [
+            0.8998931623931624,
+            0.9470601237842617
+          ]
+        },
+        "correct.oracle": {
+          "estimate": 0.9533898305084746,
+          "ci95": [
+            0.9285714285714286,
+            0.9780701754385965
+          ]
+        },
+        "wrong.small": {
+          "estimate": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.11904761904761904
+          ]
+        },
+        "wrong.fallback": {
+          "estimate": 0.06578947368421052,
+          "ci95": [
+            0.0,
+            0.16666666666666666
+          ]
+        },
+        "wrong.gate": {
+          "estimate": 0.06578947368421052,
+          "ci95": [
+            0.0,
+            0.16666666666666666
+          ]
+        },
+        "wrong.matched_random": {
+          "estimate": 0.049595141700404854,
+          "ci95": [
+            0.0,
+            0.12237762237762238
+          ]
+        },
+        "wrong.oracle": {
+          "estimate": 0.07894736842105263,
+          "ci95": [
+            0.0,
+            0.18055555555555555
+          ]
+        },
+        "correct.gate_minus_random": {
+          "estimate": 0.01673185571490665,
+          "ci95": [
+            0.0023118957545187335,
+            0.031339031339031376
+          ]
+        },
+        "broken_by_gate": {
+          "estimate": 0.01282051282051282,
+          "ci95": [
+            0.0031645569620253164,
+            0.025974025974025976
+          ]
+        },
+        "fault_rule.success": {
+          "estimate": 0.7211538461538461,
+          "ci95": [
+            0.6265822784810127,
+            0.8051948051948052
+          ]
+        },
+        "fault_rule_minus_gate": {
+          "estimate": -0.0064102564102563875,
+          "ci95": [
+            -0.01948051948051943,
+            0.0064102564102563875
+          ]
+        }
+      }
+    },
+    "C.structured": {
+      "counts": {
+        "episodes": 312,
+        "correct_first": 236,
+        "correct_first_kept_by_small": 220,
+        "correct_first_restored_by_fallback": 9,
+        "wrong_first_fixed_by_fallback": 7,
+        "wrong_first_fixed_by_small": 4,
+        "broken_by_gate": 2,
+        "fault_rule_referrals": 78
+      },
+      "intervals": {
+        "share_correct_first": {
+          "estimate": 0.7564102564102564,
+          "ci95": [
+            0.6538461538461539,
+            0.8481012658227848
+          ]
+        },
+        "correct.small": {
+          "estimate": 0.9322033898305084,
+          "ci95": [
+            0.8983050847457628,
+            0.9605263157894737
+          ]
+        },
+        "correct.fallback": {
+          "estimate": 0.940677966101695,
+          "ci95": [
+            0.9094827586206896,
+            0.9698275862068966
+          ]
+        },
+        "correct.gate": {
+          "estimate": 0.9576271186440678,
+          "ci95": [
+            0.9330357142857143,
+            0.9807692307692307
+          ]
+        },
+        "correct.matched_random": {
+          "estimate": 0.9395371577574967,
+          "ci95": [
+            0.9141267537493952,
+            0.9624033374033374
+          ]
+        },
+        "correct.oracle": {
+          "estimate": 0.9703389830508474,
+          "ci95": [
+            0.9490740740740741,
+            0.9905660377358491
+          ]
+        },
+        "wrong.small": {
+          "estimate": 0.05263157894736842,
+          "ci95": [
+            0.0,
+            0.13043478260869565
+          ]
+        },
+        "wrong.fallback": {
+          "estimate": 0.09210526315789473,
+          "ci95": [
+            0.0,
+            0.21052631578947367
+          ]
+        },
+        "wrong.gate": {
+          "estimate": 0.07894736842105263,
+          "ci95": [
+            0.0,
+            0.18181818181818182
+          ]
+        },
+        "wrong.matched_random": {
+          "estimate": 0.06545209176788125,
+          "ci95": [
+            0.0,
+            0.1545209176788124
+          ]
+        },
+        "wrong.oracle": {
+          "estimate": 0.09210526315789473,
+          "ci95": [
+            0.0,
+            0.21052631578947367
+          ]
+        },
+        "correct.gate_minus_random": {
+          "estimate": 0.01808996088657111,
+          "ci95": [
+            0.002972027972028002,
+            0.0366145154280747
+          ]
+        },
+        "broken_by_gate": {
+          "estimate": 0.00641025641025641,
+          "ci95": [
+            0.0,
+            0.016233766233766232
+          ]
+        },
+        "fault_rule.success": {
+          "estimate": 0.7371794871794872,
+          "ci95": [
+            0.6410256410256411,
+            0.8205128205128205
+          ]
+        },
+        "fault_rule_minus_gate": {
+          "estimate": -0.0064102564102563875,
+          "ci95": [
+            -0.022727272727272707,
+            0.009493670886076
+          ]
+        }
+      }
+    }
+  }
+}

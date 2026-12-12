@@ -17,7 +17,7 @@ PyPI). No other package is needed.
 | 1 | Every committed evidence file under `docs/evidence/` matches its `.sha256` sidecar. |
 | 2 | Downloads `bfcl-eval==2026.3.23` into `inputs/amendment6/` and checks its SHA-256 (`3bb6dfa5…3a0a`). |
 | 3 | Recomputes the main held-out table from the committed per-episode rows (`bfcl-rows.json`): fault-macro success of every policy and the registered paired group-bootstrap intervals (2,000 draws, seed 42). Both must equal the committed `bfcl-summary.json`. |
-| 4 | Re-runs every secondary, exploratory and post-hoc analysis from the saved calls and requires byte-identical output to the committed evidence: cost and budget curve, token-price sensitivity, N1 error-message ablation, Amendment 7 (72B fallback), signal comparison, per-fault breakdown, rescuability, cross-study headroom (original study and Pairs A, B, C), minimum detectable effect, N2 risk-controlled cutoff. |
+| 4 | Re-runs every secondary, exploratory and post-hoc analysis from the saved calls and requires byte-identical output to the committed evidence: cost and budget curve, token-price sensitivity, N1 error-message ablation, Amendment 7 (72B fallback), signal comparison, per-fault breakdown, rescuability, cross-study headroom (original study and Pairs A, B, C), minimum detectable effect, first-call split, N2 risk-controlled cutoff. |
 | 5 | Writes the main table to `reproduced/main_table.md` and prints it. |
 
 Exit status 0 means every number reproduced. `--skip-wheel` skips the three analyses that need
