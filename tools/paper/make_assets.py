@@ -27,6 +27,7 @@ INPUTS = {
     "n2": EVIDENCE / "n2/risk_cutoff.json",
     "a7": EVIDENCE / "amendment7/analysis.json",
     "resc": EVIDENCE / "exploratory/rescuability.json",
+    "cross": EVIDENCE / "exploratory/cross_study.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
           ("adversarial_error", "Adversarial"))
@@ -359,6 +360,94 @@ def headroom_figure(data):
     plt.close(fig)
 
 
+# Figure 1 rows: (study key, arm, label, primary?). The earlier study is set apart (different
+# model generation, same 78 cases); Pair B is the persistent-fault stress case.
+FIG1_ROWS = (("original", "original", "Earlier: 7B $\\to$ 14B", False),
+             ("A", "original", "A: 8B $\\to$ 32B", True),
+             ("A", "structured", "A, structured", False),
+             ("C", "original", "C: 8B $\\to$ 72B", False),
+             ("C", "structured", "C, structured", False),
+             ("B", "original", "B: Llama $\\to$ Gemma", False))
+FOCAL, LIGHT, GREY, ALARM, CEILING = "#1f4e79", "#9dc3e6", "#d9d9d9", "#c55a11", "#eadfcd"
+
+
+def detection_rescue_figure(data):
+    """Figure 1: gate gain against perfect-router headroom (a); failed retries by fault (b)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({"font.size": 8, "axes.labelsize": 8, "axes.titlesize": 8,
+                         "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
+                         "axes.spines.top": False, "axes.spines.right": False,
+                         "xtick.direction": "out", "ytick.direction": "out", "pdf.fonttype": 42,
+                         "svg.hashsalt": "uqroute", "legend.frameon": False})
+    studies = data["cross"]["studies"]
+    fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(5.55, 2.45),
+                                     gridspec_kw={"width_ratios": [1, 1], "wspace": 0.62})
+
+    # (a) registered gate - matched random (point, 95% CI) over perfect-router headroom (bar)
+    ys = list(range(len(FIG1_ROWS)))[::-1]
+    for y, (study, arm, label, primary) in zip(ys, FIG1_ROWS):
+        row = studies[study]["arms"][arm]
+        gain = row["registered_gate_minus_matched_random"]
+        head = row["derived"]["headroom.oracle_minus_matched_random"]
+        ax_a.barh(y, 100 * head, height=0.62, color=CEILING, zorder=1)
+        lo, hi = (100 * v for v in gain["ci95"])
+        color = FOCAL if primary else "#4a4a4a"
+        ax_a.plot([lo, hi], [y, y], color=color, linewidth=1.6 if primary else 1.0, zorder=3)
+        ax_a.plot(100 * gain["estimate"], y, "o", color=color, markersize=4.5 if primary else 3.5,
+                  zorder=4)
+    ax_a.axvline(0, color="#7f7f7f", linewidth=0.6, zorder=2)
+    ax_a.axhline(ys[0] - 0.5, color="#7f7f7f", linewidth=0.5, linestyle=(0, (2, 2)))
+    ax_a.set_yticks(ys, [r[2] for r in FIG1_ROWS])
+    for tick, (_, _, _, primary) in zip(ax_a.get_yticklabels(), FIG1_ROWS):
+        tick.set_color(FOCAL if primary else "black")
+    ax_a.set_xlabel("Gain over matched random (pp)")
+    ax_a.set_xlim(-3, 12.5)
+    ax_a.set_ylim(-0.6, len(FIG1_ROWS) - 0.4)
+    ax_a.set_title("Gate gains fall short of what a\nperfect router could add", loc="left")
+    ax_a.text(12.3, ys[1], "bar: perfect router\ndot: gate (95% CI)",
+              ha="right", va="center", fontsize=7, color="#4a4a4a")
+    ax_a.text(-0.40, 1.13, "a", transform=ax_a.transAxes, fontsize=9, fontweight="bold")
+
+    # (b) Pair A original: every failed small retry, by what referral could do for it
+    per = data["faults"]["arms"]["A.BFCL.original"]["per_fault"]
+    keys = [k for k, _ in FAULTS][::-1]
+    labels = [lab for _, lab in FAULTS][::-1]
+    rescued = [per[k]["anatomy"]["rescued"] for k in keys]
+    missed = [per[k]["anatomy"]["missed_rescuable"] for k in keys]
+    beyond = [per[k]["anatomy"]["small_failures"] - per[k]["anatomy"]["rescuable"] for k in keys]
+    broke = [per[k]["anatomy"]["referral_broke_success"] for k in keys]
+    y = list(range(len(keys)))
+    left = [0] * len(keys)
+    for values, color, name in ((rescued, FOCAL, "rescued by gate"),
+                                (missed, LIGHT, "rescuable, missed"),
+                                (beyond, GREY, "not rescuable")):
+        ax_b.barh(y, values, left=left, height=0.62, color=color, label=name)
+        left = [a + b for a, b in zip(left, values)]
+    for yy, total, b in zip(y, left, broke):
+        ax_b.text(total + 0.8, yy, str(total), va="center", fontsize=7)
+        if b:
+            ax_b.text(total + 9.0, yy, f"{b} correct retries broken", va="center",
+                      fontsize=7, color=ALARM)
+    ax_b.set_yticks(y, labels)
+    ax_b.set_xlabel("Failed small retries (Pair A, 78 per fault)")
+    ax_b.set_xlim(0, 76)
+    auroc = data["signals"]["arms"]["A.BFCL.original"]["auroc"]["mean_nll"]["estimate"]
+    total_failed = sum(left)
+    total_rescuable = sum(rescued) + sum(missed)
+    ax_b.set_title(f"NLL flags failures (AUROC {auroc:.2f}),\nbut only {total_rescuable} of "
+                   f"{total_failed} are rescuable", loc="left")
+    ax_b.legend(loc="upper right", bbox_to_anchor=(1.02, 1.02), handlelength=0.9,
+                handletextpad=0.4, labelspacing=0.3, borderaxespad=0.1, fontsize=7)
+    ax_b.text(-0.36, 1.13, "b", transform=ax_b.transAxes, fontsize=9, fontweight="bold")
+    fig.savefig(FIGURES / "detection_rescue.pdf", bbox_inches="tight",
+                metadata={"CreationDate": None, "ModDate": None})
+    fig.savefig(OUT / "detection_rescue_check.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+    plt.rcdefaults()
+
+
 def main():
     data = load()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -374,6 +463,7 @@ def main():
         (OUT / name).write_text(text + "\n", encoding="utf-8", newline="\n")
     budget_figure(data)
     headroom_figure(data)
+    detection_rescue_figure(data)
     print("wrote", ", ".join(sorted(outputs)), "and figures/budget_curve.pdf, figures/headroom.pdf")
 
 
