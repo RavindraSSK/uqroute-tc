@@ -1,27 +1,39 @@
 \section{Introduction}
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/detection_rescue.pdf}
+\caption{Detection is not rescue. (a) Gain of the uncertainty gate over matched random referral (dot, 95\% paired group-bootstrap interval) against the gain of a perfect router that refers exactly the rescuable failures (bar), on the same 78 held-out BFCL cases. Above the dotted line: the earlier Qwen2.5-7B$\rightarrow$14B study. Blue: the preregistered primary comparison, Qwen3-8B$\rightarrow$Qwen3-32B with the original error text. C uses a Qwen2.5-72B fallback; B (Llama-3.1-8B$\rightarrow$Gemma-3-27B) has persistent faults and 37 exposed cases. (b) The \SmallFailures{} failed small-model retries of the primary arm, 78 episodes per fault: rescued by the gate, rescuable by the fallback but not referred, and not rescuable by any referral. In adversarial errors three referrals replaced a correct retry with a wrong call.}
+\label{fig:detection-rescue}
+\end{figure*}
+
 Small language models make most tool calls cheaply, but tool calls fail: a schema changes, a service times out, a rate limit hits, or an error message misleads.
 After such a fault, an agent can let the small model retry, or refer the step to a larger model.
 Referring every failure is expensive; referring none loses recoverable steps.
-Model cascades usually make this choice with a learned router or a confidence score \citep{chen2023frugalgpt,ong2024routellm,aggarwal2024automix}, and recent agent systems escalate individual steps of a small model to a larger one on the basis of its uncertainty \citep{younesi2026stepgate}.
-For a retry after a fault, the cheapest signal is already available: the small model's own token probabilities on the call it proposes.
+Cascades and agent systems usually make this choice from a confidence score \citep{chen2023frugalgpt,ong2024routellm,aggarwal2024automix,younesi2026stepgate}, and for a retry after a fault the cheapest score is already available: the small model's own token probabilities on the call it proposes.
 
-We ask whether that signal is useful in practice, and we ask it in a way designed to be hard to fool ourselves.
-The study is preregistered: cutoffs are fitted on development cases only and frozen with a version-control tag before any held-out request, and every later protocol change was itself registered before the data it affects.
-The comparison that matters is not ``gate versus small model'' but \emph{gate versus matched random referral}: a router that sends the same number of failures to the larger model, at random within each fault type.
-A gate that cannot beat that baseline is not using information; it is only spending budget.
+The question is not whether such a gate beats the small model alone, but whether it beats \emph{matched random referral}: a router that sends the same number of failures to the larger model, at random within each fault type.
+A gate that cannot beat that baseline is spending budget, not using information.
+We study this comparison under preregistration: cutoffs are fitted on development cases only and frozen with a version-control tag before any held-out request, and every later protocol change was registered before the data it affects.
 
-Our findings are mixed, and we report them as they are:
-\begin{itemize}
-\item \textbf{The signal detects failure.} Mean token NLL ranks failing small-model retries well (AUROC \OriginalAUROC), and other single-sample signals do no better.
-\item \textbf{The primary hypothesis is not supported.} On Qwen3-8B$\rightarrow$Qwen3-32B with the original error text, the gate beats matched random by \PrimaryEffect. All three registered comparisons point the same way; only one interval excludes zero.
-\item \textbf{Detection is not rescue.} Of \SmallFailures{} failed small retries on the primary arm, the larger model fixes only \Rescuable; on rate limits and timeouts it fixes none, because the first call was already wrong and both models repeat it. Referral cannot gain where there is nothing to rescue.
-\item \textbf{A bigger fallback does not change the picture.} In a preregistered follow-up the same gate referred to Qwen2.5-72B instead. As predicted, rate-limit and timeout failures stayed unrescuable (\TransientC{} of \TransientFailures). The 72B model was a weaker fallback (\ManipEffect), and with it the gate's advantage over matched random was \CGain, its interval above zero.
-\item \textbf{The signal does not depend on the error text.} Stripping the error message leaves AUROC at \StrippedAUROC{} and changes the gate's gain by \NOneEffect.
-\item \textbf{Cost.} The gate keeps \GainRetained{} of the larger model's gain with \GateFallbackRate{} of its calls, but because the small retry is always paid, recovery time is still \RelativeCost{} of always falling back; on public per-token prices the gate pays off only when the small model costs below \BreakEvenA{} of the larger model per token.
-\item \textbf{Guarantees are expensive.} A Learn-then-Test cutoff bounds the rate of silent failures that the registered rule lets through (\RegisteredSilent), but on \DevGroups{} development case groups it does so by referring about three quarters of retries.
-\item \textbf{A cheap rescuability rule.} Exploratory: a retry that repeats the failed first call is almost never rescued (\AdvRepeatRescuedA{} adversarial referrals). Skipping those referrals cuts the referral rate from \GateRef{} to \RepeatRefA{} with unchanged success, for both fallbacks.
-\item \textbf{Repair plus gate.} A deterministic schema repair before the gate gives the highest recovery rate in every BFCL arm, at the price of one extra tool attempt.
-\end{itemize}
+An earlier preregistered study with Qwen2.5-7B and a 14B fallback found a clear gain over matched random, \EarlierGain.
+We replicated it with three newer model pairs on the same held-out cases.
+The gain shrank: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, and between +1.4 and +1.7 points for the others (Figure~\ref{fig:detection-rescue}a).
+The panel can reliably detect a gain of about \MDEA{} points, so the primary result says that any gain is small, not that the study was blind to it.
 
-Our contributions are (i) a preregistered, matched-baseline evaluation protocol for post-fault routing in tool-using agents; (ii) evidence that a good failure detector can still be a weak router because the larger model cannot rescue most of the failures it detects, with a headroom analysis that makes this visible and a preregistered follow-up with a second fallback that tests its central prediction; (iii) an error-text ablation, signal comparison, cost and risk-control analyses that bound what single-sample uncertainty can buy here; and (iv) every request and response, frozen cutoff and preregistration tag, with one command that reproduces all reported numbers on a CPU.
+Figure~\ref{fig:detection-rescue} shows why.
+The signal is not the problem: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
+The problem is what the larger model can do with them.
+Of \SmallFailures{} failed retries on the primary arm, the 32B fallback fixes only \Rescuable, and none of the rate-limit or timeout failures, because there the first call was already wrong and both models almost always repeat it (Figure~\ref{fig:detection-rescue}b).
+A perfect router would therefore add only \HeadroomA{} points over random referral, against \EarlierHeadroom{} in the earlier study.
+A preregistered follow-up that swaps in a Qwen2.5-72B fallback confirmed the prediction that these failures stay unrescuable (\TransientC{} of \TransientFailures), and the 72B model could rescue fewer failures than the 32B one (\RescuableC{} against \Rescuable); always falling back to it changed completion by \ManipEffect.
+A good failure detector can be a weak router, because routing gains are bounded by what the fallback can rescue.
+
+This is what our study adds to step-level escalation work such as StepGate \citep{younesi2026stepgate}, which escalates uncertain agent steps and compares against random escalation at a similar rate.
+After a fault, we measure the fallback's side of the decision: which failures it can rescue, which correct retries it breaks, and how much of that opportunity the gate captures at a matched budget.
+Around this core, a preregistered ablation finds no detected dependence of the signal on the error text; the gate's savings in model time become savings in dollars at public token prices only when the small model costs less than \BreakEvenA$\times$ the larger model's price per token; a deterministic repair before the gate recovers more than the gate alone with fewer model calls but more tool attempts; and, exploratory, a retry that merely repeats the failed call is almost never rescued.
+
+Our contributions are:
+(i) a preregistered, matched-budget protocol for post-fault routing in tool-using agents, applied to an original study and its replication with three newer model pairs;
+(ii) a rescue analysis showing that detection quality and routing value come apart, with a preregistered test of its central prediction on a second fallback; and
+(iii) every model call, frozen cutoff and preregistration tag, with one command that reproduces all reported numbers on a CPU.
