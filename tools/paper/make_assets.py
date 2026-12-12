@@ -29,6 +29,7 @@ INPUTS = {
     "resc": EVIDENCE / "exploratory/rescuability.json",
     "cross": EVIDENCE / "exploratory/cross_study.json",
     "power": EVIDENCE / "exploratory/power.json",
+    "first": EVIDENCE / "exploratory/first_call.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
           ("adversarial_error", "Adversarial"))
@@ -315,6 +316,29 @@ def macros(data):
     def total(policy, key):
         return sum(v["policies"][policy][key] or 0 for v in a_rows.values())
 
+    first = data["first"]["arms"]
+
+    def pp(v):
+        lo, hi = v["ci95"]
+        return f"{100 * v['estimate']:+.2f}~pp [{100 * lo:+.2f}, {100 * hi:+.2f}]"
+
+    def head_ci(study, arm="original"):
+        intervals = cross[study]["arms"][arm]["intervals"]
+        lo, hi = intervals["headroom.oracle_minus_matched_random"]["ci95"]
+        return f"{head(study, arm)} [{100 * lo:.1f}, {100 * hi:.1f}]"
+
+    for name, key in (("A", "A.original"), ("Orig", "original.original"), ("C", "C.original")):
+        c, m = first[key]["counts"], first[key]["intervals"]
+        wrong = c["episodes"] - c["correct_first"]
+        values |= {
+            f"FCCorrect{name}": f"{c['correct_first']} of {c['episodes']}",
+            f"FCKept{name}": str(c["correct_first_kept_by_small"]),
+            f"FCRestored{name}": str(c["correct_first_restored_by_fallback"]),
+            f"FCWrongFixed{name}": f"{c['wrong_first_fixed_by_fallback']} of {wrong}",
+            f"FCGateRand{name}": pp(m["correct.gate_minus_random"]),
+            f"FCRuleGate{name}": pp(m["fault_rule_minus_gate"]),
+        }
+    values |= {"HeadroomCIA": head_ci("A"), "HeadroomCIEarlier": head_ci("original")}
     values |= {
         "EarlierGain": f"{100 * earlier['estimate']:+.2f}~pp [{100 * earlier['ci95'][0]:+.2f}, "
                        f"{100 * earlier['ci95'][1]:+.2f}]",

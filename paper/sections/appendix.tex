@@ -69,3 +69,30 @@ From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence c
 A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
 Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
 % TODO(paper): anonymous mirror URL.
+
+\section{Referral budgets}
+\label{app:budget}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/budget_curve.pdf}
+\caption{Recovery success against fallback calls for development-fitted cutoffs at 5--50\% referral, applied to the saved held-out responses. Red circle: the registered 25\% point. Descriptive; no point was selected after seeing the results.}
+\label{fig:budget}
+\end{figure*}
+
+\section{A risk-controlled cutoff}
+\label{sec:n2}
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{\input{generated/n2_table}}
+\caption{Learn-then-Test cutoffs on the primary arm (post-hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
+\label{tab:n2}
+\end{table}
+The registered rule fixes how often the gate refers, not how many errors it lets through.
+On held-out data it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes (\PairBRegisteredSilent{} on Pair B), and these silent failures never reach the larger model.
+We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
+The loss is the share of a case group's episodes that are silent failures, the unit is the case group, p-values are Hoeffding--Bentkus \citep{bates2021rcps}, and cutoffs are tested in a fixed sequence from the strictest.
+Every certified cutoff met its $\alpha$ on held-out data in all three arms; Table~\ref{tab:n2} shows the primary arm.
+The guarantee is costly, though: with \DevGroups{} development groups, $\alpha=0.10$ cannot be certified at all, and $\alpha=0.20$ refers \NTwoReferral{} of retries, close to always falling back, for \NTwoSilent{} silent failures.
+A guarantee that keeps the gate's savings needs far more calibration data than a 20-case development split.
+

@@ -17,23 +17,28 @@ A gate that cannot beat that baseline is spending budget, not using information.
 We study this comparison under preregistration: cutoffs are fitted on development cases only and frozen with a version-control tag before any held-out request, and every later protocol change was registered before the data it affects.
 
 An earlier preregistered study with Qwen2.5-7B and a 14B fallback found a clear gain over matched random, \EarlierGain.
-We replicated it with three newer model pairs on the same held-out cases.
+We replicated it on the same held-out cases with two newer model pairs and, for the primary pair, a second fallback.
 The gain shrank: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, and between +1.4 and +1.7 points for the others (Figure~\ref{fig:detection-rescue}a).
-The panel can reliably detect a gain of about \MDEA{} points, so the primary result says that any gain is small, not that the study was blind to it.
+By a post-hoc power calculation the panel would detect a gain of about \MDEA{} points with 80\% power, so the primary result says that any gain is small, not that the study was blind to it.
 
 Figure~\ref{fig:detection-rescue} shows why.
 The signal is not the problem: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
 The problem is what the larger model can do with them.
 Of \SmallFailures{} failed retries on the primary arm, the 32B fallback fixes only \Rescuable, and none of the rate-limit or timeout failures, because there the first call was already wrong and both models almost always repeat it (Figure~\ref{fig:detection-rescue}b).
+This follows from what our faults are.
+They are spurious: each fails once and then clears, so re-sending a correct first call recovers.
+Recovery therefore asks whether the agent keeps a correct call through a misleading error, and whether escalation restores one it abandoned; it is bounded by the first call.
+In \FCCorrectA{} primary-arm episodes the first call was correct; the fallback restored \FCRestoredA{} of those the small model abandoned, but fixed only \FCWrongFixedA{} wrong first calls.
 A perfect router would therefore add only \HeadroomA{} points over random referral, against \EarlierHeadroom{} in the earlier study.
 A preregistered follow-up that swaps in a Qwen2.5-72B fallback confirmed the prediction that these failures stay unrescuable (\TransientC{} of \TransientFailures), and the 72B model could rescue fewer failures than the 32B one (\RescuableC{} against \Rescuable); always falling back to it changed completion by \ManipEffect.
 A good failure detector can be a weak router, because routing gains are bounded by what the fallback can rescue.
 
-This is what our study adds to step-level escalation work such as StepGate \citep{younesi2026stepgate}, which escalates uncertain agent steps and compares against random escalation at a similar rate.
+Confidence-based deferral is well studied: it can be far from optimal when the larger model helps only on some inputs \citep{jitkrittum2023cascades}, token-level scores carry a length bias \citep{gupta2024cascades}, and uncertainty-based deferral for agents has been compared with random deferral at the same rate \citep{younesi2026stepgate,piatrashyn2026redact}.
+We do not claim the detection-versus-rescue gap as new in principle; we measure it, under preregistration, at the one step where agents most often escalate.
 After a fault, we measure the fallback's side of the decision: which failures it can rescue, which correct retries it breaks, and how much of that opportunity the gate captures at a matched budget.
 Around this core, a preregistered ablation finds no detected dependence of the signal on the error text; the gate's savings in model time become savings in dollars at public token prices only when the small model costs less than \BreakEvenA$\times$ the larger model's price per token; a deterministic repair before the gate recovers more than the gate alone with fewer model calls but more tool attempts; and, exploratory, a retry that merely repeats the failed call is almost never rescued.
 
 Our contributions are:
-(i) a preregistered, matched-budget protocol for post-fault routing in tool-using agents, applied to an original study and its replication with three newer model pairs;
+(i) a preregistered, matched-budget protocol for post-fault routing in tool-using agents, applied to an original study and its replication with two newer pairs and a second fallback;
 (ii) a rescue analysis showing that detection quality and routing value come apart, with a preregistered test of its central prediction on a second fallback; and
 (iii) every model call, frozen cutoff and preregistration tag, with one command that reproduces all reported numbers on a CPU.

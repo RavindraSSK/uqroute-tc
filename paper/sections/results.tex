@@ -21,11 +21,13 @@
 On the primary arm the NLL gate beats matched random by \PrimaryEffect{} (Table~\ref{tab:contrasts}).
 The interval includes zero, so the primary hypothesis is not supported.
 With structured diagnostics the difference is \StructuredEffect, and on Pair B it is \PairBEffect.
-All three point estimates are positive; only the structured interval excludes zero, and it is one of several secondary comparisons.
+All point estimates are positive.
+Among the secondary comparisons, the intervals of the structured arm and of both Pair C arms (\S\ref{sec:a7}) exclude zero; we do not adjust for multiplicity, and each is at most about two points.
 
 \paragraph{Pair B.}
 Llama-3.1-8B's first call was unparsed in 41 of 78 held-out cases, which leaves 37 exposed cases per fault and wide intervals.
-Development saturated under transient faults, so the registered rule froze the persistent setting.
+Development saturated under transient faults, so the registered rule froze the persistent setting, in which an exact repeat of the failed call fails once more.
+Pair B is therefore a stress case with a different fault mechanism, not a third replication.
 
 \paragraph{Full conversations.}
 The secondary endpoint, completing the whole multi-turn conversation, is rare for every policy on the primary arm: \FullConvSmall{} for the small model alone, \FullConvGate{} with the gate and \FullConvFallback{} with always-fallback.
@@ -33,12 +35,26 @@ Recovering one faulted turn is necessary but far from sufficient for task succes
 
 \paragraph{ToolMisuseBench.}
 The gate, always-fallback, matched random and the rule repair all reached \TMBSuccess{} (the small retry alone was lower), so the benchmark does not separate the routers.
-The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls.
+The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls; every retry was parsed and scored, so none of the gate's referrals was mandatory.
 
 \paragraph{Repair plus gate.}
 The combination is the most accurate policy in every BFCL arm (Table~\ref{tab:main}); on the primary arm it adds \HybridGainA{} over the gate.
 It differs from the other policies by one deterministic repair attempt before the model retry, so it is not a like-for-like comparison of routers.
-In the persistent setting the repair is often the only way to change a call that keeps failing, which explains its large margin on Pair B.
+Its cost profile differs too: on the primary arm it made \HybridCallsA{} model calls against the gate's \GateCallsA{} (the gate always pays for the small retry, the hybrid only when the repair fails), but \HybridToolA{} tool attempts against \GateToolA.
+In the transient setting the repair re-sends the first call, so it succeeds exactly when that call was correct (\S\ref{sec:firstcall}).
+Its large margin on Pair B is an artifact of the persistent setting, not evidence of better repair: there the re-send spends the one extra failure, so the model retry that follows meets a fault that has already cleared.
+Repair alone recovered no rate-limit, timeout or adversarial episode on Pair B.
+
+\subsection{What recovery restores: the first call}
+\label{sec:firstcall}
+Because a transient fault clears after one failure, the rule repair, which re-sends the first call with no model call, succeeds exactly when that first call was correct, and we use its outcome as the label (exploratory; Pair B is excluded because its faults do not clear).
+On the primary arm the first call was correct in \FCCorrectA{} exposed episodes.
+The small model kept \FCKeptA{} of them through the error; the fallback restored \FCRestoredA{} that it abandoned.
+Of the wrong first calls, the fallback fixed \FCWrongFixedA.
+With the newer pairs, escalation therefore mostly restores correct calls that a misleading error talked the small model out of, and almost never repairs a wrong one.
+The earlier study differs: its 14B fallback restored \FCRestoredOrig{} correct calls and also fixed \FCWrongFixedOrig{} wrong ones, which accounts for most of its larger rescuable pool.
+Within correct first calls, the gate beats matched random by \FCGateRandA{} (\FCGateRandC{} with the 72B fallback).
+A signal-free rule that refers every adversarial-error retry and no other matches the gate on the primary arm (rule $-$ gate \FCRuleGateA) but not in the earlier study (\FCRuleGateOrig), where the 14B fallback also fixed a quarter of the wrong first calls.
 
 \subsection{Error-text ablation (N1)}
 \label{sec:n1}
@@ -50,7 +66,7 @@ In the persistent setting the repair is often the only way to change a call that
 \label{tab:n1}
 \end{table}
 We registered, before any data, a condition that replaces every failed-call feedback with \emph{``Tool execution error. Propose one recovery call.''}
-Removing the error text changes the gate's gain by \NOneEffect{} and leaves AUROC at \StrippedAUROC{} (Table~\ref{tab:n1}).
+Removing the error text changes the gate's gain by \NOneEffect{}, and AUROC rises from \OriginalAUROC{} to \StrippedAUROC{} (Table~\ref{tab:n1}).
 By the registered rule this is \emph{no detected dependence}; the interval is wide, so we do not claim the absence of an effect.
 
 \subsection{A stronger fallback (Amendment 7)}
@@ -87,14 +103,11 @@ Measured recovery time, however, is \RelativeCost{} of always falling back: the 
 As registered in the cost plan, we also priced every saved recovery call with one provider's public per-token prices, fixed in the repository before the analysis ran (DeepInfra, \PriceDate).
 Recovery prompts carry the whole conversation, so \PromptShare{} of recovery tokens are input tokens and the input price decides the cost.
 On that price list the gate costs \PriceRatioA$\times$ always-fallback on Pair A, because the nearest listed small Qwen3 model is priced above Qwen3-32B per input token, and \PriceRatioB$\times$ on Pair B.
-A price-free view is more useful: with one per-token price for both models, the gate is cheaper than always falling back only while the small model's price is below \BreakEvenA{} of the larger model's on Pair A (\BreakEvenB{} on Pair B).
+A price-free view is more useful.
+If recovery calls of both models use similar numbers of tokens, the gate costs $c + r$ relative to always falling back, where $c$ is the small model's price per token relative to the larger model's and $r$ the referral rate; it is cheaper only while $c < 1 - r$.
+At our referral rates the break-even is \BreakEvenA{} on Pair A (\BreakEvenB{} on Pair B).
+Real price lists add quirks this ignores: separate input and output prices, cached-input discounts and minimum charges.
 A cascade pays off only if the small model is substantially cheaper per token, not merely smaller.
 
-Across referral budgets from 5\% to 50\%, the gate stays slightly above matched random but no point is reliably better (Figure~\ref{fig:budget}).
+Across referral budgets from 5\% to 50\%, the gate stays slightly above matched random but no point is reliably better (Appendix Figure~\ref{fig:budget}).
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/budget_curve.pdf}
-\caption{Recovery success against fallback calls for development-fitted cutoffs at 5--50\% referral, applied to the saved held-out responses. Red circle: the registered 25\% point. Descriptive; no point was selected after seeing the results.}
-\label{fig:budget}
-\end{figure*}

@@ -12,14 +12,8 @@ The analyses in this section are exploratory or post-hoc: they were written afte
 \caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random (pp) by the registered intervals.}
 \label{tab:faults}
 \end{table*}
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/headroom.pdf}
-\caption{Failed small retries on the primary arm and how many each fallback could rescue (held-out). The gate finds most of the rescuable cases, but there are few.}
-\label{fig:headroom}
-\end{figure}
 A referral helps only when the small retry fails \emph{and} the larger model's retry succeeds.
-Table~\ref{tab:faults} and Figure~\ref{fig:headroom} count these cases.
+Table~\ref{tab:faults} and Figure~\ref{fig:detection-rescue}b count these cases.
 On the primary arm the small model fails \SmallFailures{} retries, but the larger model would fix only \Rescuable{} of them, \AdvRescuable{} on the adversarial error.
 The gate refers \AdvRescued{} of those \AdvRescuable, so where there is headroom it finds it; elsewhere there is almost none to find.
 On rate limits and timeouts no failure is rescuable: in \TransientRepeats{} of the \TransientDouble{} cases where both models fail there, the larger model re-issues the same first call that just failed.
@@ -28,12 +22,13 @@ On Pair B the headroom lies mostly in schema drift, where the gate misses a quar
 
 Matched random referral at the gate's budget already captures a share of the small rescuable pool, so the gate's advantage is bounded by what is left.
 Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling.
+The ceiling was \HeadroomCIEarlier{} points in the earlier study against \HeadroomCIA{} here (95\% intervals); the intervals overlap, so the shrinking headroom is suggestive, not established.
 The primary test was thus run where the largest possible effect was small.
 This is why a detector with AUROC \OriginalAUROC{} beats random by about one point: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
 Router evaluations should therefore report the rescuable headroom next to detection quality.
 
 \paragraph{Examples.}
-Appendix~\ref{app:examples} shows four held-out episodes chosen by a fixed rule (the shortest of each kind): a rescue (after an ambiguous error the small model switches from \texttt{ls} to \texttt{pwd}, the larger model repeats \texttt{ls}); a referral in vain (after a timeout on \texttt{cd} both models fail, the larger one repeating the call); a miss (the small model abandons \texttt{add\_to\_watchlist} with near-zero NLL); and a referral that breaks a correct small retry.
+Appendix~\ref{app:examples} shows four held-out episodes chosen by a fixed rule (the shortest of each kind): a rescue, a referral in vain, a miss and a referral that breaks a correct small retry.
 
 \subsection{Other single-sample signals}
 \label{sec:signals}
@@ -51,21 +46,8 @@ On Pair B no score separates failures (mean NLL \PairBAUROC): there the gate's s
 ToolMisuseBench has the strongest detector (\TMBAUROC) and still no routing gain (\S\ref{sec:results}), the clearest case of detection without headroom.
 
 \subsection{A risk-controlled cutoff}
-\label{sec:n2}
-\begin{table}[t]
-\centering
-\small
-\resizebox{\columnwidth}{!}{\input{generated/n2_table}}
-\caption{Learn-then-Test cutoffs on the primary arm (post-hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
-\label{tab:n2}
-\end{table}
-The registered rule fixes how often the gate refers, not how many errors it lets through.
-On held-out data it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes (\PairBRegisteredSilent{} on Pair B), and these silent failures never reach the larger model.
-We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
-The loss is the share of a case group's episodes that are silent failures, the unit is the case group, p-values are Hoeffding--Bentkus \citep{bates2021rcps}, and cutoffs are tested in a fixed sequence from the strictest.
-Every certified cutoff met its $\alpha$ on held-out data in all three arms (Table~\ref{tab:n2}).
-The guarantee is costly, though: with \DevGroups{} development groups, $\alpha=0.10$ cannot be certified at all, and $\alpha=0.20$ refers \NTwoReferral{} of retries, close to always falling back, for \NTwoSilent{} silent failures.
-A guarantee that keeps the gate's savings needs far more calibration data than a 20-case development split.
+The registered rule fixes how often the gate refers, not how many failures it lets through: it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes.
+A post-hoc Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds these silent failures met its bound on held-out data, but with 20 development groups it refers close to every retry (Appendix~\ref{sec:n2}).
 
 \subsection{Predicting rescuability}
 \label{sec:rescue}
@@ -85,4 +67,4 @@ Taken together, the analyses name three conditions, each necessary.
 \emph{Price}: the small model must be much cheaper per token than the larger model, because the gate always pays for the small retry; the break-even ratio was \BreakEvenA{} on Pair A.
 Amendment 7 adds a fourth, implicit condition: the fallback must actually be stronger on the failures, which a larger model was not.
 Our primary arm met the second condition, barely met the third under GPU-seconds and missed it under the public price list, and lacked the first.
-The rule repair needs none of the three: on the primary arm it alone matches always-fallback (Table~\ref{tab:main}) without calling any model.
+The rule repair needs none of the three: on the primary arm it alone matches always-fallback (Table~\ref{tab:main}) without calling any model, because re-sending a correct first call is all that most episodes need (\S\ref{sec:firstcall}).

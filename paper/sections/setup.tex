@@ -5,15 +5,20 @@
 From BFCL multi-turn base \citep{patil2025bfcl} we use a frozen panel of 98 cases in connected groups: 20 development and 78 held-out cases (77 groups), with no shared normalized user turns or tool-set signatures across the split.
 We inject four recoverable faults: schema drift (unknown, missing or mistyped argument), rate limit, timeout, and an adversarial ambiguous error.
 An authorization denial is a terminal control outside the recovery denominator.
-Faults are \emph{transient} (the corrected call succeeds) unless development saturates, in which case the registered rule switches to \emph{persistent} faults (an identical repeat fails again); the setting is frozen with the cutoff.
+Faults are injected after every parsed first call, correct or not.
+They are \emph{transient} unless development saturates, in which case the registered rule switches to \emph{persistent} faults; the setting is frozen with the cutoff.
+A transient fault fails once and then clears: rate limits and timeouts pass on retry, the adversarial message misleads but changes nothing, and the schema-drift error reports a change that the simulator, not the model, applied to the call, so re-sending the model's own call succeeds.
+In the persistent setting an exact repeat of the failed call fails exactly once more.
+These faults therefore test whether an agent keeps a correct call through a spurious error, or abandons it, and whether escalation restores it; they do not test repairing a call that needs a different call, and recovery is bounded by the first call's correctness (\S\ref{sec:firstcall}).
 ToolMisuseBench \citep{baral2026toolmisusebench} contributes 120 held-out tasks (60 development) with its own pinned evaluator and fault plans.
 
 \paragraph{Model pairs.}
 Pair A: Qwen3-8B (FP16) with Qwen3-32B-AWQ \citep{yang2025qwen3,lin2024awq}.
 Pair B: Llama-3.1-8B-Instruct (FP16) with Gemma-3-27B-it (BF16) \citep{grattafiori2024llama3,gemmateam2025gemma3}.
-Pair C (Amendment 7, \S\ref{sec:a7}): Pair A's small model and frozen cutoff with Qwen2.5-72B-Instruct-AWQ \citep{qwen2025qwen25} as fallback.
+Pair C (Amendment 7, \S\ref{sec:a7}) is a second fallback, not a new pair: Pair A's small model, retries and frozen cutoff with Qwen2.5-72B-Instruct-AWQ \citep{qwen2025qwen25}.
 All models run on one NVIDIA A100-80GB with vLLM 0.30.0 \citep{kwon2023vllm}, context 8,192, temperature 0.01, top-$p$ 0.8, top-$k$ 20, repetition penalty 1.05, seed 42, at most 256 new tokens, one request at a time.
 Qwen thinking is disabled.
+Calls are plain JSON text parsed strictly, not a native tool-calling interface, and token log-probabilities are vLLM's raw log-probabilities, taken before temperature, top-$k$, top-$p$ and penalties.
 Model and tokenizer revisions are pinned by commit hash, and BFCL cases are executed and scored with the pinned \texttt{bfcl-eval} 2026.3.23 package.
 Each configuration is run once with near-greedy decoding and a fixed seed; all uncertainty is reported as bootstrap intervals over case groups, not over repeated runs.
 

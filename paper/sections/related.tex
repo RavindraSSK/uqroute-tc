@@ -1,9 +1,12 @@
 \section{Related Work}
 
 \paragraph{Model cascades and routing.}
-FrugalGPT \citep{chen2023frugalgpt} and RouteLLM \citep{ong2024routellm} route queries between models to trade quality for cost, and AutoMix \citep{aggarwal2024automix} escalates when a small model's self-verification is unsure.
+FrugalGPT \citep{chen2023frugalgpt} cascades queries through models of rising cost with a learned scorer, RouteLLM \citep{ong2024routellm} learns a router from human preference data, and AutoMix \citep{aggarwal2024automix} escalates when a small model's self-verification is unsure.
 These works route whole queries.
+For confidence-based cascades, \citet{jitkrittum2023cascades} show that deferring on the small model's confidence can be far from optimal, for instance when the larger model helps only on some inputs, and \citet{gupta2024cascades} show that sequence-level token uncertainty is biased by length and propose learned deferral rules.
+Our rescue analysis is a measured instance of the first point at one agent step, and our length-only baseline (\S\ref{sec:signals}) checks the second.
 Closest to us, StepGate \citep{younesi2026stepgate} scores each action of a small agent and escalates uncertain steps to a stronger model, and compares against random escalation at a similar rate.
+ReDAct \citep{piatrashyn2026redact} defers agent steps on token-probability uncertainty and compares with random deferral at the same rate, and Learn-then-Test style step deferral has been proposed for edge agents \citep{farzaneh2026tsds}.
 We study the narrower decision \emph{after} an observed tool fault, fix the cutoff before held-out data, match the random baseline's budget exactly within each fault type, and measure whether the larger model can rescue the flagged steps at all.
 
 \paragraph{Uncertainty for tool calls.}
