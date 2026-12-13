@@ -43,7 +43,8 @@ def test_modal_image_registration_from_windows(monkeypatch):
     assert env["HF_HOME"] == "/vol/hf"
     assert env["PYTHONPATH"].split(":") == ["/root/uqroute-tc", "/root/uqroute-tc/src", "/root"]
     mounts = sdk.App.return_value.function.call_args_list
-    assert len(mounts) == 8  # download_weights, smoke, dev, eval, n1_run, a9_run, a10_run, c_eval
+    assert len(mounts) == 9  # download_weights, smoke, dev, eval, n1_run, a9_run, a10_run, a11_run,
+    # c_eval
     for mount in mounts:
         assert list(mount.kwargs["volumes"]) == ["/vol"]
     for mount in [*image.add_local_dir.call_args_list, *image.add_local_file.call_args_list]:

@@ -1,0 +1,34 @@
+{
+  "name": "amendment11_replan_fallback_v1",
+  "registration": "docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_11_REPLAN_FALLBACK.md",
+  "status": "registered before any Amendment 11 request, including its development check",
+  "pair": "A",
+  "models": {"small": "qwen8b", "fallback": "qwen32b"},
+  "copied": "small-model first calls and standard and repair + gate retries, from the committed Pair A run (development run for the check) after checksum verification; read with no server",
+  "condition": {
+    "name": "replan",
+    "fallback_input": "first-call messages only: registered system prompt with tool schemas and the first user turn; no small-model call, error or retry",
+    "requests": "one per case, key transient/replan/<case_id>/fresh/original, reused as the fallback call in all four transient faults"
+  },
+  "faults": ["schema_drift", "rate_limit", "timeout", "adversarial_error"],
+  "setting": "transient (frozen Pair A setting)",
+  "arms": {"A11.BFCL.original": "primary (original error text; small retries unchanged)"},
+  "cutoffs": {"source": "freeze-cutoff-pair-a", "refit": false},
+  "cases": "the 78 held-out BFCL cases of Pair A; the 20 development cases for the check only",
+  "endpoint": "registered primary endpoint (faulted-turn recovery) only",
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "resampling": "whole connected case groups, registered group list, draws shared with the committed Pair A held-out rows"
+  },
+  "predictions": {
+    "H11a_primary": "rescuable share with the replan fallback minus rescuable share with the history fallback (committed Pair A rows), same 312 exposed episodes: 95% interval above zero",
+    "H11b": "gate - matched random with the replan fallback: 95% interval above zero"
+  },
+  "construction_checks": [
+    "small-model outcome and gate route in every episode equal the committed Pair A rows",
+    "one replan response per case, reused for all four faults"
+  ],
+  "dev_stop_rule": "stop only if the server fails to start, a copied small-model call is missing, or more than half of the replan responses are unparsed; no setting changes on success rates",
+  "budget_rule": "run only if docs/evidence/amendment11/allocation.json records remaining Modal seconds covering the projection"
+}
