@@ -282,3 +282,20 @@ MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment
 python -m tools.modal_runner.package_eval outputs/amendment10/eval docs/evidence/amendment10/eval A10
 ```
 
+
+## Amendment 11: a fallback that re-plans without the small model's call
+
+Registered in `docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_11_REPLAN_FALLBACK.md` (tag
+`prereg-amendment-11`). Only Qwen3-32B-AWQ is served: one `replan` request per case with the
+first-call messages; the small model's calls are copied from the saved Pair A run.
+
+```bash
+python -m modal run tools/modal_runner/app.py --step a11-dev
+mkdir -p outputs/amendment11
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment11/dev ./outputs/amendment11/
+python -m tools.modal_runner.package_eval outputs/amendment11/dev docs/evidence/amendment11/dev A11-dev
+# commit the development evidence and the registered analysis, then:
+python -m modal run tools/modal_runner/app.py --step a11-eval
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment11/eval ./outputs/amendment11/
+python -m tools.modal_runner.package_eval outputs/amendment11/eval docs/evidence/amendment11/eval A11
+```

@@ -25,6 +25,7 @@ from tools.modal_runner import n1_collection as n1
 from tools.modal_runner import pair_c
 from tools.modal_runner import amendment9 as a9
 from tools.modal_runner import amendment10 as a10
+from tools.modal_runner import amendment11 as a11
 
 IMAGE = (
     "vllm/vllm-openai@sha256:8a69ffad015f138d7170c4ddc429e230a3bc1c1719f67e14324749df200a4b90"
@@ -44,6 +45,7 @@ N1_OUTPUTS = VOLUME_ROOT / "outputs/n1"
 C_OUTPUTS = VOLUME_ROOT / "outputs/amendment7/eval/C"
 A9_OUTPUTS = VOLUME_ROOT / "outputs/amendment9"
 A10_OUTPUTS = VOLUME_ROOT / "outputs/amendment10"
+A11_OUTPUTS = VOLUME_ROOT / "outputs/amendment11"
 MODELS = tuple(registered.MODELS)
 
 
@@ -254,6 +256,21 @@ def a10_run(stage, revision, tag_commit):
     )
 
 
+def a11_run(stage, revision, tag_commit):
+    started = monotonic()
+    os.environ["HF_HUB_OFFLINE"] = "1"
+    volume.reload()
+    plan = a11.a11_plan()
+    folder = a11.STAGES[stage][1]
+    source = (DEV_OUTPUTS if stage == "development" else EVAL_OUTPUTS) / "A"
+    a11.check_seed_source(source, a11.AMENDMENT6 / folder / "A" / "manifest.json")
+    return a11.collect(
+        stage, plan, VOLUME_ROOT / "inputs", A11_OUTPUTS / folder, source=source, image=IMAGE,
+        revision=revision, commit=volume.commit, verify_weights=verify_cached_weights,
+        started=started, tag_commit=tag_commit,
+    )
+
+
 def check_committed(paths, root=registered.ROOT):
     """Smoke and allocation evidence must be committed and unchanged before a GPU is allocated."""
     for path in paths:
@@ -359,6 +376,23 @@ def main(model: str = "", step: str = "smoke", pair: str = ""):
         for name in plan["models"].values():
             download_weights.remote(name)
         print(json.dumps(a10_run.remote(stage, revision, tag_commit), indent=2))
+    elif step in {"a11-dev", "a11-eval"}:
+        stage = "development" if step == "a11-dev" else "evaluation"
+        tag_commit = verify_tag(a11.PREREG_TAG, a11.FROZEN_PATHS,
+                                what="merge and tag the Amendment 11 registration first")
+        evidence = [a11.ALLOCATION, a11.ALLOCATION.with_suffix(".json.sha256")]
+        if stage == "evaluation":
+            evidence += [a11.DEV_SUMMARY, a11.DEV_SUMMARY.with_suffix(".json.sha256")]
+        check_committed([p.relative_to(registered.ROOT).as_posix() for p in evidence])
+        plan = a11.a11_plan()
+        a11.check_allocation(plan)
+        if stage == "evaluation":
+            a11.check_dev_complete()
+        revision = subprocess.check_output(
+            ["git", "-C", str(registered.ROOT), "rev-parse", "HEAD"], text=True,
+        ).strip()
+        download_weights.remote(plan["models"][a11.ROLE])
+        print(json.dumps(a11_run.remote(stage, revision, tag_commit), indent=2))
     elif step == "smoke":
         model_profile(model)
         download_weights.remote(model)
@@ -420,6 +454,8 @@ if modal is not None:
                         f"{remote}/config/amendment9_changed_call_v1.json")
         .add_local_file(repo / "config/amendment10_unstated_change_v1.json",
                         f"{remote}/config/amendment10_unstated_change_v1.json")
+        .add_local_file(repo / "config/amendment11_replan_fallback_v1.json",
+                        f"{remote}/config/amendment11_replan_fallback_v1.json")
         .add_local_file(repo / "docs/evidence/amendment6/eval/A/manifest.json",
                         f"{remote}/docs/evidence/amendment6/eval/A/manifest.json")
         .add_local_file(repo / "docs/evidence/amendment6/eval/A/manifest.json.sha256",
@@ -453,6 +489,10 @@ if modal is not None:
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=FUNCTION_TIMEOUT, max_containers=1,
     )(a10_run)
+    a11_run = app.function(
+        image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
+        timeout=FUNCTION_TIMEOUT, max_containers=1,
+    )(a11_run)
     c_eval = app.function(
         image=image, volumes={VOLUME_ROOT.as_posix(): volume}, gpu=GPU, cpu=8, memory=65536,
         timeout=FUNCTION_TIMEOUT, max_containers=1,
