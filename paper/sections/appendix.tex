@@ -9,6 +9,8 @@ Each decision is a git tag on a commit that precedes, in the repository history,
 \toprule
 Tag & Commit & What it fixed \\
 \midrule
+(no tag) & \texttt{f7ffc24} & Earlier study: preregistration, Amendment 1 (panel split) \\
+(no tag) & \texttt{feb5573} & Earlier study: development freeze; its held-out run \\
 \texttt{prereg-amendment-2} & \texttt{9d77f30} & Model pairs, fallbacks, arms, primary test \\
 \texttt{prereg-amendment-2-final} & \texttt{0897074} & Smoke eligibility and quota order \\
 \texttt{prereg-amendment-3} & \texttt{8c9e71e} & Small models on A10 hardware (superseded) \\
@@ -31,7 +33,7 @@ Tag & Commit & What it fixed \\
 \texttt{results-amendment-10} & \texttt{970830a} & Unstated-change held-out run \\
 \bottomrule
 \end{tabular}
-\caption{Preregistration and result tags.}
+\caption{Preregistration and result tags. The earlier study predates our use of git tags and is fixed by the commits shown. No Amendment 8 was registered.}
 \label{tab:tags}
 \end{table*}
 Analyses written after the held-out results were known (headroom, signal comparison, rescuability, risk-controlled cutoff) are labeled exploratory or post-hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
@@ -76,10 +78,11 @@ The anonymized repository, with every model call, is at \url{https://anonymous.4
 
 \section{Referral budgets}
 \label{app:budget}
+Figure~\ref{fig:budget} applies cutoffs fitted on development data at referral rates from 5\% to 50\% to the saved held-out responses; realized fallback calls can exceed the target rate because mandatory referrals are always made.
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/budget_curve.pdf}
-\caption{Recovery success against fallback calls for development-fitted cutoffs at 5--50\% referral, applied to the saved held-out responses. Red circle: the registered 25\% point. Descriptive; no point was selected after seeing the results.}
+\caption{Recovery success against fallback calls (including mandatory referrals) for development-fitted cutoffs at 5--50\% referral, applied to the saved held-out responses. Red circle: the registered 25\% point. Descriptive; no point was selected after seeing the results.}
 \label{fig:budget}
 \end{figure*}
 
@@ -112,6 +115,7 @@ The rule was found after seeing the data and is exploratory; we state it as a hy
 
 \section{Single-sample signals}
 \label{app:signals}
+Table~\ref{tab:signals} compares signals computed from the same saved small retry (\S\ref{sec:signals}). Counting only failed/passed pairs from the same fault, mean NLL reaches \StratAUROC{} on the primary arm and \StratAUROCB{} on Pair B (exploratory).
 \begin{table}[t]
 \centering
 \small
@@ -122,10 +126,11 @@ The rule was found after seeing the data and is exploratory; we state it as a hy
 
 \section{Rescue by fault}
 \label{app:faults}
+Table~\ref{tab:faults} splits each arm's failed small retries by fault into those the larger model rescues and those it does not; Figure~\ref{fig:detection-rescue}b draws the primary arm.
 \begin{table*}[t]
 \centering
 \small
 \input{generated/fault_table}
-\caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random (pp) by the registered intervals.}
+\caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random within the fault (pp).}
 \label{tab:faults}
 \end{table*}

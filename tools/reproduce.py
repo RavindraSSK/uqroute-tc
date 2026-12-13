@@ -160,6 +160,7 @@ def analyses(wheel):
         rescuability,
         signal_comparison,
         tmb_fault_only,
+        within_fault_auroc,
     )
     from tools.modal_runner import n1_analysis
 
@@ -198,6 +199,11 @@ def analyses(wheel):
                 lambda: n1_analysis.analyse(
                     n1_analysis.load(EVIDENCE / "amendment6/eval/A", EVIDENCE / "n1/eval", wheel)
                 ),
+            ),
+            (
+                "AUROC within each fault (exploratory)",
+                "exploratory/within_fault_auroc.json",
+                lambda: within_fault_auroc.analyse(wheel),
             ),
             (
                 "signal comparison (exploratory)",

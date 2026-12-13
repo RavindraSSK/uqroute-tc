@@ -19,21 +19,17 @@ The ceiling was \HeadroomCIEarlier{} points in the earlier study against \Headro
 The primary test was thus run where the largest possible effect was small.
 This is why a detector with AUROC \OriginalAUROC{} beats random by about one point: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
 Router evaluations should therefore report the rescuable headroom next to detection quality (Appendix~\ref{app:examples} shows one held-out episode of each kind).
+A router should rather predict \emph{rescuability}; one feature known before any fallback call helps: not referring gate-flagged retries that merely repeat the failed first call lowered the referral rate from \GateRef{} to \RepeatRefA{} with unchanged success (\RepeatDeltaA; exploratory, Appendix~\ref{app:rescue}).
 
 \subsection{Other single-sample signals}
 \label{sec:signals}
 Is mean NLL the wrong score?
 Appendix Table~\ref{tab:signals} compares it with the maximum token NLL, the summed NLL, the mean entropy of the top-5 alternatives and a length-only baseline, all from the same saved retry.
-On Pair A every token score reaches about the same AUROC, and length alone is near chance (\LengthAUROC), so the signal is not a length artifact and choosing another score would not have changed the primary result.
-On Pair B no score separates failures (mean NLL \PairBAUROC): there the gate's small gain comes from its mandatory referrals of unparsed retries, not from uncertainty.
+On Pair A every token score reaches about the same AUROC, and length alone is near chance (\LengthAUROC), so the signal is not a length artifact (on ToolMisuseBench, length predicts failure in reverse).
+Nor does it only separate fault types, which matched random already matches: counting only pairs of retries from the same fault, mean NLL reaches \StratAUROC{} on the primary arm.
+On Pair B no score separates failures (mean NLL \PairBAUROC, \StratAUROCB{} within faults), so its gain over matched random is not evidence of an uncertainty signal.
 ToolMisuseBench has the strongest detector (\TMBAUROC), and the gate referred every one of its \TMBRescuable{} rescuable failures; whether that counts as a routing gain depends on how matched random is grouped (\S\ref{sec:results}).
 
 \subsection{A risk-controlled cutoff}
 The registered rule fixes how often the gate refers, not how many failures it lets through: it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes.
-A post-hoc Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds these silent failures met its bound on held-out data, but with 20 development groups it refers close to every retry (Appendix~\ref{sec:n2}).
-
-\subsection{Predicting rescuability}
-\label{sec:rescue}
-If detection is not the limit, a router should predict \emph{rescuability}: whether the larger model will succeed where the small one fails.
-One feature known before any fallback call predicts it: not referring gate-flagged retries that merely repeat the failed first call lowered the referral rate from \GateRef{} to \RepeatRefA{} with unchanged success (\RepeatDeltaA; exploratory, Appendix~\ref{app:rescue}).
-
+A post-hoc Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds these silent failures met its bound on held-out data, but with 20 development groups it refers most retries (Appendix~\ref{sec:n2}).

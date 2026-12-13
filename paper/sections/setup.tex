@@ -9,7 +9,7 @@ Faults are injected after every parsed first call, correct or not.
 They are \emph{transient} unless development saturates, in which case the registered rule switches to \emph{persistent} faults; the setting is frozen with the cutoff.
 A transient fault fails once and then clears: rate limits and timeouts pass on retry, the adversarial message misleads but changes nothing, and the schema-drift error reports a change that the simulator, not the model, applied to the call, so re-sending the model's own call succeeds.
 In the persistent setting a rate limit, timeout or adversarial error fails once more on an exact repeat of the first call, while any changed call, even a cosmetic change, passes; schema drift keeps rejecting only calls that carry the simulator's changed field, so the model's own first call passes when re-sent.
-These faults therefore test whether an agent keeps a correct call through a spurious error, or abandons it, and whether escalation restores it; they do not test repairing a call that needs a different call, and recovery is bounded by the first call's correctness (\S\ref{sec:firstcall}); Amendments 9 and 10 add faults that a re-send cannot pass (\S\ref{sec:a9}).
+These faults therefore test whether an agent keeps a correct call through a misleading error, or abandons it, and whether escalation restores it; they do not test repairing a call that needs a different call, and recovery is bounded by the first call's correctness (\S\ref{sec:firstcall}); Amendments 9 and 10 add faults that a re-send cannot pass (\S\ref{sec:a9}).
 ToolMisuseBench \citep{baral2026toolmisusebench} contributes 120 held-out tasks (60 development) with its own pinned evaluator and fault plans.
 
 \paragraph{Model pairs.}
@@ -28,7 +28,7 @@ Secondary arms are \texttt{A.BFCL.structured} (the feedback adds diagnostics der
 
 \paragraph{Preregistration and amendments.}
 All amendments were registered and tagged before the data they affect: moving to Modal A100 hardware, merging consecutive same-role messages for Gemma's chat template, recognizing Gemma's end-of-turn token in the log-probability check, excluding first-request warm-up from the budget projection, and making evidence hashes platform-independent (Appendix~\ref{app:prereg}).
-The cost plan (\S\ref{sec:cost}) and the error-text ablation (\S\ref{sec:n1}) were registered before their outcome data were seen, and Amendments 7 and 9 (\S\ref{sec:a7}, \S\ref{sec:a9}) before any of their requests.
+The cost plan (\S\ref{sec:cost}) and the error-text ablation (\S\ref{sec:n1}) were registered before their outcome data were seen, and Amendments 7, 9 and 10 (\S\ref{sec:a7}, \S\ref{sec:a9}) before any of their requests.
 
 \paragraph{Compute and release.}
 All new requests ran on one rented A100-80GB, about four GPU-hours in total including server start-up; the earlier study ran on two NVIDIA T4 GPUs.

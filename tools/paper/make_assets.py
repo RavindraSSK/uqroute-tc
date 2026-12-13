@@ -33,6 +33,7 @@ INPUTS = {
     "a9": EVIDENCE / "amendment9/analysis.json",
     "a9edits": EVIDENCE / "exploratory/a9_retry_edits.json",
     "a10": EVIDENCE / "amendment10/analysis.json",
+    "wfauroc": EVIDENCE / "exploratory/within_fault_auroc.json",
     "tmbfault": EVIDENCE / "exploratory/tmb_fault_only.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
@@ -379,6 +380,13 @@ def macros(data):
         "AtenRenamedSmall": f"{e10['small']['renamed']} of {e10['small']['episodes']}",
         "AtenRenamedFallback": f"{e10['fallback']['renamed']} of {e10['fallback']['episodes']}",
     }
+    wf = data["wfauroc"]["arms"]
+    strat = wf["A.BFCL.original"]["auroc"]["stratified"]
+    values |= {
+        "StratAUROC": f"{strat['estimate']:.2f} [{strat['ci95'][0]:.2f}, {strat['ci95'][1]:.2f}]",
+        "StratAUROCB": f"{wf['B.BFCL.original']['auroc']['stratified']['estimate']:.2f}",
+        "CStructEffect": pp(cross["C"]["arms"]["structured"]["registered_gate_minus_matched_random"]),
+    }
     capture = cross["A"]["arms"]["original"]["intervals"]["capture"]
     lo, hi = capture["ci95"]
     values["CaptureCIA"] = f"{100 * capture['estimate']:.0f}\\% [{100 * lo:.0f}, {100 * hi:.0f}]"
@@ -530,7 +538,7 @@ def detection_rescue_figure(data):
             ax_b.text(total + 9.0, yy, f"{b} correct retries broken", va="center",
                       fontsize=7, color=ALARM)
     ax_b.set_yticks(y, labels)
-    ax_b.set_xlabel("Failed small retries (Pair A, 78 per fault)")
+    ax_b.set_xlabel("Failed small retries (Pair A; 78 episodes per fault)")
     ax_b.set_xlim(0, 76)
     auroc = data["signals"]["arms"]["A.BFCL.original"]["auroc"]["mean_nll"]["estimate"]
     total_failed = sum(left)
