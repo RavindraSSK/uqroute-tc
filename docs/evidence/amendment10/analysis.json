@@ -1,0 +1,318 @@
+{
+  "registration": "docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_10_UNSTATED_CHANGE.md",
+  "status": "registered analysis (H10a primary, H10b); the rest descriptive",
+  "checks": {
+    "exposed": 69,
+    "construction": {
+      "resend_passed": [],
+      "valid": true
+    },
+    "unparsed": {
+      "small": {
+        "retries": 69,
+        "unparsed": 0
+      },
+      "fallback": {
+        "retries": 69,
+        "unparsed": 0
+      }
+    },
+    "stop": false
+  },
+  "counts": {
+    "exposed": 69,
+    "correct_first": {
+      "small": 49,
+      "fallback": 50,
+      "gate": 50,
+      "matched_random": 49,
+      "repair": 50,
+      "hybrid": 50,
+      "oracle": 50,
+      "rescuable": 1,
+      "episodes": 50
+    },
+    "wrong_first": {
+      "small": 0,
+      "fallback": 0,
+      "gate": 0,
+      "matched_random": 0,
+      "repair": 0,
+      "hybrid": 2,
+      "oracle": 0,
+      "rescuable": 0,
+      "episodes": 19
+    }
+  },
+  "retry_edits": {
+    "small": {
+      "episodes": 69,
+      "kept_old_name": 3,
+      "renamed": 66,
+      "rest_unchanged": 66,
+      "same_tool": 69
+    },
+    "fallback": {
+      "episodes": 69,
+      "kept_old_name": 0,
+      "renamed": 69,
+      "rest_unchanged": 69,
+      "same_tool": 69
+    }
+  },
+  "metrics": {
+    "A9.rescuable": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "all.small": {
+      "estimate": 0.7101449275362319,
+      "ci95": [
+        0.5970149253731343,
+        0.8169014084507042
+      ]
+    },
+    "all.fallback": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.gate": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.matched_random": {
+      "estimate": 0.7118252467968914,
+      "ci95": [
+        0.5988325281803543,
+        0.8169014084507042
+      ]
+    },
+    "all.repair": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.hybrid": {
+      "estimate": 0.7536231884057971,
+      "ci95": [
+        0.647887323943662,
+        0.8529411764705882
+      ]
+    },
+    "all.oracle": {
+      "estimate": 0.7246376811594203,
+      "ci95": [
+        0.6153846153846154,
+        0.8285714285714286
+      ]
+    },
+    "all.rescuable": {
+      "estimate": 0.014492753623188406,
+      "ci95": [
+        0.0,
+        0.045454545454545456
+      ]
+    },
+    "all.gate_minus_random": {
+      "estimate": 0.012812434362528881,
+      "ci95": [
+        0.0,
+        0.040184453227931495
+      ]
+    },
+    "all.oracle_minus_random": {
+      "estimate": 0.012812434362528881,
+      "ci95": [
+        0.0,
+        0.040184453227931495
+      ]
+    },
+    "correct_first.small": {
+      "estimate": 0.98,
+      "ci95": [
+        0.9333333333333333,
+        1.0
+      ]
+    },
+    "correct_first.fallback": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.gate": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.matched_random": {
+      "estimate": 0.9823188405797102,
+      "ci95": [
+        0.9410628019323671,
+        1.0
+      ]
+    },
+    "correct_first.repair": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.hybrid": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.oracle": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.rescuable": {
+      "estimate": 0.02,
+      "ci95": [
+        0.0,
+        0.06666666666666667
+      ]
+    },
+    "correct_first.gate_minus_random": {
+      "estimate": 0.017681159420289857,
+      "ci95": [
+        0.0,
+        0.058937198067632854
+      ]
+    },
+    "correct_first.oracle_minus_random": {
+      "estimate": 0.017681159420289857,
+      "ci95": [
+        0.0,
+        0.058937198067632854
+      ]
+    },
+    "wrong_first.small": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.fallback": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.gate": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.matched_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.repair": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.hybrid": {
+      "estimate": 0.10526315789473684,
+      "ci95": [
+        0.0,
+        0.26666666666666666
+      ]
+    },
+    "wrong_first.oracle": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.rescuable": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.gate_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.oracle_minus_random": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "all.capture": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "all.auroc": {
+      "estimate": 0.6270408163265306,
+      "ci95": [
+        0.4782608695652174,
+        0.769825918762089
+      ]
+    },
+    "H10a.rescuable_A10_minus_A9": {
+      "estimate": 0.014492753623188406,
+      "ci95": [
+        0.0,
+        0.045454545454545456
+      ]
+    },
+    "all.small_minus_A9_small": {
+      "estimate": -0.01449275362318836,
+      "ci95": [
+        -0.045454545454545414,
+        0.0
+      ]
+    }
+  },
+  "decisions": {
+    "H10a_primary": {
+      "supported": false
+    },
+    "H10b": {
+      "supported": false
+    }
+  }
+}
