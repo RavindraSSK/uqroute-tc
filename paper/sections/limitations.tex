@@ -8,7 +8,9 @@ Calls are plain JSON parsed strictly rather than a native tool-calling interface
 Retries see the first call as their own earlier turn, and the rate-limit message says to retry once, which may push both models to re-send it; the larger model is never asked to plan the call afresh.
 Pair C reuses Pair A's small retries and gate decisions, so its contrasts are not independent of Pair A's.
 The repair-plus-gate policy uses one extra tool attempt and is not a like-for-like router comparison.
-ToolMisuseBench separated the gate from matched random only when random was grouped by fault rather than by its registered domain $\times$ fault strata.
+ToolMisuseBench separated the gate from matched random only when random was grouped by fault rather than by its registered domain $\times$ fault strata, an exploratory regrouping reported without an interval.
+The held-out cases are those of the earlier study, and the present protocol (fault set, setting rule, budget, endpoint) was designed after its held-out results were known; Amendment 10 was likewise designed after Amendment 9's results.
+Our preregistration record is git tags in our own repository, not a third-party registry, and no smallest effect size of interest was registered, so the null primary result is not an equivalence claim.
 Amendment 7 reused the same held-out cases, so it is new evidence on the fallback, not on new tasks; its larger model turned out to be a weaker fallback, so it could not test whether more headroom brings more gain.
 The headroom, signal, rescuability and risk-control analyses (\S\ref{sec:analysis}) are exploratory or post-hoc, the token-price sensitivity uses one provider's list and prices the 8B Qwen model as the nearest listed size, and the risk-control guarantee assumes held-out case groups exchangeable with only 20 development groups.
 We report many secondary comparisons with intervals and do not adjust for multiplicity, so the secondary intervals that exclude zero should be read with caution.

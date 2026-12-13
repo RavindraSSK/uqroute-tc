@@ -1,0 +1,262 @@
+{
+  "status": "exploratory (not preregistered; run after held-out results were seen)",
+  "signal": "mean_nll",
+  "arms": {
+    "A.BFCL.original": {
+      "counts": {
+        "adversarial_error": {
+          "retries": 78,
+          "failures": 40
+        },
+        "rate_limit": {
+          "retries": 78,
+          "failures": 19
+        },
+        "schema_drift": {
+          "retries": 78,
+          "failures": 21
+        },
+        "timeout": {
+          "retries": 78,
+          "failures": 18
+        }
+      },
+      "auroc": {
+        "adversarial_error": {
+          "estimate": 0.7256578947368421,
+          "ci95": [
+            0.6032388663967612,
+            0.8331053351573188
+          ]
+        },
+        "rate_limit": {
+          "estimate": 0.6507582515611061,
+          "ci95": [
+            0.4885204081632653,
+            0.7991071428571429
+          ]
+        },
+        "schema_drift": {
+          "estimate": 0.8404344193817878,
+          "ci95": [
+            0.7476851851851852,
+            0.9238351254480287
+          ]
+        },
+        "timeout": {
+          "estimate": 0.8185185185185185,
+          "ci95": [
+            0.6983471074380165,
+            0.9184060721062619
+          ]
+        },
+        "pooled": {
+          "estimate": 0.7820427236315087,
+          "ci95": [
+            0.7153645833333333,
+            0.8472704475308642
+          ]
+        },
+        "stratified": {
+          "estimate": 0.7569133794225295,
+          "ci95": [
+            0.6778798411122146,
+            0.8307366801307944
+          ]
+        }
+      }
+    },
+    "A.BFCL.structured": {
+      "counts": {
+        "adversarial_error": {
+          "retries": 78,
+          "failures": 32
+        },
+        "rate_limit": {
+          "retries": 78,
+          "failures": 19
+        },
+        "schema_drift": {
+          "retries": 78,
+          "failures": 20
+        },
+        "timeout": {
+          "retries": 78,
+          "failures": 17
+        }
+      },
+      "auroc": {
+        "adversarial_error": {
+          "estimate": 0.7771739130434783,
+          "ci95": [
+            0.6743055555555556,
+            0.8728590250329381
+          ]
+        },
+        "rate_limit": {
+          "estimate": 0.6008028545941124,
+          "ci95": [
+            0.43993506493506496,
+            0.7558243727598566
+          ]
+        },
+        "schema_drift": {
+          "estimate": 0.8129310344827586,
+          "ci95": [
+            0.7065120428189117,
+            0.9050324675324676
+          ]
+        },
+        "timeout": {
+          "estimate": 0.8360655737704918,
+          "ci95": [
+            0.7371916508538899,
+            0.9185888738127544
+          ]
+        },
+        "pooled": {
+          "estimate": 0.7550476866883117,
+          "ci95": [
+            0.6823123382226057,
+            0.8223007020112839
+          ]
+        },
+        "stratified": {
+          "estimate": 0.7573068893528184,
+          "ci95": [
+            0.6769214615707686,
+            0.8297752808988764
+          ]
+        }
+      }
+    },
+    "N1.A.BFCL.stripped": {
+      "counts": {
+        "adversarial_error": {
+          "retries": 78,
+          "failures": 26
+        },
+        "rate_limit": {
+          "retries": 78,
+          "failures": 26
+        },
+        "schema_drift": {
+          "retries": 78,
+          "failures": 26
+        },
+        "timeout": {
+          "retries": 78,
+          "failures": 26
+        }
+      },
+      "auroc": {
+        "adversarial_error": {
+          "estimate": 0.8084319526627219,
+          "ci95": [
+            0.6997084548104956,
+            0.8984615384615384
+          ]
+        },
+        "rate_limit": {
+          "estimate": 0.8084319526627219,
+          "ci95": [
+            0.6997084548104956,
+            0.8984615384615384
+          ]
+        },
+        "schema_drift": {
+          "estimate": 0.8084319526627219,
+          "ci95": [
+            0.699290780141844,
+            0.8983516483516484
+          ]
+        },
+        "timeout": {
+          "estimate": 0.8084319526627219,
+          "ci95": [
+            0.6997084548104956,
+            0.8984615384615384
+          ]
+        },
+        "pooled": {
+          "estimate": 0.8082932692307693,
+          "ci95": [
+            0.6995717930029155,
+            0.8985096153846154
+          ]
+        },
+        "stratified": {
+          "estimate": 0.8084319526627219,
+          "ci95": [
+            0.6999223602484472,
+            0.8986538461538461
+          ]
+        }
+      }
+    },
+    "B.BFCL.original": {
+      "counts": {
+        "adversarial_error": {
+          "retries": 28,
+          "failures": 23
+        },
+        "rate_limit": {
+          "retries": 22,
+          "failures": 21
+        },
+        "schema_drift": {
+          "retries": 14,
+          "failures": 11
+        },
+        "timeout": {
+          "retries": 29,
+          "failures": 26
+        }
+      },
+      "auroc": {
+        "adversarial_error": {
+          "estimate": 0.5304347826086957,
+          "ci95": [
+            0.31547619047619047,
+            0.79
+          ]
+        },
+        "rate_limit": {
+          "estimate": 0.09523809523809523,
+          "ci95": [
+            0.0,
+            0.23809523809523808
+          ]
+        },
+        "schema_drift": {
+          "estimate": 0.5757575757575758,
+          "ci95": [
+            0.14285714285714285,
+            1.0
+          ]
+        },
+        "timeout": {
+          "estimate": 0.6410256410256411,
+          "ci95": [
+            0.43478260869565216,
+            0.8333333333333334
+          ]
+        },
+        "pooled": {
+          "estimate": 0.4783950617283951,
+          "ci95": [
+            0.32597402597402597,
+            0.6637658227848101
+          ]
+        },
+        "stratified": {
+          "estimate": 0.5344129554655871,
+          "ci95": [
+            0.36893203883495146,
+            0.6973684210526315
+          ]
+        }
+      }
+    }
+  }
+}
