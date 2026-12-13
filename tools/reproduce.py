@@ -149,6 +149,7 @@ def analyses(wheel):
         a9_retry_edits,
         amendment7_analysis,
         amendment9_analysis,
+        amendment10_analysis,
         cost_analysis,
         cross_study,
         fault_breakdown,
@@ -179,6 +180,8 @@ def analyses(wheel):
          amendment9_analysis.analyse),
         ("Amendment 9 retry edits (exploratory)", "exploratory/a9_retry_edits.json",
          a9_retry_edits.analyse),
+        ("Amendment 10 (unstated interface change)", "amendment10/analysis.json",
+         amendment10_analysis.analyse),
         ("ToolMisuseBench random by fault (exploratory)", "exploratory/tmb_fault_only.json",
          tmb_fault_only.analyse),
     ]
