@@ -1,0 +1,18 @@
+{
+  "exposed": 18,
+  "construction": {
+    "resend_passed": [],
+    "valid": true
+  },
+  "unparsed": {
+    "small": {
+      "retries": 18,
+      "unparsed": 0
+    },
+    "fallback": {
+      "retries": 18,
+      "unparsed": 0
+    }
+  },
+  "stop": false
+}
