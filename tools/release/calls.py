@@ -98,6 +98,20 @@ ARCHIVES = {
         "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
         "tag": "prereg-amendment-9",
     },
+    "a10-dev": {
+        "path": EVIDENCE / "amendment10/dev/A10-dev-calls.zip",
+        "split": "development",
+        "study": "Amendment 10 unstated interface change",
+        "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
+        "tag": "prereg-amendment-10",
+    },
+    "a10-eval": {
+        "path": EVIDENCE / "amendment10/eval/A10-calls.zip",
+        "split": "evaluation",
+        "study": "Amendment 10 unstated interface change",
+        "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
+        "tag": "prereg-amendment-10",
+    },
 }
 
 

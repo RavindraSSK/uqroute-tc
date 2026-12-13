@@ -32,6 +32,7 @@ INPUTS = {
     "first": EVIDENCE / "exploratory/first_call.json",
     "a9": EVIDENCE / "amendment9/analysis.json",
     "a9edits": EVIDENCE / "exploratory/a9_retry_edits.json",
+    "a10": EVIDENCE / "amendment10/analysis.json",
     "tmbfault": EVIDENCE / "exploratory/tmb_fault_only.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
@@ -363,6 +364,21 @@ def macros(data):
         "AnineKeptFallback": f"{edits['fallback']['rest_unchanged']} of {edits['fallback']['episodes']}",
         "AnineKeptSmall": f"{edits['small']['rest_unchanged']} of {edits['small']['episodes']}",
     }
+    a10 = data["a10"]
+    m10, c10, e10 = a10["metrics"], a10["counts"], a10["retry_edits"]
+    values |= {
+        "AtenCorrect": str(c10["correct_first"]["episodes"]),
+        "AtenWrong": str(c10["wrong_first"]["episodes"]),
+        "AtenCorrectSmall": str(c10["correct_first"]["small"]),
+        "AtenFallback": str(c10["correct_first"]["fallback"] + c10["wrong_first"]["fallback"]),
+        "AtenRescuable": str(c10["correct_first"]["rescuable"] + c10["wrong_first"]["rescuable"]),
+        "AtenHa": pp(m10["H10a.rescuable_A10_minus_A9"]),
+        "AtenGateRand": pp(m10["all.gate_minus_random"]),
+        "AtenAUROC": f"{m10['all.auroc']['estimate']:.2f}",
+        "AtenHybridWrong": f"{c10['wrong_first']['hybrid']} of {c10['wrong_first']['episodes']}",
+        "AtenRenamedSmall": f"{e10['small']['renamed']} of {e10['small']['episodes']}",
+        "AtenRenamedFallback": f"{e10['fallback']['renamed']} of {e10['fallback']['episodes']}",
+    }
     capture = cross["A"]["arms"]["original"]["intervals"]["capture"]
     lo, hi = capture["ci95"]
     values["CaptureCIA"] = f"{100 * capture['estimate']:.0f}\\% [{100 * lo:.0f}, {100 * hi:.0f}]"
@@ -444,6 +460,7 @@ FIG1_ROWS = (("original", "original", "Earlier: 7B $\\to$ 14B", False),
              ("C", "original", "C: 8B $\\to$ 72B", False),
              ("C", "structured", "C, structured", False),
              ("A9", "original", "A, changed call", False),
+             ("A10", "original", "A, unstated change", False),
              ("B", "original", "B: Llama $\\to$ Gemma", False))
 FOCAL, LIGHT, GREY, ALARM, CEILING = "#1f4e79", "#9dc3e6", "#d9d9d9", "#c55a11", "#eadfcd"
 
@@ -465,8 +482,8 @@ def detection_rescue_figure(data):
     # (a) registered gate - matched random (point, 95% CI) over perfect-router headroom (bar)
     ys = list(range(len(FIG1_ROWS)))[::-1]
     for y, (study, arm, label, primary) in zip(ys, FIG1_ROWS):
-        if study == "A9":  # Amendment 9: one fault, registered analysis
-            m = data["a9"]["metrics"]
+        if study in ("A9", "A10"):  # Amendments 9 and 10: one fault each, registered analysis
+            m = data[study.lower()]["metrics"]
             gain = m["all.gate_minus_random"]
             head = m["all.oracle_minus_random"]["estimate"]
         else:

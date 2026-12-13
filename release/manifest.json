@@ -1,5 +1,51 @@
 {
   "archives": {
+    "a10-dev": {
+      "bytes": 501767,
+      "calls": 64,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 20,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 22,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 22
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment10/dev/A10-dev-calls.zip",
+      "registration_tag": "prereg-amendment-10",
+      "scored_files": {
+        "amendment10/dev/manifest.json": "85b08a3ce74b63638211969d4bb85b10659246b4a55dff4e1cdffce187b34f26",
+        "amendment10/dev/run-summary.json": "147672a4cfb56b4772856819724560948ea3f1d8044b2ca2908a76063de9d9f5",
+        "amendment10/dev/transient-rows.json": "d03cd675c8cadd1ff43da58fba70176d0ec7f217ab0ed22c4f46c1efb1b3bd0e"
+      },
+      "sha256": "086c971efbe1d745288717699d126565529d2aa1a05307c3cbc18b3e5fc60956",
+      "split": "development",
+      "study": "Amendment 10 unstated interface change"
+    },
+    "a10-eval": {
+      "bytes": 1882367,
+      "calls": 242,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 78,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 82,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 82
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment10/eval/A10-calls.zip",
+      "registration_tag": "prereg-amendment-10",
+      "scored_files": {
+        "amendment10/eval/manifest.json": "c2e340fb45c986bf553269f1dbcae92b1c62f69e6f57c062700c055f97ba4899",
+        "amendment10/eval/run-summary.json": "5ec88f156b22c2fabbb72274a151aed22d14ce6d62986cb13258df7093dfede7",
+        "amendment10/eval/transient-rows.json": "8b7ce84a6fb5a05d5f791c8f6cc89713ee2b7f46c06ad82215c48354f33f0cc6"
+      },
+      "sha256": "5c9789b3ae1906c31c13f1087a18f906f3b09ce2488a52328fa88f958e7bb4be",
+      "split": "evaluation",
+      "study": "Amendment 10 unstated interface change"
+    },
     "a9-dev": {
       "bytes": 487450,
       "calls": 64,
@@ -272,25 +318,25 @@
   "loader": "tools/release/calls.py",
   "name": "uqroute-tc-calls-v1",
   "record_checksums": "each calls/<key>.json in an archive has a calls/<key>.json.sha256",
-  "total_calls": 9134,
+  "total_calls": 9440,
   "unique_calls": {
     "by_model": {
       "Qwen/Qwen2.5-14B-Instruct-AWQ": 720,
       "Qwen/Qwen2.5-72B-Instruct-AWQ": 824,
       "Qwen/Qwen2.5-7B-Instruct": 1042,
-      "Qwen/Qwen3-32B-AWQ": 1580,
-      "Qwen/Qwen3-8B": 2211,
+      "Qwen/Qwen3-32B-AWQ": 1684,
+      "Qwen/Qwen3-8B": 2315,
       "google/gemma-3-27b-it": 388,
       "meta-llama/Llama-3.1-8B-Instruct": 693
     },
     "shared": {
       "pairA-dev+n1-dev": 56,
-      "pairA-dev+n1-dev+a9-dev": 20,
+      "pairA-dev+n1-dev+a9-dev+a10-dev": 20,
       "pairA-eval+n1-eval": 2,
       "pairA-eval+pairC-eval": 968,
       "pairA-eval+pairC-eval+n1-eval": 188,
-      "pairA-eval+pairC-eval+n1-eval+a9-eval": 78
+      "pairA-eval+pairC-eval+n1-eval+a9-eval+a10-eval": 78
     },
-    "total": 7458
+    "total": 7666
   }
 }
