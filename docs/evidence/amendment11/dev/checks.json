@@ -1,0 +1,12 @@
+{
+  "replan": {
+    "requests": 20,
+    "unparsed": 0
+  },
+  "small_retries_copied": 96,
+  "construction": {
+    "one_replan_per_case_reused": true,
+    "valid": true
+  },
+  "stop": false
+}
