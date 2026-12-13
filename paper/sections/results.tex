@@ -34,7 +34,7 @@ The secondary endpoint, completing the whole multi-turn conversation, is rare fo
 Recovering one faulted turn is necessary but far from sufficient for task success, and routing that turn barely moves the task-level rate.
 
 \paragraph{ToolMisuseBench.}
-The gate, always-fallback, matched random and the rule repair all reached \TMBSuccess{} (the small retry alone was lower), so the benchmark does not separate the routers.
+The gate, always-fallback, matched random and the rule repair all reached \TMBSuccess{} (the small retry alone was lower), so under its registered grouping the benchmark does not separate the routers.
 The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls; every retry was parsed and scored, so none of the gate's referrals was mandatory.
 The tie depends on how matched random is grouped: all \TMBRescuable{} rescuable failures fall in one domain $\times$ fault stratum (scheduling, adversarial error), which the gate referred whole, so random at the gate's rate within that stratum refers them too.
 Grouped by fault alone, as on BFCL, matched random reaches \TMBRandomFault{} against the gate's \TMBSuccess{} (exploratory): there the gate took all of the headroom.

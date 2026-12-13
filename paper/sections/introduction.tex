@@ -18,7 +18,7 @@ We study this comparison under preregistration: cutoffs are fitted on developmen
 
 An earlier preregistered study with Qwen2.5-7B and a 14B fallback found a clear gain over matched random, \EarlierGain.
 We replicated it on the same held-out cases with a newer model pair and a second fallback for it, and ran a third pair under a different fault setting as a stress case.
-The gain was smaller: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, and between +1.4 and +1.7 points for the others (Figure~\ref{fig:detection-rescue}a).
+The gain was smaller: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, +1.7 points with a 72B fallback in its place, and +1.4 for the stress-case pair (Figure~\ref{fig:detection-rescue}a).
 We did not test the difference between the studies. The primary interval excludes gains above 2.3 points but not smaller ones; by a post-hoc calculation the panel had 80\% power for about \MDEA{} points.
 
 Figure~\ref{fig:detection-rescue} suggests why (exploratory).
