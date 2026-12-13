@@ -158,6 +158,7 @@ def analyses(wheel):
         price_sensitivity,
         rescuability,
         signal_comparison,
+        tmb_fault_only,
     )
     from tools.modal_runner import n1_analysis
 
@@ -178,6 +179,8 @@ def analyses(wheel):
          amendment9_analysis.analyse),
         ("Amendment 9 retry edits (exploratory)", "exploratory/a9_retry_edits.json",
          a9_retry_edits.analyse),
+        ("ToolMisuseBench random by fault (exploratory)", "exploratory/tmb_fault_only.json",
+         tmb_fault_only.analyse),
     ]
     if wheel is not None:
         items += [

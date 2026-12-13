@@ -117,3 +117,13 @@ The rule was found after seeing the data and is exploratory; we state it as a hy
 \caption{AUROC of single-sample retry signals for predicting small-retry failure (exploratory). $n$: scored retries (failures).}
 \label{tab:signals}
 \end{table}
+
+\section{Rescue by fault}
+\label{app:faults}
+\begin{table*}[t]
+\centering
+\small
+\input{generated/fault_table}
+\caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random (pp) by the registered intervals.}
+\label{tab:faults}
+\end{table*}

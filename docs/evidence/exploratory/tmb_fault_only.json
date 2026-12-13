@@ -1,0 +1,27 @@
+{
+  "status": "exploratory (not preregistered; written after a mock review)",
+  "pairs": {
+    "A": {
+      "tasks": 120,
+      "gate_success": 0.7166666666666667,
+      "matched_random_domain_x_fault_registered": 0.7166666666666667,
+      "matched_random_fault_only": 0.6916666666666667,
+      "rescuable": 6,
+      "rescuable_strata": [
+        "scheduling/adversarial_error"
+      ],
+      "rescuable_referred_by_gate": 6
+    },
+    "C": {
+      "tasks": 120,
+      "gate_success": 0.7166666666666667,
+      "matched_random_domain_x_fault_registered": 0.7166666666666667,
+      "matched_random_fault_only": 0.6916666666666667,
+      "rescuable": 6,
+      "rescuable_strata": [
+        "scheduling/adversarial_error"
+      ],
+      "rescuable_referred_by_gate": 6
+    }
+  }
+}

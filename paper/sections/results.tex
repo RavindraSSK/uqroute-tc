@@ -36,6 +36,8 @@ Recovering one faulted turn is necessary but far from sufficient for task succes
 \paragraph{ToolMisuseBench.}
 The gate, always-fallback, matched random and the rule repair all reached \TMBSuccess{} (the small retry alone was lower), so the benchmark does not separate the routers.
 The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls; every retry was parsed and scored, so none of the gate's referrals was mandatory.
+The tie depends on how matched random is grouped: all \TMBRescuable{} rescuable failures fall in one domain $\times$ fault stratum (scheduling, adversarial error), which the gate referred whole, so random at the gate's rate within that stratum refers them too.
+Grouped by fault alone, as on BFCL, matched random reaches \TMBRandomFault{} against the gate's \TMBSuccess{} (exploratory): there the gate took all of the headroom.
 
 \paragraph{Repair plus gate.}
 The combination is the most accurate policy in every BFCL arm (Table~\ref{tab:main}); on the primary arm it adds \HybridGainA{} over the gate.
@@ -85,13 +87,13 @@ The registered primary prediction was that rate-limit and timeout failures stay 
 It held: the 72B model rescued \TransientC{} of the \TransientFailures{} such failures (Table~\ref{tab:a7}).
 The manipulation check failed, however: the 72B model was a weaker fallback than Qwen3-32B (\ManipEffect), so the registered tests that more headroom brings more gain were not informative (\HSevenA{} rescuable; gain difference \HSevenB).
 With the weaker fallback the gate beat matched random by \CGain{}, and at \GateC{} it was also more accurate than always falling back (\FallbackC{}): when the fallback is not uniformly better, keeping confident small retries protects them.
-ToolMisuseBench was again identical for every router.
+ToolMisuseBench was again identical for every router under its registered grouping, and the same as Pair A's when random is grouped by fault alone.
 
 \subsection{A fault that a re-send cannot pass (Amendment 9)}
 \label{sec:a9}
 Every registered fault clears on a retry (\S\ref{sec:setup}), so we registered and tagged, before any request, one more fault on Pair A: the backend renames one argument of the first call for the rest of the episode, every call that still uses the old name fails, and the error carries the updated schema.
 Pair A's models, first calls (copied), frozen cutoff and original error text were kept; \AnineExposed{} of the 78 held-out first calls had an argument and were exposed.
-Both registered predictions failed: the fallback rescued \AnineRescuable{} failures, fewer than on the registered faults (H9a, primary: \AnineHa), and the gate equalled matched random (H9b: \AnineGateRand).
+Both registered predictions failed: the fallback rescued \AnineRescuable{} failures, fewer than on the registered faults (H9a, primary: \AnineHa), and H9b could not hold: every policy succeeded on the same episodes, so the gate and matched random tied with no variation (\AnineGateRand).
 Every policy recovered \AnineSuccess{} of episodes: all \AnineCorrect{} with a correct first call and none of the \AnineWrong{} with a wrong one (repair + gate: \AnineHybridWrong).
 Both models made the change the fault demanded, renaming the argument in \AnineRenamed{} retries, and otherwise copied the first call (\AnineKeptFallback{} for the fallback, \AnineKeptSmall{} for the small model; exploratory).
 Even when a re-send cannot pass, recovery was bounded by the first call.

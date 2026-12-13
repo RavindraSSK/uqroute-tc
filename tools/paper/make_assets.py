@@ -32,6 +32,7 @@ INPUTS = {
     "first": EVIDENCE / "exploratory/first_call.json",
     "a9": EVIDENCE / "amendment9/analysis.json",
     "a9edits": EVIDENCE / "exploratory/a9_retry_edits.json",
+    "tmbfault": EVIDENCE / "exploratory/tmb_fault_only.json",
 }
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
           ("adversarial_error", "Adversarial"))
@@ -341,6 +342,11 @@ def macros(data):
             f"FCRuleGate{name}": pp(m["fault_rule_minus_gate"]),
         }
     values |= {"HeadroomCIA": head_ci("A"), "HeadroomCIEarlier": head_ci("original")}
+    tmb = data["tmbfault"]["pairs"]["A"]
+    values |= {
+        "TMBRandomFault": f"{100 * tmb['matched_random_fault_only']:.1f}\\%",
+        "TMBRescuable": str(tmb["rescuable"]),
+    }
     a9, edits = data["a9"], data["a9edits"]["roles"]
     m9, c9 = a9["metrics"], a9["counts"]
     values |= {
