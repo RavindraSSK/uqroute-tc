@@ -87,10 +87,13 @@ def repair_action(episode):
         old = schema.get("parameters", {}).get("properties", {})
         new = details["updated_schema"].get("parameters", {}).get("properties", {})
         added = sorted(new.keys() - old.keys())
-        name = details["rejected_argument"]
-        if len(added) != 1 or name not in args:
+        if "rejected_argument" in details:  # Amendment 9: the error names the argument
+            rejected = [details["rejected_argument"]]
+        else:  # Amendment 10: an argument of the call that the updated schema no longer has
+            rejected = sorted(name for name in args if name in old and name not in new)
+        if len(added) != 1 or len(rejected) != 1 or rejected[0] not in args:
             return None
-        args[added[0]] = args.pop(name)
+        args[added[0]] = args.pop(rejected[0])
     elif code not in {"timeout", "rate_limit", "ambiguous_error"}:
         return None
     return action

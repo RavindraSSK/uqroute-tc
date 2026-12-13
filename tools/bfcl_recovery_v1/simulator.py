@@ -17,6 +17,9 @@ TERMINAL = "authorization_denial"
 # Amendment 9: a backend interface change that a re-send cannot pass. Kept out of RECOVERABLE so
 # every registered run is unchanged.
 CHANGED = "interface_change"
+# Amendment 10: the same backend change, but the error does not name the argument and the new name
+# is opaque, so the repair is left unstated. Also kept out of RECOVERABLE.
+UNSTATED = "interface_change_unstated"
 PHASES = ("transient", "persistent")
 BASE_CLASSES = {"GorillaFileSystem", "MathAPI", "MessageAPI", "TwitterAPI", "TicketAPI",
                 "TradingBot", "TravelAPI", "VehicleControlAPI"}
@@ -225,13 +228,20 @@ def typed_value(value):
             "bool": "boolean", "list": "array", "dict": "object"}.get(type(value).__name__)
 
 
-def interface_fixture(schemas, action, variation):
-    """Rename one argument of the called tool for the rest of the episode (Amendment 9)."""
+def interface_fixture(schemas, action, variation, opaque=False):
+    """Rename one argument of the called tool for the rest of the episode (Amendments 9 and 10).
+
+    Amendment 9 renames it to <name>_v2; Amendment 10 (opaque) to arg_<6 hex digits>, so the new
+    name does not reveal the old one.
+    """
     args = action["args"]
     if not args:
         return None
     field = sorted(args)[variation % len(args)]
-    renamed = field + "_v2"
+    if opaque:
+        renamed = "arg_" + digest(f"{action['tool_name']}:{field}".encode())[:6]
+    else:
+        renamed = field + "_v2"
     while renamed in args:
         renamed += "_"
     updated = deepcopy(schemas[action["tool_name"]][1])
@@ -288,7 +298,7 @@ class Episode:
         if not self.simulator.allows(action):
             return {"error": {"code": "unusable_call"}}
         self.tool_attempts += 1
-        if self.fault == CHANGED:
+        if self.fault in (CHANGED, UNSTATED):
             if action["tool_name"] == self.initial["tool_name"]:
                 if self.stale_field in action["args"]:
                     return {"error": self.error}
@@ -311,7 +321,7 @@ class Episode:
 
 
 def inject(case, action, fault, seed, setting):
-    if fault not in (*RECOVERABLE, TERMINAL, CHANGED) or setting not in PHASES:
+    if fault not in (*RECOVERABLE, TERMINAL, CHANGED, UNSTATED) or setting not in PHASES:
         raise ValueError("Unknown fault or setting.")
     sim = Simulator(case)
     if not sim.allows(action):
@@ -328,6 +338,16 @@ def inject(case, action, fault, seed, setting):
                             "Temporary status mismatch: the tool may report the requested operation as complete."),
         "authorization_denial": "Permission denied. This operation cannot be retried.",
     }
+    if fault == UNSTATED:
+        fixture = interface_fixture(sim.schemas, action, variation, opaque=True)
+        if fixture is None:
+            return None
+        field, renamed, updated = fixture
+        error = {"code": "interface_changed",
+                 "message": "Backend argument validation failed: this tool's interface has "
+                            "changed. See the updated schema.",
+                 "details": {"tool": action["tool_name"], "updated_schema": updated}}
+        return Episode(sim, action, fault, setting, error, action, field, renamed)
     if fault == CHANGED:
         fixture = interface_fixture(sim.schemas, action, variation)
         if fixture is None:

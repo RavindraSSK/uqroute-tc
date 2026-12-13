@@ -266,3 +266,19 @@ MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment
 python -m tools.modal_runner.package_eval outputs/amendment9/eval docs/evidence/amendment9/eval A9
 ```
 
+## Amendment 10: an interface change whose repair the error does not state
+
+Registered in `docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_10_UNSTATED_CHANGE.md` (tag
+`prereg-amendment-10`). Same steps as Amendment 9 with `a10` in place of `a9`:
+
+```bash
+python -m modal run tools/modal_runner/app.py --step a10-dev
+mkdir -p outputs/amendment10
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment10/dev ./outputs/amendment10/
+python -m tools.modal_runner.package_eval outputs/amendment10/dev docs/evidence/amendment10/dev A10-dev
+# commit the development evidence, then:
+python -m modal run tools/modal_runner/app.py --step a10-eval
+MSYS_NO_PATHCONV=1 python -m modal volume get --force uqroute /outputs/amendment10/eval ./outputs/amendment10/
+python -m tools.modal_runner.package_eval outputs/amendment10/eval docs/evidence/amendment10/eval A10
+```
+

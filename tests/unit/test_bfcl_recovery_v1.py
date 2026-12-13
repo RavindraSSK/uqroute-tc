@@ -333,3 +333,26 @@ def test_interface_change_needs_an_argument_and_stays_out_of_registered_faults(c
     no_args = {"tool_name": "wrong", "args": {}}
     assert inject(case, no_args, simulator.CHANGED, 42, "transient") is None
     assert simulator.CHANGED not in RECOVERABLE
+
+
+@pytest.mark.parametrize("setting", simulator.PHASES)
+def test_unstated_interface_change_hides_the_argument_and_the_mapping(case, setting):
+    episode = inject(case, choose(3), simulator.UNSTATED, 42, setting)
+    details = episode.error["details"]
+    assert "rejected_argument" not in details
+    renamed = episode.renamed
+    assert renamed.startswith("arg_") and "amount" not in renamed
+    assert "amount" not in json.dumps(episode.error)  # the old name appears nowhere in the error
+    assert renamed in details["updated_schema"]["parameters"]["properties"]
+    for _ in range(3):
+        assert episode.recover(choose(3)) == {"error": episode.error}
+    assert episode.recover({"tool_name": "change", "args": {renamed: 3}}) == {
+        "result": {"total": 3}}
+
+
+def test_unstated_repair_diffs_the_visible_schemas(case):
+    episode = inject(case, choose(3, commit=True), simulator.UNSTATED, 42, "transient")
+    repaired = experiment.repair_action(episode)
+    assert episode.renamed in repaired["args"] and episode.stale_field not in repaired["args"]
+    assert "error" not in episode.recover(repaired)
+    assert simulator.UNSTATED not in RECOVERABLE
