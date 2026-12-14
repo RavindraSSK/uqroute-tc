@@ -11,7 +11,6 @@ On the primary arm the small model fails \SmallFailures{} retries, but the large
 The gate refers \AdvRescued{} of those \AdvRescuable, so where there is headroom it finds it; elsewhere there is almost none to find.
 On rate limits and timeouts no failure is rescuable: in \TransientRepeats{} of the \TransientDouble{} cases where both models fail there, the larger model re-issues the same first call that just failed.
 The first call was itself wrong, the fault only delayed it, and no recovery step can repair it.
-On Pair B the headroom lies mostly in schema drift, where the gate misses a quarter of the rescuable cases, consistent with its weak signal (\S\ref{sec:signals}).
 
 Matched random referral at the gate's budget already captures a share of the small rescuable pool, so the gate's advantage is bounded by what is left.
 Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling (bootstrap capture \CaptureCIA, so anything from none to two-thirds).
@@ -19,7 +18,7 @@ The ceiling was \HeadroomCIEarlier{} points in the earlier study against \Headro
 The primary test was thus run where the largest possible effect was small.
 This is why a detector with AUROC \OriginalAUROC{} beats random by about one point: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
 Router evaluations should therefore report the rescuable headroom next to detection quality (Appendix~\ref{app:examples} shows one held-out episode of each kind).
-A router should rather predict \emph{rescuability}; one feature known before any fallback call helps: not referring gate-flagged retries that merely repeat the failed first call lowered the referral rate from \GateRef{} to \RepeatRefA{} with unchanged success (\RepeatDeltaA; exploratory, Appendix~\ref{app:rescue}).
+Not referring gate-flagged retries that merely repeat the failed call cut referrals from \GateRef{} to \RepeatRefA{} at unchanged success (exploratory, Appendix~\ref{app:rescue}).
 
 \subsection{Other single-sample signals}
 \label{sec:signals}

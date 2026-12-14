@@ -59,15 +59,8 @@ A signal-free rule that refers every adversarial-error retry and no other matche
 
 \subsection{Error-text ablation (N1)}
 \label{sec:n1}
-\begin{table}[t]
-\centering
-\small
-\resizebox{\columnwidth}{!}{\input{generated/n1_table}}
-\caption{Preregistered error-text ablation on Pair A. Gate gain is gate $-$ matched random (pp); AUROC is mean retry NLL predicting small-retry failure.}
-\label{tab:n1}
-\end{table}
 We registered, before any data, a condition that replaces every failed-call feedback with \emph{``Tool execution error. Propose one recovery call.''}
-Removing the error text changes the gate's gain by \NOneEffect{}, and AUROC rises from \OriginalAUROC{} to \StrippedAUROC{} (Table~\ref{tab:n1}).
+Removing the error text changes the gate's gain by \NOneEffect{}, and AUROC rises from \OriginalAUROC{} to \StrippedAUROC{} (Appendix Table~\ref{tab:n1}).
 By the registered rule this is \emph{no detected dependence}; the interval is wide, so we do not claim the absence of an effect.
 
 \subsection{A stronger fallback (Amendment 7)}
@@ -97,18 +90,17 @@ Each registered a primary prediction that the fallback rescues a larger share of
 All four failed: the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures (H9a: \AnineHa; H10a: \AtenHa), and the gate did not separate from matched random (H9b: \AnineGateRand, no variation; H10b: \AtenGateRand).
 Success again followed the first call: the fallback succeeded in all \AnineCorrect{} episodes with a correct one in both amendments, and neither model in any of the \AnineWrong{} with a wrong one (repair + gate: \AnineHybridWrong{} and \AtenHybridWrong).
 Both models found the renamed argument even when unnamed (fallback: \AnineRenamed{} and \AtenRenamedFallback; small, Amendment 10: \AtenRenamedSmall) and otherwise copied the first call (exploratory for Amendment 9).
-Even when the error does not name the change, recovery was bounded by the first call.
+
+\subsection{A fallback that re-plans (Amendment 11)}
+\label{sec:a11}
+Our fallback sees the small model's call, so it may repeat a wrong one by anchoring on it; Amendment 11, tagged before any request, gives the 32B model only the first-call messages (system prompt, tool schemas, first user turn) and uses its call as the fallback's in all four faults, keeping Pair A's small retries, gate decisions and cutoff.
+Its own first call was right in \ElevenReplanCorrect{} cases, against \ElevenSmallCorrect{} for the small model.
+The primary prediction failed: re-planning rescued \ElevenRescuable{} rather than \ElevenHistRescuable{} failures (H11a: \ElevenHa), fixing more wrong first calls (\ElevenWrongFixed{} episodes, against \ElevenWrongFixedHist) but restoring fewer abandoned ones (\ElevenRestored{} against \ElevenRestoredHist).
+The gate, however, beat matched random (H11b: \ElevenGateRand; secondary, unadjusted), capturing \ElevenCapture{} of a \ElevenHeadroom-point ceiling, largely among episodes with a correct first call (\ElevenCorrectGain), and at \ElevenGate{} it was above always falling back (\ElevenFallback).
 
 \subsection{Cost and budget}
 \label{sec:cost}
-\begin{table}[t]
-\centering
-\small
-\resizebox{\columnwidth}{!}{\input{generated/cost_table}}
-\caption{Gate cost relative to always falling back (measured A100 recovery seconds). n/d: the larger model's gain over the small model is not reliably above zero, so retention is not defined.}
-\label{tab:cost}
-\end{table}
-On the primary arm the gate keeps \GainRetained{} of the larger model's gain while calling it for \GateFallbackRate{} of exposed episodes (Table~\ref{tab:cost}).
+On the primary arm the gate keeps \GainRetained{} of the larger model's gain while calling it for \GateFallbackRate{} of exposed episodes (Appendix Table~\ref{tab:cost}).
 Measured recovery time, however, is \RelativeCost{} of always falling back: the gate always pays for the small retry, and on the same GPU the 4-bit 32B model is only \SmallToFallbackTime$\times$ slower per call than the 8B model.
 
 \paragraph{Token prices.}

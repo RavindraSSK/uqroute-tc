@@ -16,7 +16,7 @@ ToolMisuseBench \citep{baral2026toolmisusebench} contributes 120 held-out tasks 
 Pair A: Qwen3-8B (FP16) with Qwen3-32B-AWQ \citep{yang2025qwen3,lin2024awq}.
 Pair B: Llama-3.1-8B-Instruct (FP16) with Gemma-3-27B-it (BF16) \citep{grattafiori2024llama3,gemmateam2025gemma3}.
 Pair C (Amendment 7, \S\ref{sec:a7}) is a second fallback, not a new pair: Pair A's small model, retries and frozen cutoff with Qwen2.5-72B-Instruct-AWQ \citep{qwen2025qwen25}.
-All models run on one NVIDIA A100-80GB with vLLM 0.30.0 \citep{kwon2023vllm}, context 8,192, temperature 0.01, top-$p$ 0.8, top-$k$ 20, repetition penalty 1.05, seed 42, at most 256 new tokens, one request at a time.
+All models run on one NVIDIA A100-80GB (SXM4 or PCIe, as Modal assigns) with vLLM 0.30.0 \citep{kwon2023vllm}, context 8,192, temperature 0.01, top-$p$ 0.8, top-$k$ 20, repetition penalty 1.05, seed 42, at most 256 new tokens, one request at a time.
 Qwen thinking is disabled.
 Calls are plain JSON text parsed strictly, not a native tool-calling interface, and token log-probabilities are vLLM's raw log-probabilities, taken before temperature, top-$k$, top-$p$ and penalties.
 Model and tokenizer revisions are pinned by commit hash, and BFCL cases are executed and scored with the pinned \texttt{bfcl-eval} 2026.3.23 package.
@@ -28,7 +28,7 @@ Secondary arms are \texttt{A.BFCL.structured} (the feedback adds diagnostics der
 
 \paragraph{Preregistration and amendments.}
 All amendments were registered and tagged before the data they affect: moving to Modal A100 hardware, merging consecutive same-role messages for Gemma's chat template, recognizing Gemma's end-of-turn token in the log-probability check, excluding first-request warm-up from the budget projection, and making evidence hashes platform-independent (Appendix~\ref{app:prereg}).
-The cost plan (\S\ref{sec:cost}) and the error-text ablation (\S\ref{sec:n1}) were registered before their outcome data were seen, and Amendments 7, 9 and 10 (\S\ref{sec:a7}, \S\ref{sec:a9}) before any of their requests.
+The cost plan (\S\ref{sec:cost}) and the error-text ablation (\S\ref{sec:n1}) were registered before their outcome data were seen, and Amendments 7, 9, 10 and 11 (\S\ref{sec:a7}--\ref{sec:a11}) before any of their requests.
 
 \paragraph{Compute and release.}
 All new requests ran on one rented A100-80GB, about four GPU-hours in total including server start-up; the earlier study ran on two NVIDIA T4 GPUs.

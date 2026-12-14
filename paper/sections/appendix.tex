@@ -31,6 +31,8 @@ Tag & Commit & What it fixed \\
 \texttt{results-amendment-9} & \texttt{a1e2ef8} & Changed-call held-out run \\
 \texttt{prereg-amendment-10} & \texttt{966d179} & Unstated-change fault, predictions, before any request \\
 \texttt{results-amendment-10} & \texttt{970830a} & Unstated-change held-out run \\
+\texttt{prereg-amendment-11} & \texttt{684180b} & Re-planning fallback, predictions, before any request \\
+\texttt{results-amendment-11} & \texttt{32e4252} & Re-planning fallback held-out run \\
 \bottomrule
 \end{tabular}
 \caption{Preregistration and result tags. The earlier study predates our use of git tags and is fixed by the commits shown. No Amendment 8 was registered.}
@@ -75,6 +77,22 @@ From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence c
 A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
 Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
 The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/uqroute-tc-7458/}; in it, run the reproduction with \texttt{--anonymized-mirror}, because redaction changes the checksums of a few files that the reproduction does not read.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{\input{generated/cost_table}}
+\caption{Gate cost relative to always falling back (measured A100 recovery seconds). n/d: the larger model's gain over the small model is not reliably above zero, so retention is not defined.}
+\label{tab:cost}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{\input{generated/n1_table}}
+\caption{Preregistered error-text ablation on Pair A. Gate gain is gate $-$ matched random (pp); AUROC is mean retry NLL predicting small-retry failure.}
+\label{tab:n1}
+\end{table}
 
 \section{Referral budgets}
 \label{app:budget}

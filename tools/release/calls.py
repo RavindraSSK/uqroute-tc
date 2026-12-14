@@ -112,6 +112,20 @@ ARCHIVES = {
         "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
         "tag": "prereg-amendment-10",
     },
+    "a11-dev": {
+        "path": EVIDENCE / "amendment11/dev/A11-dev-calls.zip",
+        "split": "development",
+        "study": "Amendment 11 re-planning fallback",
+        "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
+        "tag": "prereg-amendment-11",
+    },
+    "a11-eval": {
+        "path": EVIDENCE / "amendment11/eval/A11-calls.zip",
+        "split": "evaluation",
+        "study": "Amendment 11 re-planning fallback",
+        "models": ["Qwen/Qwen3-8B", "Qwen/Qwen3-32B-AWQ"],
+        "tag": "prereg-amendment-11",
+    },
 }
 
 
@@ -143,6 +157,10 @@ def parse_key(key):
             "arm": parts[4],
             "variant": parts[5],
         }
+    elif parts[0] == "transient" and parts[1] == "replan" and len(parts) == 5:
+        # Amendment 11: the fallback re-plans the step from the first-call messages
+        out |= {"source": "bfcl", "setting": parts[0], "role": "fallback", "case_id": parts[2],
+                "arm": parts[4], "variant": "replan"}
     elif parts[0] in ("transient", "persistent") and parts[1] == "continuation" and len(parts) == 5:
         out |= {
             "source": "bfcl",

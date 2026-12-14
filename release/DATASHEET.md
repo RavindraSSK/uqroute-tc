@@ -16,7 +16,7 @@ authority if the two ever disagree.
 
 ## Composition
 
-- **Size.** 9,440 call records in 12 archives; 7,666 unique calls (registered reuse, such as
+- **Size.** 10,096 call records in 14 archives; 7,764 unique calls (registered reuse, such as
   Pair C's small-model calls seeded from Pair A, is stored in both archives).
 - **Model pairs (small → fallback).**
   - Original study: Qwen2.5-7B-Instruct → Qwen2.5-14B-Instruct-AWQ (same 78 evaluation cases).
@@ -27,6 +27,9 @@ authority if the two ever disagree.
   - Amendment 9: Pair A with one more fault, `interface_change`, that a re-send cannot pass.
   - Amendment 10: Pair A with `interface_change_unstated`, the same fault with an opaque new
     name and an error that does not say which argument changed.
+  - Amendment 11: Pair A's small-model calls (copied) with a fallback that re-plans the step
+    from the first-call messages only; one `transient/replan/<case>/fresh/original` call per
+    case.
 - **Tasks.**
   - BFCL multi-turn base: all 98 eligible cases, 20 for development and 78 for evaluation.
   - Four recoverable faults are injected after the first tool call: schema drift, rate limit,

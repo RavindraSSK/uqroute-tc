@@ -8,6 +8,7 @@ On this pair the uncertainty signal itself works: mean token NLL identifies fail
 But detection is not rescue.
 In exploratory analyses, our transient faults clear on a re-send, and the 32B fallback restored \FCRestoredA{} correct first calls that the small model abandoned but fixed only \FCWrongFixedA{} wrong ones, so even a perfect router would add about \HeadroomA{} points over random referral.
 Preregistered follow-ups were consistent with this bound: with a 72B fallback, rate-limit and timeout failures stayed unrescuable (\TransientC{} of \TransientFailures), and on two faults that a re-send cannot pass, the predictions of new headroom failed, because both models made the required change but kept the rest of the first call (\AnineRescuable{} and \AtenRescuable{} rescues in \AnineExposed{} episodes each).
+A registered fallback that re-plans the step without the small model's call did not rescue reliably more failures (\ElevenHa), but it was no longer uniformly better than the small model, and there the gate beat matched random (\ElevenGateRand).
 Evaluations of escalation should report what the fallback can rescue, not only how well failures are detected.
 We release every model call, the frozen cutoffs and a one-command CPU reproduction (Appendix~\ref{app:repro}).
 \end{abstract}
