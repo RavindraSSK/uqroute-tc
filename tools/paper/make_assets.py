@@ -88,7 +88,7 @@ def main_table(data):
 
 def contrast_table(data):
     rows = (("gate-matched_random", "Gate $-$ matched random"), ("gate-fallback", "Gate $-$ always fallback"),
-            ("gate-repair", "Gate $-$ rule repair"), ("hybrid-gate", "Repair+gate $-$ gate"))
+            ("gate-repair", "Gate $-$ rule repair"), ("hybrid-gate", "Repair + gate $-$ gate"))
     lines = [r"\begin{tabular}{l" + "c" * len(ARMS) + "}", r"\toprule",
              " & ".join(["Contrast (pp)"] + [label for *_, label in ARMS]) + r" \\", r"\midrule"]
     for key, label in rows:
@@ -389,8 +389,11 @@ def macros(data):
         "ElevenGateRand": pp(m11["all.gate_minus_random"]),
         "ElevenRescuable": str(cf["rescuable"] + wf11["rescuable"]),
         "ElevenHistRescuable": str(cf["hist_rescuable"] + wf11["hist_rescuable"]),
-        "ElevenWrongFixed": f"{wf11['rescuable']} of {wf11['episodes']}",
-        "ElevenWrongFixedHist": f"{wf11['hist_rescuable']} of {wf11['episodes']}",
+        # fallback successes on wrong first calls, as \FCWrongFixedA counts them
+        "ElevenWrongFixed": f"{wf11['fallback']} of {wf11['episodes']}",
+        "ElevenWrongFixedHist": f"{wf11['hist_fallback']} of {wf11['episodes']}",
+        "ElevenCorrectFallback": f"{cf['fallback']} of {cf['episodes']}",
+        "ElevenCorrectFallbackHist": f"{cf['hist_fallback']} of {cf['episodes']}",
         "ElevenRestored": str(cf["rescuable"]),
         "ElevenRestoredHist": str(cf["hist_rescuable"]),
         "ElevenReplanCorrect": f"{r11['succeeds']} of {r11['cases']}",

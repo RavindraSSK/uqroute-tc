@@ -8,7 +8,7 @@ Amendment 11's re-planning fallback sees no error at all, so it tests anchoring 
 Calls are plain JSON parsed strictly rather than a native tool-calling interface, the system prompt asks the model to repair the call after an error, tool errors are returned as user messages, and decoding uses a repetition penalty of 1.05; each choice can change how often a model abandons a correct call.
 Retries see the first call as their own earlier turn, and the rate-limit message says to retry once, which may push both models to re-send it; the larger model is never asked to plan the call afresh.
 Pair C reuses Pair A's small retries and gate decisions, so its contrasts are not independent of Pair A's.
-The repair-plus-gate policy uses one extra tool attempt and is not a like-for-like router comparison.
+The repair + gate policy uses one extra tool attempt and is not a like-for-like router comparison.
 ToolMisuseBench separated the gate from matched random only when random was grouped by fault rather than by its registered domain $\times$ fault strata, an exploratory regrouping reported without an interval.
 The held-out cases are those of the earlier study, and the present protocol (fault set, setting rule, budget, endpoint) was designed after its held-out results were known; Amendment 10 was likewise designed after Amendment 9's results.
 Our preregistration record is git tags in our own repository, not a third-party registry, and no smallest effect size of interest was registered, so the null primary result is not an equivalence claim.

@@ -28,7 +28,7 @@ All policies share the same first call and the same feedback, so they differ onl
 \draw (gate) -- node[right, font=\scriptsize]{yes} (refer);
 \draw[dashed] (fault.south) |- (repair.west);
 \end{tikzpicture}}
-\caption{A post-fault episode. All policies share the first call and the error feedback and differ only in which recovery call is executed. Matched random replaces the NLL test with a coin of the same per-fault bias; repair + gate tries the rule repair first.}
+\caption{A post-fault episode. All policies share the first call and the error feedback and differ only in which recovery call is executed. Matched random refers the same per-fault share at random (expected success reported); repair + gate tries the rule repair first.}
 \label{fig:episode}
 \end{figure}
 
