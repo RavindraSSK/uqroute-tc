@@ -46,6 +46,52 @@
       "split": "evaluation",
       "study": "Amendment 10 unstated interface change"
     },
+    "a11-dev": {
+      "bytes": 989658,
+      "calls": 136,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 20,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 20,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 96
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment11/dev/A11-dev-calls.zip",
+      "registration_tag": "prereg-amendment-11",
+      "scored_files": {
+        "amendment11/dev/manifest.json": "795e221d0e1fe04de91b40d62536fbbc2a969696be830091aa8ffeef3d422280",
+        "amendment11/dev/run-summary.json": "c16c205563539f9f6f749c7e3b848339f9bae1f040f45840a613a80abb245f8b",
+        "amendment11/dev/transient-rows.json": "44e0e1657d8d836c17d8c6ffb285f98902c497cebba612c88ce5f59e47ae9940"
+      },
+      "sha256": "7fa077664eb5291922368afdff781760bdd3ad3e1c3b95c4e9f734088be530b4",
+      "split": "development",
+      "study": "Amendment 11 re-planning fallback"
+    },
+    "a11-eval": {
+      "bytes": 3768015,
+      "calls": 520,
+      "calls_by_source_setting_role_model": {
+        "bfcl|None|initial|Qwen/Qwen3-8B": 78,
+        "bfcl|transient|fallback|Qwen/Qwen3-32B-AWQ": 78,
+        "bfcl|transient|small|Qwen/Qwen3-8B": 364
+      },
+      "models": [
+        "Qwen/Qwen3-8B",
+        "Qwen/Qwen3-32B-AWQ"
+      ],
+      "path": "docs/evidence/amendment11/eval/A11-calls.zip",
+      "registration_tag": "prereg-amendment-11",
+      "scored_files": {
+        "amendment11/eval/manifest.json": "67bde26524b6cead6d039b6b5d60ae1400d152ab9f778876bc66f17a4def60a1",
+        "amendment11/eval/run-summary.json": "b693b47db961594628a90673d4c523b24abe4df4ec80c9c25f9aea6e027500d9",
+        "amendment11/eval/transient-rows.json": "3477f04f86b3282ac8c94a49970e8dfaa0be5d9c595ea513d93a11fb1f3087b4"
+      },
+      "sha256": "6b17bb816b8cc4a44bcf4f2c2df7317d13914a5bdf3b3336ea60f14cbba4fb61",
+      "split": "evaluation",
+      "study": "Amendment 11 re-planning fallback"
+    },
     "a9-dev": {
       "bytes": 487450,
       "calls": 64,
@@ -318,25 +364,27 @@
   "loader": "tools/release/calls.py",
   "name": "uqroute-tc-calls-v1",
   "record_checksums": "each calls/<key>.json in an archive has a calls/<key>.json.sha256",
-  "total_calls": 9440,
+  "total_calls": 10096,
   "unique_calls": {
     "by_model": {
       "Qwen/Qwen2.5-14B-Instruct-AWQ": 720,
       "Qwen/Qwen2.5-72B-Instruct-AWQ": 824,
       "Qwen/Qwen2.5-7B-Instruct": 1042,
-      "Qwen/Qwen3-32B-AWQ": 1684,
+      "Qwen/Qwen3-32B-AWQ": 1782,
       "Qwen/Qwen3-8B": 2315,
       "google/gemma-3-27b-it": 388,
       "meta-llama/Llama-3.1-8B-Instruct": 693
     },
     "shared": {
+      "pairA-dev+a11-dev": 96,
       "pairA-dev+n1-dev": 56,
-      "pairA-dev+n1-dev+a9-dev+a10-dev": 20,
+      "pairA-dev+n1-dev+a9-dev+a10-dev+a11-dev": 20,
       "pairA-eval+n1-eval": 2,
-      "pairA-eval+pairC-eval": 968,
+      "pairA-eval+pairC-eval": 604,
+      "pairA-eval+pairC-eval+a11-eval": 364,
       "pairA-eval+pairC-eval+n1-eval": 188,
-      "pairA-eval+pairC-eval+n1-eval+a9-eval+a10-eval": 78
+      "pairA-eval+pairC-eval+n1-eval+a9-eval+a10-eval+a11-eval": 78
     },
-    "total": 7666
+    "total": 7764
   }
 }

@@ -33,6 +33,7 @@ INPUTS = {
     "a9": EVIDENCE / "amendment9/analysis.json",
     "a9edits": EVIDENCE / "exploratory/a9_retry_edits.json",
     "a10": EVIDENCE / "amendment10/analysis.json",
+    "a11": EVIDENCE / "amendment11/analysis.json",
     "wfauroc": EVIDENCE / "exploratory/within_fault_auroc.json",
     "tmbfault": EVIDENCE / "exploratory/tmb_fault_only.json",
 }
@@ -87,7 +88,7 @@ def main_table(data):
 
 def contrast_table(data):
     rows = (("gate-matched_random", "Gate $-$ matched random"), ("gate-fallback", "Gate $-$ always fallback"),
-            ("gate-repair", "Gate $-$ rule repair"), ("hybrid-gate", "Repair+gate $-$ gate"))
+            ("gate-repair", "Gate $-$ rule repair"), ("hybrid-gate", "Repair + gate $-$ gate"))
     lines = [r"\begin{tabular}{l" + "c" * len(ARMS) + "}", r"\toprule",
              " & ".join(["Contrast (pp)"] + [label for *_, label in ARMS]) + r" \\", r"\midrule"]
     for key, label in rows:
@@ -380,6 +381,29 @@ def macros(data):
         "AtenRenamedSmall": f"{e10['small']['renamed']} of {e10['small']['episodes']}",
         "AtenRenamedFallback": f"{e10['fallback']['renamed']} of {e10['fallback']['episodes']}",
     }
+    a11 = data["a11"]
+    m11, c11, r11 = a11["metrics"], a11["counts"], a11["replan_cases"]
+    cf, wf11 = c11["correct_first"], c11["wrong_first"]
+    values |= {
+        "ElevenHa": pp(m11["H11a.rescuable_replan_minus_history"]),
+        "ElevenGateRand": pp(m11["all.gate_minus_random"]),
+        "ElevenRescuable": str(cf["rescuable"] + wf11["rescuable"]),
+        "ElevenHistRescuable": str(cf["hist_rescuable"] + wf11["hist_rescuable"]),
+        # fallback successes on wrong first calls, as \FCWrongFixedA counts them
+        "ElevenWrongFixed": f"{wf11['fallback']} of {wf11['episodes']}",
+        "ElevenWrongFixedHist": f"{wf11['hist_fallback']} of {wf11['episodes']}",
+        "ElevenCorrectFallback": f"{cf['fallback']} of {cf['episodes']}",
+        "ElevenCorrectFallbackHist": f"{cf['hist_fallback']} of {cf['episodes']}",
+        "ElevenRestored": str(cf["rescuable"]),
+        "ElevenRestoredHist": str(cf["hist_rescuable"]),
+        "ElevenReplanCorrect": f"{r11['succeeds']} of {r11['cases']}",
+        "ElevenSmallCorrect": f"{cf['episodes'] // len(c11['by_fault'])} of {r11['cases']}",
+        "ElevenGate": f"{100 * m11['all.gate']['estimate']:.1f}\%",
+        "ElevenFallback": f"{100 * m11['all.fallback']['estimate']:.1f}\%",
+        "ElevenHeadroom": f"{100 * m11['all.oracle_minus_random']['estimate']:.1f}",
+        "ElevenCapture": f"{100 * m11['all.capture']['estimate']:.0f}\%",
+        "ElevenCorrectGain": pp(m11["correct_first.gate_minus_random"]),
+    }
     wf = data["wfauroc"]["arms"]
     strat = wf["A.BFCL.original"]["auroc"]["stratified"]
     values |= {
@@ -469,6 +493,7 @@ FIG1_ROWS = (("original", "original", "Earlier: 7B $\\to$ 14B", False),
              ("C", "structured", "C, structured", False),
              ("A9", "original", "A, changed call", False),
              ("A10", "original", "A, unstated change", False),
+             ("A11", "original", "A, re-planning fallback", False),
              ("B", "original", "B: Llama $\\to$ Gemma", False))
 FOCAL, LIGHT, GREY, ALARM, CEILING = "#1f4e79", "#9dc3e6", "#d9d9d9", "#c55a11", "#eadfcd"
 
@@ -490,7 +515,7 @@ def detection_rescue_figure(data):
     # (a) registered gate - matched random (point, 95% CI) over perfect-router headroom (bar)
     ys = list(range(len(FIG1_ROWS)))[::-1]
     for y, (study, arm, label, primary) in zip(ys, FIG1_ROWS):
-        if study in ("A9", "A10"):  # Amendments 9 and 10: one fault each, registered analysis
+        if study in ("A9", "A10", "A11"):  # Amendments 9-11: registered analyses
             m = data[study.lower()]["metrics"]
             gain = m["all.gate_minus_random"]
             head = m["all.oracle_minus_random"]["estimate"]

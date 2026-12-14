@@ -17,7 +17,7 @@ Tag & Commit & What it fixed \\
 \texttt{prereg-amendment-4} & \texttt{5047037} & All roles on one Modal A100-80GB \\
 \texttt{prereg-amendment-5} & \texttt{e51804c} & Gemma same-role message merging \\
 \texttt{prereg-amendment-5.1} & \texttt{7121807} & Gemma end-of-turn token alignment \\
-\texttt{prereg-amendment-6} & \texttt{d88ee7a} & Warm-up excluded from budget; LF hashing \\
+\texttt{prereg-amendment-6} & \texttt{d88ee7a} & Warm-up excluded from budget; line-ending-independent hashes \\
 \texttt{prereg-n1} & \texttt{1a3e382} & Error-text ablation, before any N1 data \\
 \texttt{freeze-cutoff-pair-a} & \texttt{ae03125} & Pair A cutoffs and fault setting \\
 \texttt{freeze-cutoff-pair-b} & \texttt{a10daf6} & Pair B cutoff, persistent setting \\
@@ -31,9 +31,11 @@ Tag & Commit & What it fixed \\
 \texttt{results-amendment-9} & \texttt{a1e2ef8} & Changed-call held-out run \\
 \texttt{prereg-amendment-10} & \texttt{966d179} & Unstated-change fault, predictions, before any request \\
 \texttt{results-amendment-10} & \texttt{970830a} & Unstated-change held-out run \\
+\texttt{prereg-amendment-11} & \texttt{684180b} & Re-planning fallback, predictions, before any request \\
+\texttt{results-amendment-11} & \texttt{32e4252} & Re-planning fallback held-out run \\
 \bottomrule
 \end{tabular}
-\caption{Preregistration and result tags. The earlier study predates our use of git tags and is fixed by the commits shown. No Amendment 8 was registered.}
+\caption{Preregistration and result tags. The earlier study predates our use of git tags and is fixed by the commits shown. No Amendment 8 was registered; the number was skipped.}
 \label{tab:tags}
 \end{table*}
 Analyses written after the held-out results were known (headroom, signal comparison, rescuability, risk-controlled cutoff) are labeled exploratory or post-hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
@@ -74,11 +76,53 @@ All requests and responses are released as hashed archives with the frozen cutof
 From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence checksum, downloads the pinned BFCL wheel and checks its hash, recomputes the main table and every registered interval from the saved per-episode rows, re-runs every secondary, exploratory and post-hoc analysis and requires byte-identical output, in about two minutes on a CPU.
 A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
 Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
-The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/uqroute-tc-7458/}; in it, run the reproduction with \texttt{--anonymized-mirror}, because redaction changes the checksums of a few files that the reproduction does not read.
+The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/uqroute-tc-7458/}; in it, run the reproduction with \texttt{-{}-anonymized-mirror}, because redaction changes the checksums of a few files that the reproduction does not read.
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{\input{generated/cost_table}}
+\caption{Gate cost relative to always falling back (measured A100 recovery seconds). n/d: the larger model's gain over the small model is not reliably above zero, so retention is not defined.}
+\label{tab:cost}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\small
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}llllc@{}}
+\toprule
+Tier & Test & Prediction & Estimate (pp) & Supported \\
+\midrule
+Primary & Pair A, original & gate $-$ matched random $>0$ & \PrimaryEffect & no \\
+Secondary & Pair A, structured & gate $-$ matched random $>0$ & \StructuredEffect & yes \\
+Secondary & Pair B, original & gate $-$ matched random $>0$ & \PairBEffect & no \\
+Secondary & N1 (error-text ablation) & stripped $-$ original gate gain $<0$ & \NOneEffect & no \\
+Amend.\ 7 primary & H7c, Pair C & $\le$2 rescues each on rate limit, timeout & \TransientC{} rescue in \TransientFailures & yes \\
+Amend.\ 7 & H7a, H7b (C $-$ A) & more rescuable; more gate gain & \HSevenA; \HSevenB & no; no \\
+Amend.\ 7 & Pair C, original; structured & gate $-$ matched random $>0$ & \CGain; \CStructEffect & yes; yes \\
+Amend.\ 9 primary & H9a & rescuable share above Pair A's & \AnineHa & no \\
+Amend.\ 9 & H9b & gate $-$ matched random $>0$ & \AnineGateRand & no \\
+Amend.\ 10 primary & H10a & rescuable share above Amendment 9's & \AtenHa & no \\
+Amend.\ 10 & H10b & gate $-$ matched random $>0$ & \AtenGateRand & no \\
+Amend.\ 11 primary & H11a & rescuable share above history fallback's & \ElevenHa & no \\
+Amend.\ 11 & H11b & gate $-$ matched random $>0$ & \ElevenGateRand & yes \\
+\bottomrule
+\end{tabular}}
+\caption{Every registered hypothesis, on the held-out BFCL cases. Primary: the study's one confirmatory test; amendment primaries were each registered as that amendment's main prediction; all others are secondary, with no multiplicity adjustment. A prediction is supported when its 95\% paired group-bootstrap interval lies on the predicted side of zero (H7c: a count). All tests reuse the same held-out cases. Exploratory analyses (chosen after held-out results were known) and post-hoc ones (procedure fixed before its numbers but after those results) are not listed.}
+\label{tab:hypotheses}
+\end{table*}
+
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{\input{generated/n1_table}}
+\caption{Preregistered error-text ablation on Pair A. Gate gain is gate $-$ matched random (pp); AUROC is mean retry NLL predicting small-retry failure.}
+\label{tab:n1}
+\end{table}
 
 \section{Referral budgets}
 \label{app:budget}
-Figure~\ref{fig:budget} applies cutoffs fitted on development data at referral rates from 5\% to 50\% to the saved held-out responses; realized fallback calls can exceed the target rate because mandatory referrals are always made.
+Figure~\ref{fig:budget} applies cutoffs fitted on development data at referral rates from 5\% to 50\% to the saved held-out responses; realized fallback calls can exceed the target rate because held-out retries are less certain than development ones (Pair A) and because mandatory referrals are always made (Pair B).
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/budget_curve.pdf}
@@ -92,12 +136,12 @@ Figure~\ref{fig:budget} applies cutoffs fitted on development data at referral r
 \centering
 \small
 \resizebox{\columnwidth}{!}{\input{generated/n2_table}}
-\caption{Learn-then-Test cutoffs on the primary arm (post-hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
+\caption{Learn then Test cutoffs on the primary arm (post-hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
 \label{tab:n2}
 \end{table}
 The registered rule fixes how often the gate refers, not how many errors it lets through.
 On held-out data it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes (\PairBRegisteredSilent{} on Pair B), and these silent failures never reach the larger model.
-We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
+We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn then Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
 The loss is the share of a case group's episodes that are silent failures, the unit is the case group, p-values are Hoeffding--Bentkus \citep{bates2021rcps}, and cutoffs are tested in a fixed sequence from the strictest.
 Every certified cutoff met its $\alpha$ on held-out data in all three arms; Table~\ref{tab:n2} shows the primary arm.
 The guarantee is costly, though: with \DevGroups{} development groups, $\alpha=0.10$ cannot be certified at all, and $\alpha=0.20$ refers \NTwoReferral{} of retries, close to always falling back, for \NTwoSilent{} silent failures.
