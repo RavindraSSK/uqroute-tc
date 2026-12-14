@@ -1,0 +1,382 @@
+{
+  "registration": "docs/research_track_v1/BFCL_RECOVERY_AMENDMENT_11_REPLAN_FALLBACK.md",
+  "status": "registered analysis (H11a primary, H11b); the rest descriptive",
+  "checks": {
+    "replan": {
+      "requests": 78,
+      "unparsed": 0
+    },
+    "small_retries_copied": 364,
+    "construction": {
+      "one_replan_per_case_reused": true,
+      "valid": true
+    },
+    "stop": false,
+    "small_and_route_match_pair_a": true
+  },
+  "counts": {
+    "episodes": 312,
+    "correct_first": {
+      "small": 210,
+      "fallback": 208,
+      "gate": 227,
+      "matched_random": 218,
+      "repair": 236,
+      "hybrid": 236,
+      "oracle": 231,
+      "rescuable": 21,
+      "hist_rescuable": 23,
+      "hist_fallback": 232,
+      "episodes": 236
+    },
+    "wrong_first": {
+      "small": 4,
+      "fallback": 16,
+      "gate": 10,
+      "matched_random": 6,
+      "repair": 0,
+      "hybrid": 8,
+      "oracle": 17,
+      "rescuable": 13,
+      "hist_rescuable": 3,
+      "hist_fallback": 4,
+      "episodes": 76
+    },
+    "by_fault": {
+      "schema_drift": {
+        "small": 57,
+        "fallback": 56,
+        "hist_fallback": 59,
+        "rescuable": 4,
+        "hist_rescuable": 2,
+        "gate": 60
+      },
+      "rate_limit": {
+        "small": 59,
+        "fallback": 56,
+        "hist_fallback": 59,
+        "rescuable": 4,
+        "hist_rescuable": 0,
+        "gate": 60
+      },
+      "timeout": {
+        "small": 60,
+        "fallback": 56,
+        "hist_fallback": 59,
+        "rescuable": 3,
+        "hist_rescuable": 0,
+        "gate": 61
+      },
+      "adversarial_error": {
+        "small": 38,
+        "fallback": 56,
+        "hist_fallback": 59,
+        "rescuable": 23,
+        "hist_rescuable": 24,
+        "gate": 56
+      }
+    }
+  },
+  "replan_cases": {
+    "cases": 78,
+    "fails": 22,
+    "succeeds": 56
+  },
+  "metrics": {
+    "H11a.rescuable_replan_minus_history": {
+      "estimate": 0.02564102564102564,
+      "ci95": [
+        -0.006493506493506494,
+        0.06818181818181818
+      ]
+    },
+    "history.rescuable": {
+      "estimate": 0.08333333333333334,
+      "ci95": [
+        0.057692307692307696,
+        0.11038961038961038
+      ]
+    },
+    "history.fallback": {
+      "estimate": 0.7564102564102564,
+      "ci95": [
+        0.6613924050632911,
+        0.842948717948718
+      ]
+    },
+    "fallback_replan_minus_history": {
+      "estimate": -0.038461538461538464,
+      "ci95": [
+        -0.11363636363636363,
+        0.034375
+      ]
+    },
+    "all.small": {
+      "estimate": 0.6858974358974359,
+      "ci95": [
+        0.5974025974025974,
+        0.7662337662337662
+      ]
+    },
+    "all.fallback": {
+      "estimate": 0.717948717948718,
+      "ci95": [
+        0.620253164556962,
+        0.810126582278481
+      ]
+    },
+    "all.gate": {
+      "estimate": 0.7596153846153846,
+      "ci95": [
+        0.6655844155844156,
+        0.8425925925925926
+      ]
+    },
+    "all.matched_random": {
+      "estimate": 0.7226331360946745,
+      "ci95": [
+        0.6277942143326759,
+        0.8025803310613437
+      ]
+    },
+    "all.repair": {
+      "estimate": 0.7564102564102564,
+      "ci95": [
+        0.6538461538461539,
+        0.8481012658227848
+      ]
+    },
+    "all.hybrid": {
+      "estimate": 0.782051282051282,
+      "ci95": [
+        0.6875,
+        0.8717948717948718
+      ]
+    },
+    "all.oracle": {
+      "estimate": 0.7948717948717949,
+      "ci95": [
+        0.7045454545454546,
+        0.8766233766233766
+      ]
+    },
+    "all.rescuable": {
+      "estimate": 0.10897435897435898,
+      "ci95": [
+        0.06962025316455696,
+        0.15705128205128205
+      ]
+    },
+    "all.hist_rescuable": {
+      "estimate": 0.08333333333333334,
+      "ci95": [
+        0.057692307692307696,
+        0.11038961038961038
+      ]
+    },
+    "all.hist_fallback": {
+      "estimate": 0.7564102564102564,
+      "ci95": [
+        0.6613924050632911,
+        0.842948717948718
+      ]
+    },
+    "all.gate_minus_random": {
+      "estimate": 0.03698224852071006,
+      "ci95": [
+        0.0173992673992674,
+        0.05844155844155844
+      ]
+    },
+    "all.oracle_minus_random": {
+      "estimate": 0.07223865877712031,
+      "ci95": [
+        0.04413214990138067,
+        0.1061698717948718
+      ]
+    },
+    "correct_first.small": {
+      "estimate": 0.8898305084745762,
+      "ci95": [
+        0.8560606060606061,
+        0.9221311475409836
+      ]
+    },
+    "correct_first.fallback": {
+      "estimate": 0.8813559322033898,
+      "ci95": [
+        0.7962962962962963,
+        0.9516129032258065
+      ]
+    },
+    "correct_first.gate": {
+      "estimate": 0.961864406779661,
+      "ci95": [
+        0.93359375,
+        0.9841269841269841
+      ]
+    },
+    "correct_first.matched_random": {
+      "estimate": 0.9273142112125163,
+      "ci95": [
+        0.8932324506094997,
+        0.9543409806567702
+      ]
+    },
+    "correct_first.repair": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.hybrid": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "correct_first.oracle": {
+      "estimate": 0.978813559322034,
+      "ci95": [
+        0.9553571428571428,
+        0.9959677419354839
+      ]
+    },
+    "correct_first.rescuable": {
+      "estimate": 0.08898305084745763,
+      "ci95": [
+        0.059322033898305086,
+        0.11904761904761904
+      ]
+    },
+    "correct_first.hist_rescuable": {
+      "estimate": 0.09745762711864407,
+      "ci95": [
+        0.06696428571428571,
+        0.12931034482758622
+      ]
+    },
+    "correct_first.hist_fallback": {
+      "estimate": 0.9830508474576272,
+      "ci95": [
+        0.9649122807017544,
+        0.9959677419354839
+      ]
+    },
+    "correct_first.gate_minus_random": {
+      "estimate": 0.03455019556714472,
+      "ci95": [
+        0.014507422402159244,
+        0.055193394176445025
+      ]
+    },
+    "correct_first.oracle_minus_random": {
+      "estimate": 0.051499348109517604,
+      "ci95": [
+        0.034441547153411564,
+        0.07141250562303193
+      ]
+    },
+    "wrong_first.small": {
+      "estimate": 0.05263157894736842,
+      "ci95": [
+        0.0,
+        0.11904761904761904
+      ]
+    },
+    "wrong_first.fallback": {
+      "estimate": 0.21052631578947367,
+      "ci95": [
+        0.047619047619047616,
+        0.4117647058823529
+      ]
+    },
+    "wrong_first.gate": {
+      "estimate": 0.13157894736842105,
+      "ci95": [
+        0.016666666666666666,
+        0.27941176470588236
+      ]
+    },
+    "wrong_first.matched_random": {
+      "estimate": 0.08704453441295547,
+      "ci95": [
+        0.0199055330634278,
+        0.17395104895104896
+      ]
+    },
+    "wrong_first.repair": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "wrong_first.hybrid": {
+      "estimate": 0.10526315789473684,
+      "ci95": [
+        0.0,
+        0.26666666666666666
+      ]
+    },
+    "wrong_first.oracle": {
+      "estimate": 0.22368421052631576,
+      "ci95": [
+        0.058823529411764705,
+        0.4264705882352941
+      ]
+    },
+    "wrong_first.rescuable": {
+      "estimate": 0.17105263157894735,
+      "ci95": [
+        0.03125,
+        0.34615384615384615
+      ]
+    },
+    "wrong_first.hist_rescuable": {
+      "estimate": 0.039473684210526314,
+      "ci95": [
+        0.0,
+        0.0875
+      ]
+    },
+    "wrong_first.hist_fallback": {
+      "estimate": 0.05263157894736842,
+      "ci95": [
+        0.0,
+        0.11842105263157894
+      ]
+    },
+    "wrong_first.gate_minus_random": {
+      "estimate": 0.04453441295546559,
+      "ci95": [
+        -0.008012820512820512,
+        0.1083916083916084
+      ]
+    },
+    "wrong_first.oracle_minus_random": {
+      "estimate": 0.13663967611336034,
+      "ci95": [
+        0.03487179487179487,
+        0.26282051282051283
+      ]
+    },
+    "all.capture": {
+      "estimate": 0.5119453924914676,
+      "ci95": [
+        0.2803163444639719,
+        0.7729257641921397
+      ]
+    }
+  },
+  "decisions": {
+    "H11a_primary": {
+      "supported": false
+    },
+    "H11b": {
+      "supported": true
+    }
+  }
+}
