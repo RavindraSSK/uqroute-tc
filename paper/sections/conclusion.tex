@@ -1,6 +1,7 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-On our primary pair, a small model's token uncertainty after a tool fault is a good failure detector but a weak router: failures whose first call was wrong stayed failures for both models after transient faults, with a 72B fallback, and on faults that a re-send cannot pass.
-In registered secondary tests the gate beat matched random with structured error text, a 72B fallback, and most clearly a fallback that re-planned from scratch.
+Our preregistered primary test was not supported (\PrimaryEffect): after a tool fault, a small model's token uncertainty is a good failure detector but a weak router.
+Almost all failures whose first call was wrong stayed failures (the 32B fallback succeeded on \FCWrongFixedA{} such episodes); a fallback that re-planned without the small model's call succeeded on \ElevenWrongFixed, but did not rescue reliably more failures.
+In registered secondary tests, unadjusted for multiplicity, the gate's interval excluded zero with structured error text, a 72B fallback and a re-planning fallback; only the last would survive a post hoc Holm correction.
 We recommend comparing routers with matched random referral at the same budget, reporting rescuable headroom next to AUROC, and fixing cutoffs before held-out data; future routers should predict \emph{rescuability}.

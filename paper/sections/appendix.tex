@@ -38,7 +38,7 @@ Tag & Commit & What it fixed \\
 \caption{Preregistration and result tags. The earlier study predates our use of git tags and is fixed by the commits shown. No Amendment 8 was registered; the number was skipped.}
 \label{tab:tags}
 \end{table*}
-Analyses written after the held-out results were known (headroom, signal comparison, rescuability, risk-controlled cutoff) are labeled exploratory or post-hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
+Analyses written after the held-out results were known (headroom, signal comparison, rescuability, risk-controlled cutoff) are labeled exploratory or post hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
 
 \section{Artifacts and Licenses}
 \label{app:licenses}
@@ -96,10 +96,12 @@ Tier & Test & Prediction & Estimate (pp) & Supported \\
 Primary & Pair A, original & gate $-$ matched random $>0$ & \PrimaryEffect & no \\
 Secondary & Pair A, structured & gate $-$ matched random $>0$ & \StructuredEffect & yes \\
 Secondary & Pair B, original & gate $-$ matched random $>0$ & \PairBEffect & no \\
-Secondary & N1 (error-text ablation) & stripped $-$ original gate gain $<0$ & \NOneEffect & no \\
+Secondary & Pair A, ToolMisuseBench & gate $-$ matched random $>0$ & $+$0.00 (routers identical) & no \\
+N1 primary & N1 (error-text ablation) & stripped $-$ original gate gain $<0$ & \NOneEffect & no \\
 Amend.\ 7 primary & H7c, Pair C & $\le$2 rescues each on rate limit, timeout & \TransientC{} rescue in \TransientFailures & yes \\
 Amend.\ 7 & H7a, H7b (C $-$ A) & more rescuable; more gate gain & \HSevenA; \HSevenB & no; no \\
-Amend.\ 7 & Pair C, original; structured & gate $-$ matched random $>0$ & \CGain; \CStructEffect & yes; yes \\
+Amend.\ 7 & Pair C, original & gate $-$ matched random $>0$ & \CGain & yes \\
+Descriptive & Pair C, structured & (no registered claim) & \CStructEffect & -- \\
 Amend.\ 9 primary & H9a & rescuable share above Pair A's & \AnineHa & no \\
 Amend.\ 9 & H9b & gate $-$ matched random $>0$ & \AnineGateRand & no \\
 Amend.\ 10 primary & H10a & rescuable share above Amendment 9's & \AtenHa & no \\
@@ -108,7 +110,7 @@ Amend.\ 11 primary & H11a & rescuable share above history fallback's & \ElevenHa
 Amend.\ 11 & H11b & gate $-$ matched random $>0$ & \ElevenGateRand & yes \\
 \bottomrule
 \end{tabular}}
-\caption{Every registered hypothesis, on the held-out BFCL cases. Primary: the study's one confirmatory test; amendment primaries were each registered as that amendment's main prediction; all others are secondary, with no multiplicity adjustment. A prediction is supported when its 95\% paired group-bootstrap interval lies on the predicted side of zero (H7c: a count). All tests reuse the same held-out cases. Exploratory analyses (chosen after held-out results were known) and post-hoc ones (procedure fixed before its numbers but after those results) are not listed.}
+\caption{Every registered hypothesis. Primary: the study's one confirmatory test; amendment and N1 primaries were each registered as that amendment's main prediction; all others are secondary, with no multiplicity adjustment. A prediction is supported when its 95\% paired group-bootstrap interval lies on the predicted side of zero (H7c: a count); Amendment 2 stated this rule only for the primary arm, and we apply it to its secondary arms. All tests reuse the same held-out cases. Exploratory analyses (chosen after held-out results were known) and post-hoc ones (procedure fixed before its numbers but after those results) are not listed.}
 \label{tab:hypotheses}
 \end{table*}
 
@@ -119,6 +121,14 @@ Amend.\ 11 & H11b & gate $-$ matched random $>0$ & \ElevenGateRand & yes \\
 \caption{Preregistered error-text ablation on Pair A. Gate gain is gate $-$ matched random (pp); AUROC is mean retry NLL predicting small-retry failure.}
 \label{tab:n1}
 \end{table}
+
+\begin{table*}[t]
+\centering
+\small
+\input{generated/fault_table}
+\caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random within the fault (pp).}
+\label{tab:faults}
+\end{table*}
 
 \section{Referral budgets}
 \label{app:budget}
@@ -136,16 +146,16 @@ Figure~\ref{fig:budget} applies cutoffs fitted on development data at referral r
 \centering
 \small
 \resizebox{\columnwidth}{!}{\input{generated/n2_table}}
-\caption{Learn then Test cutoffs on the primary arm (post-hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
+\caption{Learn-then-Test cutoffs on the primary arm (post hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
 \label{tab:n2}
 \end{table}
 The registered rule fixes how often the gate refers, not how many errors it lets through.
 On held-out data it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes (\PairBRegisteredSilent{} on Pair B), and these silent failures never reach the larger model.
-We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn then Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
+We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
 The loss is the share of a case group's episodes that are silent failures, the unit is the case group, p-values are Hoeffding--Bentkus \citep{bates2021rcps}, and cutoffs are tested in a fixed sequence from the strictest.
 Every certified cutoff met its $\alpha$ on held-out data in all three arms; Table~\ref{tab:n2} shows the primary arm.
 The guarantee is costly, though: with \DevGroups{} development groups, $\alpha=0.10$ cannot be certified at all, and $\alpha=0.20$ refers \NTwoReferral{} of retries, close to always falling back, for \NTwoSilent{} silent failures.
-A guarantee that keeps the gate's savings needs far more calibration data than a 20-case development split.
+A guarantee that keeps the gate's savings needs far more calibration data than a \DevGroups-case development split.
 
 \section{Predicting rescuability (exploratory)}
 \label{app:rescue}
@@ -171,10 +181,3 @@ Table~\ref{tab:signals} compares signals computed from the same saved small retr
 \section{Rescue by fault}
 \label{app:faults}
 Table~\ref{tab:faults} splits each arm's failed small retries by fault into those the larger model rescues and those it does not; Figure~\ref{fig:detection-rescue}b draws the primary arm.
-\begin{table*}[t]
-\centering
-\small
-\input{generated/fault_table}
-\caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random within the fault (pp).}
-\label{tab:faults}
-\end{table*}

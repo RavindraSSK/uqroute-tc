@@ -6,6 +6,7 @@ verified first, and paper/generated/sources.tex lists the evidence hashes the pa
 """
 
 import json
+import re
 from pathlib import Path
 
 from tools.modal_runner.dev_plan import verified_digest
@@ -402,6 +403,9 @@ def macros(data):
         "ElevenFallback": f"{100 * m11['all.fallback']['estimate']:.1f}\%",
         "ElevenHeadroom": f"{100 * m11['all.oracle_minus_random']['estimate']:.1f}",
         "ElevenCapture": f"{100 * m11['all.capture']['estimate']:.0f}\%",
+        "ElevenCaptureCI": f"[{100 * m11['all.capture']['ci95'][0]:.0f}, {100 * m11['all.capture']['ci95'][1]:.0f}]",
+        # rescues (fallback succeeds where the small retry fails) among wrong first calls, history fallback
+        "WrongRescuedA": str(wf11["hist_rescuable"]),
         "ElevenCorrectGain": pp(m11["correct_first.gate_minus_random"]),
     }
     wf = data["wfauroc"]["arms"]
@@ -592,6 +596,8 @@ def main():
                                  for path in INPUTS.values()),
     }
     for name, text in outputs.items():
+        # typeset negative interval bounds with a math minus, as point estimates are
+        text = re.sub(r"(?<=[\[ {])-(?=\d)", "$-$", text)
         (OUT / name).write_text(text + "\n", encoding="utf-8", newline="\n")
     budget_figure(data)
     headroom_figure(data)

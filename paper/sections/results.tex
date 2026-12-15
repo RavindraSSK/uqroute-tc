@@ -18,11 +18,11 @@
 \end{table*}
 
 \paragraph{Primary test.}
-On the primary arm the NLL gate beats matched random by \PrimaryEffect{} (Table~\ref{tab:contrasts}).
+On the primary arm the NLL gate beats matched random by \PrimaryEffect{} (Tables~\ref{tab:main}--\ref{tab:contrasts}).
 The interval includes zero, so the primary hypothesis is not supported.
 With structured diagnostics the difference is \StructuredEffect, and on Pair B it is \PairBEffect.
 All three point estimates are positive.
-Among the secondary comparisons, the intervals of the structured arm and of both Pair C arms (\S\ref{sec:a7}) exclude zero; we do not adjust for multiplicity, and each is at most about two points.
+Among the secondary comparisons, the intervals of the structured arm, of Pair C (\S\ref{sec:a7}) and of H11b (\S\ref{sec:a11}) exclude zero (so does Pair C's structured arm, reported without a registered claim). We do not adjust for multiplicity; under a post hoc Holm correction over the nine registered secondary tests (normal approximation), only H11b would remain.
 
 \paragraph{Pair B.}
 Llama-3.1-8B's first call was unparsed in 41 of 78 held-out cases, which leaves 37 exposed cases per fault and wide intervals.
@@ -30,11 +30,10 @@ Development saturated under transient faults, so the registered rule froze the p
 Pair B is therefore a stress case with a different fault mechanism, not a third replication.
 
 \paragraph{Full conversations.}
-The secondary endpoint, completing the whole multi-turn conversation, is rare for every policy on the primary arm: \FullConvSmall{} for the small model alone, \FullConvGate{} with the gate and \FullConvFallback{} with always-fallback.
-Recovering one faulted turn is necessary but far from sufficient for task success, and routing that turn barely moves the task-level rate.
+Completing the whole conversation (the secondary endpoint) is rare on the primary arm: \FullConvSmall{} small only, \FullConvGate{} gate, \FullConvFallback{} always-fallback; routing one faulted turn barely moves it.
 
 \paragraph{ToolMisuseBench.}
-The gate, always-fallback, matched random and the rule repair all recovered \TMBSuccess{} of the benchmark's 120 tasks, including 24 authorization-denial controls, unlike BFCL (small retry alone: 80), so under its registered grouping the benchmark does not separate the routers.
+The gate, always-fallback, matched random and the rule repair all recovered \TMBSuccess{} of the benchmark's 120 tasks, against 66.7\% for the small retry alone (unlike ours on BFCL, its scoring includes 24 authorization-denial controls), so under its registered grouping the benchmark does not separate the routers.
 The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls; every retry was parsed and scored, so none of the gate's referrals was mandatory.
 The tie depends on how matched random is grouped: all \TMBRescuable{} rescuable failures fall in one domain $\times$ fault stratum (scheduling, adversarial error), which the gate referred whole, so random at the gate's rate within that stratum refers them too.
 Grouped by fault alone, as on BFCL, matched random reaches \TMBRandomFault{} against the gate's \TMBSuccess{} (exploratory): there the gate took all of the headroom.
@@ -42,7 +41,6 @@ Grouped by fault alone, as on BFCL, matched random reaches \TMBRandomFault{} aga
 \paragraph{Repair + gate.}
 The combination is the most accurate policy in every BFCL arm (Table~\ref{tab:main}); on the primary arm it adds \HybridGainA{} over the gate.
 It differs from the other policies by one deterministic repair attempt before the model retry, so it is not a like-for-like comparison of routers.
-Its cost profile differs too: on the primary arm it made \HybridCallsA{} model calls against the gate's \GateCallsA{} (the gate always pays for the small retry, the hybrid only when the repair fails), but \HybridToolA{} tool attempts against \GateToolA.
 In the transient setting the repair re-sends the first call, so it succeeds exactly when that call was correct (\S\ref{sec:firstcall}).
 Its large margin on Pair B is an artifact of the persistent setting, not evidence of better repair: there the re-send spends the one extra failure, so the model retry that follows meets a fault that has already cleared.
 
@@ -51,7 +49,7 @@ Its large margin on Pair B is an artifact of the persistent setting, not evidenc
 Because a transient fault clears after one failure, the rule repair, which re-sends the first call with no model call, succeeds exactly when that first call was correct, and we use its outcome as the label (exploratory; Pair B is excluded because its faults do not clear).
 On the primary arm the first call was correct in \FCCorrectA{} exposed episodes.
 The small model kept \FCKeptA{} of them through the error; the fallback restored \FCRestoredA{} that it abandoned.
-Of the wrong first calls, the fallback fixed \FCWrongFixedA.
+Of the wrong first calls, the fallback succeeded on \FCWrongFixedA{} (rescuing \WrongRescuedA).
 With the newer pairs, escalation therefore mostly restores correct calls that a misleading error talked the small model out of, and almost never repairs a wrong one.
 The earlier study differs: its 14B fallback restored \FCRestoredOrig{} correct calls and also fixed \FCWrongFixedOrig{} wrong ones, which accounts for most of its larger rescuable pool.
 Within correct first calls, the gate beats matched random by \FCGateRandA{} (\FCGateRandC{} with the 72B fallback).
@@ -63,7 +61,7 @@ We registered, before any data, a condition that replaces every failed-call feed
 Removing the error text changes the gate's gain by \NOneEffect{}, and AUROC is \StrippedAUROC{} against \OriginalAUROC{} (Appendix Table~\ref{tab:n1}).
 By the registered rule this is \emph{no detected dependence}; the interval is wide, so we do not claim the absence of an effect.
 
-\subsection{A stronger fallback (Amendment 7)}
+\subsection{A larger fallback (Amendment 7)}
 \label{sec:a7}
 \begin{table*}[t]
 \centering
@@ -72,7 +70,7 @@ By the registered rule this is \emph{no detected dependence}; the interval is wi
 \caption{Amendment 7 on the primary arm: the same Qwen3-8B retries and frozen gate with two fallbacks. Success in \%; differences with paired 95\% group-bootstrap intervals.}
 \label{tab:a7}
 \end{table*}
-The headroom explanation of \S\ref{sec:headroom} was found on the held-out data, so we tested a prediction from it on new fallback calls for the same cases.
+An exploratory analysis (\S\ref{sec:headroom}) found that few failures are rescuable, so we tested a prediction from it with new fallback calls on the same cases.
 Amendment 7, registered and tagged before any request, keeps Pair A's small model, cases, faults and frozen cutoff and replaces the fallback with Qwen2.5-72B-Instruct-AWQ.
 Every Qwen3-8B request was copied from the Pair A run after checksum verification, so gate decisions are identical and every difference comes from the fallback alone.
 The registered primary prediction was that rate-limit and timeout failures stay unrescuable (at most two per fault), because the shared first call was already wrong.
@@ -86,7 +84,7 @@ ToolMisuseBench was again identical for every router under its registered groupi
 Every registered fault clears on a retry (\S\ref{sec:setup}), so we registered two more faults on Pair A, each tagged before any of its requests (Amendment 10 after Amendment 9's results): the backend renames one argument of the first call for the rest of the episode, and every call that still uses the old name fails.
 In Amendment 9 the error names the rejected argument and gives the updated schema; in Amendment 10 the new name is opaque (\texttt{arg\_} and six hexadecimal digits) and the error gives only the updated schema.
 Pair A's models, copied first calls, cutoff and error text were kept; \AnineExposed{} of the 78 held-out first calls had an argument.
-Each registered a primary prediction that the fallback rescues a larger share of exposed episodes than on the registered faults (H9a) or than in Amendment 9 (H10a), and a secondary one that the gate beats matched random (H9b, H10b), each supported only if its 95\% interval lies above zero (Appendix Table~\ref{tab:hypotheses}).
+Each amendment registered a primary prediction that the fallback rescues a larger share of exposed episodes than on the registered faults (H9a) or than in Amendment 9 (H10a), and a secondary one that the gate beats matched random (H9b, H10b), each supported only if its 95\% interval lies above zero (Appendix Table~\ref{tab:hypotheses}).
 All four failed: the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures (H9a: \AnineHa; H10a: \AtenHa), and the gate did not separate from matched random (H9b: \AnineGateRand, no variation; H10b: \AtenGateRand).
 Success again followed the first call: the fallback succeeded in all \AnineCorrect{} episodes with a correct one in both amendments, and neither model in any of the \AnineWrong{} with a wrong one (repair + gate, through its extra model attempt: \AnineHybridWrong{} and \AtenHybridWrong).
 Both models found the renamed argument even when unnamed (fallback: \AnineRenamed{} and \AtenRenamedFallback; small, Amendment 10: \AtenRenamedSmall) and otherwise copied the first call (exploratory for Amendment 9).
@@ -94,9 +92,9 @@ Both models found the renamed argument even when unnamed (fallback: \AnineRename
 \subsection{A fallback that re-plans (Amendment 11)}
 \label{sec:a11}
 Our fallback sees the small model's call, so it may repeat a wrong one by anchoring on it; Amendment 11, tagged before any request, gives the 32B model only the first-call messages (system prompt, tool schemas, first user turn) and uses its call as the fallback's in all four faults, keeping Pair A's small retries, gate decisions and cutoff.
-Its own first call was right in \ElevenReplanCorrect{} cases, against \ElevenSmallCorrect{} for the small model.
+Its own first call was right in \ElevenReplanCorrect{} cases, against \ElevenSmallCorrect{} for the small model (descriptive).
 The primary prediction failed: re-planning rescued \ElevenRescuable{} rather than \ElevenHistRescuable{} failures (H11a: \ElevenHa); it succeeded on more episodes with a wrong first call (\ElevenWrongFixed, against \ElevenWrongFixedHist) but restored fewer abandoned correct ones (\ElevenRestored{} against \ElevenRestoredHist).
-The gate, however, beat matched random (H11b: \ElevenGateRand; secondary, unadjusted), capturing \ElevenCapture{} of a \ElevenHeadroom-point ceiling, largely among episodes with a correct first call (\ElevenCorrectGain), and at \ElevenGate{} it was above always falling back (\ElevenFallback).
+The gate, however, beat matched random (H11b: \ElevenGateRand; secondary, unadjusted), capturing \ElevenCapture{} \ElevenCaptureCI{} of a \ElevenHeadroom-point ceiling, largely among episodes with a correct first call (\ElevenCorrectGain), and at \ElevenGate{} it was above always falling back (\ElevenFallback; not tested).
 
 \subsection{Cost and budget}
 \label{sec:cost}
@@ -107,10 +105,8 @@ Measured recovery time, however, is \RelativeCost{} of always falling back: the 
 As registered in the cost plan, we also priced every saved recovery call with one provider's public per-token prices, fixed in the repository before the analysis ran \citep[snapshot of \PriceDate]{deepinfra2026pricing}.
 Recovery prompts carry the whole conversation, so \PromptShare{} of recovery tokens are input tokens and the input price decides the cost.
 On that price list the gate costs \PriceRatioA$\times$ always-fallback on Pair A, because the nearest listed small Qwen3 model is priced above Qwen3-32B per input token, and \PriceRatioB$\times$ on Pair B.
-A price-free view is more useful.
 If recovery calls of both models use similar numbers of tokens, the gate costs $c + r$ relative to always falling back, where $c$ is the small model's price per token relative to the larger model's and $r$ the referral rate; it is cheaper only while $c < 1 - r$.
 At our referral rates the break-even is \BreakEvenA{} on Pair A (\BreakEvenB{} on Pair B).
-Real price lists add quirks this ignores: separate input and output prices, cached-input discounts and minimum charges.
 A cascade pays off only if the small model is substantially cheaper per token, not merely smaller.
 
 Across development-fitted budgets from 5\% to 50\%, the gate stays close to matched random, at or slightly above it at most budgets; the sweep has no intervals (Appendix Figure~\ref{fig:budget}).
