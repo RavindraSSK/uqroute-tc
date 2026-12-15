@@ -1,4 +1,5 @@
-\section{Preregistration History}
+\renewcommand{\dbltopfraction}{0.9}\renewcommand{\textfraction}{0.05}\setcounter{dbltopnumber}{4}
+\section{Preregistration history}
 \label{app:prereg}
 
 Each decision is a git tag on a commit that precedes, in the repository history, every commit holding the data it governs.
@@ -38,9 +39,11 @@ Tag & Commit & What it fixed \\
 \caption{Preregistration and result tags. The earlier study predates our use of git tags and is fixed by the commits shown. No Amendment 8 was registered; the number was skipped.}
 \label{tab:tags}
 \end{table*}
+\paragraph{The earlier study.} It used Qwen2.5-7B with a Qwen2.5-14B-AWQ fallback on two T4 GPUs, the same 98-case panel and split, the same four transient faults, original and structured error text, and the same 25\% development cutoff rule, frozen at commit \texttt{feb5573} before its held-out run (304 exposed episodes per arm). Gate $-$ matched random was \EarlierGain{} with the original text and $+2.86$~pp [$-$0.02, $+5.80$] with structured text. It is unpublished; its preregistration, frozen cutoffs, held-out run and replay record are in the release.
+
 Analyses written after the held-out results were known (headroom, signal comparison, rescuability, risk-controlled cutoff) are labeled exploratory or post hoc in their committed outputs; the risk-control procedure and its parameters were committed before any of its numbers were computed.
 
-\section{Artifacts and Licenses}
+\section{Artifacts and licenses}
 \label{app:licenses}
 We use BFCL multi-turn base cases through the \texttt{bfcl-eval} package (Apache-2.0) and ToolMisuseBench (CC-BY-4.0), both released for evaluating tool-using models, which is how we use them.
 Both are synthetic English tool-use tasks with simulated environments; we found no personal information in the cases we used.
@@ -48,8 +51,9 @@ The models are Qwen3-8B and Qwen3-32B-AWQ (Apache-2.0), Qwen2.5-72B-Instruct-AWQ
 Our released code, frozen panels, requests and responses are for research use and inherit the terms of these upstream artifacts.
 Panel sizes and splits are given in \S\ref{sec:setup}; exposed-episode counts per arm are in Table~\ref{tab:main}.
 
-\section{Worked Examples}
+\section{Worked examples}
 \label{app:examples}
+{\raggedright
 
 Held-out, primary arm, chosen as the shortest episode of each kind by a fixed rule in the committed fault-breakdown script.
 NLL is the small retry's mean token NLL; the frozen cutoff refers retries above $2.5\times10^{-5}$.
@@ -69,6 +73,7 @@ The small model confidently switches to \texttt{get\_watchlist()} (NLL $7.9\time
 \paragraph{Referral that breaks a success} (\texttt{multi\_turn\_base\_11}, adversarial error).
 The small model correctly repeats \texttt{ls(a=true)} (NLL $9.4\times10^{-3}$, referred); the larger model instead calls \texttt{find(name="None", path="/temp")} and fails.
 The rule repair, which repeats the call, succeeds, so repair + gate recovers it.
+}
 
 \section{Reproducibility}
 \label{app:repro}
@@ -78,13 +83,13 @@ A separate CPU replay re-scores the held-out runs from the saved calls and fails
 Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
 The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/uqroute-tc-7458/}; in it, run the reproduction with \texttt{-{}-anonymized-mirror}, because redaction changes the checksums of a few files that the reproduction does not read.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \small
-\resizebox{\columnwidth}{!}{\input{generated/cost_table}}
+\input{generated/cost_table}
 \caption{Gate cost relative to always falling back (measured A100 recovery seconds). n/d: the larger model's gain over the small model is not reliably above zero, so retention is not defined.}
 \label{tab:cost}
-\end{table}
+\end{table*}
 
 \begin{table*}[t]
 \centering
@@ -122,6 +127,21 @@ Amend.\ 11 & H11b & gate $-$ matched random $>0$ & \ElevenGateRand & yes \\
 \label{tab:n1}
 \end{table}
 
+\begin{table}[t]
+\centering
+\small
+\resizebox{\columnwidth}{!}{\input{generated/n2_table}}
+\caption{Learn-then-Test cutoffs on the primary arm (post hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
+\label{tab:n2}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/budget_curve.pdf}
+\caption{Recovery success against fallback calls (including mandatory referrals) for development-fitted cutoffs at 5--50\% referral, applied to the saved held-out responses. Red circle: the registered 25\% point. Descriptive; no point was selected after seeing the results.}
+\label{fig:budget}
+\end{figure*}
+
 \begin{table*}[t]
 \centering
 \small
@@ -130,25 +150,22 @@ Amend.\ 11 & H11b & gate $-$ matched random $>0$ & \ElevenGateRand & yes \\
 \label{tab:faults}
 \end{table*}
 
+\begin{table*}[t]
+\centering
+\small
+\input{generated/signal_table}
+\caption{AUROC of single-sample retry signals for predicting small-retry failure (exploratory). $n$: scored retries (failures).}
+\label{tab:signals}
+\end{table*}
+
 \section{Referral budgets}
 \label{app:budget}
 Figure~\ref{fig:budget} applies cutoffs fitted on development data at referral rates from 5\% to 50\% to the saved held-out responses; realized fallback calls can exceed the target rate because held-out retries are less certain than development ones (Pair A) and because mandatory referrals are always made (Pair B).
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/budget_curve.pdf}
-\caption{Recovery success against fallback calls (including mandatory referrals) for development-fitted cutoffs at 5--50\% referral, applied to the saved held-out responses. Red circle: the registered 25\% point. Descriptive; no point was selected after seeing the results.}
-\label{fig:budget}
-\end{figure*}
+
 
 \section{A risk-controlled cutoff}
 \label{sec:n2}
-\begin{table}[t]
-\centering
-\small
-\resizebox{\columnwidth}{!}{\input{generated/n2_table}}
-\caption{Learn-then-Test cutoffs on the primary arm (post hoc), $\delta=0.10$. Silent failures: held-out share of episodes where the gate keeps a failing small retry (group mean, 95\% interval).}
-\label{tab:n2}
-\end{table}
+
 The registered rule fixes how often the gate refers, not how many errors it lets through.
 On held-out data it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes (\PairBRegisteredSilent{} on Pair B), and these silent failures never reach the larger model.
 We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
@@ -170,13 +187,7 @@ The rule was found after seeing the data and is exploratory; we state it as a hy
 \section{Single-sample signals}
 \label{app:signals}
 Table~\ref{tab:signals} compares signals computed from the same saved small retry (\S\ref{sec:signals}). Counting only failed/passed pairs from the same fault, mean NLL reaches \StratAUROC{} on the primary arm and \StratAUROCB{} on Pair B (exploratory).
-\begin{table}[t]
-\centering
-\small
-\resizebox{\columnwidth}{!}{\input{generated/signal_table}}
-\caption{AUROC of single-sample retry signals for predicting small-retry failure (exploratory). $n$: scored retries (failures).}
-\label{tab:signals}
-\end{table}
+
 
 \section{Rescue by fault}
 \label{app:faults}

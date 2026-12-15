@@ -22,7 +22,7 @@ The gain was smaller: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarro
 We did not test the difference between the studies. The primary interval excludes gains above 2.3 points but not smaller ones; by a post-hoc calculation the panel had 80\% power for about \MDEA{} points.
 
 Figure~\ref{fig:detection-rescue} suggests why (exploratory).
-The signal is not the problem: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
+The signal is not the problem: mean token negative log-likelihood (NLL) identifies failing retries with AUROC \OriginalAUROC.
 The problem is what the larger model can do with them.
 Of \SmallFailures{} failed retries on the primary arm, the 32B fallback rescues only \Rescuable, none of them rate-limit or timeout failures, because there the first call was already wrong and both models almost always repeat it (Figure~\ref{fig:detection-rescue}b).
 Our faults are \emph{transient}: each fails once and then clears, so re-sending a correct first call recovers, and recovery is bounded by the first call.

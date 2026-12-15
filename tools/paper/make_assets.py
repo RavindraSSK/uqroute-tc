@@ -542,7 +542,7 @@ def detection_rescue_figure(data):
     ax_a.set_xlim(-3, 12.5)
     ax_a.set_ylim(-0.6, len(FIG1_ROWS) - 0.4)
     ax_a.set_title("Gate gains are bounded by what a\nperfect router could add", loc="left")
-    ax_a.text(12.3, ys[1], "bar: perfect router\ndot: gate (95% CI)",
+    ax_a.text(12.3, ys[5], "bar: perfect router\ndot: gate (95% CI)",
               ha="right", va="center", fontsize=7, color="#4a4a4a")
     ax_a.text(-0.40, 1.13, "a", transform=ax_a.transAxes, fontsize=9, fontweight="bold")
 
