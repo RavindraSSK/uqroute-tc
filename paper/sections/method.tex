@@ -2,7 +2,7 @@
 \label{sec:method}
 
 \paragraph{Episode.}
-A small model makes the first tool call of a multi-turn task.
+A small model makes the first tool call of a multi-turn task (Figure~\ref{fig:episode}).
 If the call is parsed and the tool is available, we inject one fault (\S\ref{sec:setup}) and return the tool's error to the model as feedback.
 The small model proposes one recovery call.
 A policy then decides which recovery call is executed.
@@ -26,7 +26,7 @@ All policies share the same first call and the same feedback, so they differ onl
 \draw (retry) -- (gate);
 \draw (gate) -- node[above, font=\scriptsize]{no} (keep);
 \draw (gate) -- node[right, font=\scriptsize]{yes} (refer);
-\draw[dashed] (fault.south) |- (repair.west);
+\draw[dashed] (fault.south) -- (fault.south |- repair.north);
 \end{tikzpicture}}
 \caption{A post-fault episode. All policies share the first call and the error feedback and differ only in which recovery call is executed. Matched random refers the same per-fault share at random (expected success reported); repair + gate tries the rule repair first.}
 \label{fig:episode}
@@ -41,14 +41,17 @@ Retries with no parsed call, an unadvertised tool or no finite NLL are referred 
 \textbf{Rule repair} undoes the change the error names on the call as the backend received it (drop the unknown argument, rename the legacy field back, cast the mistyped value) or repeats the call unchanged after a timeout, rate limit or ambiguous error, with no model call. Because the backend, not the model, made the change, this amounts to re-sending the model's own first call.
 \textbf{Repair + gate} first executes the rule repair and, if the backend returns an error, applies the gate to the next model retry; it can therefore use one more tool attempt than the other policies.
 The \textbf{oracle}, which takes whichever of the two models' retries succeeds, bounds routing between the two models' single retries; it is not a policy.
+A failed small retry is \emph{rescuable} if the larger model's retry succeeds; oracle $-$ matched random is the \emph{ceiling}, and the gate's share of it is its \emph{capture}.
 
 \paragraph{Cutoff.}
-On development data only, the cutoff is set so that the top 25\% of scored small retries by NLL are referred.
+On development data only, the cutoff is the score that allows at most $\lfloor 0.25n \rfloor$ optional referrals among $n$ scored retries (strictly higher scores are referred; ties are kept).
 The cutoff is committed with its hash and tagged before any held-out request; the fault setting (below) is frozen with it.
 
 \paragraph{Endpoints and statistics.}
 The primary endpoint is executable recovery: the executed call reproduces the reference result and simulator state for the faulted turn.
 A secondary endpoint requires the full conversation to complete.
-Rates are fault-macro averages over exposed episodes.
-Intervals are 2,000-draw paired percentile bootstraps (seed 42) that resample whole groups of connected cases, with shared draws across faults and policies.
+An episode is \emph{exposed} if its first call parses and receives a fault; rates average success over exposed episodes within each fault, then over the four faults (fault-macro).
+Intervals, including those for AUROC, are 2,000-draw paired percentile bootstraps (seed 42) that resample whole groups of connected cases (77 held-out groups on Pair A, 36 exposed on Pair B), with the same draws across faults, policies and amendments; matched random's per-fault share is fixed at the gate's observed share.
+With rare rescues a percentile bound can be exactly zero (e.g., when one group carries every rescue); such an interval does not lie above zero.
+ToolMisuseBench uses its registered domain-stratified bootstrap.
 The registered primary test is gate $-$ matched random on the primary arm; it is supported only if its 95\% interval lies above zero.

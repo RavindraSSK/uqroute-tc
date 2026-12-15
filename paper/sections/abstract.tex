@@ -1,14 +1,13 @@
 \begin{abstract}
-When a small language model's tool call fails, should its retry be handed to a larger model?
-A natural rule escalates when the small model is uncertain about its own retry.
-We test this rule in preregistered studies of post-fault recovery on multi-turn BFCL, always against matched random referral that spends the same budget.
-An earlier study with Qwen2.5-7B and a 14B fallback found a gain of \EarlierGain.
-On the same held-out cases a newer pair, Qwen3-8B to Qwen3-32B, gave \PrimaryEffect, so the preregistered primary test was not supported.
-On this pair the uncertainty signal itself works: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
-But detection is not rescue.
-Our transient faults clear on a re-send, and in exploratory analyses (AUROC within fault types: \StratAUROC) the 32B fallback restored \FCRestoredA{} correct first calls that the small model abandoned but fixed only \FCWrongFixedA{} wrong ones, so even a perfect router would add about \HeadroomA{} points over random referral.
-Preregistered follow-ups were consistent with this bound: a 72B fallback rescued only \TransientC{} of \TransientFailures{} rate-limit and timeout failures, and on two faults that a re-send cannot pass, the predictions of new headroom failed, because both models made the required change but kept the rest of the first call (\AnineRescuable{} and \AtenRescuable{} rescues in \AnineExposed{} episodes each).
-A registered fallback that re-plans the step without the small model's call did not rescue reliably more failures (\ElevenHa) and was right less often than the small model on first calls; with it the gate beat matched random (\ElevenGateRand, secondary).
-Evaluations of escalation should report what the fallback can rescue, not only how well failures are detected.
-We release every model call, the frozen cutoffs and a one-command CPU reproduction (Appendix~\ref{app:repro}).
+When a small language model's tool call fails, should its retry be escalated to a larger model when the small model is uncertain?
+We test this rule in preregistered studies of post-fault recovery on multi-turn tasks from the Berkeley Function-Calling Leaderboard (BFCL), always against matched random referral at the same budget.
+An earlier study (Qwen2.5-7B, 14B fallback) found a gain of \EarlierGain.
+On the same held-out cases, our preregistered primary test with Qwen3-8B and a Qwen3-32B fallback was not supported: \PrimaryEffect.
+Detection is not the problem: mean token negative log-likelihood (NLL) identifies failing retries with AUROC \OriginalAUROC.
+Rescue is.
+Our faults clear on a re-send, and the 32B fallback restored \FCRestoredA{} correct first calls that the small model abandoned but succeeded on only \FCWrongFixedA{} wrong ones, so even a perfect router would add only \HeadroomA{} points over random referral (exploratory).
+Registered follow-ups agreed: a 72B fallback, which proved weaker than the 32B, rescued \TransientC{} of \TransientFailures{} rate-limit and timeout failures, and on two faults that a re-send cannot pass the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures in \AnineExposed{} episodes.
+With a fallback that re-plans without the small model's call, the gate beat matched random (\ElevenGateRand, secondary).
+Escalation studies should report what the fallback can rescue, not only how well failures are detected.
+We release every model call and a one-command CPU reproduction.
 \end{abstract}

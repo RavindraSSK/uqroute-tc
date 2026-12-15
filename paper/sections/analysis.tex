@@ -1,7 +1,7 @@
 \section{Why Detection Does Not Become Gain}
 \label{sec:analysis}
 
-The analyses in this section are exploratory or post-hoc: they were written after the held-out results were known, and each says so in its committed output.
+The analyses in this section are exploratory or post hoc: they were written after the held-out results were known, and each says so in its committed output.
 
 \subsection{Headroom}
 \label{sec:headroom}
@@ -28,7 +28,3 @@ On Pair A every token score reaches about the same AUROC, and length alone is ne
 Nor does it only separate fault types, which matched random already matches: counting only pairs of retries from the same fault, mean NLL reaches \StratAUROC{} on the primary arm.
 On Pair B no score separates failures (mean NLL \PairBAUROC, \StratAUROCB{} within faults) although a perfect router would add \HeadroomB{} points: there detection, not rescue, binds.
 ToolMisuseBench has the strongest detector (\TMBAUROC), and the gate referred every one of its \TMBRescuable{} rescuable failures; whether that counts as a routing gain depends on how matched random is grouped (\S\ref{sec:results}).
-
-\subsection{A risk-controlled cutoff}
-The registered rule fixes how often the gate refers, not how many failures it lets through: it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes.
-A post-hoc Learn then Test cutoff \citep{angelopoulos2021ltt} that bounds these silent failures met its bound on held-out data, but with 20 development groups it refers most retries (Appendix~\ref{sec:n2}).
