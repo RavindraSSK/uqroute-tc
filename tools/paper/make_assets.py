@@ -494,6 +494,10 @@ def macros(data):
     gpu = sum(data[key]["cumulative_gpu_seconds"] for key in data if key.startswith("gpu:"))
     values["TotalGPUHours"] = f"{gpu / 3600:.1f}"
     values |= holm_macros(data, a, b, m7)
+    values["EarlierStructEffect"] = pp(cross["original"]["arms"]["structured"]["registered_gate_minus_matched_random"])
+    rates_a = data["A"]["fault_macro_rates"]["original"]
+    for name, policy in (("RepairRateA", "repair"), ("FallbackRateA", "fallback"), ("GateRateA", "gate")):
+        values[name] = f"{pct(rates_a[policy]['primary_successes'])}\\%"
     fr = data["frontier"]
     u, det = fr["ungrouped_random"], fr["detection"]
     lo, hi = u["gate_minus_ungrouped_ci95"]

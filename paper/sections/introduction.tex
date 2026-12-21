@@ -16,26 +16,25 @@ The question is not whether such a gate beats the small model alone, but whether
 A gate that cannot beat that baseline is spending budget, not using information.
 We study this comparison under preregistration: cutoffs are fitted on development cases only and frozen with a version-control tag before any held-out request, and every later protocol change was registered before the data it affects.
 
-An earlier preregistered study with Qwen2.5-7B and a 14B fallback (unpublished; its protocol, commits and held-out run are in our release) found a clear gain over matched random, \EarlierGain.
+An earlier study with Qwen2.5-7B and a 14B fallback (unpublished; in our release), whose protocol registered no primary test, found a gain over matched random of \EarlierGain{} (structured arm \EarlierStructEffect; below its own minimum detectable effect of \MDEEarlier{} points).
 We repeated the test on the same held-out cases with a newer pair (A) and a second fallback for it (C), and ran another pair (B) under a different fault setting as a stress case.
-The gain was smaller: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, +1.7 points with a 72B fallback in its place, and +1.4 for the stress-case pair (Figure~\ref{fig:detection-rescue}a).
-We did not test the difference between the studies. The primary interval excludes gains above 2.3 points but not smaller ones; by a post-hoc calculation the panel had 80\% power for about \MDEA{} points.
+The gain was smaller: \PrimaryEffect{} for the primary pair, Qwen3-8B$\rightarrow$Qwen3-32B, \CGainShort{} points with a 72B fallback in its place, and \PairBShort{} for the stress-case pair (Figure~\ref{fig:detection-rescue}a).
+We did not test the difference between the studies. The primary interval excludes gains above \PrimaryUpper{} points but not smaller ones; by a post-hoc calculation the panel had 80\% power for about \MDEA{} points.
 
-Figure~\ref{fig:detection-rescue} suggests why (exploratory).
-The signal is not the problem: mean token NLL identifies failing retries with AUROC \OriginalAUROC.
+Figure~\ref{fig:detection-rescue} suggests why (exploratory, primary pair).
+There the signal is not the bottleneck: mean token NLL identifies failing retries with AUROC \OriginalAUROC{} (on Pair B no score did, \S\ref{sec:signals}).
 The problem is what the larger model can do with them.
 Of \SmallFailures{} failed retries on the primary arm, the 32B fallback rescues only \Rescuable, none of them rate-limit or timeout failures, because there the first call was already wrong and both models almost always repeat it (Figure~\ref{fig:detection-rescue}b).
-Our faults are \emph{transient}: each fails once and then clears, so re-sending a correct first call recovers, and recovery is bounded by the first call.
+Our faults are \emph{transient}, so recovery is bounded by the first call (\S\ref{sec:setup}).
 The fallback restored \FCRestoredA{} correct first calls that the small model abandoned but succeeded on only \FCWrongFixedA{} wrong ones, so a perfect router would add only \HeadroomA{} points over random referral, against \EarlierHeadroom{} in the earlier study.
-Registered follow-ups found little new headroom: a 72B fallback that proved weaker (\S\ref{sec:a7}) and two faults that a re-send cannot pass (\S\ref{sec:a9}) left wrong first calls almost entirely unrescued, and a fallback that re-plans without the small model's call (\S\ref{sec:a11}) succeeded on more wrong first calls but restored fewer correct ones; with it the gate beat matched random (secondary).
+Registered follow-ups did not contradict this, though H7c (near-certain) and H11a (underpowered) were weak tests: a weaker 72B fallback (\S\ref{sec:a7}) and two faults a re-send cannot pass (\S\ref{sec:a9}) left wrong first calls almost unrescued, and with a re-planning fallback (\S\ref{sec:a11}) the gate beat matched random (secondary, unadjusted), largely by keeping correct retries that fallback broke.
 A good failure detector can be a weak router, because routing gains are bounded by what the fallback can rescue.
 
 Confidence-based deferral is well studied: it can be far from optimal when the larger model helps only on some inputs \citep{jitkrittum2023cascades}, token-level scores carry a length bias \citep{gupta2024cascades}, and uncertainty-based deferral for agents has been compared with random deferral at the same rate \citep{younesi2026stepgate,piatrashyn2026redact}.
 We do not claim the detection-versus-rescue gap as new in principle; we measure it, under preregistration, at the step where agents escalate after a fault.
-After a fault, we measure the fallback's side of the decision: which failures it can rescue, which correct retries it breaks, and how much of that opportunity the gate captures at a matched budget.
 Around this core, a preregistered ablation finds no detected dependence of the gate's gain on the error text, and at similar token counts the gate saves money only when the small model costs less than \BreakEvenA$\times$ the larger model per token.
 
 Our contributions are:
 (i) a preregistered, matched-budget protocol for post-fault routing in tool-using agents, applied to an earlier study, a repeat with a newer pair and a second fallback, and a stress-case pair;
-(ii) a rescue analysis showing that detection quality and routing value come apart, with preregistered tests on a second fallback and on two faults that a re-send cannot pass; and
+(ii) a rescue analysis showing that, in our transient-fault setting, detection quality and routing value come apart, with preregistered tests on a second fallback and on two faults that a re-send cannot pass; and
 (iii) every model call, frozen cutoff and preregistration tag, with one command that reproduces all reported numbers on a CPU.
