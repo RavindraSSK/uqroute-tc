@@ -76,7 +76,7 @@ All requests and responses are released as hashed archives with the frozen cutof
 From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence checksum, downloads the pinned BFCL wheel and checks its hash, recomputes the main table and every registered interval from the saved per-episode rows, re-runs every secondary, exploratory and post-hoc analysis and requires byte-identical output, in about two minutes on a CPU.
 A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
 Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
-The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/uqroute-tc-7458/}; in it, run the reproduction with \texttt{-{}-anonymized-mirror}, because redaction changes the checksums of a few files that the reproduction does not read.
+The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/escalation-rescue-5821/}; its checksums were recomputed after redaction, so \texttt{python -m tools.reproduce} verifies it as is.
 
 \begin{table}[t]
 \centering
