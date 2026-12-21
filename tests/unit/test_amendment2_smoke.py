@@ -333,7 +333,7 @@ def test_amendment3_job_requests_only_one_a10(filename, model, optional_secret):
     job = yaml.safe_load((smoke.ROOT / "infra/nrp" / filename).read_text())
     spec = job["spec"]["template"]["spec"]
     container, = spec["containers"]
-    assert job["metadata"]["namespace"] == "trace-ai"
+    assert job["metadata"]["namespace"] == "anon-ns"
     assert spec["nodeSelector"] == {"nvidia.com/gpu.product": "NVIDIA-A10"}
     assert "priorityClassName" not in spec
     for bucket in ("requests", "limits"):
@@ -361,7 +361,7 @@ def test_amendment3_staging_uses_the_shared_rwo_pvc():
     folder = smoke.ROOT / "infra/nrp"
     pvc = yaml.safe_load((folder / "amendment3-pvc.yaml").read_text())
     pod = yaml.safe_load((folder / "amendment3-stage-pod.yaml").read_text())
-    assert pod["metadata"]["namespace"] == pvc["metadata"]["namespace"] == "trace-ai"
+    assert pod["metadata"]["namespace"] == pvc["metadata"]["namespace"] == "anon-ns"
     assert pvc["metadata"]["name"] == "uqroute-amendment3"
     assert pvc["spec"] == {
         "storageClassName": "rook-ceph-block", "accessModes": ["ReadWriteOnce"],

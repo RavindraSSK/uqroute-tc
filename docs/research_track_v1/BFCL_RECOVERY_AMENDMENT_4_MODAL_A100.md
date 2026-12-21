@@ -5,7 +5,7 @@ new model pairs. No development or evaluation outputs exist for these pairs.
 The preceding registration is [Amendment 3](BFCL_RECOVERY_AMENDMENT_3_NRP_A10.md),
 tagged `prereg-amendment-3` at `8c9e71e`. Earlier evidence remains on record.
 
-The NRP namespace `trace-ai` has zero A100 and H100 quota. A10 nodes were
+The NRP namespace `anon-ns` has zero A100 and H100 quota. A10 nodes were
 contended, and the first A10 attempt failed at `model_load` with low
 available host RAM. The next attempt was cancelled before GPU assignment.
 The Kaggle queue stalled for more than 11 hours. See the

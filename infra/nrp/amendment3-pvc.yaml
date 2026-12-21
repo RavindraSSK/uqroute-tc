@@ -2,7 +2,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: uqroute-amendment3
-  namespace: trace-ai
+  namespace: anon-ns
 spec:
   storageClassName: rook-ceph-block
   accessModes:

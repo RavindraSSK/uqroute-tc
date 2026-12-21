@@ -10,8 +10,8 @@ drop order follow Amendment 2.
 
 | Role | Primary profile | Registered contingency |
 | --- | --- | --- |
-| Pair A small · Qwen3-8B | One NVIDIA A10 (24 GB) in NRP `trace-ai`, FP16, TP=1 | Kaggle T4 ×2, FP16, TP=2, after a recorded A10 smoke failure |
-| Pair B small · Llama-3.1-8B-Instruct | One NVIDIA A10 (24 GB) in NRP `trace-ai`, FP16, TP=1 | Kaggle T4 ×2, FP16, TP=2, after a recorded A10 smoke failure |
+| Pair A small · Qwen3-8B | One NVIDIA A10 (24 GB) in NRP `anon-ns`, FP16, TP=1 | Kaggle T4 ×2, FP16, TP=2, after a recorded A10 smoke failure |
+| Pair B small · Llama-3.1-8B-Instruct | One NVIDIA A10 (24 GB) in NRP `anon-ns`, FP16, TP=1 | Kaggle T4 ×2, FP16, TP=2, after a recorded A10 smoke failure |
 | Pair A fallback | Qwen3-32B-AWQ on Kaggle T4 ×2, FP16, TP=2 | Qwen3-14B-AWQ on Kaggle T4 ×2, FP16, TP=2, after the registered 32B smoke failure, including quota-stage failure |
 | Pair B fallback | Gemma-3-12B-it on Kaggle T4 ×2, FP16, TP=2 | Stop and record the outcome if the registered fallback fails |
 
@@ -32,7 +32,7 @@ Both profiles use `--dtype float16 --max-model-len 8192
 `--tokenizer-revision` flags, and serve on `127.0.0.1` at the selected
 port (8792 by default for smoke). Requests are sent one at a time.
 
-The reported December 10, 2026 `kubectl` evidence for `trace-ai` shows
+The reported December 10, 2026 `kubectl` evidence for `anon-ns` shows
 `nvidia.com/a100` quota equal to zero. Record that evidence in the allocation
 input. Set `nrp_a100` and `nrp_a100_80gb` to false and `nrp_a100_quota` to
 zero. The A100 route and Gemma-3-27B-it are unavailable for these runs.
@@ -40,19 +40,19 @@ zero. The A100 route and Gemma-3-27B-it are unavailable for these runs.
 ## NRP staging and smoke jobs
 
 The [PVC manifest](../../infra/nrp/amendment3-pvc.yaml) provisions 60 GiB
-of ReadWriteOnce `rook-ceph-block` storage in `trace-ai`. The
+of ReadWriteOnce `rook-ceph-block` storage in `anon-ns`. The
 [CPU staging pod](../../infra/nrp/amendment3-stage-pod.yaml) mounts the claim
 at `/workspace`. Run these commands from a local checkout with the
 approved `prereg-amendment-3` tag, the verified development catalog, and
-access to `trace-ai`:
+access to `anon-ns`:
 
 ```bash
 set -e
 PREREG_COMMIT="$(git rev-parse --verify 'prereg-amendment-3^{commit}')" || exit 1
 kubectl apply -f infra/nrp/amendment3-pvc.yaml
 kubectl apply -f infra/nrp/amendment3-stage-pod.yaml
-kubectl -n trace-ai wait --for=condition=Ready pod/uqroute-amendment3-stage --timeout=300s
-kubectl -n trace-ai exec uqroute-amendment3-stage -- sh -euc '
+kubectl -n anon-ns wait --for=condition=Ready pod/uqroute-amendment3-stage --timeout=300s
+kubectl -n anon-ns exec uqroute-amendment3-stage -- sh -euc '
   mkdir -p /workspace/inputs
   if [ ! -e /workspace/uqroute-tc ]; then
     git clone --depth 1 --branch prereg-amendment-3 \
@@ -61,9 +61,9 @@ kubectl -n trace-ai exec uqroute-amendment3-stage -- sh -euc '
   actual="$(git -C /workspace/uqroute-tc rev-parse HEAD)"
   test "$actual" = "$1"
 ' stage "$PREREG_COMMIT"
-kubectl -n trace-ai cp development-prompts.json \
+kubectl -n anon-ns cp development-prompts.json \
   uqroute-amendment3-stage:/workspace/inputs/development-prompts.json
-kubectl -n trace-ai delete pod uqroute-amendment3-stage --wait=true
+kubectl -n anon-ns delete pod uqroute-amendment3-stage --wait=true
 ```
 
 After staging succeeds, use the [Qwen3-8B Job](../../infra/nrp/amendment3-small-smoke-job.yaml)

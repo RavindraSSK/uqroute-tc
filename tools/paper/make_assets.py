@@ -1,6 +1,6 @@
 """Generate every number, table and figure in the paper from committed evidence (CPU).
 
-Run from the repository root:  python -m tools.paper.make_assets
+Run from the repository root:  PYTHONPATH=src:. python -m tools.paper.make_assets
 Writes paper/generated/*.tex and paper/figures/*.pdf. Each input file's SHA-256 sidecar is
 verified first, and paper/generated/sources.tex lists the evidence hashes the paper used.
 """
@@ -88,6 +88,50 @@ def main_table(data):
         lines.append(f"{label} & " + " & ".join(cells) + r" \\")
     exposed = [sum(v["exposed"] for v in data[pair]["by_arm_and_fault"][arm].values()) for pair, arm, *_ in ARMS]
     lines += [r"\midrule", "Exposed episodes & " + " & ".join(map(str, exposed)) + r" \\", r"\bottomrule", r"\end{tabular}"]
+    return "\n".join(lines)
+
+
+def auroc_ci(value):
+    lo, hi = value["ci95"]
+    return f"{value['estimate']:.2f} [{lo:.2f}, {hi:.2f}]"
+
+
+def registered_reporting_table(data):
+    lines = [r"\begin{tabular}{@{}lr@{}}", r"\toprule", r"Measure & Result \\", r"\midrule"]
+
+    def heading(label):
+        lines.append(r"\multicolumn{2}{@{}l}{\textbf{" + label + r"}} \\")
+
+    def row(label, value):
+        lines.append(f"{label} & {value}" + r" \\")
+
+    heading("Pair B reachability (witness / exposed)")
+    witness_counts = data["B"]["persistent_reachability_witness_counts"]
+    for fault, label in FAULTS:
+        counts = witness_counts[fault]
+        row(label, f"{counts['reachable']} / {sum(counts.values())}")
+
+    lines.append(r"\midrule")
+    heading("Authorization (terminated / exposed / planned)")
+    for pair in ("A", "B"):
+        control = data[pair]["authorization_control"]
+        row(f"Pair {pair}", f"{control['terminated_without_retry_or_change']} / "
+            f"{control['exposed']} / {control['planned']}")
+
+    lines.append(r"\midrule")
+    heading("Repair + gate (tool attempts / model calls)")
+    for pair, arm, *_ in ARMS:
+        faults = data[pair]["by_arm_and_fault"][arm]
+        hybrid = [fault["policies"]["hybrid"] for fault in faults.values()]
+        attempts = sum(policy["tool_attempts"] for policy in hybrid)
+        calls = sum(policy["small_retry_calls"] + policy["fallback_calls"] for policy in hybrid)
+        row(f"Pair {pair}, {arm}", f"{attempts} / {calls}")
+
+    lines.append(r"\midrule")
+    heading("Descriptive failure-detection AUROC [95\\% CI]")
+    row("Amendment 9", r"\AnineAUROC")
+    row("Amendment 10", r"\AtenAUROC")
+    lines += [r"\bottomrule", r"\end{tabular}"]
     return "\n".join(lines)
 
 
@@ -291,6 +335,7 @@ def macros(data):
         "GainRetained": f"{100 * cost['gain_retention.gate']['estimate']:.0f}\\%",
         "GateFallbackRate": f"{100 * cost['gate.fallback_rate']['estimate']:.0f}\\%",
         "RelativeCost": f"{100 * cost['relative_cost.gate_vs_fallback']['estimate']:.0f}\\%",
+        "TMBSmallSuccess": f"{pct(tmb['small_retry']['success_rate'])}\\%",
         "TMBSuccess": f"{100 * tmb['gated']['success_rate']:.1f}\\%",
         "TMBGateCalls": str(tmb["gated"]["fallback_calls"]),
         "TMBAlwaysCalls": str(tmb["always_fallback"]["fallback_calls"]),
@@ -304,11 +349,18 @@ def macros(data):
         "SmallFailures": str(total["small_failures"]), "Rescuable": str(total["rescuable"]),
         "AdvRescuable": str(adversarial["rescuable"]), "AdvRescued": str(adversarial["rescued"]),
         "RescuedTotal": str(total["rescued"]), "InVain": str(total["referred_in_vain"]),
+        "GateReferrals": str(total["referred"]),
+        "GateRefPassed": str(total["referred"] - total["referred_small_failed"]),
+        "GateMissedFailures": str(total["small_failures"] - total["referred_small_failed"]),
+        "GateAdvRate": f"{100 * adversarial['referred'] / adversarial['exposed']:.0f}\\%",
         "TransientDouble": str(double), "TransientRepeats": str(repeats),
         "SmallToFallbackTime": f"{cost['fallback.seconds']['estimate'] / cost['small.seconds']['estimate']:.2f}",
     }
     signals = data["signals"]["arms"]
     values["PairBAUROC"] = f"{signals['B.BFCL.original']['auroc']['mean_nll']['estimate']:.2f}"
+    pair_b = signals["B.BFCL.original"]
+    values["PairBScored"] = str(pair_b["scored_retries"])
+    values["PairBPasses"] = str(pair_b["scored_retries"] - pair_b["failures"])
     values["TMBAUROC"] = f"{signals['A.ToolMisuseBench.original']['auroc']['mean_nll']['estimate']:.2f}"
     values["LengthAUROC"] = f"{signals['A.BFCL.original']['auroc']['length']['estimate']:.2f}"
     price = data["price"]["bfcl"]
@@ -409,7 +461,7 @@ def macros(data):
         "AnineRescuable": f"{c9['correct_first']['rescuable'] + c9['wrong_first']['rescuable']}",
         "AnineHa": pp(m9["H9a.rescuable_A9_minus_A"]),
         "AnineGateRand": pp(m9["all.gate_minus_random"]),
-        "AnineAUROC": f"{m9['all.auroc']['estimate']:.2f}",
+        "AnineAUROC": auroc_ci(m9["all.auroc"]),
         "AnineHybridWrong": f"{c9['wrong_first']['hybrid']} of {c9['wrong_first']['episodes']}",
         "AnineRenamed": f"{edits['fallback']['renamed']} of {edits['fallback']['episodes']}",
         "AnineKeptFallback": f"{edits['fallback']['rest_unchanged']} of {edits['fallback']['episodes']}",
@@ -425,7 +477,7 @@ def macros(data):
         "AtenRescuable": str(c10["correct_first"]["rescuable"] + c10["wrong_first"]["rescuable"]),
         "AtenHa": pp(m10["H10a.rescuable_A10_minus_A9"]),
         "AtenGateRand": pp(m10["all.gate_minus_random"]),
-        "AtenAUROC": f"{m10['all.auroc']['estimate']:.2f}",
+        "AtenAUROC": auroc_ci(m10["all.auroc"]),
         "AtenHybridWrong": f"{c10['wrong_first']['hybrid']} of {c10['wrong_first']['episodes']}",
         "AtenRenamedSmall": f"{e10['small']['renamed']} of {e10['small']['episodes']}",
         "AtenRenamedFallback": f"{e10['fallback']['renamed']} of {e10['fallback']['episodes']}",
@@ -489,7 +541,11 @@ def macros(data):
     fc = first["A.original"]["counts"]
     per_case = fc["episodes"] // len(FAULTS)
     assert per_case * len(FAULTS) == fc["episodes"]
+    pair_b_cases = data["B"]["by_arm_and_fault"]["original"]["schema_drift"]["exposed"]
     values |= {"PanelCasesA": str(per_case),
+               "PanelCasesB": str(pair_b_cases),
+               "AdvHarmsA": str(data["faults"]["arms"]["A.BFCL.original"]["per_fault"]
+                                ["adversarial_error"]["anatomy"]["referral_broke_success"]),
                "WrongFirstCasesA": str((fc["episodes"] - fc["correct_first"]) // len(FAULTS))}
     gpu = sum(data[key]["cumulative_gpu_seconds"] for key in data if key.startswith("gpu:"))
     values["TotalGPUHours"] = f"{gpu / 3600:.1f}"
@@ -674,7 +730,6 @@ def detection_rescue_figure(data):
     ax_b.text(-0.36, 1.13, "b", transform=ax_b.transAxes, fontsize=9, fontweight="bold")
     fig.savefig(FIGURES / "detection_rescue.pdf", bbox_inches="tight",
                 metadata={"CreationDate": None, "ModDate": None})
-    fig.savefig(OUT / "detection_rescue_check.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
     plt.rcdefaults()
 
@@ -712,6 +767,7 @@ def main():
         "n1_table.tex": n1_table(data), "cost_table.tex": cost_table(data), "numbers.tex": macros(data),
         "fault_table.tex": fault_table(data), "signal_table.tex": signal_table(data), "n2_table.tex": n2_table(data),
         "a7_table.tex": a7_table(data),
+        "registered_reporting_table.tex": registered_reporting_table(data),
         "sources.tex": "\n".join(f"% {path.relative_to(ROOT).as_posix()} sha256={verified_digest(path)}"
                                  for path in INPUTS.values()),
     }

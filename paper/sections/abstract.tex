@@ -1,10 +1,10 @@
 \begin{abstract}
-When a small language model's tool call fails, should its retry go to a larger model when the small model is uncertain?
+Should an uncertain small model hand a failed tool call to a larger model?
 We test this in preregistered studies of post-fault recovery on the first turn of multi-turn Berkeley Function-Calling Leaderboard tasks, against random referral matched in budget.
 An earlier study (Qwen2.5-7B, 14B fallback), which registered no primary test, found \EarlierGain.
 On the same cases, our preregistered primary test (Qwen3-8B, Qwen3-32B fallback) was not supported: \PrimaryEffect.
 On this pair (exploratory), mean token negative log-likelihood detects failing retries (AUROC \OriginalAUROC), but few failures are rescuable: our faults clear on a re-send, and the fallback fixed only \FCWrongFixedA{} episodes with a wrong first call, leaving a perfect router \HeadroomA{} points over random.
-On a second pair, no score separated failures.
+On a persistent-fault pair, no score separated failures.
 Registered follow-ups (a 72B fallback; faults a re-send cannot pass) did not contradict this; with a fallback that re-plans from scratch, the gate beat matched random (\ElevenGateRand, secondary, unadjusted), \ElevenHarmShare{} of it by keeping correct retries that fallback broke.
 Escalation studies should report what the fallback can rescue, not only detection quality.
 We release all model calls and a one-command CPU reproduction.

@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: uqroute-amendment3-stage
-  namespace: trace-ai
+  namespace: anon-ns
 spec:
   restartPolicy: Never
   containers:
