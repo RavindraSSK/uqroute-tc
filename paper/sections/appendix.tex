@@ -181,3 +181,18 @@ Table~\ref{tab:signals} compares signals computed from the same saved small retr
 \section{Rescue by fault}
 \label{app:faults}
 Table~\ref{tab:faults} splits each arm's failed small retries by fault into those the larger model rescues and those it does not; Figure~\ref{fig:detection-rescue}b draws the primary arm.
+
+\section{Referral frontier and baseline grouping (exploratory)}
+\label{app:frontier}
+These checks were written after the held-out results were known, at the request of an internal review, and use only committed evidence.
+Figure~\ref{fig:frontier} shows primary-arm success at every referral budget.
+The oracle refers rescues first and reaches \OracleTenPct{} at a tenth of the episodes; ranking by mean NLL reaches \NLLTenPct{} there and never reaches the oracle before referring every episode.
+Matching the random baseline's budget within each fault is what makes the comparison strict: against random referral at the same overall rate but ignoring fault type, the gate would appear to gain \GateUngrouped, because its referrals concentrate on the adversarial error, where most rescues lie.
+Among scored retries, mean NLL ranks rescuable failures above passed retries with AUROC \AUROCRescPassed, but ranks them above unrescuable failures with only \AUROCRescUnresc.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/frontier}
+\caption{Primary-arm recovery success at every referral budget (exploratory). Random is the expected value of referring that share at random without matching within faults; the circle is the registered gate.}
+\label{fig:frontier}
+\end{figure}
+

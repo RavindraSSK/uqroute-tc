@@ -37,7 +37,11 @@ INPUTS = {
     "a11": EVIDENCE / "amendment11/analysis.json",
     "wfauroc": EVIDENCE / "exploratory/within_fault_auroc.json",
     "tmbfault": EVIDENCE / "exploratory/tmb_fault_only.json",
+    "frontier": EVIDENCE / "exploratory/routing_frontier.json",
 }
+# measured GPU request seconds of every held-out and development run (excludes warm-up and smoke tests)
+GPU_BUDGETS = sorted(EVIDENCE.glob("**/gpu-budget.json"))
+INPUTS |= {f"gpu:{path.relative_to(EVIDENCE).as_posix()}": path for path in GPU_BUDGETS}
 FAULTS = (("schema_drift", "Schema drift"), ("rate_limit", "Rate limit"), ("timeout", "Timeout"),
           ("adversarial_error", "Adversarial"))
 ARMS = (("A", "original", "A.BFCL.original", "Qwen3-8B $\\rightarrow$ 32B, original"),
@@ -223,6 +227,47 @@ def a7_table(data):
     return "\n".join(lines)
 
 
+def holm_macros(data, a, b, m7):
+    """Post hoc Holm correction over the nine registered secondary tests (Table 9), two-sided alpha 0.05.
+
+    Normal approximation: each test's standard error is its 95% bootstrap interval width / (2 * 1.96).
+    The primary, N1 and amendment-primary tests are not in the family.
+    """
+    from math import erf, sqrt
+
+    def as_stat(value):
+        if "difference" in value:
+            return value["difference"], value["interval"]
+        return value["estimate"], value["ci95"]
+
+    family = {
+        "Pair A structured": as_stat(a["structured:gate-matched_random"]["overall"]),
+        "Pair B": as_stat(b["original:gate-matched_random"]["overall"]),
+        "ToolMisuseBench": (0.0, (0.0, 0.0)),  # gate and matched random identical: no test statistic
+        "H7a": as_stat(m7["H7a.rescuable_C_minus_A"]),
+        "H7b": as_stat(m7["H7b.gain_C_minus_A"]),
+        "Pair C": as_stat(m7["gate_minus_random.C"]),
+        "H9b": as_stat(data["a9"]["metrics"]["all.gate_minus_random"]),
+        "H10b": as_stat(data["a10"]["metrics"]["all.gate_minus_random"]),
+        "H11b": as_stat(data["a11"]["metrics"]["all.gate_minus_random"]),
+    }
+    pvalues = {}
+    for name, (estimate, (lo, hi)) in family.items():
+        se = (hi - lo) / (2 * 1.959964)
+        if se == 0:
+            pvalues[name] = 1.0
+            continue
+        z = abs(estimate) / se
+        pvalues[name] = 2 * (1 - 0.5 * (1 + erf(z / sqrt(2))))
+    survivors, m = [], len(pvalues)
+    for rank, (name, p) in enumerate(sorted(pvalues.items(), key=lambda item: item[1])):
+        if p > 0.05 / (m - rank):
+            break
+        survivors.append(name)
+    return {"HolmFamily": str(m), "HolmSurvivors": ", ".join(survivors) if survivors else "none",
+            "HolmCount": str(len(survivors))}
+
+
 def macros(data):
     a = data["A"]["paired_primary_intervals"]
     b = data["B"]["paired_primary_intervals"]
@@ -327,6 +372,9 @@ def macros(data):
 
     def pp(v):
         lo, hi = v["ci95"]
+        if lo == hi == v["estimate"]:
+            # no event in any resample: the percentile interval is a single point, so report none
+            return f"{100 * v['estimate']:+.2f}~pp (no events; no interval)"
         return f"{100 * v['estimate']:+.2f}~pp [{100 * lo:+.2f}, {100 * hi:+.2f}]"
 
     def head_ci(study, arm="original"):
@@ -399,10 +447,10 @@ def macros(data):
         "ElevenRestoredHist": str(cf["hist_rescuable"]),
         "ElevenReplanCorrect": f"{r11['succeeds']} of {r11['cases']}",
         "ElevenSmallCorrect": f"{cf['episodes'] // len(c11['by_fault'])} of {r11['cases']}",
-        "ElevenGate": f"{100 * m11['all.gate']['estimate']:.1f}\%",
-        "ElevenFallback": f"{100 * m11['all.fallback']['estimate']:.1f}\%",
+        "ElevenGate": f"{100 * m11['all.gate']['estimate']:.1f}\\%",
+        "ElevenFallback": f"{100 * m11['all.fallback']['estimate']:.1f}\\%",
         "ElevenHeadroom": f"{100 * m11['all.oracle_minus_random']['estimate']:.1f}",
-        "ElevenCapture": f"{100 * m11['all.capture']['estimate']:.0f}\%",
+        "ElevenCapture": f"{100 * m11['all.capture']['estimate']:.0f}\\%",
         "ElevenCaptureCI": f"[{100 * m11['all.capture']['ci95'][0]:.0f}, {100 * m11['all.capture']['ci95'][1]:.0f}]",
         # rescues (fallback succeeds where the small retry fails) among wrong first calls, history fallback
         "WrongRescuedA": str(wf11["hist_rescuable"]),
@@ -430,6 +478,32 @@ def macros(data):
         "GateToolA": str(total("gate", "tool_attempts")),
         "HybridToolA": str(total("hybrid", "tool_attempts")),
     }
+    # short forms of numbers the introduction quotes in prose
+    primary = a["original:gate-matched_random"]["overall"]
+    values |= {
+        "PrimaryUpper": f"{100 * primary['interval'][1]:.1f}",
+        "CGainShort": f"{100 * m7['gate_minus_random.C']['estimate']:+.1f}",
+        "PairBShort": f"{100 * b['original:gate-matched_random']['overall']['difference']:+.1f}",
+    }
+    # each held-out case is exposed under every fault, so episode counts are case counts times the faults
+    fc = first["A.original"]["counts"]
+    per_case = fc["episodes"] // len(FAULTS)
+    assert per_case * len(FAULTS) == fc["episodes"]
+    values |= {"PanelCasesA": str(per_case),
+               "WrongFirstCasesA": str((fc["episodes"] - fc["correct_first"]) // len(FAULTS))}
+    gpu = sum(data[key]["cumulative_gpu_seconds"] for key in data if key.startswith("gpu:"))
+    values["TotalGPUHours"] = f"{gpu / 3600:.1f}"
+    values |= holm_macros(data, a, b, m7)
+    fr = data["frontier"]
+    u, det = fr["ungrouped_random"], fr["detection"]
+    lo, hi = u["gate_minus_ungrouped_ci95"]
+    values["GateUngrouped"] = f"{100 * u['gate_minus_ungrouped']:+.2f}~pp [{100 * lo:+.2f}, {100 * hi:+.2f}]"
+    for name, key in (("AUROCRescPassed", "rescuable_vs_passed"), ("AUROCRescUnresc", "rescuable_vs_unrescuable")):
+        lo, hi = det[f"{key}_ci95"]
+        values[name] = f"{det[key]:.2f} [{lo:.2f}, {hi:.2f}]"
+    grid = {round(100 * g["referral"]): g for g in fr["frontier"]["grid"]}
+    values["OracleTenPct"] = f"{100 * grid[10]['oracle']:.1f}\\%"
+    values["NLLTenPct"] = f"{100 * grid[10]['nll_rank']:.1f}\\%"
     return "\n".join(f"\\newcommand{{\\{name}}}{{{text}}}" for name, text in values.items())
 
 
@@ -584,6 +658,31 @@ def detection_rescue_figure(data):
     plt.rcdefaults()
 
 
+def frontier_figure(data):
+    """Exploratory: success at every referral budget, primary arm (oracle, NLL ranking, random)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fr = data["frontier"]["frontier"]
+    x = [100 * g["referral"] for g in fr["grid"]]
+    fig, ax = plt.subplots(figsize=(3.2, 2.2))
+    for key, label, style, color in (("oracle", "Oracle", "-", "#c00000"), ("nll_rank", "Mean-NLL ranking", "-", "#1f4e79"),
+                                     ("random", "Random (expected)", "--", "#a6a6a6")):
+        ax.plot(x, [100 * g[key] for g in fr["grid"]], linestyle=style, linewidth=1.2, label=label, color=color)
+    point = fr["gate_point"]
+    ax.scatter([100 * point["referral"]], [100 * point["success"]], s=30, facecolors="none", edgecolors="black",
+               zorder=5, label="Registered gate")
+    ax.set_xlabel("Referred to the fallback (%)", fontsize=7)
+    ax.set_ylabel("Recovery success (%)", fontsize=7)
+    ax.tick_params(labelsize=6)
+    ax.grid(alpha=0.3, linewidth=0.5)
+    ax.legend(fontsize=6, frameon=False)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "frontier.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 def main():
     data = load()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -602,6 +701,7 @@ def main():
     budget_figure(data)
     headroom_figure(data)
     detection_rescue_figure(data)
+    frontier_figure(data)
     print("wrote", ", ".join(sorted(outputs)), "and figures/budget_curve.pdf, figures/headroom.pdf")
 
 

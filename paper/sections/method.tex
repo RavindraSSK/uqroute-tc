@@ -50,7 +50,7 @@ The cutoff is committed with its hash and tagged before any held-out request; th
 \paragraph{Endpoints and statistics.}
 The primary endpoint is executable recovery: the executed call reproduces the reference result and simulator state for the faulted turn.
 A secondary endpoint requires the full conversation to complete.
-An episode is \emph{exposed} if its first call parses and receives a fault; rates average success over exposed episodes within each fault, then over the four faults (fault-macro).
+An episode is \emph{exposed} if its first call parses and receives a fault; rates average success over exposed episodes within each fault, then over the four faults (fault-macro). Each case is exposed under every fault, so episodes are four times cases.
 Intervals, including those for AUROC, are 2,000-draw paired percentile bootstraps (seed 42) that resample whole groups of connected cases (77 held-out groups on Pair A, 36 exposed on Pair B), with the same draws across faults, policies and amendments; matched random's per-fault share is fixed at the gate's observed share.
 With rare rescues a percentile bound can be exactly zero (e.g., when one group carries every rescue); such an interval does not lie above zero.
 ToolMisuseBench uses its registered domain-stratified bootstrap.

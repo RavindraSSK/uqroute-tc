@@ -13,12 +13,12 @@ On rate limits and timeouts no failure is rescuable: in \TransientRepeats{} of t
 The first call was itself wrong, the fault only delayed it, and no recovery step can repair it.
 
 Matched random referral at the gate's budget already captures a share of the small rescuable pool, so the gate's advantage is bounded by what is left.
-Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling (bootstrap capture \CaptureCIA, so anything from none to two-thirds).
+Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling (bootstrap capture \CaptureCIA).
 The ceiling was \HeadroomCIEarlier{} points in the earlier study against \HeadroomCIA{} here (95\% intervals); we did not test the difference, so the smaller headroom is descriptive.
-The primary test was thus run where the largest possible effect was small.
 This is why a detector with AUROC \OriginalAUROC{} beats random by about one point: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
-Router evaluations should therefore report the rescuable headroom next to detection quality (Appendix~\ref{app:examples} shows one held-out episode of each kind).
-Not referring gate-flagged retries that merely repeat the failed call cut referrals from \GateRef{} to \RepeatRefA{} at unchanged success (exploratory, Appendix~\ref{app:rescue}).
+It ranks rescuable failures above passes (AUROC \AUROCRescPassed) but barely above unrescuable ones (\AUROCRescUnresc; App.~\ref{app:frontier}).
+Router evaluations should therefore report rescuable headroom next to detection quality (examples in Appendix~\ref{app:examples}).
+Skipping flagged retries that merely repeat the failed call cut referrals from \GateRef{} to \RepeatRefA{} at unchanged success (Appendix~\ref{app:rescue}).
 
 \subsection{Other single-sample signals}
 \label{sec:signals}
