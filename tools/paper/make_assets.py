@@ -502,9 +502,26 @@ def macros(data):
     u, det = fr["ungrouped_random"], fr["detection"]
     lo, hi = u["gate_minus_ungrouped_ci95"]
     values["GateUngrouped"] = f"{100 * u['gate_minus_ungrouped']:+.2f}~pp [{100 * lo:+.2f}, {100 * hi:+.2f}]"
-    for name, key in (("AUROCRescPassed", "rescuable_vs_passed"), ("AUROCRescUnresc", "rescuable_vs_unrescuable")):
+    for name, key in (
+        ("AUROCRescPassed", "rescuable_vs_passed"),
+        ("AUROCRescUnresc", "rescuable_vs_unrescuable"),
+        ("AUROCRescUnrescStrat", "rescuable_vs_unrescuable_within_fault"),
+    ):
         lo, hi = det[f"{key}_ci95"]
         values[name] = f"{det[key]:.2f} [{lo:.2f}, {hi:.2f}]"
+    rt = fr["rescue_targeting"]
+    values["RescuableAll"] = str(rt["rescuable"])
+    values["GateRescueRefs"] = str(rt["gate_referred"])
+    values["RandomRescueRefs"] = f"{rt['matched_random_expected']:.1f}"
+    oa = fr["off_argmax"]
+    values["OffArgmaxSmall"] = f"{oa['small']['off_argmax']} of {oa['small']['retries']}"
+    values["OffArgmaxFallback"] = f"{oa['fallback']['off_argmax']} of {oa['fallback']['retries']}"
+    values["OffArgmaxSmallFailed"] = str(oa["small"]["off_argmax_failed"])
+    sp = fr["replan_split"]
+    values["ElevenRescueShare"] = f"{100 * sp['rescue'] / sp['total']:.0f}\\%"
+    values["ElevenHarmShare"] = f"{100 * sp['harm_avoidance'] / sp['total']:.0f}\\%"
+    pb = signals["B.BFCL.original"]["auroc"]["mean_nll"]
+    values["PairBAUROCCI"] = f"{pb['estimate']:.2f} [{pb['ci95'][0]:.2f}, {pb['ci95'][1]:.2f}]"
     grid = {round(100 * g["referral"]): g for g in fr["frontier"]["grid"]}
     values["OracleTenPct"] = f"{100 * grid[10]['oracle']:.1f}\\%"
     values["NLLTenPct"] = f"{100 * grid[10]['nll_rank']:.1f}\\%"

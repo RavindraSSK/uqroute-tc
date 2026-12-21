@@ -8,15 +8,14 @@ The analyses in this section are exploratory or post hoc: they were written afte
 A referral helps only when the small retry fails \emph{and} the larger model's retry succeeds.
 Figure~\ref{fig:detection-rescue}b and Appendix Table~\ref{tab:faults} count these cases.
 On the primary arm the small model fails \SmallFailures{} retries, but the larger model would fix only \Rescuable{} of them, \AdvRescuable{} on the adversarial error.
-The gate refers \AdvRescued{} of those \AdvRescuable, so where there is headroom it finds it; elsewhere there is almost none to find.
-On rate limits and timeouts no failure is rescuable: in \TransientRepeats{} of the \TransientDouble{} cases where both models fail there, the larger model re-issues the same first call that just failed.
-The first call was itself wrong, the fault only delayed it, and no recovery step can repair it.
+The gate refers \GateRescueRefs{} of the \Rescuable, against \RandomRescueRefs{} expected from matched random.
+On rate limits and timeouts no failure is rescuable: in \TransientRepeats{} of the \TransientDouble{} cases where both models fail there, the larger model re-issues the same first call that just failed (cf.\ \citealp{farhab2026retry}).
+The first call was itself wrong and the fault only delayed it; no fallback that saw the failed call repaired it, though a re-planning one sometimes did (\S\ref{sec:a11}).
 
-Matched random referral at the gate's budget already captures a share of the small rescuable pool, so the gate's advantage is bounded by what is left.
 Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling (bootstrap capture \CaptureCIA).
 The ceiling was \HeadroomCIEarlier{} points in the earlier study against \HeadroomCIA{} here (95\% intervals); we did not test the difference, so the smaller headroom is descriptive.
-This is why a detector with AUROC \OriginalAUROC{} beats random by about one point: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
-It ranks rescuable failures above passes (AUROC \AUROCRescPassed) but barely above unrescuable ones (\AUROCRescUnresc; App.~\ref{app:frontier}).
+This is why a detector with AUROC \OriginalAUROC{} gains little over random: the \InVain{} referrals it spends on failures the larger model also fails are correct detections that buy nothing.
+It ranks rescuable failures above passes (AUROC \AUROCRescPassed), but within a fault not above unrescuable ones (\AUROCRescUnrescStrat; App.~\ref{app:frontier}).
 Router evaluations should therefore report rescuable headroom next to detection quality (examples in Appendix~\ref{app:examples}).
 Skipping flagged retries that merely repeat the failed call cut referrals from \GateRef{} to \RepeatRefA{} at unchanged success (Appendix~\ref{app:rescue}).
 
@@ -26,5 +25,5 @@ Is mean NLL the wrong score?
 Appendix Table~\ref{tab:signals} compares it with the maximum token NLL, the summed NLL, the mean entropy of the top-5 alternatives and a length-only baseline, all from the same saved retry.
 On Pair A every token score reaches about the same AUROC, and length alone is near chance (\LengthAUROC), so the signal is not a length artifact (on ToolMisuseBench, length predicts failure in reverse).
 Nor does it only separate fault types, which matched random already matches: counting only pairs of retries from the same fault, mean NLL reaches \StratAUROC{} on the primary arm.
-On Pair B no score separates failures (mean NLL \PairBAUROC, \StratAUROCB{} within faults) although a perfect router would add \HeadroomB{} points: there detection, not rescue, binds.
+On Pair B no score separates failures (mean NLL \PairBAUROCCI, \StratAUROCB{} within faults) although a perfect router would add \HeadroomB{} points: there detection, not rescue, binds.
 ToolMisuseBench has the strongest detector (\TMBAUROC), and the gate referred every one of its \TMBRescuable{} rescuable failures; whether that counts as a routing gain depends on how matched random is grouped (\S\ref{sec:results}).

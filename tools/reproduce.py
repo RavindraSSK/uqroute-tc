@@ -189,7 +189,7 @@ def analyses(wheel):
          amendment11_analysis.analyse),
         ("ToolMisuseBench random by fault (exploratory)", "exploratory/tmb_fault_only.json",
          tmb_fault_only.analyse),
-        ("ungrouped random, referral frontier, rescuable AUROC (exploratory)",
+        ("ungrouped random, referral frontier, rescuable AUROC, penalty check, A11 split (exploratory)",
          "exploratory/routing_frontier.json", routing_frontier.analyse),
     ]
     if wheel is not None:
