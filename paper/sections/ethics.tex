@@ -6,7 +6,7 @@ Total compute was about \TotalGPUHours{} A100-hours of measured request time ove
 \paragraph{Risks.}
 A post-fault gate decides when an agent acts on a small model's retry without a second opinion.
 Our results show that such a gate lets a substantial share of failing retries through silently (Appendix~\ref{sec:n2}); deploying it in settings where a wrong tool call has real consequences, such as payments or data deletion, without a separate safeguard would be unsafe.
-The risk-controlled cutoff bounds this rate only under the stated exchangeability assumption and only on this benchmark.
+The risk-controlled cutoff bounds this rate only for independent case groups from the same distribution, so only on this benchmark.
 
 \paragraph{Reporting.}
 We release all model requests and responses so that the reported numbers can be checked without rerunning the models, and we report a primary result that does not support our hypothesis rather than selecting a favorable comparison after the fact.

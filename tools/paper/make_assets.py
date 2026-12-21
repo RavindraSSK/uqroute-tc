@@ -557,6 +557,7 @@ def macros(data):
     fr = data["frontier"]
     u, det = fr["ungrouped_random"], fr["detection"]
     lo, hi = u["gate_minus_ungrouped_ci95"]
+    values["GateUngroupedPoint"] = f"{100 * u['gate_minus_ungrouped']:+.2f}~pp"
     values["GateUngrouped"] = f"{100 * u['gate_minus_ungrouped']:+.2f}~pp [{100 * lo:+.2f}, {100 * hi:+.2f}]"
     for name, key in (
         ("AUROCRescPassed", "rescuable_vs_passed"),
