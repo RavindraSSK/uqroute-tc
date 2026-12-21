@@ -16,7 +16,7 @@ Section numbers refer to draft v2; re-check them after the last edit.
 | B5 Documentation (domains, languages) | Yes | §4 and Appendix B: English, synthetic multi-turn tool-use tasks (file system, trading, travel and similar simulated APIs). |
 | B6 Statistics and splits | Yes | §4 (98 BFCL cases: 20 development, 78 held-out in 77 groups; ToolMisuseBench 60 development, 120 held-out); exposed episodes per arm in Table 1. |
 | C Computational experiments | Yes | |
-| C1 Parameters, compute, infrastructure | Yes | §4: 8B, 32B (4-bit AWQ), 72B (4-bit AWQ, Amendment 7), 8B and 27B models; one NVIDIA A100-80GB on Modal for the new studies, about four GPU-hours in total; the earlier study ran on two NVIDIA T4 GPUs. |
+| C1 Parameters, compute, infrastructure | Yes | §4: 8B, 32B (4-bit AWQ), 72B (4-bit AWQ, Amendment 7), 8B and 27B models; one NVIDIA A100-80GB on Modal for the new studies; Ethics Statement: about 2.9 A100-hours of measured request time in total (warm-up and smoke tests excluded); the earlier study ran on two NVIDIA T4 GPUs. |
 | C2 Setup and hyperparameters | Yes | §3 (cutoff rule: top 25% of development NLL), §4 (decoding settings). No hyperparameter search: the only fitted value is the cutoff, frozen on development data before held-out runs. |
 | C3 Descriptive statistics | Yes | §3 "Endpoints and statistics", §4: one near-greedy run per configuration with a fixed seed; 95% paired group-bootstrap intervals (2,000 draws, seed 42) for every comparison. |
 | C4 Existing packages | Yes | §4: vLLM 0.30.0 (pinned image digest in the repository), bfcl-eval 2026.3.23, pinned model and tokenizer revisions. |

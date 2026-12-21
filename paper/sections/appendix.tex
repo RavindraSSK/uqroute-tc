@@ -1,7 +1,7 @@
 \section{Preregistration History}
 \label{app:prereg}
 
-Each decision is a git tag on a commit that precedes, in the repository history, every commit holding the data it governs.
+Each decision is a git tag on a commit that precedes, in the repository history, every commit holding the data it governs; the release lists every tag with its full hash and commit date (\texttt{release/PREREG\_TIMELINE.md}). Most commit dates are set by the author's machine; only merges made on GitHub carry a server-recorded date. The earlier study is an exception: its Amendment 1b (hardware profile and implementation notes) was committed after its development run began, and its development freeze and held-out run share one commit, so its order rests on that study's notebooks rather than on the history.
 \begin{table*}[h]
 \centering
 \scriptsize
@@ -76,7 +76,7 @@ All requests and responses are released as hashed archives with the frozen cutof
 From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence checksum, downloads the pinned BFCL wheel and checks its hash, recomputes the main table and every registered interval from the saved per-episode rows, re-runs every secondary, exploratory and post-hoc analysis and requires byte-identical output, in about two minutes on a CPU.
 A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
 Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
-The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/uqroute-tc-7458/}; in it, run the reproduction with \texttt{-{}-anonymized-mirror}, because redaction changes the checksums of a few files that the reproduction does not read.
+The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/escalation-rescue-5821/}; its checksums were recomputed after redaction, so \texttt{python -m tools.reproduce} verifies it as is.
 
 \begin{table}[t]
 \centering
@@ -159,7 +159,7 @@ A guarantee that keeps the gate's savings needs far more calibration data than a
 
 \section{Predicting rescuability (exploratory)}
 \label{app:rescue}
-If detection is not the limit, a router should predict \emph{rescuability} instead: whether the larger model will succeed where the small one fails.
+If detection is not the limit, a router should predict \emph{rescuability} instead, as Signed Rescue Routing does \citep{wang2026signedrescue}: whether the larger model will succeed where the small one fails.
 One feature known before any fallback call stands out: whether the small retry simply repeats the failed first call.
 On adversarial errors such referrals rescued \AdvRepeatRescuedA{} with the 32B fallback and \AdvRepeatRescuedC{} with the 72B, against \AdvChangeRescuedA{} and \AdvChangeRescuedC{} when the retry changed the call.
 A repeated call that fails again means the first call was wrong, and the larger model usually repeats it too.
@@ -188,7 +188,7 @@ These checks were written after the held-out results were known, at the request 
 Figure~\ref{fig:frontier} shows primary-arm success at every referral budget.
 The oracle refers rescues first and reaches \OracleTenPct{} at a tenth of the episodes; ranking by mean NLL reaches \NLLTenPct{} there and never reaches the oracle before referring every episode.
 Matching the random baseline's budget within each fault is what makes the comparison strict: against random referral at the same overall rate but ignoring fault type, the gate would appear to gain \GateUngrouped, because its referrals concentrate on the adversarial error, where most rescues lie.
-Among scored retries, mean NLL ranks rescuable failures above passed retries with AUROC \AUROCRescPassed, but ranks them above unrescuable failures with only \AUROCRescUnresc.
+Among scored retries, mean NLL ranks rescuable failures above passed retries with AUROC \AUROCRescPassed. Against unrescuable failures it reaches \AUROCRescUnresc{} pooled, but \AUROCRescUnrescStrat{} counting only pairs from the same fault: the pooled value reflects which faults have rescues, not which failures within a fault are rescuable. Over all faults the gate refers \GateRescueRefs{} of the \Rescuable{} rescuable failures; matched random would refer \RandomRescueRefs{} on average.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figures/frontier}

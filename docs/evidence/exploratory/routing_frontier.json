@@ -24,6 +24,28 @@
       0.02306027306027303
     ]
   },
+  "rescue_targeting": {
+    "rescuable": 26,
+    "gate_referred": 21,
+    "matched_random_expected": 17.28205128205128
+  },
+  "off_argmax": {
+    "small": {
+      "retries": 312,
+      "off_argmax": 5,
+      "off_argmax_failed": 4
+    },
+    "fallback": {
+      "retries": 312,
+      "off_argmax": 7,
+      "off_argmax_failed": 6
+    }
+  },
+  "replan_split": {
+    "rescue": 0.022928994082840253,
+    "harm_avoidance": 0.014053254437869818,
+    "total": 0.03698224852071007
+  },
   "frontier": {
     "grid": [
       {
@@ -159,6 +181,7 @@
     }
   },
   "detection": {
+    "rescuable_vs_unrescuable_within_fault": 0.4928909952606635,
     "failed_vs_passed": 0.7820427236315087,
     "rescuable_vs_passed": 0.8666427030913012,
     "rescuable_vs_unrescuable": 0.655982905982906,
@@ -174,6 +197,10 @@
     "rescuable_vs_unrescuable_ci95": [
       0.5303837953091685,
       0.7684407096171803
+    ],
+    "rescuable_vs_unrescuable_within_fault_ci95": [
+      0.3160377358490566,
+      0.6730769230769231
     ]
   }
 }

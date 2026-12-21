@@ -92,6 +92,70 @@ def at_budget(rows, order, k):
     return macro(rows, lambda r: r["fallback"] if id(r) in referred else r["small"])
 
 
+def off_argmax():
+    """Retries whose decoded tokens leave the raw (pre-penalty) argmax at least once.
+
+    vLLM returns raw log-probs, so only these retries can have been changed by the
+    repetition penalty (or by sampling at temperature 0.01)."""
+    path = EVIDENCE / FOLDER
+    setting = run.read(path / "manifest.json")["bfcl_setting"]
+    calls = zipfile.ZipFile(path / ARCHIVE)
+    out = {}
+    for role in ("small", "fallback"):
+        total, changed, changed_failed = 0, 0, 0
+        for row in run.read(path / ROWS):
+            if row["arm"] != ARM or row["fault"] == TERMINAL or not row["exposed"]:
+                continue
+            name = f"calls/{setting}/{role}/{row['case_id']}/{row['fault']}/{ARM}/standard.json"
+            tokens = json.loads(calls.read(name))["response"]["choice"]["logprobs"]["content"]
+            total += 1
+            if any(
+                max(t["logprob"] for t in tok["top_logprobs"]) > tok["logprob"] + 1e-9
+                for tok in tokens
+            ):
+                changed += 1
+                changed_failed += not row["policies"][role]["success"]
+        out[role] = {"retries": total, "off_argmax": changed, "off_argmax_failed": changed_failed}
+    return out
+
+
+def replan_split():
+    """Amendment 11: gate minus matched random (fault-macro), split into rescue
+    (small fails, fallback succeeds) and harm avoidance (small succeeds, fallback fails)."""
+    path = EVIDENCE / "amendment11" / "eval" / "transient-rows.json"
+    verified_digest(path)
+    by_fault = defaultdict(list)
+    for r in run.read(path):
+        if r["exposed"]:
+            by_fault[r["fault"]].append(r)
+    parts = {"rescue": 0.0, "harm_avoidance": 0.0}
+    for fault_rows in by_fault.values():
+        rate = sum(r["route"] == "optional" for r in fault_rows) / len(fault_rows)
+        for r in fault_rows:
+            d = r["policies"]["fallback"]["success"] - r["policies"]["small"]["success"]
+            if d:
+                share = ((r["route"] == "optional") - rate) * d / len(fault_rows) / len(by_fault)
+                parts["rescue" if d > 0 else "harm_avoidance"] += share
+    parts["total"] = parts["rescue"] + parts["harm_avoidance"]
+    return parts
+
+
+def rescue_targeting(rows):
+    """Rescuable failures the gate refers, against the expected number under matched random
+    (each fault's referral rate applied to that fault's rescuable failures)."""
+    by_fault = defaultdict(list)
+    for r in rows:
+        by_fault[r["fault"]].append(r)
+    gate = expected = total = 0
+    for fault_rows in by_fault.values():
+        rate = sum(r["referred"] for r in fault_rows) / len(fault_rows)
+        rescuable = [r for r in fault_rows if r["small"] == 0 and r["fallback"] == 1]
+        gate += sum(r["referred"] for r in rescuable)
+        expected += rate * len(rescuable)
+        total += len(rescuable)
+    return {"rescuable": total, "gate_referred": gate, "matched_random_expected": expected}
+
+
 def frontier(rows):
     n = len(rows)
     # oracle: rescues first, then neutral, then harms; NLL: highest first, unscored retries first
@@ -126,7 +190,24 @@ def detection(rows):
     unrescuable = [r["nll"] for r in scored if r["small"] == 0 and r["fallback"] == 0]
     passed = [r["nll"] for r in scored if r["small"] == 1]
     failed = rescuable + unrescuable
+    # within-fault (stratified) AUROC: only rescuable/unrescuable pairs from the same fault,
+    # the comparison matched random makes
+    num = den = 0
+    for fault in sorted({r["fault"] for r in scored}):
+        res = [
+            r["nll"]
+            for r in scored
+            if r["fault"] == fault and r["small"] == 0 and r["fallback"] == 1
+        ]
+        unr = [
+            r["nll"]
+            for r in scored
+            if r["fault"] == fault and r["small"] == 0 and r["fallback"] == 0
+        ]
+        num += sum((a > b) + 0.5 * (a == b) for a in res for b in unr)
+        den += len(res) * len(unr)
     return {
+        "rescuable_vs_unrescuable_within_fault": num / den if den else None,
         "failed_vs_passed": auroc(failed, passed),
         "rescuable_vs_passed": auroc(rescuable, passed),
         "rescuable_vs_unrescuable": auroc(rescuable, unrescuable),
@@ -151,7 +232,7 @@ def analyse():
     groups = sorted(by_group)
     point_u, point_d = ungrouped(rows), detection(rows)
     rng = Random(SEED)
-    draws_u, draws_g, draws_r, draws_x = [], [], [], []
+    draws_u, draws_g, draws_r, draws_x, draws_w = [], [], [], [], []
     for _ in range(DRAWS):
         sample = [r for g in rng.choices(groups, k=len(groups)) for r in by_group[g]]
         u, d = ungrouped(sample), detection(sample)
@@ -159,6 +240,7 @@ def analyse():
         draws_g.append(u["gate_minus_grouped"])
         draws_r.append(d["rescuable_vs_passed"])
         draws_x.append(d["rescuable_vs_unrescuable"])
+        draws_w.append(d["rescuable_vs_unrescuable_within_fault"])
     gate_rate = point_u["referral_rate"]
     return {
         "status": "exploratory (not preregistered; written after held-out results were known)",
@@ -171,6 +253,9 @@ def analyse():
             "gate_minus_ungrouped_ci95": interval(draws_u),
             "gate_minus_grouped_ci95": interval(draws_g),
         },
+        "rescue_targeting": rescue_targeting(rows),
+        "off_argmax": off_argmax(),
+        "replan_split": replan_split(),
         "frontier": {
             "grid": frontier(rows),
             "gate_point": {"referral": gate_rate, "success": point_u["gate"]},
@@ -179,6 +264,7 @@ def analyse():
         | {
             "rescuable_vs_passed_ci95": interval(draws_r),
             "rescuable_vs_unrescuable_ci95": interval(draws_x),
+            "rescuable_vs_unrescuable_within_fault_ci95": interval(draws_w),
         },
     }
 
