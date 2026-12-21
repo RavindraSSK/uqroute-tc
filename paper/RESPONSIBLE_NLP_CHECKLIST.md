@@ -7,7 +7,7 @@ Section numbers refer to draft v2; re-check them after the last edit.
 | ID | Answer | Section or justification |
 | --- | --- | --- |
 | A1 Limitations | Yes | Limitations (unnumbered section after §7). |
-| A2 Risks | Yes | Ethics Statement, "Risks": a post-fault gate lets failing retries through silently (Appendix F); unsafe without a safeguard where wrong tool calls have consequences. |
+| A2 Risks | Yes | Ethics Statement, "Risks": a post-fault gate lets failing retries through silently (Appendix G); unsafe without a safeguard where wrong tool calls have consequences. |
 | B Artifacts used or created | Yes | Benchmarks, models, released code and request logs. |
 | B1 Cite creators | Yes | §2, §4 (BFCL, ToolMisuseBench, Qwen3, Qwen2.5, Llama 3.1, Gemma 3, AWQ, vLLM). |
 | B2 Licenses | Yes | Appendix B. |

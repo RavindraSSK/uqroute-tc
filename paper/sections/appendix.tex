@@ -51,13 +51,13 @@ Panel sizes and splits are given in \S\ref{sec:setup}; exposed-episode counts pe
 \section{Additional Registered Reporting}
 \label{app:registered-reporting}
 
-Table~\ref{tab:registered-reporting} gives the registered reporting items that the main text leaves out.
+Table~\ref{tab:registered-reporting} gives further registered items; others are in the release.
 
 \begin{table}[!h]
 \centering
 \small
 \input{generated/registered_reporting_table}
-\caption{Held-out reachability, controls and counts. A reachability witness is a success among checked calls. Authorization outcomes count terminations without retry or change. Hybrid model calls count small-model retries and fallback requests for the faulted turn.}
+\caption{Held-out counts. Witness: a checked call recovers in one attempt. Authorization: denials ended by the harness, state unchanged; A counts its 78 controls once per arm, B lacks 41 unparsed first calls. Repair + gate: recovery attempts; small retries plus fallbacks.}
 \label{tab:registered-reporting}
 \end{table}
 
@@ -88,7 +88,7 @@ The rule repair, which repeats the call, succeeds, so repair + gate recovers it.
 All requests and responses are released as hashed archives with the frozen cutoffs, preregistration documents and tags.
 From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence checksum, downloads the pinned BFCL wheel and checks its hash, recomputes the main table and every registered interval from the saved per-episode rows, re-runs every secondary, exploratory and post-hoc analysis and requires byte-identical output, in about two minutes on a CPU.
 A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
-Every number and table in this paper is generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
+Tables, figures and result macros in this paper are generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
 The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/escalation-rescue-5821/}; its checksums were recomputed after redaction, so \texttt{python -m tools.reproduce} verifies it as is.
 
 \begin{table}[t]
@@ -182,7 +182,7 @@ The rule was found after seeing the data and is exploratory; we state it as a hy
 
 \section{Single-sample signals}
 \label{app:signals}
-Table~\ref{tab:signals} compares signals computed from the same saved small retry (\S\ref{sec:signals}). Counting only failed/passed pairs from the same fault, mean NLL reaches \StratAUROC{} on the primary arm and \StratAUROCB{} on Pair B (exploratory).
+Table~\ref{tab:signals} compares signals computed from the same saved small retry (\S\ref{sec:signals}). Counting only failed/passed pairs from the same fault, mean NLL reaches \StratAUROC{} on the primary arm and \StratAUROCB{} on Pair B (exploratory). Log-probabilities are returned before the penalty, and only \OffArgmaxSmall{} small and \OffArgmaxFallback{} fallback retries on Pair A ever left the raw most likely token, so the penalty can have changed at most \OffArgmaxSmallFailed{} failed small retries.
 \begin{table}[t]
 \centering
 \small

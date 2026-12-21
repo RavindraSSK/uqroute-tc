@@ -40,18 +40,18 @@ Grouped by fault alone, as on BFCL, matched random reaches \TMBRandomFault{} aga
 
 \paragraph{Repair + gate.}
 The combination is the most accurate policy in every BFCL arm (Table~\ref{tab:main}); on the primary arm it adds \HybridGainA{} over the gate.
-It differs from the other policies by one deterministic repair attempt before the model retry, so it is not a like-for-like comparison of routers.
+It uses an extra attempt. The repair alone, with no model, ties always-fallback (\RepairRateA{} each) and is above the gate (interval includes zero).
 In the transient setting the repair re-sends the first call, so it succeeds exactly when that call was correct (\S\ref{sec:firstcall}).
 Its large margin on Pair B is an artifact of the persistent setting, not evidence of better repair: there the re-send spends the one extra failure, so the model retry that follows meets a fault that has already cleared.
 
 \subsection{What recovery restores: the first call}
 \label{sec:firstcall}
-Because a transient fault clears after one failure, the rule repair, which re-sends the first call with no model call, succeeds exactly when that first call was correct, and we use its outcome as the label (exploratory; Pair B is excluded because its faults do not clear).
+Because a transient fault clears after one failure, the rule repair, which re-sends the first call with no model call, succeeds exactly when that first call was correct, and we use its outcome as the label (exploratory; Pair B is excluded because its faults persist).
 On the primary arm the first call was correct in \FCCorrectA{} exposed episodes.
 The small model kept \FCKeptA{} of them through the error; the fallback restored \FCRestoredA{} that it abandoned.
 Of the wrong first calls, the fallback succeeded on \FCWrongFixedA{} (rescuing \WrongRescuedA).
-With the newer pairs, escalation therefore mostly restores correct calls that a misleading error talked the small model out of, and almost never repairs a wrong one.
-The earlier study differs: its 14B fallback restored \FCRestoredOrig{} correct calls and also fixed \FCWrongFixedOrig{} wrong ones, which accounts for most of its larger rescuable pool.
+With Qwen3-8B, escalation therefore mostly restores correct calls that a misleading error talked the small model out of, and almost never repairs a wrong one.
+The earlier study differs: its 14B fallback restored \FCRestoredOrig{} correct calls and also fixed \FCWrongFixedOrig{} wrong ones, which enlarges its rescuable pool.
 Within correct first calls, the gate's estimate exceeds matched random by \FCGateRandA, an interval that includes zero (\FCGateRandC{} with the 72B fallback).
 A signal-free rule that refers every adversarial-error retry and no other matches the gate on the primary arm (rule $-$ gate \FCRuleGateA) but not in the earlier study (\FCRuleGateOrig), where the 14B fallback also fixed a quarter of the wrong first calls.
 
@@ -76,7 +76,7 @@ Every Qwen3-8B request was copied from the Pair A run after checksum verificatio
 The registered primary prediction was that rate-limit and timeout failures stay unrescuable (at most two per fault), because the shared first call was already wrong.
 It held: the 72B model rescued \TransientC{} of the \TransientFailures{} such failures (Table~\ref{tab:a7}).
 The manipulation check failed, however: the 72B model was a weaker fallback than Qwen3-32B (\ManipEffect), so the registered tests that more headroom brings more gain were not informative (\HSevenA{} rescuable; gain difference \HSevenB).
-With the weaker fallback the gate beat matched random by \CGain{}, and at \GateC{} it was above always falling back (\FallbackC{}; not tested).
+Yet with this fallback the gate beat matched random by \CGain{} despite a lower ceiling (\HeadroomC{} against \HeadroomA{} points).
 ToolMisuseBench was again identical for every router under its registered grouping, and the same as Pair A's when random is grouped by fault alone.
 
 \subsection{Faults that a re-send cannot pass (Amendments 9 and 10)}
@@ -85,7 +85,7 @@ Every registered fault clears on a retry (\S\ref{sec:setup}), so we registered t
 In Amendment 9 the error names the rejected argument and gives the updated schema; in Amendment 10 the new name is opaque (\texttt{arg\_} and six hexadecimal digits) and the error gives only the updated schema.
 Pair A's models, copied first calls, cutoff and error text were kept; \AnineExposed{} of the \PanelCasesA{} held-out first calls had an argument.
 Each amendment registered a primary prediction that the fallback rescues a larger share of exposed episodes than on the registered faults (H9a) or than in Amendment 9 (H10a), and a secondary one that the gate beats matched random (H9b, H10b), each supported only if its 95\% interval lies above zero (Appendix Table~\ref{tab:hypotheses}).
-All four failed: the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures (H9a: \AnineHa; H10a: \AtenHa), and the gate did not separate from matched random (H9b: \AnineGateRand; H10b: \AtenGateRand). H10a and H10b rest on a single rescue, making their intervals uninformative.
+None held: the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures (H9a: \AnineHa; H10a: \AtenHa), and the gate did not separate from matched random (H9b: \AnineGateRand; H10b: \AtenGateRand). H10a and H10b rest on one rescue, so neither interval could exclude zero.
 Success again followed the first call: the fallback succeeded in all \AnineCorrect{} episodes with a correct one in both amendments, and neither model in any of the \AnineWrong{} with a wrong one (repair + gate, through its extra model attempt: \AnineHybridWrong{} and \AtenHybridWrong).
 Both models found the renamed argument even when unnamed (fallback: \AnineRenamed{} and \AtenRenamedFallback; small, Amendment 10: \AtenRenamedSmall) and otherwise copied the first call (exploratory for Amendment 9).
 

@@ -1,7 +1,7 @@
 # Preregistration timeline
 
-Every preregistration decision, the commit that fixed it, and that commit's committer date (UTC) as
-GitHub records it. The anonymous mirror carries no git history, so this file lets reviewers check the
+Every preregistration decision, the commit that fixed it, and that commit's committer date (UTC),
+set by the author's machine except for merges made on GitHub. The anonymous mirror carries no git history, so this file lets reviewers check the
 order: each `prereg-*` or `freeze-*` commit precedes the `results-*` commit holding the data it governs.
 Full hashes resolve in the public repository after review. Same list as the paper's Appendix A table.
 

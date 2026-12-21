@@ -91,6 +91,11 @@ def main_table(data):
     return "\n".join(lines)
 
 
+def auroc_ci(value):
+    lo, hi = value["ci95"]
+    return f"{value['estimate']:.2f} [{lo:.2f}, {hi:.2f}]"
+
+
 def registered_reporting_table(data):
     lines = [r"\begin{tabular}{@{}lr@{}}", r"\toprule", r"Measure & Result \\", r"\midrule"]
 
@@ -114,7 +119,7 @@ def registered_reporting_table(data):
             f"{control['exposed']} / {control['planned']}")
 
     lines.append(r"\midrule")
-    heading("Hybrid (tool attempts / model calls)")
+    heading("Repair + gate (tool attempts / model calls)")
     for pair, arm, *_ in ARMS:
         faults = data[pair]["by_arm_and_fault"][arm]
         hybrid = [fault["policies"]["hybrid"] for fault in faults.values()]
@@ -123,7 +128,7 @@ def registered_reporting_table(data):
         row(f"Pair {pair}, {arm}", f"{attempts} / {calls}")
 
     lines.append(r"\midrule")
-    heading("Descriptive failure-detection AUROC")
+    heading("Descriptive failure-detection AUROC [95\\% CI]")
     row("Amendment 9", r"\AnineAUROC")
     row("Amendment 10", r"\AtenAUROC")
     lines += [r"\bottomrule", r"\end{tabular}"]
@@ -344,11 +349,18 @@ def macros(data):
         "SmallFailures": str(total["small_failures"]), "Rescuable": str(total["rescuable"]),
         "AdvRescuable": str(adversarial["rescuable"]), "AdvRescued": str(adversarial["rescued"]),
         "RescuedTotal": str(total["rescued"]), "InVain": str(total["referred_in_vain"]),
+        "GateReferrals": str(total["referred"]),
+        "GateRefPassed": str(total["referred"] - total["referred_small_failed"]),
+        "GateMissedFailures": str(total["small_failures"] - total["referred_small_failed"]),
+        "GateAdvRate": f"{100 * adversarial['referred'] / adversarial['exposed']:.0f}\\%",
         "TransientDouble": str(double), "TransientRepeats": str(repeats),
         "SmallToFallbackTime": f"{cost['fallback.seconds']['estimate'] / cost['small.seconds']['estimate']:.2f}",
     }
     signals = data["signals"]["arms"]
     values["PairBAUROC"] = f"{signals['B.BFCL.original']['auroc']['mean_nll']['estimate']:.2f}"
+    pair_b = signals["B.BFCL.original"]
+    values["PairBScored"] = str(pair_b["scored_retries"])
+    values["PairBPasses"] = str(pair_b["scored_retries"] - pair_b["failures"])
     values["TMBAUROC"] = f"{signals['A.ToolMisuseBench.original']['auroc']['mean_nll']['estimate']:.2f}"
     values["LengthAUROC"] = f"{signals['A.BFCL.original']['auroc']['length']['estimate']:.2f}"
     price = data["price"]["bfcl"]
@@ -449,7 +461,7 @@ def macros(data):
         "AnineRescuable": f"{c9['correct_first']['rescuable'] + c9['wrong_first']['rescuable']}",
         "AnineHa": pp(m9["H9a.rescuable_A9_minus_A"]),
         "AnineGateRand": pp(m9["all.gate_minus_random"]),
-        "AnineAUROC": f"{m9['all.auroc']['estimate']:.2f}",
+        "AnineAUROC": auroc_ci(m9["all.auroc"]),
         "AnineHybridWrong": f"{c9['wrong_first']['hybrid']} of {c9['wrong_first']['episodes']}",
         "AnineRenamed": f"{edits['fallback']['renamed']} of {edits['fallback']['episodes']}",
         "AnineKeptFallback": f"{edits['fallback']['rest_unchanged']} of {edits['fallback']['episodes']}",
@@ -465,7 +477,7 @@ def macros(data):
         "AtenRescuable": str(c10["correct_first"]["rescuable"] + c10["wrong_first"]["rescuable"]),
         "AtenHa": pp(m10["H10a.rescuable_A10_minus_A9"]),
         "AtenGateRand": pp(m10["all.gate_minus_random"]),
-        "AtenAUROC": f"{m10['all.auroc']['estimate']:.2f}",
+        "AtenAUROC": auroc_ci(m10["all.auroc"]),
         "AtenHybridWrong": f"{c10['wrong_first']['hybrid']} of {c10['wrong_first']['episodes']}",
         "AtenRenamedSmall": f"{e10['small']['renamed']} of {e10['small']['episodes']}",
         "AtenRenamedFallback": f"{e10['fallback']['renamed']} of {e10['fallback']['episodes']}",
