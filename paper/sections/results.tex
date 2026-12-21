@@ -22,7 +22,7 @@ On the primary arm the NLL gate beats matched random by \PrimaryEffect{} (Tables
 The interval includes zero, so the primary hypothesis is not supported.
 With structured diagnostics the difference is \StructuredEffect, and on Pair B it is \PairBEffect.
 All three point estimates are positive.
-Among the secondary comparisons, the intervals of the structured arm, of Pair C (\S\ref{sec:a7}) and of H11b (\S\ref{sec:a11}) exclude zero (so does Pair C's structured arm, reported without a registered claim). We do not adjust for multiplicity; under a post hoc Holm correction over the nine registered secondary tests (normal approximation), only H11b would remain.
+Among the secondary comparisons, the intervals of the structured arm, of Pair C (\S\ref{sec:a7}) and of H11b (\S\ref{sec:a11}) exclude zero (so does Pair C's structured arm, reported without a registered claim). We do not adjust for multiplicity; under a post hoc Holm correction over the \HolmFamily{} registered secondary tests (two-sided $\alpha=0.05$, normal approximation; amendment and N1 primaries excluded), only \HolmSurvivors{} would remain.
 
 \paragraph{Pair B.}
 Llama-3.1-8B's first call was unparsed in 41 of 78 held-out cases, which leaves 37 exposed cases per fault and wide intervals.
@@ -52,7 +52,7 @@ The small model kept \FCKeptA{} of them through the error; the fallback restored
 Of the wrong first calls, the fallback succeeded on \FCWrongFixedA{} (rescuing \WrongRescuedA).
 With the newer pairs, escalation therefore mostly restores correct calls that a misleading error talked the small model out of, and almost never repairs a wrong one.
 The earlier study differs: its 14B fallback restored \FCRestoredOrig{} correct calls and also fixed \FCWrongFixedOrig{} wrong ones, which accounts for most of its larger rescuable pool.
-Within correct first calls, the gate beats matched random by \FCGateRandA{} (\FCGateRandC{} with the 72B fallback).
+Within correct first calls, the gate's estimate exceeds matched random by \FCGateRandA, an interval that includes zero (\FCGateRandC{} with the 72B fallback).
 A signal-free rule that refers every adversarial-error retry and no other matches the gate on the primary arm (rule $-$ gate \FCRuleGateA) but not in the earlier study (\FCRuleGateOrig), where the 14B fallback also fixed a quarter of the wrong first calls.
 
 \subsection{Error-text ablation (N1)}
