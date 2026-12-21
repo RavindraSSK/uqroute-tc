@@ -13,7 +13,7 @@ from tools.bfcl_recovery_v1.run import ROOT
 from tools.bfcl_recovery_v1.simulator import digest
 
 NOTEBOOK = ROOT / "notebooks/UQRoute_TC_Main_Experiments_Kaggle.ipynb"
-NOTEBOOK_SHA256 = "6b1f03300d75226e72c8a5e0431d715d813565333bd139dcff5d557aae2eefd2"
+NOTEBOOK_SHA256 = "17ef0e7b42cd3f4cfda5e1ef1c3a00f47009a4df5baed85989b6ceb9fe73a3c9"
 EVALUATOR_REVISION = "b6ee3412f98d2058ee487e182a72b26c58046d51"
 
 

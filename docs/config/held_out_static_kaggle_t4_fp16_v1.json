@@ -2,7 +2,7 @@
   "version": "uqroute-held-out-static-kaggle-t4-fp16-v1",
   "status": "approved",
   "approval_date": "2026-11-27",
-  "approved_by": "Ravindra Siva Sai Kumar Medicharla",
+  "approved_by": "Anonymous Author",
   "approval": "APPROVE in response to the proposed switch to Kaggle T4 FP16 with frozen thresholds",
   "base_protocol_sha256": "9b223117ab6b4c9b2bf1d6033c3870832d980012ed8deee888bf049bd42928ba",
   "static_operating_points_sha256": "4898f68aacd6d11aaed70fe422cb82036c72e1b2207746160e41fd1fb1ab0fcb",

@@ -5,7 +5,7 @@
     "arms": [
       "B.BFCL.original"
     ],
-    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "preflight_sha256": "96b80b4aa92c9d7932566c92f303a13af528798bb9b74c495049e35b41593aad",
     "models": {
       "small": "llama8b",
       "fallback": "gemma27b"
@@ -53,10 +53,10 @@
     }
   },
   "cutoff_sha256s": {
-    "B.BFCL.original": "19cdaf7ae5a63667e8e303fc92f6bc2ccf5e11c0fee79ceb23e592614a706543"
+    "B.BFCL.original": "6a00beac927444e5d7a55fc65a7aa8f07cb8c0e0bf6d84316ef465b65afcc10c"
   },
   "bfcl_setting": "persistent",
-  "dev_run_manifest_sha256": "55cb467f4429c6d2939e6258f8d310e3c7dbc110175102e5bc1af021dfe3e0b4",
+  "dev_run_manifest_sha256": "e8127044f0f72dcd56b68daf3e6802bfe0b4080dc4e688fc997ed652aa3301b2",
   "freeze_tag": "freeze-cutoff-pair-b",
   "freeze_commit": "a10daf67e7a18cd82a5869be7d5802fab7a83264",
   "case_ids": [

@@ -7,7 +7,7 @@
       "A.BFCL.structured",
       "A.ToolMisuseBench.original"
     ],
-    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "preflight_sha256": "96b80b4aa92c9d7932566c92f303a13af528798bb9b74c495049e35b41593aad",
     "models": {
       "small": "qwen8b",
       "fallback": "qwen72b"
@@ -61,12 +61,12 @@
     }
   },
   "cutoff_sha256s": {
-    "A.BFCL.original": "f0f970d92b27c6e58155808e6bbbe068a8b4ccda795b554ab7b701950d362b1f",
-    "A.BFCL.structured": "23d56badf738509e27276357211a71824fff9a3f7e35d7d2979aee1e46c989fd",
-    "A.ToolMisuseBench.original": "81c4e15b1b84520124e615a56b3dc4eaf11bca246608d97c619bca2a68dc7881"
+    "A.BFCL.original": "129b95c9b4810e218fd4943456397c3f75e4d695fdc2050672bc0e262c75ee2f",
+    "A.BFCL.structured": "a7a66aebf4689613da20fb6964fd440deb09bbe19c8562069191867886824211",
+    "A.ToolMisuseBench.original": "9d1b418805f6f380a8fd04ee25193c50565e8acb1dc9c3aaa77600f96d5aa5f5"
   },
   "bfcl_setting": "transient",
-  "dev_run_manifest_sha256": "421a93070dc5da9c59331787d58b8eb9312f8f7bf3e71bef2a40130a11a91fd4",
+  "dev_run_manifest_sha256": "3f2c0057d80ada2d4e0af5916576937c9ede65ecab032491762db3ae9986fa67",
   "freeze_tag": "prereg-amendment-7",
   "freeze_commit": "49b2f4c74f88e4307e77e7871a7a5a69551cf422",
   "case_ids": [
@@ -164,7 +164,7 @@
     "top_logprobs": 5
   },
   "toolmisusebench": {
-    "notebook_sha256": "6b1f03300d75226e72c8a5e0431d715d813565333bd139dcff5d557aae2eefd2",
+    "notebook_sha256": "17ef0e7b42cd3f4cfda5e1ef1c3a00f47009a4df5baed85989b6ceb9fe73a3c9",
     "evaluator_revision": "b6ee3412f98d2058ee487e182a72b26c58046d51",
     "evaluation_ids": [
       "test_public_v2_crud_adversarial_error_easy_relaxed_00047",
@@ -289,6 +289,6 @@
       "test_public_v2_scheduling_timeout_medium_standard_00823"
     ]
   },
-  "seed_source_manifest_sha256": "da217f7f347d92e16be5b9ae1d0d9dc6a50ad0e47235b43b8e9166ecbf84a23e",
+  "seed_source_manifest_sha256": "c1a4e968a077df7b87b433c7934ebc73f887a7d68a7f35177b5da3ef3a88db8a",
   "fallback_smoke_sha256": "941ca983eb09ff5adeb09ca88c40dc87abd8486478ef75170a4e986a3a46f04f"
 }

@@ -5,7 +5,7 @@
     "arms": [
       "B.BFCL.original"
     ],
-    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "preflight_sha256": "96b80b4aa92c9d7932566c92f303a13af528798bb9b74c495049e35b41593aad",
     "models": {
       "small": "llama8b",
       "fallback": "gemma27b"

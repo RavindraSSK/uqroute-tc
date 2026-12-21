@@ -2,7 +2,7 @@
 
 This amendment is made before any benchmark collection under the amended
 profiles. The preceding preregistration is tagged
-[`prereg-amendment-2-final`](https://github.com/RavindraSSK/uqroute-tc/tree/prereg-amendment-2-final)
+[`prereg-amendment-2-final`](https://github.com/anonymous/uqroute-tc/tree/prereg-amendment-2-final)
 at commit `0897074`. This amendment supersedes the serving hardware and hardware contingencies in
 [Amendment 2](BFCL_RECOVERY_AMENDMENT_2_NEW_PAIRS.md) for the Amendment 3 runs.
 Model revisions, prompts, split IDs, cutoffs, metrics, and the quota-only arm
@@ -56,7 +56,7 @@ kubectl -n trace-ai exec uqroute-amendment3-stage -- sh -euc '
   mkdir -p /workspace/inputs
   if [ ! -e /workspace/uqroute-tc ]; then
     git clone --depth 1 --branch prereg-amendment-3 \
-      https://github.com/RavindraSSK/uqroute-tc.git /workspace/uqroute-tc
+      https://github.com/anonymous/uqroute-tc.git /workspace/uqroute-tc
   fi
   actual="$(git -C /workspace/uqroute-tc rev-parse HEAD)"
   test "$actual" = "$1"

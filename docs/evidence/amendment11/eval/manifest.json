@@ -37,14 +37,14 @@
         "dtype": "float16"
       }
     },
-    "preflight_sha256": "99b2a193cc670da9803c31c756ed179a05996a22ac35f0ed2e456033f91fd77a",
+    "preflight_sha256": "96b80b4aa92c9d7932566c92f303a13af528798bb9b74c495049e35b41593aad",
     "setting": "transient",
     "cutoff": {
       "gate": 2.466010882358205e-05,
       "hybrid": 3.7620758119771833e-06
     },
-    "cutoff_sha256": "f0f970d92b27c6e58155808e6bbbe068a8b4ccda795b554ab7b701950d362b1f",
-    "dev_run_manifest_sha256": "421a93070dc5da9c59331787d58b8eb9312f8f7bf3e71bef2a40130a11a91fd4",
+    "cutoff_sha256": "129b95c9b4810e218fd4943456397c3f75e4d695fdc2050672bc0e262c75ee2f",
+    "dev_run_manifest_sha256": "3f2c0057d80ada2d4e0af5916576937c9ede65ecab032491762db3ae9986fa67",
     "planned_requests": {
       "development": {
         "fallback": 20

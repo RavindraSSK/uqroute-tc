@@ -2,7 +2,7 @@
 
 Status: **proposal; not frozen; no inference or held-out access enabled**.
 
-Baseline: RavindraSSK/uqroute-tc commit 344234f156dd4ea2fc1f6713330cf02ded38d5f1. This addendum proposes a corrected research track. It does not overwrite the released-pipeline reproduction protocol or the Task 1/Task 2 freezes. Configuration: main_experiment_plan_v1.json. Full-population work: DEVELOPMENT_POPULATION_AUDIT_PLAN_V1.md. Source paths and Git blob hashes: source_manifest.json.
+Baseline: anonymous/uqroute-tc commit 344234f156dd4ea2fc1f6713330cf02ded38d5f1. This addendum proposes a corrected research track. It does not overwrite the released-pipeline reproduction protocol or the Task 1/Task 2 freezes. Configuration: main_experiment_plan_v1.json. Full-population work: DEVELOPMENT_POPULATION_AUDIT_PLAN_V1.md. Source paths and Git blob hashes: source_manifest.json.
 
 ## Evidence and scope
 

@@ -53,7 +53,7 @@ The [Amendment 4 manifest v1](../evidence/amendment4_preflight_manifest.json)
 remains part of the evidence. The
 [Amendment 6 manifest](../evidence/amendment6_preflight_manifest.json)
 recomputes both projections from the same reports, without rerunning smoke.
-The v1 (Amendment 4) manifest was first written on Windows with CRLF (sha256 cc1c97fd0f4afb88b7b675e53f47f359990916d7c13547b75c3b75dcd5b25f97); the committed copy is the same content with LF endings (sha256 b28f83033e1930f3cba3e2cad3d69d276a028ce91e5011a6f0d4ee353d4dc489).
+The v1 (Amendment 4) manifest was first written on Windows with CRLF (sha256 cc1c97fd0f4afb88b7b675e53f47f359990916d7c13547b75c3b75dcd5b25f97); the committed copy is the same content with LF endings (sha256 6b1dc491776ace88f93d9265dc1793c8a4ae0d0bbb31407d70b89b9159c53fa7).
 The checked-in sidecar now verifies the LF bytes.
 
 The quota drop order and all other settings remain as registered in

@@ -1,5 +1,7 @@
 # When Does Escalation Rescue a Failed Tool Call?
 
+> **Anonymized review copy.** Author names and account handles were replaced, and every checksum that covered a changed file was recomputed, so `python -m tools.reproduce` verifies this copy. Results are unchanged.
+
 Code, data and preregistration record for *When Does Escalation Rescue a Failed Tool Call? A Preregistered Study of Uncertainty Routing*.
 
 > **Reproduce every number in the paper:** `python -m tools.reproduce` (CPU only, a few minutes). See [`REPRODUCE.md`](REPRODUCE.md).

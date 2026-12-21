@@ -9,7 +9,7 @@ The NRP namespace `trace-ai` has zero A100 and H100 quota. A10 nodes were
 contended, and the first A10 attempt failed at `model_load` with low
 available host RAM. The next attempt was cancelled before GPU assignment.
 The Kaggle queue stalled for more than 11 hours. See the
-[Amendment 3 A10 smoke log](https://github.com/RavindraSSK/uqroute-tc/blob/798758e50fa1777826c1403eb83d616961c821fa/docs/research_track_v1/AMENDMENT_3_A10_SMOKE_LOG.md).
+[Amendment 3 A10 smoke log](https://github.com/anonymous/uqroute-tc/blob/798758e50fa1777826c1403eb83d616961c821fa/docs/research_track_v1/AMENDMENT_3_A10_SMOKE_LOG.md).
 
 ## Hardware and model profiles
 

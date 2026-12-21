@@ -146,7 +146,7 @@ def main(task):
                 "git",
                 "clone",
                 "--no-checkout",
-                "https://github.com/RavindraSSK/uqroute-tc.git",
+                "https://github.com/anonymous/uqroute-tc.git",
                 str(repo),
             ],
             capture_output=True,

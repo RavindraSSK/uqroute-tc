@@ -982,7 +982,7 @@ from the pinned sources. Their byte hashes differ from the historical copies.
 Every archived case identity and prompt fingerprint was checked against the
 rebuilt audit, and all published aggregate match counts reconciled.
 
-Ravindra approved the [held-out protocol](config/held_out_protocol_v1.json).
+The author approved the [held-out protocol](config/held_out_protocol_v1.json).
 The [CPU preparer](../tools/held_out_evaluation_v1/plan.py) verified the pinned
 RobustBench-TC Git blobs and grouped split, then constructed the four static
 plans. The plan covers 59 groups and 723 source rows per model. Among the 664
@@ -1039,7 +1039,7 @@ to escalate, and two changed from escalate to accept. The pilot compares
 serving profiles that differ in hardware and precision, with tensor
 parallelism also changing for Qwen 7B.
 
-Ravindra approved the [Kaggle T4 FP16 static runtime amendment](
+The author approved the [Kaggle T4 FP16 static runtime amendment](
 config/held_out_static_kaggle_t4_fp16_v1.json) on November 27, 2026. The
 amendment uses the measured Kaggle T4 profiles and retains the approved
 development-fit thresholds. This measures how the frozen policy transfers
@@ -1102,7 +1102,7 @@ Another 42 candidate episodes were ineligible for fault injection. The
 matched fallback cohort was reconstructed from the post-fault small-model
 ledgers.
 
-Ravindra approved the [Kaggle T4 FP16 recovery runtime amendment](
+The author approved the [Kaggle T4 FP16 recovery runtime amendment](
 config/held_out_recovery_kaggle_t4_fp16_v1.json) on November 28, 2026.
 It binds the 324/348/348 reference-free post-fault plans and uses the same
 FP16 serving profiles as the static runs. The approved base protocol
