@@ -2,7 +2,7 @@
 \label{sec:setup}
 
 \paragraph{Benchmarks.}
-From BFCL multi-turn base \citep{patil2025bfcl} we use a frozen panel of 98 cases in connected groups: 20 development cases (20 groups) and 78 held-out cases (77 groups), with no shared normalized user turns across the split; eleven advertised tool-set signatures occur in both, as the registered group definition allows.
+From BFCL multi-turn base \citep{patil2025bfcl} we use a frozen panel of 98 base tasks whose first turn has one user message and one reference call; only that turn is faulted and scored. The cases form connected groups: 20 development cases (20 groups) and 78 held-out cases (77 groups), with no shared normalized user turns across the split; eleven advertised tool-set signatures occur in both, as the registered group definition allows.
 We inject four recoverable faults: schema drift (unknown, missing or mistyped argument), rate limit, timeout, and an adversarial ambiguous error.
 On BFCL, an authorization denial is a terminal control outside the recovery denominator.
 Faults are injected after every parsed first call, correct or not.

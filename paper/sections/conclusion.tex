@@ -1,7 +1,7 @@
 \section{Conclusion}
 \label{sec:conclusion}
 
-Our preregistered primary test was not supported (\PrimaryEffect): after a tool fault, a small model's token uncertainty is a good failure detector but a weak router.
-Almost all failures whose first call was wrong stayed failures (the 32B fallback succeeded on \FCWrongFixedA{} such episodes); a fallback that re-planned without the small model's call succeeded on \ElevenWrongFixed, but did not rescue reliably more failures.
+Our preregistered primary test was not supported (\PrimaryEffect): after a transient tool fault, a small model's token uncertainty was a good failure detector on the primary pair but a weak router.
+Almost all failures whose first call was wrong stayed failures (the 32B fallback succeeded on \FCWrongFixedA{} such episodes); a re-planning fallback succeeded on \ElevenWrongFixed{} but did not reliably rescue more.
 In registered secondary tests, unadjusted for multiplicity, the gate's interval excluded zero with structured error text, a 72B fallback and a re-planning fallback; only the last would survive a post hoc Holm correction.
 We recommend comparing routers with matched random referral at the same budget, reporting rescuable headroom next to AUROC, and fixing cutoffs before held-out data; future routers should predict \emph{rescuability}.
