@@ -33,7 +33,7 @@ Pair B is therefore a stress case with a different fault mechanism, not a third 
 Completing the whole conversation (the secondary endpoint) is rare on the primary arm: \FullConvSmall{} small only, \FullConvGate{} gate, \FullConvFallback{} always-fallback; routing one faulted turn barely moves it.
 
 \paragraph{ToolMisuseBench.}
-The gate, always-fallback, matched random and the rule repair all recovered \TMBSuccess{} of the benchmark's 120 tasks, against 66.7\% for the small retry alone (unlike ours on BFCL, its scoring includes 24 authorization-denial controls), so under its registered grouping the benchmark does not separate the routers.
+The gate, always-fallback, matched random and the rule repair all recovered \TMBSuccess{} of the benchmark's 120 tasks, against \TMBSmallSuccess{} for the small retry alone (unlike ours on BFCL, its scoring includes 24 authorization-denial controls), so under its registered grouping the benchmark does not separate the routers.
 The gate used \TMBGateCalls{} fallback calls where always-fallback used \TMBAlwaysCalls; every retry was parsed and scored, so none of the gate's referrals was mandatory.
 The tie depends on how matched random is grouped: all \TMBRescuable{} rescuable failures fall in one domain $\times$ fault stratum (scheduling, adversarial error), which the gate referred whole, so random at the gate's rate within that stratum refers them too.
 Grouped by fault alone, as on BFCL, matched random reaches \TMBRandomFault{} against the gate's \TMBSuccess{} (exploratory): there the gate took all of the headroom.
@@ -83,9 +83,9 @@ ToolMisuseBench was again identical for every router under its registered groupi
 \label{sec:a9}
 Every registered fault clears on a retry (\S\ref{sec:setup}), so we registered two more faults on Pair A, each tagged before any of its requests (Amendment 10 after Amendment 9's results): the backend renames one argument of the first call for the rest of the episode, and every call that still uses the old name fails.
 In Amendment 9 the error names the rejected argument and gives the updated schema; in Amendment 10 the new name is opaque (\texttt{arg\_} and six hexadecimal digits) and the error gives only the updated schema.
-Pair A's models, copied first calls, cutoff and error text were kept; \AnineExposed{} of the 78 held-out first calls had an argument.
+Pair A's models, copied first calls, cutoff and error text were kept; \AnineExposed{} of the \PanelCasesA{} held-out first calls had an argument.
 Each amendment registered a primary prediction that the fallback rescues a larger share of exposed episodes than on the registered faults (H9a) or than in Amendment 9 (H10a), and a secondary one that the gate beats matched random (H9b, H10b), each supported only if its 95\% interval lies above zero (Appendix Table~\ref{tab:hypotheses}).
-All four failed: the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures (H9a: \AnineHa; H10a: \AtenHa), and the gate did not separate from matched random (H9b: \AnineGateRand, no variation; H10b: \AtenGateRand).
+All four failed: the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures (H9a: \AnineHa; H10a: \AtenHa), and the gate did not separate from matched random (H9b: \AnineGateRand; H10b: \AtenGateRand). H10a and H10b rest on a single rescue, making their intervals uninformative.
 Success again followed the first call: the fallback succeeded in all \AnineCorrect{} episodes with a correct one in both amendments, and neither model in any of the \AnineWrong{} with a wrong one (repair + gate, through its extra model attempt: \AnineHybridWrong{} and \AtenHybridWrong).
 Both models found the renamed argument even when unnamed (fallback: \AnineRenamed{} and \AtenRenamedFallback; small, Amendment 10: \AtenRenamedSmall) and otherwise copied the first call (exploratory for Amendment 9).
 

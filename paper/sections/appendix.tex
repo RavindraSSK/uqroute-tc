@@ -48,6 +48,17 @@ The models are Qwen3-8B and Qwen3-32B-AWQ (Apache-2.0), Qwen2.5-72B-Instruct-AWQ
 Our released code, frozen panels, requests and responses are for research use and inherit the terms of these upstream artifacts.
 Panel sizes and splits are given in \S\ref{sec:setup}; exposed-episode counts per arm are in Table~\ref{tab:main}.
 
+\section{Additional Registered Reporting}
+\label{app:registered-reporting}
+
+\begin{table}[h]
+\centering
+\small
+\input{generated/registered_reporting_table}
+\caption{Held-out reachability, controls and counts. A reachability witness is a success among checked calls. Authorization outcomes count terminations without retry or change. Hybrid model calls count small-model retries and fallback requests for the faulted turn.}
+\label{tab:registered-reporting}
+\end{table}
+
 \section{Worked Examples}
 \label{app:examples}
 
@@ -186,7 +197,7 @@ Table~\ref{tab:faults} splits each arm's failed small retries by fault into thos
 \label{app:frontier}
 These checks were written after the held-out results were known, at the request of an internal review, and use only committed evidence.
 Figure~\ref{fig:frontier} shows primary-arm success at every referral budget.
-The oracle refers rescues first and reaches \OracleTenPct{} at a tenth of the episodes; ranking by mean NLL reaches \NLLTenPct{} there and never reaches the oracle before referring every episode.
+The oracle refers rescues first and reaches \OracleTenPct{} at a tenth of the episodes; ranking by mean NLL reaches \NLLTenPct{} there and meets the oracle only at the endpoints of the referral grid.
 Matching the random baseline's budget within each fault is what makes the comparison strict: against random referral at the same overall rate but ignoring fault type, the gate would appear to gain \GateUngrouped, because its referrals concentrate on the adversarial error, where most rescues lie.
 Among scored retries, mean NLL ranks rescuable failures above passed retries with AUROC \AUROCRescPassed. Against unrescuable failures it reaches \AUROCRescUnresc{} pooled, but \AUROCRescUnrescStrat{} counting only pairs from the same fault: the pooled value reflects which faults have rescues, not which failures within a fault are rescuable. Over all faults the gate refers \GateRescueRefs{} of the \Rescuable{} rescuable failures; matched random would refer \RandomRescueRefs{} on average.
 \begin{figure}[t]
