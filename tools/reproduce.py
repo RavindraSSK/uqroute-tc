@@ -159,6 +159,7 @@ def analyses(wheel):
         power,
         price_sensitivity,
         rescuability,
+        routing_frontier,
         signal_comparison,
         tmb_fault_only,
         within_fault_auroc,
@@ -188,6 +189,8 @@ def analyses(wheel):
          amendment11_analysis.analyse),
         ("ToolMisuseBench random by fault (exploratory)", "exploratory/tmb_fault_only.json",
          tmb_fault_only.analyse),
+        ("ungrouped random, referral frontier, rescuable AUROC (exploratory)",
+         "exploratory/routing_frontier.json", routing_frontier.analyse),
     ]
     if wheel is not None:
         items += [

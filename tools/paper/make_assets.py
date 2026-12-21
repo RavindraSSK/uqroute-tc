@@ -37,6 +37,7 @@ INPUTS = {
     "a11": EVIDENCE / "amendment11/analysis.json",
     "wfauroc": EVIDENCE / "exploratory/within_fault_auroc.json",
     "tmbfault": EVIDENCE / "exploratory/tmb_fault_only.json",
+    "frontier": EVIDENCE / "exploratory/routing_frontier.json",
 }
 # measured GPU request seconds of every held-out and development run (excludes warm-up and smoke tests)
 GPU_BUDGETS = sorted(EVIDENCE.glob("**/gpu-budget.json"))
@@ -493,6 +494,16 @@ def macros(data):
     gpu = sum(data[key]["cumulative_gpu_seconds"] for key in data if key.startswith("gpu:"))
     values["TotalGPUHours"] = f"{gpu / 3600:.1f}"
     values |= holm_macros(data, a, b, m7)
+    fr = data["frontier"]
+    u, det = fr["ungrouped_random"], fr["detection"]
+    lo, hi = u["gate_minus_ungrouped_ci95"]
+    values["GateUngrouped"] = f"{100 * u['gate_minus_ungrouped']:+.2f}~pp [{100 * lo:+.2f}, {100 * hi:+.2f}]"
+    for name, key in (("AUROCRescPassed", "rescuable_vs_passed"), ("AUROCRescUnresc", "rescuable_vs_unrescuable")):
+        lo, hi = det[f"{key}_ci95"]
+        values[name] = f"{det[key]:.2f} [{lo:.2f}, {hi:.2f}]"
+    grid = {round(100 * g["referral"]): g for g in fr["frontier"]["grid"]}
+    values["OracleTenPct"] = f"{100 * grid[10]['oracle']:.1f}\\%"
+    values["NLLTenPct"] = f"{100 * grid[10]['nll_rank']:.1f}\\%"
     return "\n".join(f"\\newcommand{{\\{name}}}{{{text}}}" for name, text in values.items())
 
 
@@ -647,6 +658,31 @@ def detection_rescue_figure(data):
     plt.rcdefaults()
 
 
+def frontier_figure(data):
+    """Exploratory: success at every referral budget, primary arm (oracle, NLL ranking, random)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    fr = data["frontier"]["frontier"]
+    x = [100 * g["referral"] for g in fr["grid"]]
+    fig, ax = plt.subplots(figsize=(3.2, 2.2))
+    for key, label, style, color in (("oracle", "Oracle", "-", "#c00000"), ("nll_rank", "Mean-NLL ranking", "-", "#1f4e79"),
+                                     ("random", "Random (expected)", "--", "#a6a6a6")):
+        ax.plot(x, [100 * g[key] for g in fr["grid"]], linestyle=style, linewidth=1.2, label=label, color=color)
+    point = fr["gate_point"]
+    ax.scatter([100 * point["referral"]], [100 * point["success"]], s=30, facecolors="none", edgecolors="black",
+               zorder=5, label="Registered gate")
+    ax.set_xlabel("Referred to the fallback (%)", fontsize=7)
+    ax.set_ylabel("Recovery success (%)", fontsize=7)
+    ax.tick_params(labelsize=6)
+    ax.grid(alpha=0.3, linewidth=0.5)
+    ax.legend(fontsize=6, frameon=False)
+    fig.tight_layout()
+    fig.savefig(FIGURES / "frontier.pdf", metadata={"CreationDate": None, "ModDate": None})
+    plt.close(fig)
+
+
 def main():
     data = load()
     OUT.mkdir(parents=True, exist_ok=True)
@@ -665,6 +701,7 @@ def main():
     budget_figure(data)
     headroom_figure(data)
     detection_rescue_figure(data)
+    frontier_figure(data)
     print("wrote", ", ".join(sorted(outputs)), "and figures/budget_curve.pdf, figures/headroom.pdf")
 
 
