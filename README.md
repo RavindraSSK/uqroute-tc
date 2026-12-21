@@ -2,7 +2,7 @@
 
 Code, data and preregistration record for *When Does Escalation Rescue a Failed Tool Call? A Preregistered Study of Uncertainty Routing*.
 
-> **Reproduce every number in the paper:** `python -m tools.reproduce` (CPU only, a few minutes). See [`REPRODUCE.md`](REPRODUCE.md).
+> **Reproduce the results:** `python -m tools.reproduce` (CPU only, a few minutes; ToolMisuseBench success rates are read from a checksummed summary). See [`REPRODUCE.md`](REPRODUCE.md).
 
 ## The question
 

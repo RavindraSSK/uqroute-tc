@@ -40,7 +40,7 @@ Retries with no parsed call, an unadvertised tool or no finite NLL are referred 
 \textbf{Matched random} refers exactly the gate's share of optional retries, at random within each fault type (on ToolMisuseBench, within its registered domain $\times$ fault strata), and always makes the gate's mandatory referrals; we report its expected success, so it carries no sampling noise of its own.
 \textbf{Rule repair} undoes the change the error names on the call as the backend received it (drop the unknown argument, rename the legacy field back, cast the mistyped value) or repeats the call unchanged after a timeout, rate limit or ambiguous error, with no model call. Because the backend, not the model, made the change, this amounts to re-sending the model's own first call.
 \textbf{Repair + gate} first executes the rule repair and, if the backend returns an error, applies the gate to the next model retry; it can therefore use one more tool attempt than the other policies.
-The \textbf{oracle}, which takes whichever of the two models' retries succeeds, bounds routing between the two models' single retries; it is not a policy.
+The \textbf{oracle}, which takes whichever of the two models' retries succeeds, bounds routing between the two models' single retries; it ignores the per-fault budget and is not a policy.
 A failed small retry is \emph{rescuable} if the larger model's retry succeeds; oracle $-$ matched random is the \emph{ceiling}, and the gate's share of it is its \emph{capture}.
 
 \paragraph{Cutoff.}

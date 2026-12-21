@@ -86,10 +86,11 @@ The rule repair, which repeats the call, succeeds, so repair + gate recovers it.
 \section{Reproducibility}
 \label{app:repro}
 All requests and responses are released as hashed archives with the frozen cutoffs, preregistration documents and tags.
-From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence checksum, downloads the pinned BFCL wheel and checks its hash, recomputes the main table and every registered interval from the saved per-episode rows, re-runs every secondary, exploratory and post-hoc analysis and requires byte-identical output, in about two minutes on a CPU.
-A separate CPU replay re-scores the held-out runs from the saved calls and fails on any difference (ToolMisuseBench wall-clock timings excepted).
+From a fresh clone, \texttt{python -m tools.reproduce} verifies every evidence checksum, downloads the pinned BFCL wheel and checks its hash, recomputes the main BFCL table and its registered intervals from the saved per-episode rows, re-runs every secondary, exploratory and post-hoc analysis and requires byte-identical output, in about two minutes on a CPU.
+It does not re-score ToolMisuseBench: those success rates are read from a checksummed summary, because the frozen evaluation bundle is not redistributed.
+A separate CPU replay re-scores the held-out BFCL runs from the saved calls and fails on any difference.
 Tables, figures and result macros in this paper are generated from the committed evidence by \texttt{tools/paper/make\_assets.py}.
-The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/escalation-rescue-5821/}; its checksums were recomputed after redaction, so \texttt{python -m tools.reproduce} verifies it as is.
+The anonymized repository, with every model call, is at \url{https://anonymous.4open.science/r/escalation-rescue-5821/README.md}; its checksums were recomputed after redaction, so \texttt{python -m tools.reproduce} verifies it as is.
 
 \begin{table}[t]
 \centering
@@ -165,7 +166,9 @@ Figure~\ref{fig:budget} applies cutoffs fitted on development data at referral r
 The registered rule fixes how often the gate refers, not how many errors it lets through.
 On held-out data it keeps a failing small retry in \RegisteredSilent{} of primary-arm episodes (\PairBRegisteredSilent{} on Pair B), and these silent failures never reach the larger model.
 We therefore fitted, post hoc but with the procedure fixed in a commit before any number was computed, a Learn-then-Test cutoff \citep{angelopoulos2021ltt} that bounds the silent-failure risk at $\alpha$ with probability $1-\delta$.
-The loss is the share of a case group's episodes that are silent failures, the unit is the case group, p-values are Hoeffding--Bentkus \citep{bates2021rcps}, and cutoffs are tested in a fixed sequence from the strictest.
+The loss is the share of a case group's episodes that are silent failures, the unit is the case group, p-values are Hoeffding--Bentkus \citep{bates2021rcps}, and cutoffs are tested in a fixed sequence from the strictest, separately for each $\alpha$.
+The guarantee assumes that case groups are independent draws from one distribution.
+The candidate cutoffs are the development scores themselves, which is valid here because raising the cutoff can only add silent failures: the loss, and so the p-value, never decreases along the sequence. Choosing a cutoff with risk above $\alpha$ would therefore require rejecting at the one fixed cutoff where the true risk first reaches $\alpha$, which has probability at most $\delta$ (the monotone-loss argument of \citealp{bates2021rcps}).
 Every certified cutoff met its $\alpha$ on held-out data in all three arms; Table~\ref{tab:n2} shows the primary arm.
 The guarantee is costly, though: with \DevGroups{} development groups, $\alpha=0.10$ cannot be certified at all, and $\alpha=0.20$ refers \NTwoReferral{} of retries, close to always falling back, for \NTwoSilent{} silent failures.
 A guarantee that keeps the gate's savings needs far more calibration data than a \DevGroups-case development split.

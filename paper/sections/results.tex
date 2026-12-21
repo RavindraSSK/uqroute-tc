@@ -20,8 +20,8 @@
 \paragraph{Primary test.}
 On the primary arm the NLL gate minus matched random is \PrimaryEffect{} (Tables~\ref{tab:main}--\ref{tab:contrasts}).
 The interval includes zero, so the primary hypothesis is not supported.
+Against random matched only on total budget, the same gate would appear to gain \GateUngrouped{} (exploratory; Appendix~\ref{app:frontier}), mostly from fault type.
 With structured diagnostics the difference is \StructuredEffect, and on Pair B it is \PairBEffect.
-All three point estimates are positive.
 Among the secondary comparisons, the intervals of the structured arm, of Pair C (\S\ref{sec:a7}) and of H11b (\S\ref{sec:a11}) exclude zero (so does Pair C's structured arm, reported without a registered claim). We do not adjust for multiplicity; under a post hoc Holm correction over the \HolmFamily{} registered secondary tests (two-sided $\alpha=0.05$, normal approximation; amendment and N1 primaries excluded), only \HolmSurvivors{} would remain.
 
 \paragraph{Pair B.}
@@ -81,7 +81,7 @@ ToolMisuseBench was again identical for every router under its registered groupi
 
 \subsection{Faults that a re-send cannot pass (Amendments 9 and 10)}
 \label{sec:a9}
-Every registered fault clears on a retry (\S\ref{sec:setup}), so we registered two more faults on Pair A, each tagged before any of its requests (Amendment 10 after Amendment 9's results): the backend renames one argument of the first call for the rest of the episode, and every call that still uses the old name fails.
+Pair A's original faults all clear on a retry (\S\ref{sec:setup}), so we registered two more faults on Pair A, each tagged before any of its requests (Amendment 10 after Amendment 9's results): the backend renames one argument of the first call for the rest of the episode, and every call that still uses the old name fails.
 In Amendment 9 the error names the rejected argument and gives the updated schema; in Amendment 10 the new name is opaque (\texttt{arg\_} and six hexadecimal digits) and the error gives only the updated schema.
 Pair A's models, copied first calls, cutoff and error text were kept; \AnineExposed{} of the \PanelCasesA{} held-out first calls had an argument.
 Each amendment registered a primary prediction that the fallback rescues a larger share of exposed episodes than on the registered faults (H9a) or than in Amendment 9 (H10a), and a secondary one that the gate beats matched random (H9b, H10b), each supported only if its 95\% interval lies above zero (Appendix Table~\ref{tab:hypotheses}).

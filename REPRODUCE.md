@@ -3,7 +3,7 @@
 One command, CPU only, about two minutes. It sends no model request and needs no GPU or account.
 
 ```bash
-git clone <this repository> uqroute-tc && cd uqroute-tc
+git clone <this repository> uqroute-tc && cd uqroute-tc   # or download the ZIP, unzip it and cd into it
 python -m tools.reproduce
 ```
 
@@ -20,7 +20,7 @@ PyPI). No other package is needed.
 | 4 | Re-runs every secondary, exploratory and post-hoc analysis from the saved calls and requires byte-identical output to the committed evidence: cost and budget curve, token-price sensitivity, N1 error-message ablation, Amendment 7 (72B fallback), signal comparison, per-fault breakdown, rescuability, cross-study headroom (original study and Pairs A, B, C), minimum detectable effect, first-call split, Amendment 9 (changed-call fault) and its retry edits, Amendment 10 (unstated interface change), Amendment 11 (re-planning fallback), AUROC within each fault, N2 risk-controlled cutoff. |
 | 5 | Writes the main table to `reproduced/main_table.md` and prints it. |
 
-Exit status 0 means every number reproduced. `--skip-wheel` skips the three analyses that need
+Exit status 0 means every check above passed. `--skip-wheel` skips the three analyses that need
 the BFCL wheel.
 
 ## What it does not redo
