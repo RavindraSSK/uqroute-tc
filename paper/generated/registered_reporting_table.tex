@@ -1,0 +1,24 @@
+\begin{tabular}{@{}lr@{}}
+\toprule
+Measure & Result \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Pair B reachability (witness / exposed)}} \\
+Schema drift & 37 / 37 \\
+Rate limit & 19 / 37 \\
+Timeout & 18 / 37 \\
+Adversarial & 20 / 37 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Authorization (terminated / exposed / planned)}} \\
+Pair A & 156 / 156 / 156 \\
+Pair B & 37 / 37 / 78 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Repair + gate (tool attempts / model calls)}} \\
+Pair A, original & 364 / 92 \\
+Pair A, structured & 364 / 81 \\
+Pair B, original & 267 / 198 \\
+\midrule
+\multicolumn{2}{@{}l}{\textbf{Descriptive failure-detection AUROC [95\% CI]}} \\
+Amendment 9 & \AnineAUROC \\
+Amendment 10 & \AtenAUROC \\
+\bottomrule
+\end{tabular}

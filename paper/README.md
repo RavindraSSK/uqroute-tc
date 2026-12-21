@@ -4,7 +4,7 @@ Every number, table and figure is generated from committed evidence. Never type 
 
 ```bash
 # from the repository root
-python -m tools.paper.make_assets      # writes paper/generated/*.tex and paper/figures/*.pdf
+PYTHONPATH=src:. python -m tools.paper.make_assets      # writes paper/generated/*.tex and paper/figures/*.pdf
 cd paper && latexmk -pdf main.tex      # needs a TeX install (MiKTeX/TeX Live) or upload to Overleaf
 ```
 
