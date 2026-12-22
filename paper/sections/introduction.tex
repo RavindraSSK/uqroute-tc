@@ -1,13 +1,13 @@
 \section{Introduction}
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/detection_rescue.pdf}
 \caption{Detection is not rescue. (a) Gate gain over matched random referral (dot, 95\% paired group-bootstrap interval) and the gain of a perfect router that refers exactly the rescuable failures (bar, exploratory; an unconstrained ceiling that ignores the per-fault budget), on \PanelCasesA{} held-out BFCL cases. Above the dotted line: the earlier 7B$\rightarrow$14B study; blue: the preregistered primary comparison. C: 72B fallback (Amendment 7); changed call, unstated change: Amendments 9--10 (\AnineExposed{} cases with an argument); re-planning: Amendment 11. C and Amendments 9--11 reuse Pair A's small model. B: persistent faults, \PanelCasesB{} exposed cases. (b) The \SmallFailures{} failed small retries of the primary arm by fault. With adversarial errors, \AdvHarmsA{} referrals replaced a correct retry with a wrong call.}
 \label{fig:detection-rescue}
-\end{figure*}
+\end{figure}
 
-Small language models make most tool calls cheaply, but tool calls fail: a schema changes, a service times out, a rate limit hits, or an error message misleads.
+Small language models make most tool calls cheaply, but tool calls fail: a schema changes, a service times out, a rate limit hits, or an error message misleads.\footnote{AI use: AI assistants (Claude and ChatGPT/Codex) were used for coding, analysis checks, literature search, internal reviews of drafts, and drafting and editing text. The author takes full responsibility for the content.}
 After such a fault, an agent can let the small model retry, or refer the step to a larger model.
 Referring every failure is expensive; referring none loses recoverable steps.
 Cascades and agent systems usually make this choice from a confidence score \citep{chen2023frugalgpt,ong2024routellm,aggarwal2024automix,younesi2026stepgate}, and for a retry after a fault the cheapest score is already available: the small model's own token probabilities on the call it proposes.
@@ -34,6 +34,8 @@ We do not claim the detection-versus-rescue gap as new in principle; we measure 
 Around this core, a preregistered ablation finds no detected dependence of the gate's gain on the error text, and at similar token counts the gate saves money only when the small model costs less than \BreakEvenA$\times$ the larger model per token.
 
 Our contributions are:
-(i) a preregistered, matched-budget protocol for post-fault routing in tool-using agents, applied to an earlier study, a repeat with a newer pair and a second fallback, and a stress-case pair;
-(ii) a rescue analysis showing that, in our transient-fault setting, detection quality and routing value come apart, with preregistered tests on a second fallback and on two faults that a re-send cannot pass; and
-(iii) every model call, frozen cutoff and preregistration tag, with a one-command CPU reproduction.
+\begin{itemize}
+\item a preregistered, matched-budget protocol for post-fault routing in tool-using agents, applied to an earlier study, a repeat with a newer pair and a second fallback, and a stress-case pair;
+\item a rescue analysis showing that, in our transient-fault setting, detection quality and routing value come apart, with preregistered tests on a second fallback and on two faults that a re-send cannot pass; and
+\item every model call, frozen cutoff and preregistration tag, with a one-command CPU reproduction.
+\end{itemize}

@@ -5,14 +5,31 @@ The analyses in this section are exploratory or post hoc: they were written afte
 
 \subsection{Headroom}
 \label{sec:headroom}
+\begin{table}[t]
+\centering
+\caption{Where referral can help (held-out, exploratory). Fail: failed small retries. Resc.: of those, the larger model's retry succeeds (the rescuable headroom). Got: rescuable failures the gate referred. Miss: rescuable failures it kept. G$-$R: gate $-$ matched random within the fault (pp).}
+\label{tab:faults}
+\vspace{4pt}
+\small
+\input{generated/fault_table}
+
+\end{table}
+
 A referral helps only when the small retry fails \emph{and} the larger model's retry succeeds.
-Figure~\ref{fig:detection-rescue}b and Appendix Table~\ref{tab:faults} count these cases.
+Figure~\ref{fig:detection-rescue}b and Table~\ref{tab:faults} count these cases.
 On the primary arm the small model fails \SmallFailures{} retries, but the larger model would fix only \Rescuable{} of them, \AdvRescuable{} on the adversarial error.
 The gate refers \GateRescueRefs{} of the \Rescuable, against \RandomRescueRefs{} expected from matched random.
 On rate limits and timeouts no failure is rescuable: in \TransientRepeats{} of the \TransientDouble{} cases where both models fail there, the larger model re-issues the same first call that just failed (cf.\ \citealp{farhab2026retry}).
 The first call was itself wrong and the fault only delayed it; a fallback that saw the failed call fixed it once (72B); a re-planning one sometimes did (\S\ref{sec:a11}).
 
-Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling (bootstrap capture \CaptureCIA).
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/frontier}
+\caption{Primary-arm recovery success at every referral budget (exploratory). Random is the expected value of referring that share at random without matching within faults; the circle is the registered gate.}
+\label{fig:frontier}
+\end{figure}
+
+Even a perfect router, the oracle, would beat matched random by only \OracleGap{} on the primary arm; the gate realizes \CeilingShare{} of that ceiling (bootstrap capture \CaptureCIA; Figure~\ref{fig:frontier}).
 The ceiling was \HeadroomCIEarlier{} points in the earlier study against \HeadroomCIA{} here (95\% intervals); we did not test the difference, so the smaller headroom is descriptive.
 Of the gate's \GateReferrals{} referrals, \GateRefPassed{} hit correct retries and \InVain{} hit failures the larger model also fails; at the gate's \GateAdvRate{} adversarial rate, random already catches most rescues.
 It ranks rescuable failures above passes (AUROC \AUROCRescPassed), but within a fault not above unrescuable ones (\AUROCRescUnrescStrat; App.~\ref{app:frontier}).
