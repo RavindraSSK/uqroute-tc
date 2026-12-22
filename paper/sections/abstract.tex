@@ -1,11 +1,14 @@
 \begin{abstract}
-Should an uncertain small model hand a failed tool call to a larger model?
-We test this in preregistered studies of post-fault recovery on the first turn of multi-turn Berkeley Function-Calling Leaderboard tasks, against random referral matched in budget.
-An earlier study (Qwen2.5-7B, 14B fallback), which registered no primary test, found \EarlierGain.
-On the same cases, our preregistered primary test (Qwen3-8B, Qwen3-32B fallback) was not supported: \PrimaryEffect.
-On this pair (exploratory), mean token negative log-likelihood detects failing retries (AUROC \OriginalAUROC), but few failures are rescuable: our faults clear on a re-send, and the fallback fixed only \FCWrongFixedA{} episodes with a wrong first call, leaving a perfect router \HeadroomA{} points over random.
-On a persistent-fault pair, no score separated failures.
-Registered follow-ups (a 72B fallback; faults a re-send cannot pass) did not contradict this; with a fallback that re-plans from scratch, the gate beat matched random (\ElevenGateRand, secondary, unadjusted), \ElevenHarmShare{} of it by keeping correct retries that fallback broke.
-Escalation studies should report what the fallback can rescue, not only detection quality.
+When a small language model's tool call fails, should an uncertain retry be handed to a larger model?
+We study this in preregistered experiments on the first turn of multi-turn Berkeley Function-Calling Leaderboard tasks.
+After an injected fault, a gate refers the small model's retry to a larger model when its mean token negative log-likelihood is high; we compare it with random referral that spends the same budget within each fault type.
+An earlier study (Qwen2.5-7B with a 14B fallback), which registered no primary test, estimated a gain of \EarlierGain.
+On the same cases, our preregistered primary test (Qwen3-8B with a Qwen3-32B fallback) was not supported: \PrimaryEffect.
+Exploratory analyses of this pair suggest why.
+The score detects failing retries (AUROC \OriginalAUROC), but few failures are rescuable: our faults clear on a re-send, and the larger model fixed only \FCWrongFixedA{} episodes whose first call was wrong, so even a perfect router would gain only \HeadroomA{} points over random.
+Against random referral matched only on total budget, the same gate would seem to gain \GateUngroupedPoint, mostly from fault type.
+On a second pair with persistent faults, no score separated failing from passing retries.
+Registered follow-ups (a 72B fallback, faults that a re-send cannot pass, and a fallback that re-plans without seeing the failed call) did not contradict this account; with the re-planning fallback the gate beat matched random (\ElevenGateRand; secondary, unadjusted), \ElevenHarmShare{} of it by keeping correct retries that this fallback broke.
+Studies of escalation should match the random baseline by fault type and report how many failures the larger model can rescue, not only how well failures are detected.
 We release all model calls and a one-command CPU reproduction.
 \end{abstract}

@@ -1,26 +1,29 @@
-% UQRoute-TC — ACL 2027 (ARR) long paper draft.
+% UQRoute-TC — Transactions on Machine Learning Research (TMLR) submission.
 % Every number comes from paper/generated/*.tex, written by `python -m tools.paper.make_assets`
 % from committed evidence under docs/evidence (hashes in generated/sources.tex).
-\documentclass[11pt]{article}
-\usepackage[review]{acl}
-\usepackage{times}
-\usepackage{latexsym}
-\usepackage[T1]{fontenc}
+% tmlr.sty, tmlr.bst and fancyhdr.sty are unmodified copies of github.com/JmlrOrg/tmlr-style-file.
+% Submission: no option (anonymous). Preprint server: [preprint]. Camera ready: [accepted].
+\documentclass[10pt]{article}
 \usepackage[utf8]{inputenc}
+\usepackage{tmlr}
 \usepackage{microtype}
-% \usepackage{inconsolata} % not installed in the build sandbox; ACL template default
 \usepackage{graphicx}
+\usepackage{adjustbox}
 \usepackage{booktabs}
 \usepackage{amsmath}
+\usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{positioning,shapes.geometric}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\usepackage{url}
 
 \input{generated/numbers}
 
 \title{When Does Escalation Rescue a Failed Tool Call?\\
 A Preregistered Study of Uncertainty Routing}
 
-\author{Anonymous ACL submission}
+% Hidden by tmlr.sty unless [accepted] or [preprint] is used; fill in only for those versions.
+\author{\name Anonymous \email anonymous}
 
 \begin{document}
 \maketitle
@@ -32,12 +35,14 @@ A Preregistered Study of Uncertainty Routing}
 \input{sections/setup}
 \input{sections/results}
 \input{sections/analysis}
-\input{sections/conclusion}
 \input{sections/limitations}
-\input{sections/ethics}
+\input{sections/conclusion}
+\input{sections/broader_impact}
 
 \bibliography{custom}
+\bibliographystyle{tmlr}
 
+\clearpage
 \appendix
 \input{sections/appendix}
 

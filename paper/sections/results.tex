@@ -1,27 +1,64 @@
 \section{Results}
 \label{sec:results}
 
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\small
-\input{generated/main_table}
 \caption{Held-out BFCL recovery success (\%, fault-macro) with fallback calls (\% of exposed episodes) in parentheses. Pair B ran in the persistent fault setting frozen in development.}
 \label{tab:main}
-\end{table*}
-
-\begin{table*}[t]
-\centering
+\vspace{4pt}
 \small
-\resizebox{\textwidth}{!}{\input{generated/contrast_table}}
+\adjustbox{max width=\textwidth}{\input{generated/main_table}}
+
+\end{table}
+
+\begin{table}[t]
+\centering
 \caption{Paired differences in recovery success (percentage points) with 95\% group-bootstrap intervals. The first row of the first column is the preregistered primary test.}
 \label{tab:contrasts}
-\end{table*}
+\vspace{4pt}
+\small
+\adjustbox{max width=\textwidth}{\input{generated/contrast_table}}
+
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Every registered hypothesis. Primary: the study's one confirmatory test; amendment and N1 primaries were each registered as that amendment's main prediction; all others are secondary, with no multiplicity adjustment. A prediction is supported when its 95\% paired group-bootstrap interval lies on the predicted side of zero (H7c: a count); Amendment 2 stated this rule only for the primary arm, and we apply it to its secondary arms. All tests reuse the same held-out cases. Exploratory analyses (chosen after held-out results were known) and post-hoc ones (procedure fixed before its numbers but after those results) are not listed.}
+\label{tab:hypotheses}
+\vspace{4pt}
+\footnotesize
+\adjustbox{max width=\textwidth}{\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llllc@{}}
+\toprule
+Tier & Test & Prediction & Estimate (pp) & Supported \\
+\midrule
+Primary & Pair A, original & gate $-$ matched random $>0$ & \PrimaryEffect & no \\
+Secondary & Pair A, structured & gate $-$ matched random $>0$ & \StructuredEffect & yes \\
+Secondary & Pair B, original & gate $-$ matched random $>0$ & \PairBEffect & no \\
+Secondary & ToolMisuseBench, A & gate $-$ matched random $>0$ & $+$0.00 (routers identical) & no \\
+N1 primary & N1, Pair A & stripped $-$ original gate gain $<0$ & \NOneEffect & no \\
+Amend.\ 7 primary & H7c, Pair C & $\le$2 rescues each: rate limit, timeout & \TransientC{} rescue in \TransientFailures & yes \\
+Amend.\ 7 & H7a, C $-$ A & more failures rescuable & \HSevenA & no \\
+Amend.\ 7 & H7b, C $-$ A & larger gate gain & \HSevenB & no \\
+Amend.\ 7 & Pair C, original & gate $-$ matched random $>0$ & \CGain & yes \\
+Descriptive & Pair C, structured & (no registered claim) & \CStructEffect & -- \\
+Amend.\ 9 primary & H9a & rescuable share above Pair A's & \AnineHa & no \\
+Amend.\ 9 & H9b & gate $-$ matched random $>0$ & \AnineGateRand & no \\
+Amend.\ 10 primary & H10a & rescuable share above Amendment 9's & \AtenHa & no \\
+Amend.\ 10 & H10b & gate $-$ matched random $>0$ & \AtenGateRand & no \\
+Amend.\ 11 primary & H11a & rescuable share above Pair A's & \ElevenHa & no \\
+Amend.\ 11 & H11b & gate $-$ matched random $>0$ & \ElevenGateRand & yes \\
+\bottomrule
+\end{tabular}}
+
+\end{table}
+
+Table~\ref{tab:hypotheses} lists every registered hypothesis with its outcome.
 
 \paragraph{Primary test.}
 On the primary arm the NLL gate minus matched random is \PrimaryEffect{} (Tables~\ref{tab:main}--\ref{tab:contrasts}).
 The interval includes zero, so the primary hypothesis is not supported.
+Against random matched only on total budget, the same gate would appear to gain \GateUngrouped{} (exploratory; Appendix~\ref{app:frontier}), mostly from fault type.
 With structured diagnostics the difference is \StructuredEffect, and on Pair B it is \PairBEffect.
-All three point estimates are positive.
 Among the secondary comparisons, the intervals of the structured arm, of Pair C (\S\ref{sec:a7}) and of H11b (\S\ref{sec:a11}) exclude zero (so does Pair C's structured arm, reported without a registered claim). We do not adjust for multiplicity; under a post hoc Holm correction over the \HolmFamily{} registered secondary tests (two-sided $\alpha=0.05$, normal approximation; amendment and N1 primaries excluded), only \HolmSurvivors{} would remain.
 
 \paragraph{Pair B.}
@@ -63,13 +100,15 @@ By the registered rule this is \emph{no detected dependence}; the interval is wi
 
 \subsection{A larger fallback (Amendment 7)}
 \label{sec:a7}
-\begin{table*}[t]
+\begin{table}[t]
 \centering
-\small
-\input{generated/a7_table}
 \caption{Amendment 7 on the primary arm: the same Qwen3-8B retries and frozen gate with two fallbacks. Success in \%; differences with paired 95\% group-bootstrap intervals.}
 \label{tab:a7}
-\end{table*}
+\vspace{4pt}
+\small
+\input{generated/a7_table}
+
+\end{table}
 An exploratory analysis (\S\ref{sec:headroom}) found that few failures are rescuable, so we tested a prediction from it with new fallback calls on the same cases.
 Amendment 7, registered and tagged before any request, keeps Pair A's small model, cases, faults and frozen cutoff and replaces the fallback with Qwen2.5-72B-Instruct-AWQ.
 Every Qwen3-8B request was copied from the Pair A run after checksum verification, so gate decisions are identical and every difference comes from the fallback alone.
@@ -81,10 +120,10 @@ ToolMisuseBench was again identical for every router under its registered groupi
 
 \subsection{Faults that a re-send cannot pass (Amendments 9 and 10)}
 \label{sec:a9}
-Every registered fault clears on a retry (\S\ref{sec:setup}), so we registered two more faults on Pair A, each tagged before any of its requests (Amendment 10 after Amendment 9's results): the backend renames one argument of the first call for the rest of the episode, and every call that still uses the old name fails.
+Pair A's original faults all clear on a retry (\S\ref{sec:setup}), so we registered two more faults on Pair A, each tagged before any of its requests (Amendment 10 after Amendment 9's results): the backend renames one argument of the first call for the rest of the episode, and every call that still uses the old name fails.
 In Amendment 9 the error names the rejected argument and gives the updated schema; in Amendment 10 the new name is opaque (\texttt{arg\_} and six hexadecimal digits) and the error gives only the updated schema.
 Pair A's models, copied first calls, cutoff and error text were kept; \AnineExposed{} of the \PanelCasesA{} held-out first calls had an argument.
-Each amendment registered a primary prediction that the fallback rescues a larger share of exposed episodes than on the registered faults (H9a) or than in Amendment 9 (H10a), and a secondary one that the gate beats matched random (H9b, H10b), each supported only if its 95\% interval lies above zero (Appendix Table~\ref{tab:hypotheses}).
+Each amendment registered a primary prediction that the fallback rescues a larger share of exposed episodes than on the registered faults (H9a) or than in Amendment 9 (H10a), and a secondary one that the gate beats matched random (H9b, H10b), each supported only if its 95\% interval lies above zero (Table~\ref{tab:hypotheses}).
 None held: the fallback rescued \AnineRescuable{} and \AtenRescuable{} failures (H9a: \AnineHa; H10a: \AtenHa), and the gate did not separate from matched random (H9b: \AnineGateRand; H10b: \AtenGateRand). H10a and H10b rest on one rescue, so neither interval could exclude zero.
 Success again followed the first call: the fallback succeeded in all \AnineCorrect{} episodes with a correct one in both amendments, and neither model in any of the \AnineWrong{} with a wrong one (repair + gate, through its extra model attempt: \AnineHybridWrong{} and \AtenHybridWrong).
 Both models found the renamed argument even when unnamed (fallback: \AnineRenamed{} and \AtenRenamedFallback; small, Amendment 10: \AtenRenamedSmall) and otherwise copied the first call (exploratory for Amendment 9).
